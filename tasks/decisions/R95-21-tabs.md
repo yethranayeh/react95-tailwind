@@ -264,15 +264,15 @@ and `cases.mjs` carries the shape's comment next to `tabsCase`.
 
 ## 7. Verification
 
-Every command below exited 0 on the final tree before this record's commit (`a12cedd`, the branch
-head).
+Every command below exited 0 on the final tree before this record's commit (`cd76d4d`, this record's
+commit).
 
 | Command | What it printed |
 | --- | --- |
 | `npm run lint` | clean, no output (`oxlint src`) |
 | `npm run typescript` | clean, no output |
 | `npm test` | 18 files, 324 tests (`Tabs` 23, `Tab` 9, `TabBody` 5; the other 287 unchanged) |
-| `npm run build` | `dist/index.mjs` 225.07 kB (gzip 45.62), `dist/index.cjs` 136.66 kB (gzip 35.47), `dist/index.css` 115.46 kB (gzip 29.83); 51 `.d.ts` files under `dist` |
+| `npm run build` | `dist/index.mjs` 225.07 kB (gzip 45.62), `dist/index.cjs` 136.66 kB (gzip 35.47), `dist/index.css` 115.76 kB (gzip 29.87); 51 `.d.ts` files under `dist` |
 | `npm run check:api` | `Supported: 21 values, 28 types`, `Pending: 72 names (36 values, 36 types)`, self-test PASS |
 | `npm run check:package` | PASS |
 | `npm run check:consumer` | PASS for `cjs` and `esm`, including `rendered Tabs, Tab and TabBody` |

@@ -18,7 +18,7 @@
 
 ## Verified state
 
-> Measured at commit `c4978ba` on 2026-12-13. Every figure below comes from the commands
+> Measured at commit `cd76d4d` on 2026-12-13. Every figure below comes from the commands
 > listed in this file's companion notes, not from the old plan.
 
 ### Conversion
@@ -105,7 +105,7 @@ and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 o
 ### Build
 
 `npm run build` emits `dist/index.mjs` (225.07 kB, gzip 45.62), `dist/index.cjs` (136.66 kB,
-gzip 35.47), `dist/index.css` (115.46 kB, gzip 29.83) and `dist/index.d.ts`, plus
+gzip 35.47), `dist/index.css` (115.76 kB, gzip 29.87) and `dist/index.d.ts`, plus
 `dist/global.css.d.ts` — **51** `.d.ts` files in total under `dist`.
 
 `npm run typescript` type-checks **52 `src` files**: production source only. Pending
