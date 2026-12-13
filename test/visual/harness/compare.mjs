@@ -1,0 +1,191 @@
+// Comparison and the exception file.
+//
+// Four surfaces are compared separately (computed styles, DOM, accessibility, pixels)
+// so a difference in one does not read as a failure of another. The exception file is
+// the only place a known difference may live, and it is keyed by case and property:
+// a new property fails even when the case already has an exception.
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import pixelmatch from 'pixelmatch';
+import { PNG } from 'pngjs';
+import { UNCOMPARED_KEYS } from './probe.mjs';
+
+// ---------------------------------------------------------------------------
+// Computed styles
+
+// Both sides are already normalised (probe.mjs). A key present on one side only is a
+// difference too, so the key set is the union. The layer markers are skipped: they say
+// which layer a value came from, and that is expected to differ (see UNCOMPARED_KEYS).
+export function compareProbes(reference, fork) {
+  const compared = {};
+  for (const id of Object.keys(reference).sort()) {
+    const referenceRecord = reference[id];
+    const forkRecord = fork[id];
+    if (!referenceRecord) throw new Error(`probe record for ${id} is missing on the reference side`);
+    if (!forkRecord) throw new Error(`probe record for ${id} is missing on the fork side`);
+
+    const keys = [...new Set([...Object.keys(referenceRecord), ...Object.keys(forkRecord)])]
+      .filter((key) => !UNCOMPARED_KEYS.has(key))
+      .sort();
+    const differing = [];
+    for (const key of keys) {
+      const referenceValue = referenceRecord[key] ?? null;
+      const forkValue = forkRecord[key] ?? null;
+      if (referenceValue !== forkValue) {
+        differing.push({ key, reference: referenceValue, fork: forkValue });
+      }
+    }
+    compared[id] = { differing };
+  }
+  return compared;
+}
+
+// ---------------------------------------------------------------------------
+// Pixels
+
+// Two PNG buffers of the same size. Dimensions must match: a cell that paints at a
+// different size is not a pixel-diff question, it is a broken fixture, so this throws
+// instead of scaling or cropping.
+//
+// The defaults are the gate's setting: a per-pixel delta of 10% or less counts as the
+// same pixel, and pixelmatch skips pixels it classifies as antialiased. That is right
+// for the verdict -- a painted difference large enough to matter is far above it -- but
+// it is blind to a glyph-edge wobble of a few 20/255 steps, so self-test.mjs asks for
+// the stricter count (threshold 0, antialiasing included) when it bounds the fork.
+export function comparePixels(referencePng, forkPng, { threshold = 0.1, includeAA = false } = {}) {
+  const reference = PNG.sync.read(referencePng);
+  const fork = PNG.sync.read(forkPng);
+  if (reference.width !== fork.width || reference.height !== fork.height) {
+    throw new Error(
+      `image sizes differ: reference ${reference.width}x${reference.height}, fork ${fork.width}x${fork.height}`
+    );
+  }
+  const differingPixels = pixelmatch(reference.data, fork.data, null, reference.width, reference.height, {
+    threshold,
+    includeAA,
+  });
+  const totalPixels = reference.width * reference.height;
+  return { differingPixels, totalPixels, ratio: totalPixels === 0 ? 0 : differingPixels / totalPixels };
+}
+
+// ---------------------------------------------------------------------------
+// The exception file
+
+// The comment is written into the file and is the instruction a reader of the file
+// needs: why the entries exist and how to regenerate them.
+export const EXCEPTIONS_COMMENT =
+  'Known differences between the fork and the react95@4.0.0 reference. A property listed here is expected to differ; remove it when the port reaches parity. Regenerate with: node test/visual/harness/run.mjs --record';
+
+export async function loadExceptions(file) {
+  const text = await readFile(file, 'utf8');
+  const parsed = JSON.parse(text);
+  return {
+    $comment: parsed.$comment ?? null,
+    cases: parsed.cases ?? {},
+  };
+}
+
+// Deterministic on disk: sorted case ids, sorted property and path arrays, a fixed
+// field order per case, two-space indent and one trailing newline. A re-record of the
+// same run produces a byte-identical file, so a diff in review means a real change.
+export async function writeExceptions(file, exceptions) {
+  const cases = {};
+  for (const id of Object.keys(exceptions.cases).sort()) {
+    const entry = exceptions.cases[id];
+    cases[id] = {
+      owner: entry.owner,
+      justification: entry.justification,
+      computed: [...(entry.computed ?? [])].sort(),
+      dom: [...(entry.dom ?? [])].sort(),
+      a11y: entry.a11y === true,
+      maxDiffRatio: entry.maxDiffRatio ?? 0,
+    };
+  }
+  const body = { $comment: exceptions.$comment ?? EXCEPTIONS_COMMENT, cases };
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, `${JSON.stringify(body, null, 2)}\n`);
+}
+
+// ---------------------------------------------------------------------------
+// Applying the exceptions
+
+// `observations` is `{ [caseId]: observation }`, where an observation carries only the
+// differences found for that case:
+//   computed: { [key]: { reference, fork, themes } }
+//   dom:      { [path]: { reference, fork, themes } }
+//   a11y:     { different, reference, fork, theme, themes }
+//   pixels:   { ratio, differingPixels, totalPixels, byTheme } | null
+//
+// Returns `{ unexpected, resolved }`. Unexpected names the observed item, not just the
+// case, so a report row can be acted on. Resolved names each recorded item that no
+// longer differs; resolved items never fail the run.
+export function applyExceptions(observations, exceptions) {
+  const recorded = exceptions.cases ?? {};
+  const unexpected = {};
+  const resolved = {};
+
+  for (const id of Object.keys(observations).sort()) {
+    const observation = observations[id];
+    const exception = recorded[id] ?? null;
+
+    // A case with no exception tolerates nothing: every observed difference is
+    // unexpected. An empty allowed set is exactly that, without a second code path.
+    const allowedComputed = new Set(exception?.computed ?? []);
+    const allowedDom = new Set(exception?.dom ?? []);
+    const allowedA11y = exception?.a11y === true;
+    const allowedRatio = exception?.maxDiffRatio ?? 0;
+
+    const observedComputed = Object.keys(observation.computed).sort();
+    const observedDom = Object.keys(observation.dom).sort();
+    const ratio = observation.pixels?.ratio ?? 0;
+
+    // A new computed key fails even when the case already has an exception.
+    const computedUnexpected = observedComputed.filter((key) => !allowedComputed.has(key));
+    const domUnexpected = observedDom.filter((entry) => !allowedDom.has(entry));
+    const a11yUnexpected = observation.a11y.different && !allowedA11y;
+    // Exactly "above": a ratio equal to the recorded maximum passes, and so does a
+    // lower one. A case with no exception has an allowed maximum of 0.
+    const pixelsUnexpected = ratio > allowedRatio;
+
+    if (computedUnexpected.length > 0 || domUnexpected.length > 0 || a11yUnexpected || pixelsUnexpected) {
+      unexpected[id] = {
+        stage: observation.stage,
+        computed: computedUnexpected.map((key) => ({ key, ...observation.computed[key] })),
+        dom: domUnexpected.map((entry) => ({ path: entry, ...observation.dom[entry] })),
+        a11y: a11yUnexpected ? observation.a11y : null,
+        pixels: pixelsUnexpected
+          ? { ...observation.pixels, maxDiffRatio: allowedRatio }
+          : null,
+      };
+    }
+
+    // Resolved: recorded items that no longer differ.
+    const resolvedComputed = [...allowedComputed].filter((key) => !observedComputed.includes(key)).sort();
+    const resolvedDom = [...allowedDom].filter((entry) => !observedDom.includes(entry)).sort();
+    const resolvedA11y = allowedA11y && !observation.a11y.different;
+    if (resolvedComputed.length > 0 || resolvedDom.length > 0 || resolvedA11y) {
+      resolved[id] = {
+        owner: exception.owner,
+        computed: resolvedComputed,
+        dom: resolvedDom,
+        a11y: resolvedA11y,
+      };
+    }
+  }
+
+  // A recorded case that is no longer observed at all cannot differ any more. It is
+  // resolved, not silently dropped, so the stale entry points at the file to edit.
+  for (const id of Object.keys(recorded).sort()) {
+    if (observations[id]) continue;
+    const exception = recorded[id];
+    resolved[id] = {
+      owner: exception.owner,
+      computed: [...(exception.computed ?? [])].sort(),
+      dom: [...(exception.dom ?? [])].sort(),
+      a11y: exception.a11y === true,
+      missingCase: true,
+    };
+  }
+
+  return { unexpected, resolved };
+}
