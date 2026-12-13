@@ -1,0 +1,730 @@
+// Proves the harness before its verdict is believed (design record, section 9):
+//
+//   A. Determinism. Two independent sessions -- fresh browser, context and page, and
+//      the same build -- run the check's own collection path. Their probe tables must
+//      be deep-equal and every cell and stage PNG byte-identical: that is exactness,
+//      proven in one environment. The live reference stage images are then compared
+//      with the committed ones at REFERENCE_DRIFT_TOLERANCE, the gate's own 5%, because
+//      the committed images were recorded on the recording platform and the gate runs
+//      in the pinned Linux container. The proof step must not be stricter than the gate
+//      it proves: at 0% it could never pass where the gate does.
+//   B. Mutation and isolation. One style declaration injected into the FORK document
+//      only must reach the fork's probe, be reported as unexpected by
+//      applyExceptions (the gate would fail), change the fork's cell in pixels -- and
+//      leave the reference document's probe records byte-identical. A mutation that
+//      moved the reference numbers would mean the two sides share a document or a
+//      style scope.
+//   C. Isolation structure. The two iframes are different Frame objects with
+//      different document roots, each with one #root, and only the fork carries the
+//      data-theme contract.
+//   D. The pixel budget. The gate's pixel bound is the recorded maximum plus
+//      PIXEL_PLATFORM_TOLERANCE, and only for a case that has a recorded maximum.
+//      Pure assertions on applyExceptions, without a browser or a baseline: the
+//      measured CI overshoot passes, the boundary passes, one tenth of a point above
+//      it fails, and a case with no recorded maximum still tolerates zero pixels.
+//
+// Nothing here retries: a determinism failure is reported as a failure.
+//
+// Usage: node test/visual/harness/self-test.mjs
+// Exit 0 every assertion passes, 1 an assertion failed, 2 the harness or its setup is
+// wrong. Diagnostics land in test/visual/.out/self-test/; the baselines are only read.
+import { randomUUID } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PNG } from 'pngjs';
+import { CASES, STAGES, casesFor } from '../cases.mjs';
+import { PIXEL_THEMES } from '../themes.mjs';
+import { buildAll, outRoot, repoRoot, visualRoot } from './build.mjs';
+import { applyStage, applyTheme, assertCaseIds, withSession } from './capture.mjs';
+import {
+  applyExceptions,
+  comparePixels,
+  compareProbes,
+  loadExceptions,
+  PIXEL_PLATFORM_TOLERANCE,
+  REFERENCE_DRIFT_TOLERANCE,
+} from './compare.mjs';
+import { flattenProbes, readProbes } from './probe.mjs';
+import { captureCase, caseSelector, collectSession, hintFor, settle, SetupFailure } from './run.mjs';
+
+const SIDES = ['reference', 'fork'];
+const MUTATION_THEME = 'original';
+const baselinesRoot = path.join(visualRoot, 'baselines');
+const exceptionsFile = path.join(baselinesRoot, 'exceptions.json');
+const referenceImageRoot = path.join(baselinesRoot, 'reference');
+const diagnosticsRoot = path.join(outRoot, 'self-test');
+const diagnosticsFile = path.join(diagnosticsRoot, 'self-test.json');
+const relative = (file) => path.relative(repoRoot, file).split(path.sep).join('/');
+
+// The injection candidates, in the order the design fixes. `key` is the flattened
+// probe key (and the exception key) the mutation must surface as; `css` is the
+// property name a stylesheet takes. The first pair not already recorded for its case
+// is the one to inject: injecting a recorded key would prove nothing, because the
+// gate already expects it.
+const MUTATIONS = [
+  { key: 'backgroundColor', css: 'background-color', value: 'rgb(1, 2, 3)' },
+  { key: 'color', css: 'color', value: 'rgb(1, 2, 3)' },
+  { key: 'fontSize', css: 'font-size', value: '21px' },
+  { key: 'paddingLeft', css: 'padding-left', value: '21px' },
+  { key: 'letterSpacing', css: 'letter-spacing', value: '3px' },
+  { key: 'lineHeight', css: 'line-height', value: '31px' },
+];
+
+const results = [];
+let mutation = null;
+
+async function check(id, label, run) {
+  try {
+    const detail = await run();
+    results.push({ id, label, ok: true, detail: detail ?? null });
+    console.log(`PASS ${id} ${label}${detail ? ` (${detail})` : ''}`);
+  } catch (error) {
+    const detail = String(error?.message ?? error);
+    results.push({ id, label, ok: false, detail });
+    console.log(`FAIL ${id} ${label}: ${detail}`);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// A. Determinism
+
+// Stable JSON, key order included: both sessions build their tables in the same
+// deterministic order, so a differing serialisation is a real difference.
+function firstProbeDifference(left, right) {
+  const themes = new Set([...Object.keys(left), ...Object.keys(right)]);
+  for (const theme of themes) {
+    const leftStages = left[theme] ?? {};
+    const rightStages = right[theme] ?? {};
+    for (const stage of new Set([...Object.keys(leftStages), ...Object.keys(rightStages)])) {
+      const leftCases = leftStages[stage] ?? {};
+      const rightCases = rightStages[stage] ?? {};
+      for (const id of new Set([...Object.keys(leftCases), ...Object.keys(rightCases)])) {
+        if (JSON.stringify(leftCases[id]) !== JSON.stringify(rightCases[id])) {
+          return `${theme}/${stage}/${id}`;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+function countProbeRecords(table) {
+  let records = 0;
+  for (const stages of Object.values(table)) {
+    for (const cases of Object.values(stages)) records += Object.keys(cases).length;
+  }
+  return records;
+}
+
+async function writePair(directory, name, first, second) {
+  await mkdir(directory, { recursive: true });
+  await writeFile(path.join(directory, `${name}.session1.png`), first);
+  await writeFile(path.join(directory, `${name}.session2.png`), second);
+}
+
+// For a mismatch, how much of the cell moved and where. A handful of pixels in one
+// column is a rasterisation wobble; a whole box is a real difference, and the owner
+// needs to know which one they are looking at.
+function describePixelDifference(left, right) {
+  const a = PNG.sync.read(left);
+  const b = PNG.sync.read(right);
+  if (a.width !== b.width || a.height !== b.height) {
+    return `size ${a.width}x${a.height} vs ${b.width}x${b.height}`;
+  }
+  let count = 0;
+  let minX = a.width;
+  let minY = a.height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < a.height; y += 1) {
+    for (let x = 0; x < a.width; x += 1) {
+      const offset = (y * a.width + x) * 4;
+      if (
+        a.data[offset] === b.data[offset] &&
+        a.data[offset + 1] === b.data[offset + 1] &&
+        a.data[offset + 2] === b.data[offset + 2] &&
+        a.data[offset + 3] === b.data[offset + 3]
+      ) {
+        continue;
+      }
+      count += 1;
+      minX = Math.min(minX, x);
+      minY = Math.min(minY, y);
+      maxX = Math.max(maxX, x);
+      maxY = Math.max(maxY, y);
+    }
+  }
+  if (count === 0) return 'no differing pixel';
+  return `${count} px in x=${minX}..${maxX}, y=${minY}..${maxY}`;
+}
+
+// A3: the reference is the oracle, so its cells are compared byte for byte.
+// 4 pixel themes x 2 stages x cases.
+async function compareReferenceCells(first, second) {
+  let compared = 0;
+  const mismatches = [];
+  let firstDifference = null;
+  for (const theme of PIXEL_THEMES) {
+    for (const stage of STAGES) {
+      for (const entry of casesFor(stage)) {
+        const left = first.cells.reference?.[theme]?.[stage]?.[entry.id];
+        const right = second.cells.reference?.[theme]?.[stage]?.[entry.id];
+        if (!left || !right) throw new Error(`missing reference cell ${theme}/${stage}/${entry.id}`);
+        compared += 1;
+        if (left.equals(right)) continue;
+        mismatches.push(`${theme}/${stage}/${entry.id}`);
+        firstDifference = firstDifference ?? describePixelDifference(left, right);
+        await writePair(path.join(diagnosticsRoot, 'determinism', 'reference', theme, stage), entry.id, left, right);
+      }
+    }
+  }
+  if (mismatches.length > 0) {
+    const shown = mismatches.slice(0, 5).join(', ');
+    throw new Error(
+      `${mismatches.length} of ${compared} PNGs differ (${firstDifference} in the first): ${shown}${mismatches.length > 5 ? ', …' : ''} — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism'))}`
+    );
+  }
+  return `${compared} PNGs byte-identical`;
+}
+
+// A4: the fork is the subject, not the oracle. Its cells may differ by a few
+// glyph-antialias pixels between Chromium launches -- measured 4 px, on the outermost
+// glyph-antialias column of `Aa 123` in `frame-window` and `frame-field`, in roughly
+// one launch pair in three -- so the bound is 8 px of a 24,000 px cell (0.034%). That
+// is a renderer fact, not a port difference, and it is measured, not assumed.
+//
+// Threshold 0 with antialiasing included counts every pixel whose bytes differ. The
+// check's own setting (threshold 0.1, antialiased pixels skipped) reports 0 for this
+// class of wobble, which is why the bound needs the stricter count; a real painted
+// difference is far larger than either.
+const FORK_CELL_PIXEL_BOUND = 8;
+const STRICT_PIXELS = { threshold: 0, includeAA: true };
+
+async function compareForkCells(first, second) {
+  let compared = 0;
+  let worst = { count: 0, cell: null, box: null };
+  const overBound = [];
+  for (const theme of PIXEL_THEMES) {
+    for (const stage of STAGES) {
+      for (const entry of casesFor(stage)) {
+        const left = first.cells.fork?.[theme]?.[stage]?.[entry.id];
+        const right = second.cells.fork?.[theme]?.[stage]?.[entry.id];
+        if (!left || !right) throw new Error(`missing fork cell ${theme}/${stage}/${entry.id}`);
+        compared += 1;
+        const { differingPixels } = comparePixels(left, right, STRICT_PIXELS);
+        if (differingPixels > worst.count) {
+          worst = {
+            count: differingPixels,
+            cell: `${theme}/${stage}/${entry.id}`,
+            box: describePixelDifference(left, right),
+          };
+        }
+        if (differingPixels > FORK_CELL_PIXEL_BOUND) {
+          overBound.push(`${theme}/${stage}/${entry.id}: ${differingPixels} px`);
+          await writePair(path.join(diagnosticsRoot, 'determinism', 'fork', theme, stage), entry.id, left, right);
+        }
+      }
+    }
+  }
+  if (overBound.length > 0) {
+    const shown = overBound.slice(0, 5).join(', ');
+    throw new Error(
+      `${overBound.length} of ${compared} fork cells differ by more than ${FORK_CELL_PIXEL_BOUND} px: ${shown}${overBound.length > 5 ? ', …' : ''}; worst is ${worst.cell} (${worst.box}) — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism'))}`
+    );
+  }
+  return `${compared} PNGs, worst ${worst.count} px${worst.count > 0 ? ` in ${worst.cell}` : ''}`;
+}
+
+async function compareStageImages(first, second) {
+  let compared = 0;
+  const mismatches = [];
+  for (const theme of PIXEL_THEMES) {
+    for (const stage of STAGES) {
+      const left = first.stageImages[theme]?.[stage];
+      const right = second.stageImages[theme]?.[stage];
+      if (!left || !right) throw new Error(`missing reference stage image ${theme}/${stage}`);
+      compared += 1;
+      if (left.equals(right)) continue;
+      mismatches.push(`${theme}/${stage}`);
+      await writePair(path.join(diagnosticsRoot, 'determinism', 'stage'), `${theme}-${stage}`, left, right);
+    }
+  }
+  if (mismatches.length > 0) {
+    throw new Error(
+      `${mismatches.length} of ${compared} stage images differ: ${mismatches.join(', ')} — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism', 'stage'))}`
+    );
+  }
+  return `${compared} PNGs byte-identical`;
+}
+
+// The live reference capture against the committed images, with the check's own
+// comparator and the check's own tolerance: REFERENCE_DRIFT_TOLERANCE, the same 5% the
+// gate applies. The committed images are recorded wherever `--record` runs (macOS today)
+// while this may run in the pinned Linux container, so holding them to byte-equality
+// here would fail exactly where the gate passes -- a proof step stricter than the gate
+// it proves can never pass in CI. Exactness is proven in-run by A3 and A5, which compare
+// two fresh sessions in this environment byte for byte. A stale baseline beyond the
+// tolerance still fails, and names every image that is over it.
+async function compareCommittedStageImages(collected) {
+  let compared = 0;
+  const above = [];
+  let worst = { ratio: 0, image: null };
+  for (const theme of PIXEL_THEMES) {
+    for (const stage of STAGES) {
+      const live = collected.stageImages[theme]?.[stage];
+      if (!live) throw new Error(`missing reference stage image ${theme}/${stage}`);
+      const baselineFile = path.join(referenceImageRoot, theme, `${stage}.png`);
+      if (!existsSync(baselineFile)) {
+        throw new SetupFailure(
+          `committed reference image missing: ${relative(baselineFile)}`,
+          'record the reference images first: node test/visual/harness/run.mjs --record'
+        );
+      }
+      const { ratio } = comparePixels(live, await readFile(baselineFile));
+      compared += 1;
+      const image = `${theme}/${stage}`;
+      if (ratio > worst.ratio) worst = { ratio, image };
+      if (ratio <= REFERENCE_DRIFT_TOLERANCE) continue;
+      above.push(`${image} ${(ratio * 100).toFixed(2)}%`);
+      const directory = path.join(diagnosticsRoot, 'drift', theme);
+      await mkdir(directory, { recursive: true });
+      await writeFile(path.join(directory, `${stage}.live.png`), live);
+    }
+  }
+  if (above.length > 0) {
+    throw new Error(
+      `${above.length} of ${compared} images are above the ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(2)}% drift tolerance against ${relative(referenceImageRoot)}: ${above.join(', ')} — the committed images are stale beyond the tolerance; the live captures are under ${relative(path.join(diagnosticsRoot, 'drift'))}; if the reference changed on purpose, re-record it with node test/visual/harness/run.mjs --record`
+    );
+  }
+  return `${compared} images, worst ${(worst.ratio * 100).toFixed(2)}%${worst.image ? ` in ${worst.image}` : ''}`;
+}
+
+// The fork's A4 bound must never be read as a tolerance for the oracle. Printed as its
+// own line and derived from A3 and A5 rather than asserted again, so it cannot claim
+// byte-identity that those two did not report.
+function printReferenceIdentity() {
+  const strict = ['A3', 'A5'].map((id) => results.find((result) => result.id === id));
+  const failed = strict.filter((result) => result && !result.ok).map((result) => result.id);
+  if (failed.length === 0) {
+    console.log(
+      'REFERENCE: the oracle is byte-identical across the two fresh sessions (A3 cell PNGs, A5 stage PNGs); the fork bound in A4 does not apply to it.'
+    );
+    return;
+  }
+  console.log(
+    `REFERENCE: NOT byte-identical across the two fresh sessions (${failed.join(', ')} failed); the fork bound in A4 does not apply to the reference either.`
+  );
+}
+
+// ---------------------------------------------------------------------------
+// B. Mutation and isolation
+
+// Both sides' flattened probe tables for one stage's cases in the current theme: the
+// same reads, flattening and normalisation the check folds, reused rather than
+// re-implemented.
+async function readProbeTables(sides, ids) {
+  const tables = { reference: {}, fork: {} };
+  await Promise.all(
+    SIDES.map(async (sideName) => {
+      tables[sideName] = flattenProbes(await readProbes(sides[sideName].frame, ids), ids);
+    })
+  );
+  return tables;
+}
+
+function chooseMutation(exceptions) {
+  for (const entry of CASES) {
+    const recorded = new Set(exceptions.cases?.[entry.id]?.computed ?? []);
+    for (const candidate of MUTATIONS) {
+      if (!recorded.has(candidate.key)) return { entry, ...candidate };
+    }
+  }
+  return null;
+}
+
+async function proveMutation(session, exceptions) {
+  const { sides } = session;
+  const chosen = chooseMutation(exceptions);
+  if (!chosen) {
+    throw new SetupFailure(
+      `every case records every mutation candidate under "computed" in ${relative(exceptionsFile)}; the self-test needs at least one unrecorded property`,
+      `remove one of ${MUTATIONS.map((candidate) => candidate.key).join(', ')} from a case's exception, or add a case — do not widen the self-test`
+    );
+  }
+
+  const { entry, key, css, value } = chosen;
+  const ids = casesFor(entry.stage).map((candidate) => candidate.id);
+
+  await check('B1', 'an unrecorded (case, property) pair exists to mutate', () => `${entry.id} ${key}`);
+
+  await applyStage(sides, entry.stage);
+  for (const sideName of SIDES) {
+    await assertCaseIds(sides[sideName], ids);
+  }
+  await applyTheme(sides, MUTATION_THEME);
+  await settle(sides);
+
+  const before = await readProbeTables(sides, ids);
+  const beforeValue = before.fork[entry.id][key];
+  const beforeImage = await captureCase(sides.fork, entry);
+
+  // The rule goes into the fork document only: a frame-scoped <style> element, with
+  // !important so it beats the fork's classes. The reference document is never
+  // touched -- that is what makes the unchanged reference numbers below evidence.
+  const rule = `${caseSelector(entry.id)} [data-subject] { ${css}: ${value} !important; }`;
+  await sides.fork.frame.addStyleTag({ content: rule });
+  await settle(sides);
+
+  const after = await readProbeTables(sides, ids);
+  const afterImage = await captureCase(sides.fork, entry);
+
+  mutation = {
+    case: entry.id,
+    stage: entry.stage,
+    theme: MUTATION_THEME,
+    key,
+    property: css,
+    before: beforeValue,
+    after: value,
+    rule,
+  };
+  console.log(
+    `MUTATION ${entry.id} ${css}: ${JSON.stringify(beforeValue)} -> ${JSON.stringify(value)} (fork document only, theme ${MUTATION_THEME})`
+  );
+
+  await check('B2', `the injected rule reaches the fork probe for ${entry.id}`, () => {
+    const observed = after.fork[entry.id][key];
+    if (observed !== value) {
+      throw new Error(`fork probe ${key} is ${JSON.stringify(observed)}, expected ${JSON.stringify(value)}`);
+    }
+    return `${key} = ${JSON.stringify(observed)}`;
+  });
+
+  // The verdict the check would reach: same comparator, same exception file, same
+  // gate. Only the mutated case is observed, so the report cannot borrow the other
+  // cases' recorded differences.
+  await check('B3', 'applyExceptions fails the check on the mutated key and does not resolve it', () => {
+    const differences = compareProbes(after.reference, after.fork)[entry.id].differing;
+    const computed = {};
+    for (const difference of differences) {
+      computed[difference.key] = { reference: difference.reference, fork: difference.fork, themes: [MUTATION_THEME] };
+    }
+    const observation = {
+      stage: entry.stage,
+      computed,
+      dom: {},
+      a11y: { different: false, reference: null, fork: null, theme: null, themes: [], firstDifference: null },
+      pixels: null,
+    };
+    const { unexpected, resolved } = applyExceptions({ [entry.id]: observation }, exceptions);
+
+    const reported = (unexpected[entry.id]?.computed ?? []).find((item) => item.key === key);
+    if (!reported) {
+      const reportedKeys = Object.keys(computed).join(', ') || 'nothing';
+      throw new Error(`applyExceptions did not report ${key} as unexpected for ${entry.id} (it reported ${reportedKeys})`);
+    }
+    if ((resolved[entry.id]?.computed ?? []).includes(key)) {
+      throw new Error(`${key} is also reported as resolved for ${entry.id}`);
+    }
+    return `unexpected ${key}: reference ${JSON.stringify(reported.reference)}, fork ${JSON.stringify(reported.fork)}`;
+  });
+
+  await check('B4', 'the fork cell reacts in pixels while the reference probe records stay put', async () => {
+    const { ratio, differingPixels } = comparePixels(beforeImage, afterImage);
+    if (!(ratio > 0)) {
+      throw new Error(`the fork cell ${entry.id} is unchanged: 0 differing pixels with ${key} = ${value}`);
+    }
+    const moved = ids.filter(
+      (id) => JSON.stringify(before.reference[id]) !== JSON.stringify(after.reference[id])
+    );
+    if (moved.length > 0) {
+      throw new Error(`the mutation moved the reference document's numbers for ${moved.join(', ')}`);
+    }
+    await mkdir(path.join(diagnosticsRoot, 'mutation'), { recursive: true });
+    await writeFile(path.join(diagnosticsRoot, 'mutation', `${entry.id}-before.png`), beforeImage);
+    await writeFile(path.join(diagnosticsRoot, 'mutation', `${entry.id}-after.png`), afterImage);
+    return `${differingPixels} px (${(ratio * 100).toFixed(2)}%) changed in the fork cell; ${ids.length} reference records byte-identical`;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// C. Isolation structure
+
+async function proveIsolationStructure({ sides }) {
+  const theme = 'blue';
+  await applyTheme(sides, theme);
+
+  await check('C1', 'only the fork document carries the data-theme attribute', async () => {
+    const forkTheme = await sides.fork.frame.evaluate(() => document.documentElement.dataset.theme ?? null);
+    if (forkTheme !== theme) {
+      throw new Error(`fork documentElement.dataset.theme is ${JSON.stringify(forkTheme)}, expected ${JSON.stringify(theme)}`);
+    }
+    const reference = await sides.reference.frame.evaluate(() => ({
+      present: document.documentElement.hasAttribute('data-theme'),
+      value: document.documentElement.getAttribute('data-theme'),
+    }));
+    if (reference.present) {
+      throw new Error(`the reference documentElement carries data-theme=${JSON.stringify(reference.value)}`);
+    }
+    return `fork data-theme=${theme}; reference has no data-theme`;
+  });
+
+  await check('C2', 'the frames are different documents, each with exactly one #root', async () => {
+    if (sides.reference.frame === sides.fork.frame) {
+      throw new Error('both sides resolved to the same Frame object');
+    }
+
+    // Two writes to two documents: if the frames shared a documentElement, the second
+    // mark would overwrite the first and both reads would return it.
+    const marks = { reference: randomUUID(), fork: randomUUID() };
+    try {
+      for (const sideName of SIDES) {
+        await sides[sideName].frame.evaluate((mark) => {
+          document.documentElement.dataset.selfTestRoot = mark;
+        }, marks[sideName]);
+      }
+      const observed = {};
+      for (const sideName of SIDES) {
+        observed[sideName] = await sides[sideName].frame.evaluate(
+          () => document.documentElement.dataset.selfTestRoot ?? null
+        );
+      }
+      for (const sideName of SIDES) {
+        if (observed[sideName] !== marks[sideName]) {
+          throw new Error(
+            `${sideName} documentElement is not its own document: the mark read back as ${JSON.stringify(observed[sideName])}`
+          );
+        }
+      }
+    } finally {
+      for (const sideName of SIDES) {
+        await sides[sideName].frame
+          .evaluate(() => {
+            delete document.documentElement.dataset.selfTestRoot;
+          })
+          .catch(() => {});
+      }
+    }
+
+    const roots = {};
+    for (const sideName of SIDES) {
+      roots[sideName] = await sides[sideName].frame.evaluate(() => document.querySelectorAll('#root').length);
+    }
+    for (const sideName of SIDES) {
+      if (roots[sideName] !== 1) {
+        throw new Error(`${sideName} document has ${roots[sideName]} #root elements, expected exactly 1`);
+      }
+    }
+    return 'different Frame objects and document roots; 1 #root each';
+  });
+}
+
+// ---------------------------------------------------------------------------
+// D. The pixel budget
+
+// The gate's pixel bound has two parts: the maximum recorded in the exception file and
+// PIXEL_PLATFORM_TOLERANCE, added only when there is a recorded maximum to add it to.
+// These are assertions on the gate's own function, with no browser, no capture and no
+// baseline: one synthetic observation per case, against the real exception file.
+function pixelObservation(stage, ratio) {
+  const totalPixels = 24000;
+  return {
+    stage,
+    computed: {},
+    dom: {},
+    a11y: { different: false, reference: null, fork: null, theme: null, themes: [], firstDifference: null },
+    pixels: { ratio, differingPixels: Math.round(ratio * totalPixels), totalPixels, byTheme: {} },
+  };
+}
+
+async function provePixelBudget(exceptions) {
+  const recordedCase = Object.keys(exceptions.cases)
+    .sort()
+    .find((id) => (exceptions.cases[id].maxDiffRatio ?? 0) > 0);
+  if (!recordedCase) {
+    throw new SetupFailure(
+      `no case in ${relative(exceptionsFile)} records a pixel maximum; the budget has nothing to bound`,
+      'record the current fork differences first: node test/visual/harness/run.mjs --record'
+    );
+  }
+
+  const recorded = exceptions.cases[recordedCase].maxDiffRatio;
+  const allowed = recorded + PIXEL_PLATFORM_TOLERANCE;
+  const stage = CASES.find((entry) => entry.id === recordedCase)?.stage ?? 'default';
+  const observe = (ratio, file = exceptions) => applyExceptions({ [recordedCase]: pixelObservation(stage, ratio) }, file);
+
+  await check(
+    'D1',
+    `the measured CI overshoot on ${recordedCase} passes inside the ${(PIXEL_PLATFORM_TOLERANCE * 100).toFixed(2)}% budget`,
+    () => {
+      const ratio = recorded + 0.0035;
+      const { unexpected } = observe(ratio);
+      if (unexpected[recordedCase]) {
+        throw new Error(
+          `${(ratio * 100).toFixed(2)}% was reported unexpected against ${(allowed * 100).toFixed(2)}% (recorded ${(recorded * 100).toFixed(2)}% + budget)`
+        );
+      }
+      return `${(ratio * 100).toFixed(2)}% <= ${(allowed * 100).toFixed(2)}%`;
+    }
+  );
+
+  await check(
+    'D2',
+    'the boundary passes and one tenth of a point above it fails',
+    () => {
+      const atBoundary = observe(allowed);
+      if (atBoundary.unexpected[recordedCase]) {
+        throw new Error(`the boundary ${(allowed * 100).toFixed(2)}% was reported unexpected; the recorded maximum is inclusive`);
+      }
+      const ratio = allowed + 0.001;
+      const over = observe(ratio).unexpected[recordedCase];
+      if (!over?.pixels) {
+        throw new Error(`${(ratio * 100).toFixed(2)}% was not reported as an unexpected pixel difference`);
+      }
+      if (over.pixels.maxDiffRatio !== recorded || over.pixels.allowedRatio !== allowed) {
+        throw new Error(
+          `the unexpected entry carries recorded ${over.pixels.maxDiffRatio} and allowed ${over.pixels.allowedRatio}, expected ${recorded} and ${allowed}`
+        );
+      }
+      return `${(allowed * 100).toFixed(2)}% passes, ${(ratio * 100).toFixed(2)}% fails against recorded ${(recorded * 100).toFixed(2)}% + budget`;
+    }
+  );
+
+  // The real file with this case's entry removed: the budget must not be a global
+  // allowance, so a case the file says nothing about still tolerates zero pixels.
+  const withoutEntry = { cases: { ...exceptions.cases } };
+  delete withoutEntry.cases[recordedCase];
+
+  await check('D3', `${recordedCase} without an exception entry still fails any pixel difference`, () => {
+    const ratio = 0.001;
+    const over = observe(ratio, withoutEntry).unexpected[recordedCase];
+    if (!over?.pixels) {
+      throw new Error(`${(ratio * 100).toFixed(2)}% was not reported as an unexpected pixel difference`);
+    }
+    if (over.pixels.maxDiffRatio !== 0 || over.pixels.allowedRatio !== 0) {
+      throw new Error(
+        `the unexpected entry carries recorded ${over.pixels.maxDiffRatio} and allowed ${over.pixels.allowedRatio}, expected 0 and 0`
+      );
+    }
+    return `${(ratio * 100).toFixed(2)}% fails at an allowed 0.00%`;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Diagnostics and the run
+
+async function writeDiagnostics() {
+  const passed = results.filter((result) => result.ok).length;
+  await mkdir(diagnosticsRoot, { recursive: true });
+  await writeFile(
+    diagnosticsFile,
+    `${JSON.stringify(
+      {
+        assertions: results,
+        pass: passed,
+        fail: results.length - passed,
+        mutation,
+      },
+      null,
+      2
+    )}\n`
+  );
+}
+
+async function main() {
+  if (!existsSync(exceptionsFile)) {
+    throw new SetupFailure(
+      `no exception file: ${relative(exceptionsFile)}`,
+      'record the current fork differences first: node test/visual/harness/run.mjs --record'
+    );
+  }
+  const exceptions = await loadExceptions(exceptionsFile);
+
+  // Diagnostics describe one run: stale images from an earlier run must not be read as
+  // this one's evidence.
+  for (const name of ['determinism', 'drift', 'mutation']) {
+    await rm(path.join(diagnosticsRoot, name), { recursive: true, force: true });
+  }
+
+  // One build for every session: the sessions differ in browser, context and page,
+  // which is what determinism is about. A rebuild would only add build time.
+  const build = buildAll();
+
+  const first = await withSession((session) => collectSession(session), { build });
+  const second = await withSession((session) => collectSession(session), { build });
+
+  await check('A1', 'reference probe tables are deep-equal between two fresh sessions', () => {
+    const left = first.probes.reference;
+    const right = second.probes.reference;
+    if (JSON.stringify(left) !== JSON.stringify(right)) {
+      const where = firstProbeDifference(left, right) ?? 'the table map key order';
+      throw new Error(`first difference at ${where}`);
+    }
+    return `${countProbeRecords(left)} records, ${Object.keys(left).length} themes`;
+  });
+
+  await check('A2', 'fork probe tables are deep-equal between two fresh sessions', () => {
+    const left = first.probes.fork;
+    const right = second.probes.fork;
+    if (JSON.stringify(left) !== JSON.stringify(right)) {
+      const where = firstProbeDifference(left, right) ?? 'the table map key order';
+      throw new Error(`first difference at ${where}`);
+    }
+    return `${countProbeRecords(left)} records, ${Object.keys(left).length} themes`;
+  });
+
+  await check('A3', 'reference cell PNGs are byte-identical between two fresh sessions', () =>
+    compareReferenceCells(first, second)
+  );
+
+  await check(
+    'A4',
+    `fork cell PNGs differ by at most ${FORK_CELL_PIXEL_BOUND} px per cell between two fresh sessions`,
+    () => compareForkCells(first, second)
+  );
+
+  await check('A5', 'reference stage PNGs are byte-identical between two fresh sessions', () =>
+    compareStageImages(first, second)
+  );
+
+  printReferenceIdentity();
+
+  await check(
+    'A6',
+    `the committed reference images are within the ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(2)}% drift tolerance`,
+    () => compareCommittedStageImages(first)
+  );
+
+  // One more session for B and C: the mutation has to leave the determinism sessions
+  // untouched, and the documents are cheaper to prove than to collect.
+  await withSession(async (session) => {
+    await proveMutation(session, exceptions);
+    await proveIsolationStructure(session);
+  }, { build });
+
+  await provePixelBudget(exceptions);
+
+  return { passed: results.filter((result) => result.ok).length, failed: results.filter((result) => !result.ok).length };
+}
+
+const invokedDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (invokedDirectly) {
+  main()
+    .then(async ({ passed, failed }) => {
+      await writeDiagnostics();
+      console.log(`SELF-TEST: ${passed} PASS, ${failed} FAIL`);
+      console.log(`diagnostics: ${relative(diagnosticsFile)}`);
+      process.exitCode = failed === 0 ? 0 : 1;
+    })
+    .catch((error) => {
+      const hint = error?.hint ?? hintFor(error);
+      const label = error instanceof SetupFailure ? 'self-test setup error' : 'self-test setup error (unexpected)';
+      console.error(`${label}: ${error.message}`);
+      if (hint) console.error(`fix: ${hint}`);
+      if (!(error instanceof SetupFailure) && error.stack) console.error(error.stack);
+      process.exitCode = 2;
+    });
+}

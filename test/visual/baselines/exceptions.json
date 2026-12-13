@@ -1,0 +1,838 @@
+{
+  "$comment": "Known differences between the fork and the react95@4.0.0 reference. A property listed here is expected to differ; remove it when the port reaches parity. Regenerate with: node test/visual/harness/run.mjs --record",
+  "cases": {
+    "button-default": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.052
+    },
+    "button-default-active": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "backgroundImage",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.041
+    },
+    "button-disabled": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "cursor",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "textShadow",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.055
+    },
+    "button-flat": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "color",
+        "focus.outlineColor",
+        "focus.outlineOffset",
+        "focus.outlineStyle",
+        "focus.outlineWidth",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.036
+    },
+    "button-flat-active": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "color",
+        "focus.outlineColor",
+        "focus.outlineOffset",
+        "focus.outlineStyle",
+        "focus.outlineWidth",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.02
+    },
+    "button-flat-focus": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "color",
+        "focus.outlineColor",
+        "focus.outlineOffset",
+        "focus.outlineStyle",
+        "focus.outlineWidth",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.039
+    },
+    "button-focus": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.052
+    },
+    "button-fullwidth": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.231
+    },
+    "button-in-form": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.052
+    },
+    "button-menu": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.061
+    },
+    "button-primary": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.049
+    },
+    "button-primary-disabled": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "cursor",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "textShadow",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.052
+    },
+    "button-raised": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingBottom",
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.052
+    },
+    "button-raised-active": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "backgroundImage",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingBottom",
+        "paddingLeft",
+        "paddingRight",
+        "paddingTop",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.043
+    },
+    "button-size-lg": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.065
+    },
+    "button-size-sm": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.039
+    },
+    "button-square-md": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "bevel.boxShadow",
+        "color",
+        "fontFamily",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.044
+    },
+    "button-thin": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "color",
+        "fontFamily",
+        "geometry.width",
+        "lineHeight",
+        "paddingLeft",
+        "paddingRight",
+        "position",
+        "width"
+      ],
+      "dom": [
+        "root.attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0.061
+    },
+    "frame-button": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.071
+    },
+    "frame-button-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.103
+    },
+    "frame-field": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.059
+    },
+    "frame-field-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.095
+    },
+    "frame-inside": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.072
+    },
+    "frame-inside-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.11
+    },
+    "frame-outside": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.062
+    },
+    "frame-outside-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.094
+    },
+    "frame-status": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.071
+    },
+    "frame-status-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.107
+    },
+    "frame-well": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.071
+    },
+    "frame-well-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.107
+    },
+    "frame-window": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.062
+    },
+    "frame-window-shadow": {
+      "owner": "R95-10",
+      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderBottomWidth",
+        "bevel.borderLeftColor",
+        "bevel.borderLeftWidth",
+        "bevel.borderRightColor",
+        "bevel.borderRightWidth",
+        "bevel.borderTopColor",
+        "bevel.borderTopWidth",
+        "bevel.boxShadow",
+        "color",
+        "display",
+        "geometry.height",
+        "geometry.width",
+        "height",
+        "width"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.094
+    }
+  }
+}

@@ -1,0 +1,153 @@
+# Visual comparison harness
+
+A dev-only comparison of this fork against the published `react95@4.0.0`. It renders both
+libraries in one browser and compares four surfaces for the same props, theme and state:
+computed styles, pixels, DOM and an accessibility snapshot. The reference is the oracle; the
+fork has to match it, or the difference has to be recorded as a known one. The surfaces are
+reported separately, so a difference in one does not read as a failure of another.
+
+None of this is shipped. The reference never enters `src` or `dist`, and nothing here runs
+for consumers.
+
+The design record — what is compared, which probe, which normalisations, which exceptions —
+is `tasks/decisions/R95-8-visual-comparison.md`.
+
+**Status.** Implemented. `npm run check:visual` passes with 32 recorded differences owned by
+R95-10: 509 differing computed keys, 18 DOM paths, 0 accessibility differences and 32 pixel
+cases. Section 11 of the design record says what the comparison found.
+
+## Layout
+
+| Path         | Contents                                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `cases.mjs`  | The shared case list, consumed by both entries: 14 Frame and 18 Button cases, so a case cannot exist on one side only |
+| `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
+| `layout.mjs` | Two stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                     |
+| `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |
+| `fork/`      | The fork-side entry, which imports the repository's `src/index.ts`                                                    |
+| `harness/`   | `build`, `server`, `capture`, `probe`, `dom`, `a11y`, `compare`, `report`, `run`, `self-test`                         |
+| `baselines/` | The 8 committed reference images (4 themes x 2 stages) and `exceptions.json`                                          |
+| `.out/`      | Generated screenshots, probe tables and reports; not committed                                                        |
+
+## Install
+
+```sh
+npm ci                                    # root dependencies (React 19, Vite, Playwright)
+npm ci --prefix test/visual/reference     # the reference fixture (React 18)
+npx playwright install chromium           # Chromium 160.0.8195.19, revision 1259
+```
+
+The reference fixture is installed separately on purpose: `react95@4.0.0`'s styled-components
+v5 stack predates React 19, so the reference gets its own React realm inside an iframe and the
+library's React 19 stays untouched. CI needs only the first two commands: the pinned Playwright
+container already ships the browser.
+
+## Commands
+
+| Command                            | What it does                                                                                                                                                                                                |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error |
+| `npm run check:visual -- --record` | Re-records the 8 reference images (reference side only) and `exceptions.json` from the current fork, then runs the whole check and exits on its result                                                      |
+| `npm run check:visual:self-test`   | The harness proof: 15 assertions over determinism, mutation with isolation, the structure of the two documents and the pixel budget. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error           |
+
+## How it compares
+
+One harness page holds two same-origin iframes, each a separate document: one loads the
+reference bundle, the other the fork bundle. Each document is 800x600 CSS pixels at device
+scale factor 1, and the page is sized so both sit side by side.
+
+Capture is identical on both sides: `prefers-reduced-motion: reduce`, transitions and
+animations disabled by an injected stylesheet, both font weights awaited and asserted loaded,
+the theme switched by name through the document's own control, one stage rendered at a time,
+and one screenshot per case cell. Focus is per document, so each side is focused, asserted to
+match `:focus-visible`, screenshotted and blurred on its own.
+
+The probe reads the element and its `::before` and `::after`, at rest: focus is a state change
+and belongs to the pixel surface, not to the computed-style read. The bevel is taken from
+`::before` when the element has no border of its own, because the reference draws bevels on
+the pseudo-element and the fork draws them on the element. An outline whose style is `none`
+compares as absent, since it paints nothing and `outline-color` would otherwise differ with
+the text colour. `box-shadow` and `background-image` compare as unordered sets of top-level
+layers. Every normalisation is listed with what it could hide in the report legend.
+
+## Exceptions
+
+A known difference is recorded per case in `baselines/exceptions.json`, under the task that
+owns it (`R95-10` for Frame and Button). Each entry carries `owner`, `justification`, `computed`
+(the differing keys), `dom` (the differing paths), `a11y` (a boolean) and `maxDiffRatio` (the
+largest differing-pixel ratio tolerated).
+
+- A differing key or path that is not recorded fails the run.
+- A pixel ratio above the recorded maximum fails the run. A case with no exception tolerates
+  no pixel difference at all.
+- A recorded difference that has disappeared is listed under "Resolved exceptions to remove",
+  with the file to edit. It does not fail the run.
+- A missing exception file is a setup error: there is nothing to compare against.
+
+Recorded pixel maxima are rounded up to a 0.1% guard band, 24 pixels of a 200x120 cell. The
+cause is measured, not assumed: the outermost antialias column of `Aa 123` can move by 4
+pixels between two Chromium launches, which is below the band and would otherwise fail a
+recorded maximum on its own wobble. A painted difference large enough to matter is far above
+it.
+
+A case with a recorded maximum is allowed that maximum plus a 1.00% cross-platform
+rasterisation budget, 240 pixels of the cell. The maxima were recorded on macOS and CI runs
+the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 32 recorded
+maxima in one direction, worst +0.35 points (`button-raised-active` 4.65% against 4.30%).
+The budget is absolute because the overshoots do not scale with the case's ratio — the 23.10%
+case overshot 0.06 points — so a proportional band would allow the most where the drift is
+smallest. It applies only to cases with a recorded maximum: a new case, or a case whose pixels
+were never recorded, still tolerates zero differing pixels, and a drift above the budget still
+fails.
+
+Pixels are compared on four themes (`original`, `blackAndWhite`, `blue`, `candy`); computed
+styles cover all 59 reference themes.
+
+## Determinism
+
+The self-test runs the check's own collection path in two independent sessions — each with a fresh
+browser, context and page — and compares them.
+
+- The reference side is byte-identical across them: 8 stage images and 128 cell images.
+- The fork side is bounded at 8 pixels per cell (of 24,000, 0.034%) instead of byte-identical:
+  `frame-window` and `frame-field` on all four pixel themes can move by 4 pixels, always in the
+  outermost antialias column of `Aa 123`, between Chromium launches. The bound is measured, not
+  assumed, and the assertion prints the worst cell, so a regression to a large number stays visible
+  while it passes. `check:visual` is not affected: both sides are captured in one launch, and its
+  0.1% guard band (24 pixels) covers the same wobble.
+
+A3 and A5 are the exact assertions, and they are exact because they run in-run: two fresh sessions
+in this environment must produce byte-identical reference cells and stage images. A6 is a different
+comparison — the committed oracle against the live capture — and it uses the gate's own 5.00% drift
+tolerance (`REFERENCE_DRIFT_TOLERANCE` in `harness/compare.mjs`), not zero. The committed images are
+recorded wherever `--record` runs, macOS today, while the gate runs in the pinned Linux container, so
+a capture can sit a fraction of a percent away from them without any component changing. Two
+tolerances for one comparison deadlock CI: the gate passes at 5.00% and the proof meant to establish
+the oracle can never pass at 0%. A baseline stale beyond the tolerance still fails A6, which names
+every image that is over it.
+
+## Reference images
+
+The committed images under `baselines/reference` come from the reference side only, never from
+a fork render. They are a tolerant oracle: at most 5% differing pixels, because they were
+recorded on macOS while CI runs in the Linux container. The authoritative gate is the in-run
+comparison of both sides in the same browser, which is platform-independent.
+
+## Adding a case
+
+Add it to `cases.mjs`; both entries pick it up there, so the same props, font, theme and state
+are applied on each side. Keep the cell inside its stage's 4x5 grid, and use a theme name the
+reference exports — `monochrome` is fork-only and excluded. Run `--record` only for a genuinely
+new reference case: it rewrites the committed images and the exception file. A difference the
+new case reveals is recorded under the task that owns the port, not as a loosened comparison
+and never as a fork render in a baseline.
+
+## Troubleshooting
+
+| Symptom                                                            | Cause and fix                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The reference frame fails to load, or `react95` cannot be resolved | The reference fixture is not installed: `npm ci --prefix test/visual/reference`                                                                                                                                                                                                                                   |
+| Playwright reports the browser is missing, or a version mismatch   | `npx playwright install chromium`; the pin is Chromium `160.0.8195.19`, revision 1259                                                                                                                                                                                                                             |
+| `--record` produced reference images that CI then flags as drifted | `--record` ran on the wrong machine or with another Chromium. Record with the pinned browser on macOS, then check that the drift table reads 0.00% in the run that follows                                                                                                                                        |
+| A reference drift failure after a Chromium change                  | The committed images are stale against the new rendering. Re-record them with `--record` and say so in the commit; never widen the 5% tolerance to make the run pass                                                                                                                                              |
+| A difference appears in one surface only                           | The four surfaces are reported separately by design. A computed-style pass with a pixel failure means something is painted that the probe does not name; a computed difference with no pixel failure is a property that does not paint on that case, such as `position` or `display` on a box that fills its cell |
