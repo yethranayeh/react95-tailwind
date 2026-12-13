@@ -3,27 +3,30 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
-const frameVariants = cva('relative border-w95', {
-  variants: {
-    variant: {
-      window: 'border-window',
-      button: 'border-raised',
-      field: 'border-field bg-canvas text-canvas-text',
-      status: 'border-sunken',
-      // Deprecated -- map to closest equivalent
-      outside: 'border-window',
-      inside: 'border-sunken',
-      well: 'border-sunken'
+const frameVariants = cva(
+  'relative box-border inline-block bg-material text-material-text text-[1rem] border-w95',
+  {
+    variants: {
+      variant: {
+        window: 'border-window',
+        button: 'border-raised',
+        field: 'border-field bg-canvas text-canvas-text',
+        status: 'border-status',
+        // Deprecated -- map to closest equivalent
+        outside: 'border-window',
+        inside: 'border-raised',
+        well: 'border-status'
+      },
+      shadow: {
+        true: 'shadow-tooltip'
+      }
     },
-    shadow: {
-      true: 'shadow-tooltip'
+    defaultVariants: {
+      variant: 'window',
+      shadow: false
     }
-  },
-  defaultVariants: {
-    variant: 'window',
-    shadow: false
   }
-});
+);
 
 export type FrameProps = React.HTMLAttributes<HTMLDivElement> &
   VariantProps<typeof frameVariants> &

@@ -496,14 +496,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.075
+      "maxDiffRatio": 0.041
     },
     "frame-button-shadow": {
       "owner": "R95-10",
@@ -515,14 +512,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.107
+      "maxDiffRatio": 0.041
     },
     "frame-field": {
       "owner": "R95-10",
@@ -534,14 +528,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.048
+      "maxDiffRatio": 0.018
     },
     "frame-field-shadow": {
       "owner": "R95-10",
@@ -553,14 +544,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.085
+      "maxDiffRatio": 0.018
     },
     "frame-inside": {
       "owner": "R95-10",
@@ -572,14 +560,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.077
+      "maxDiffRatio": 0.041
     },
     "frame-inside-shadow": {
       "owner": "R95-10",
@@ -591,14 +576,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.114
+      "maxDiffRatio": 0.041
     },
     "frame-outside": {
       "owner": "R95-10",
@@ -610,14 +592,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.076
+      "maxDiffRatio": 0.042
     },
     "frame-outside-shadow": {
       "owner": "R95-10",
@@ -629,14 +608,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.108
+      "maxDiffRatio": 0.042
     },
     "frame-status": {
       "owner": "R95-10",
@@ -647,15 +623,11 @@
         "bevel.borderLeftColor",
         "bevel.borderRightColor",
         "bevel.borderTopColor",
-        "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.077
+      "maxDiffRatio": 0.04
     },
     "frame-status-shadow": {
       "owner": "R95-10",
@@ -667,14 +639,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.114
+      "maxDiffRatio": 0.041
     },
     "frame-well": {
       "owner": "R95-10",
@@ -685,15 +654,11 @@
         "bevel.borderLeftColor",
         "bevel.borderRightColor",
         "bevel.borderTopColor",
-        "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.077
+      "maxDiffRatio": 0.04
     },
     "frame-well-shadow": {
       "owner": "R95-10",
@@ -705,14 +670,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.114
+      "maxDiffRatio": 0.041
     },
     "frame-window": {
       "owner": "R95-10",
@@ -724,14 +686,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.076
+      "maxDiffRatio": 0.042
     },
     "frame-window-shadow": {
       "owner": "R95-10",
@@ -743,14 +702,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.width",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.108
+      "maxDiffRatio": 0.042
     }
   }
 }

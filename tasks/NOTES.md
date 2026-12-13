@@ -84,7 +84,7 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
   inside the `@theme` block to define other variables; use the underlying `--t-*`
   properties instead.
-- **Layering:** `styleReset` now sits in `@layer base` (R95-10), so its unlayered declarations no
+- **Layering:** `styleReset` now sits in `@layer base` (R95-10), so its declarations no
   longer cancel the Frame bevel or the Button focus ring; components and utilities stay layered, so
   consumer utilities still win, and unlayered consumer CSS still wins over the reset.
 
