@@ -129,6 +129,8 @@
       "MenuList",
       "MenuListItem",
       "Radio",
+      "Select",
+      "SelectNative",
       "StyledButton",
       "TextInput",
       "ThemeProvider",
@@ -155,6 +157,8 @@
       "MenuListProps",
       "Orientation",
       "RadioProps",
+      "SelectNativeProps",
+      "SelectProps",
       "Sizes",
       "TextInputProps",
       "Theme",
@@ -224,10 +228,6 @@
         "TableProps",
         "TableRowProps"
       ]
-    },
-    "R95-17": {
-      "values": ["Select", "SelectNative"],
-      "types": ["SelectNativeProps", "SelectProps"]
     },
     "R95-18": {
       "values": ["Slider"],

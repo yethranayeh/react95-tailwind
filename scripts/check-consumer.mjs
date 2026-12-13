@@ -27,6 +27,8 @@ const SUPPORTED_VALUES = [
   'MenuList',
   'MenuListItem',
   'Radio',
+  'Select',
+  'SelectNative',
   'StyledButton',
   'TextInput',
   'ThemeProvider',
@@ -271,6 +273,64 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered MenuList and MenuListItem');
+
+  const { Select, SelectNative } = lib;
+
+  for (const [name, component] of [
+    ['Select', Select],
+    ['SelectNative', SelectNative]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const selectOptions = [
+    { label: 'Ten', value: 'ten' },
+    { label: 'Twenty', value: 'twenty' }
+  ];
+
+  const selectHtml = renderToString(
+    React.createElement(Select, {
+      'aria-label': 'Numbers',
+      defaultValue: 'twenty',
+      onChange: () => {},
+      options: selectOptions
+    })
+  );
+
+  for (const needle of [
+    'type="hidden"',
+    'value="twenty"',
+    'role="button"',
+    'aria-haspopup="listbox"',
+    'aria-expanded="false"',
+    'data-testid="select-button"'
+  ]) {
+    assert(
+      selectHtml.includes(needle),
+      entry + ': rendered Select HTML is missing ' + needle
+    );
+  }
+
+  const selectNativeHtml = renderToString(
+    React.createElement(SelectNative, {
+      'aria-label': 'Numbers',
+      defaultValue: 'twenty',
+      onChange: () => {},
+      options: selectOptions
+    })
+  );
+
+  for (const needle of ['<select', 'twenty']) {
+    assert(
+      selectNativeHtml.includes(needle),
+      entry + ': rendered SelectNative HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Select and SelectNative');
 }
 
 const cjs = require('react95-tailwind');
