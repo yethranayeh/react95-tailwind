@@ -520,4 +520,52 @@ each one line here and recorded with its cause and fix in
   UA's `rgb(117, 117, 117)` — 485 differing pixels — because the reference has no placeholder rule.
   Fixed with an unlayered `color: revert` on the field's identity class.
 
+## Addendum (2026-12-13): the Switch stage
+
+Everything above, including both addenda, is left as written; each records the totals it was
+measured at. This addendum records the fifth stage, added by R95-16 (`3403fe5`).
+
+**A fifth stage.** `STAGES` is now `frame`, `button`, `window`, `form`, `switch`, and `cases.mjs`
+carries fifteen switch cases. A switch case names the `component` (`radio` or `checkbox`) and its
+`props`; its subject is the native `input` on both sides, which is where both libraries spread
+their remaining props and where the fixtures put `data-subject`. The label text is the control's own
+`label` prop, not children. `layout.mjs` is untouched, so every committed baseline still applies and
+each switch cell takes a slot in the same 4x5 grid.
+
+| Case | Subject | Props |
+| --- | --- | --- |
+| `radio-unchecked`, `radio-checked`, `radio-disabled`, `radio-checked-disabled`, `radio-flat`, `radio-flat-checked` | the native `input` | the state in the name; no `variant` means the default box |
+| `radio-focus` | the native `input` | no props, focused |
+| `checkbox-unchecked`, `checkbox-disabled`, `checkbox-flat` | the native `input` | the state in the name |
+| `checkbox-checked`, `checkbox-checked-disabled`, `checkbox-flat-checked` | the native `input` | `checked: true` and `readOnly: true` |
+| `checkbox-indeterminate` | the native `input` | `indeterminate: true`, which sets the native DOM property |
+| `checkbox-focus` | the native `input` | no props, focused |
+
+Total: **67 cases** — 14 Frame, 18 Button, 7 Window, 13 Form, **15 Switch** — and **20** committed
+reference stage images (4 pixel themes x 5 stages), with **268** cell images per determinism session
+(67 cases x 4 pixel themes) instead of 208. The run recorded here reports 0 differing computed keys,
+0 DOM paths, 1 accessibility case and 2 pixel cases, all three recorded: `unexpected: 0`,
+`known differences: 3 cases recorded (R95-16: 3)`.
+
+**Three recorded differences, all owned by R95-16.** `radio-focus` and `checkbox-focus` differ in
+pixels only (136 and 200 pixels, the painted ring): the reference's switch focus rule is emitted
+with component-id selectors, so every theme's copy matches after a runtime theme sweep and
+styled-components' rule-text dedupe leaves the last one added (violetDark, `rgb(197, 126, 206)`)
+painting instead of the current theme's `materialText`. Style, width, offset and geometry match in
+all 59 themes, and the fork paints the current theme. `checkbox-indeterminate` differs in
+accessibility only: the fork sets the native `indeterminate` property — the port's requirement, and
+asserted by its spec — so Chromium reports `checked=mixed`, while the reference passes only
+`data-indeterminate` and stays unchecked. Nothing paints differently. This is the first stage whose
+run ends with a non-empty exception file, and each entry says why in one line.
+
+**No new normalisation.** The self-test is unchanged at **16** assertions (A1–A6, B1–B4, C1–C2,
+D1–D4) and reports `SELF-TEST: 16 PASS, 0 FAIL`, A3's 268 reference cell PNGs and A5's 20 stage
+images byte-identical across two fresh sessions, and A6 at 0.00% for every committed image.
+
+**What the stage found.** Three reset differences, all fixed in `3666893` and recorded with their
+cause and fix in `tasks/decisions/R95-16-radio-checkbox.md`: preflight's `border-box` shrank the
+checkmark's `::after` by 65 pixels, the fork's focus rule carried an `outline-offset: -4px` the
+reference's `focusOutline` never sets (4 pixels inside), and the hidden input inherited the label's
+`font` and `color` through preflight where the reference's input keeps the UA control values.
+
 

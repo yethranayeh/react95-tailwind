@@ -12,25 +12,27 @@ for consumers.
 The design record — what is compared, which probe, which normalisations, which exceptions —
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
-**Status.** Implemented and at parity. `npm run check:visual` passes with 0 recorded
-differences: 0 differing computed keys, 0 DOM paths, 0 accessibility differences and 0 pixel
-cases. R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
+**Status.** Implemented and passing, with three recorded differences. `npm run check:visual`
+passes over 67 cases in five stages: 0 differing computed keys, 0 DOM paths, 1 recorded
+accessibility case and 2 of 67 pixel cases, and `known differences: 3 cases recorded (R95-16: 3)`.
+R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
 the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. R95-20 extended the harness
-with a third stage, the Window stage, in `tasks/decisions/R95-20-window-family.md`, and R95-15
-added a fourth, the Form stage, in `tasks/decisions/R95-15-textinput-groupbox.md`. Section 11 of
-the design record says what the comparison found.
+with a third stage, the Window stage, in `tasks/decisions/R95-20-window-family.md`, R95-15
+added a fourth, the Form stage, in `tasks/decisions/R95-15-textinput-groupbox.md`, and R95-16 a
+fifth, the Switch stage, in `tasks/decisions/R95-16-radio-checkbox.md`. Section 11 of the
+design record and its addenda say what the comparison found.
 
 ## Layout
 
 | Path         | Contents                                                                                                              |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `cases.mjs`  | The shared case list both entries consume: 14 Frame, 18 Button, 7 Window and 13 Form cases; none exists on one side   |
+| `cases.mjs`  | The shared case list both entries consume: 14 Frame, 18 Button, 7 Window, 13 Form and 15 Switch cases; none exists on one side |
 | `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
-| `layout.mjs` | Four stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                   |
+| `layout.mjs` | Five stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                    |
 | `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |
 | `fork/`      | The fork-side entry, which imports the repository's `src/index.ts`                                                    |
 | `harness/`   | `build`, `server`, `capture`, `probe`, `dom`, `a11y`, `compare`, `report`, `run`, `self-test`                         |
-| `baselines/` | The 16 committed reference images (4 themes x 4 stages) and `exceptions.json`                                         |
+| `baselines/` | The 20 committed reference images (4 themes x 5 stages) and `exceptions.json`                                         |
 | `.out/`      | Generated screenshots, probe tables and reports; not committed                                                        |
 
 ## Install
@@ -51,7 +53,7 @@ container already ships the browser.
 | Command                            | What it does                                                                                                                                                                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error                           |
-| `npm run check:visual -- --record` | Re-records the 16 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
+| `npm run check:visual -- --record` | Re-records the 20 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
 | `npm run check:visual:self-test`   | The harness proof: 16 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
 
 ## How it compares
@@ -78,15 +80,24 @@ in the report legend.
 
 ## Exceptions
 
-A known difference is recorded per case in `baselines/exceptions.json`. The file is empty
-today, and that is the current state: every case is at parity, so a new entry is a decision
-that needs the task owning the difference plus a justification. Each entry carries `owner`,
+A known difference is recorded per case in `baselines/exceptions.json`. The file holds **three**
+entries today, all owned by `R95-16` — the first differences any stage recorded:
+
+| Case | Surface | Why it is accepted |
+| --- | --- | --- |
+| `radio-focus` | pixels only, 136px | the reference's ring colour is whatever theme's rule styled-components kept after the runtime sweep (violetDark, not the current `materialText`); ring style, width, offset and geometry match in all 59 themes |
+| `checkbox-focus` | pixels only, 200px | the same cause on the wider label text |
+| `checkbox-indeterminate` | accessibility only | the fork sets the native `indeterminate` property, so Chromium reports `checked=mixed`; the reference passes only `data-indeterminate` and stays unchecked, and nothing paints differently |
+
+Everything else is at parity, so a new entry is a decision that needs the task owning the
+difference plus a justification. Each entry carries `owner`,
 `justification`, `computed` (the differing keys), `dom` (the differing paths), `a11y` (a
 boolean) and `maxDiffRatio` (the largest differing-pixel ratio tolerated).
 
 `owner` is per case, not one task for the whole file: a case entry in `cases.mjs` may name
 its owner (`owner: 'R95-20'` on the seven window cases, `R95-20` being the task that owns
-the Window port, and `owner: 'R95-15'` on the thirteen form cases), and a case that names none
+the Window port, `owner: 'R95-15'` on the thirteen form cases and `owner: 'R95-16'` on the
+fifteen switch cases), and a case that names none
 falls back to `DEFAULT_OWNER` — `R95-6`, the task that owned the comparison when the Frame and
 Button cases were recorded. A recorded difference therefore carries the task whose port owns it.
 
@@ -121,7 +132,7 @@ styles cover all 59 reference themes.
 The self-test runs the check's own collection path in two independent sessions — each with a fresh
 browser, context and page — and compares them.
 
-- The reference side is byte-identical across them: 16 stage images and 208 cell images.
+- The reference side is byte-identical across them: 20 stage images and 268 cell images.
 - The fork side is bounded at 8 pixels per cell (of 24,000, 0.034%) instead of byte-identical:
   `frame-window` and `frame-field` on all four pixel themes can move by 4 pixels, always in the
   outermost antialias column of `Aa 123`, between Chromium launches. The bound is measured, not
@@ -141,7 +152,7 @@ every image that is over it.
 
 D proves the pixel budget rather than the baseline it was measured from: it uses the exception
 file's recorded maximum when there is one, and a representative synthetic maximum on a real case
-when the file is empty, so the bound stays proven now that the fork is at parity and records none.
+when there is none, so the bound stays proven for a case that records nothing.
 D's last assertion proves the zero-width bevel normalisation on the probe's own `normalise`: two
 bevels that paint nothing collapse to one record, while a border that paints still differs on its
 width and style.
@@ -164,8 +175,9 @@ and never as a fork render in a baseline.
 
 `--record` no longer refuses a run in which nothing differs. That refusal existed because
 agreement on every surface was the signature of a fixture rendering the same bundle twice, and
-now that the fork is at parity it is the normal state: a parity run records the 16 reference
-images and writes an empty `exceptions.json`. The protection is kept structurally instead —
+now that the fork is at parity it is the normal state: a run records the 20 reference
+images and rewrites `exceptions.json` from what actually differs (the three R95-16 entries described
+above, today). The protection is kept structurally instead —
 before anything is written, the browser is asked whether the reference document carries
 styled-components' injected `style[data-styled]` tags and the fork document carries none. One
 bundle pointed at both sides fails that assertion, loudly.

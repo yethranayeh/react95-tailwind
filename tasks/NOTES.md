@@ -4,30 +4,32 @@
 > pre-Tailwind-plan specs; this file is agent-facing context, not the plan. Use
 > `zinn task list R95` and `zinn task view R95-x`, and let the board win any conflict.
 
-## Current state (commit `be2bd07`, 2026-12-13)
+## Current state (commit `d68fd85`, 2026-12-13)
 
 The tree has **28 component families** (directories under `src`, excluding `assets`,
 `common`, `legacy`, `TailwindTheme`):
 
-- **5 converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
-  `WindowHeader`, `WindowContent`), `TextInput` and `GroupBox`. R95-10 closed the Frame and Button
-  rendering, focus and form differences against `react95@4.0.0`; R95-20 closed the Window
-  family's and R95-15 the form family's; see
+- **7 converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
+  `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio` and `Checkbox`. R95-10 closed
+  the Frame and Button rendering, focus and form differences against `react95@4.0.0`; R95-20 closed
+  the Window family's, R95-15 the form family's and R95-16 the switch family's; see
   `tasks/decisions/R95-10-frame-button-parity.md`,
-  `tasks/decisions/R95-20-window-family.md` and
-  `tasks/decisions/R95-15-textinput-groupbox.md`.
-- **23 pending.** 32 implementation `.ts`/`.tsx` files still import `styled-components` (stories
-  and specs excluded), and `npm run check:migration` reports `5/28`. Beyond the five families
+  `tasks/decisions/R95-20-window-family.md`,
+  `tasks/decisions/R95-15-textinput-groupbox.md` and
+  `tasks/decisions/R95-16-radio-checkbox.md`.
+- **21 pending.** 30 implementation `.ts`/`.tsx` files still import `styled-components` (stories
+  and specs excluded), and `npm run check:migration` reports `7/28`. Beyond the seven families
   above, these families have source on disk but are not reachable from the package root; R95-26
   owns completing the barrel.
 - **Converted is not verified by itself.** A family with Tailwind source has not been checked
   against the reference until its port task says so: R95-10 verified Frame and Button, R95-20 the
-  Window family and R95-15 TextInput and GroupBox, and all of them needed R95-4 and R95-8.
+  Window family, R95-15 TextInput and GroupBox and R95-16 Radio and Checkbox, and all of them
+  needed R95-4 and R95-8.
 - **Shared styles are implemented (R95-4).** `src/common/index.ts` returns real class names:
   `createDisabledTextStyles()` → `text-disabled`; `createBoxStyles()` → `box-border
   inline-block` plus the background/foreground classes (`material`/`materialText` by default);
   `createHatchedBackground()` → `bg-hatched` (its old colour and pixel-size parameters are
-  accepted and ignored until R95-16/R95-18/R95-23 move their call sites); `createFlatBoxStyles()`
+  accepted and ignored until R95-18/R95-23 move their call sites); `createFlatBoxStyles()`
   → the flat box classes; `createBorderStyles()` → `border-w95` plus the bevel from
   `borderStyleMap`/`invertedBorderStyleMap`; `createWellBorderStyles()` → the same through
   `style: 'status'`, inverted (deprecated); `focusOutline()` → `focus-outline`;
@@ -37,44 +39,50 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   `StyledScrollView:before` computes that, and the base-layer `*` rule had made it `border-box`,
   which painted the 2px bevel 4px inside), and `.textinput-field::placeholder` is an unlayered
   `color: revert`, because preflight paints a translucent `color-mix` where the reference shows the
-  UA placeholder colour.
+  UA placeholder colour. R95-16 added three of the same kind: the checkmark's `::after` is
+  `box-content`, the switch focus ring drops the `outline-offset: -4px` the reference never sets,
+  and the hidden switch input is `[font:revert] [color:revert]`.
 - **Themes:** `src/TailwindTheme/themes.ts` is the source of truth: 60 themes with literal colour
   values, 59 from `react95@4.0.0` plus fork-only `monochrome`. `npm run themes` generates
   `src/TailwindTheme/tokens.css` (60 populated `[data-theme=...]` blocks, `original` as
   `:root:not([data-theme]), [data-theme="original"]`), and `npm run check:themes` fails on drift.
   `src/TailwindTheme/tokens.ts` is gone; the `Theme` type has `name` plus 30 colour fields.
   R95-6 closed the repair.
-- **Tests: toolchain plus eight ported suites.** `npm test` runs Vitest (jsdom, Testing
+- **Tests: toolchain plus ten ported suites.** `npm test` runs Vitest (jsdom, Testing
   Library, jest-dom, user-event) in non-watch mode over the suites that `test/suites.ts`
   marks ported: `src/Frame/Frame.spec.tsx`, `src/Button/Button.spec.tsx`,
   `src/TailwindTheme/ThemeProvider.spec.tsx`, the three Window suites
   (`src/Window/Window.spec.tsx`, `WindowHeader.spec.tsx`, `WindowContent.spec.tsx`),
-  `src/TextInput/TextInput.spec.tsx` and `src/GroupBox/GroupBox.spec.tsx`. That is
-  **9 files and 98 tests** including `test/suite-inventory.spec.ts`. The other 31 spec files
+  `src/TextInput/TextInput.spec.tsx`, `src/GroupBox/GroupBox.spec.tsx`,
+  `src/Radio/Radio.spec.tsx` and `src/Checkbox/Checkbox.spec.tsx`. That is
+  **11 files and 140 tests** including `test/suite-inventory.spec.ts` (`Radio` 20 and `Checkbox`
+  22 of them). The other 29 spec files
   (39 on disk) are listed there as pending, each with the board task that ports it, and are
   excluded before collection so a broken import cannot abort the run.
   `test/suite-inventory.spec.ts` fails when the lists and the spec files on disk
   drift apart; porting a suite means making it pass, moving its entry into `portedSuites`
   and deleting the pending entry. Storybook stays absent: `src` still holds 28 story files
-  (23 mention `styled-components`), `.storybook/` is the old webpack-era config, and there
+  (21 mention `styled-components`), `.storybook/` is the old webpack-era config, and there
   is no `storybook` script. `test/utils.tsx` now uses the local `ThemeProvider` instead of
   `styled-components`.
-- **Type check scope:** `npm run typescript` covers 31 production `src` files only;
+- **Type check scope:** `npm run typescript` covers 35 production `src` files only;
   pending families, `src/legacy`, stories and specs are outside the program. The build
-  emits `dist/index.mjs` (165.74 kB), `index.cjs` (96.75 kB), `index.css` (105.04 kB),
-  `index.d.ts` and 30 `.d.ts` files in total.
+  emits `dist/index.mjs` (171.65 kB), `index.cjs` (101.25 kB), `index.css` (108.86 kB),
+  `index.d.ts` and 34 `.d.ts` files in total.
 - **Public API surface is pinned.** `scripts/api-surface.json` records the root exports of
   `react95@4.0.0` (58 values, 52 types, base commit `871d533`) and classifies every one as
   supported, pending under its owning task, or an absent replacement; `npm run check:api` now
-  reports `Supported: 12 values, 19 types` and `Pending: 90 names (45 values, 45 types)`. The
+  reports `Supported: 14 values, 21 types` and `Pending: 86 names (43 values, 43 types)`. The
   check fails when the built ESM, CJS or declaration surface drifts from that manifest, and
   `scripts/check-api.mjs` self-tests that a missing supported name is caught.
 - **R95-8 is implemented.** `test/visual/` holds a dev-only comparison against `react95@4.0.0`
-  (isolated React 18 fixture, two same-origin iframes, 52 cases in 4 stages, 59 themes). It
-  reports 0 computed-style differences, 0 DOM differences, 0 accessibility differences and 0
-  pixel cases, and `test/visual/baselines/exceptions.json` is empty today. The committed set is
-  16 reference stage images, and one determinism session compares 208 cell images. R95-10 closed
-  the Frame and Button port, R95-20 the Window family's and R95-15 the form family's; R95-6
+  (isolated React 18 fixture, two same-origin iframes, 67 cases in 5 stages, 59 themes). It
+  reports 0 unexpected computed-style, DOM and pixel differences and 1 recorded accessibility
+  case, and `test/visual/baselines/exceptions.json` holds three R95-16 entries (the two switch
+  focus cases differ in pixels only, `checkbox-indeterminate` in accessibility only). The
+  committed set is 20 reference stage images, and one determinism session compares 268 cell
+  images. R95-10 closed the Frame and Button port, R95-20 the Window family's, R95-15 the form
+  family's and R95-16 the switch family's; R95-6
   closed the last 211 colour keys, which followed the theme selector.
 
 ## Next work
@@ -90,6 +98,13 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   committed and awaiting lead review; `tasks/decisions/R95-15-textinput-groupbox.md` is the record.
   The `multiline` prop is still spread onto the field, as the reference does, so React logs a
   dev-only unknown-attribute warning; the DOM is unchanged.
+- **R95-16** (Review): `Radio` and `Checkbox` are ported onto a shared `SwitchBase`, specced,
+  storied and compared, committed and awaiting lead review;
+  `tasks/decisions/R95-16-radio-checkbox.md` is the record. Three differences remain recorded in
+  `test/visual/baselines/exceptions.json`: the two focus cases differ in ring colour only (the
+  reference's deduped theme rule paints violetDark after a runtime sweep) and
+  `checkbox-indeterminate` differs in accessibility only, because the fork sets the native
+  `indeterminate` property the reference omits.
 - **R95-10** (Done): Frame and Button parity is committed. The 211 colour keys it was waiting on
   are closed by R95-6 (`8577da9`); `check:visual` now reports 0 differences.
 - **R95-6** (Review): theme generation, scoped switching and server rendering are repaired;
@@ -145,7 +160,7 @@ npm run check:visual
 npm run check:visual:self-test
 ```
 
-`npm test` covers the eight ported suites only; the 31 pending suites and every story still run nothing.
+`npm test` covers the ten ported suites only; the 29 pending suites and every story still run nothing.
 
 `npm run check:visual` needs the reference fixture and a browser on a first run:
 `npm ci --prefix test/visual/reference` and `npx playwright install chromium`. The pinned Playwright
