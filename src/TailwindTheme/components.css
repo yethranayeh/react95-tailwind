@@ -1,7 +1,6 @@
 /*
  * Win95 effects that Tailwind cannot express as utilities: the
- * ::-webkit-scrollbar pseudo-elements, the hatch texture, and the flat
- * variant backgrounds.
+ * ::-webkit-scrollbar pseudo-elements and the hatch texture.
  *
  * The rules live in `@layer components` so consumer utilities still win. The
  * only exception is `@utility focus-outline`, which Tailwind emits in the
@@ -49,15 +48,6 @@
     background-size: calc(var(--w95-hatch-pixel) * 2)
       calc(var(--w95-hatch-pixel) * 2);
     background-position: 0 0, var(--w95-hatch-pixel) var(--w95-hatch-pixel);
-  }
-
-  /* Flat variant backgrounds */
-  .bg-flat {
-    background: var(--color-flat-light);
-  }
-
-  .bg-flat-disabled {
-    background: var(--color-canvas);
   }
 
   /* createScrollbars('default') */

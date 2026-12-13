@@ -1,18 +1,18 @@
 import React, { forwardRef } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
-import { cn } from '../common/utils';
+import { cn, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center border-w95 text-material-text font-sans select-none cursor-pointer focus-visible:focus-outline disabled:pointer-events-none',
+  'relative inline-flex items-center justify-center text-[1rem] leading-[normal] px-[10px] bg-material text-material-text select-none enabled:cursor-pointer border-w95 focus-visible:focus-outline',
   {
     variants: {
       variant: {
-        default: 'border-raised bg-material px-2',
-        raised: 'border-raised bg-material px-2 pt-[5px] pb-[6px]',
-        flat: 'bg-flat border-0',
-        thin: 'border-thin-raised bg-material px-1',
-        menu: 'border-thin-raised bg-material px-1' // deprecated
+        default: 'border-raised bg-material',
+        raised: 'border-window bg-material',
+        flat: 'bg-canvas border-w95 border-flat-dark outline-2 outline-transparent outline-offset-[-4px]',
+        thin: 'border-w95 border-transparent bg-material',
+        menu: 'border-w95 border-transparent bg-material' // deprecated
       },
       size: {
         sm: 'h-[28px] min-h-[28px]',
@@ -20,7 +20,7 @@ const buttonVariants = cva(
         lg: 'h-[44px] min-h-[44px]'
       },
       active: {
-        true: ''
+        true: 'pt-[2px]'
       },
       primary: {
         true: 'border border-solid border-[--color-border-darkest]'
@@ -41,11 +41,13 @@ const buttonVariants = cva(
       {
         variant: 'raised',
         active: true,
-        class: 'border-sunken bg-hatched pt-[6px] pb-[5px]'
+        class: 'border-window-invert bg-hatched'
       },
-      { variant: 'flat', active: true, class: 'bg-flat-disabled border-sunken' },
-      { variant: 'thin', active: true, class: 'border-thin-sunken bg-hatched' },
-      { variant: 'menu', active: true, class: 'border-thin-sunken bg-hatched' },
+      { variant: 'thin', active: true, class: 'border-thin-sunken' },
+      { variant: 'menu', active: true, class: 'border-thin-sunken' },
+
+      // Square padding
+      { square: true, class: 'px-0' },
 
       // Square sizes
       { square: true, size: 'sm', class: 'w-[28px]' },
@@ -53,7 +55,9 @@ const buttonVariants = cva(
       { square: true, size: 'lg', class: 'w-[44px]' },
 
       // Disabled states
-      { variant: 'flat', disabled: true, class: 'bg-canvas' }
+      { variant: 'flat', disabled: true, class: 'bg-flat-light' },
+      // A disabled button keeps zero top padding even when `active`
+      { active: true, disabled: true, class: 'pt-0' }
     ],
     defaultVariants: {
       variant: 'default',
@@ -82,6 +86,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       fullWidth,
       square,
       as: Component = 'button',
+      type = 'button',
+      onClick,
+      onTouchStart = noOp,
       className,
       children,
       ...otherProps
@@ -91,7 +98,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     return (
       <Component
         ref={ref}
+        type={type}
         disabled={disabled ?? undefined}
+        onClick={disabled ? undefined : onClick}
+        onTouchStart={onTouchStart}
         className={cn(
           buttonVariants({
             variant,

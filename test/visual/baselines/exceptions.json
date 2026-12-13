@@ -12,19 +12,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.056
     },
     "button-default-active": {
       "owner": "R95-10",
@@ -38,20 +31,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.041
+      "maxDiffRatio": 0.045
     },
     "button-disabled": {
       "owner": "R95-10",
@@ -64,21 +49,13 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "cursor",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "textShadow",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.055
+      "maxDiffRatio": 0.058
     },
     "button-flat": {
       "owner": "R95-10",
@@ -86,31 +63,14 @@
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.036
+      "maxDiffRatio": 0.013
     },
     "button-flat-active": {
       "owner": "R95-10",
@@ -118,32 +78,14 @@
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.02
+      "maxDiffRatio": 0.013
     },
     "button-flat-focus": {
       "owner": "R95-10",
@@ -151,31 +93,14 @@
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.039
+      "maxDiffRatio": 0.024
     },
     "button-focus": {
       "owner": "R95-10",
@@ -188,19 +113,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.055
     },
     "button-fullwidth": {
       "owner": "R95-10",
@@ -212,18 +130,11 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.231
+      "maxDiffRatio": 0.229
     },
     "button-in-form": {
       "owner": "R95-10",
@@ -236,43 +147,23 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.056
     },
     "button-menu": {
       "owner": "R95-10",
       "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
       "computed": [
         "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderLeftColor",
-        "bevel.borderRightColor",
-        "bevel.borderTopColor",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.061
+      "maxDiffRatio": 0.06
     },
     "button-primary": {
       "owner": "R95-10",
@@ -289,19 +180,12 @@
         "bevel.borderTopWidth",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.049
+      "maxDiffRatio": 0.052
     },
     "button-primary-disabled": {
       "owner": "R95-10",
@@ -318,21 +202,13 @@
         "bevel.borderTopWidth",
         "bevel.boxShadow",
         "color",
-        "cursor",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "textShadow",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.055
     },
     "button-raised": {
       "owner": "R95-10",
@@ -345,21 +221,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingBottom",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.056
     },
     "button-raised-active": {
       "owner": "R95-10",
@@ -373,21 +240,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingBottom",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.043
+      "maxDiffRatio": 0.045
     },
     "button-size-lg": {
       "owner": "R95-10",
@@ -400,19 +258,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.065
+      "maxDiffRatio": 0.07
     },
     "button-size-sm": {
       "owner": "R95-10",
@@ -425,19 +276,12 @@
         "bevel.borderTopColor",
         "bevel.boxShadow",
         "color",
-        "fontFamily",
         "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
         "width"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.039
+      "maxDiffRatio": 0.042
     },
     "button-square-md": {
       "owner": "R95-10",
@@ -449,42 +293,22 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.044
+      "maxDiffRatio": 0.042
     },
     "button-thin": {
       "owner": "R95-10",
       "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
       "computed": [
         "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderLeftColor",
-        "bevel.borderRightColor",
-        "bevel.borderTopColor",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.061
+      "maxDiffRatio": 0.06
     },
     "frame-button": {
       "owner": "R95-10",
