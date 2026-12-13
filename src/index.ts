@@ -13,5 +13,6 @@ export * from './Radio';
 export * from './Checkbox';
 export * from './MenuList';
 export * from './Select';
+export * from './Tabs';
 
 // We'll export more as we build components

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 
-import styled from 'styled-components';
 import { createBorderStyles, createBoxStyles } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TabBodyProps = {
@@ -9,21 +9,28 @@ type TabBodyProps = {
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-const StyledTabBody = styled.div`
-  ${createBoxStyles()}
-  ${createBorderStyles()}
-  position: relative;
-  display: block;
-  height: 100%;
-  padding: 16px;
-  font-size: 1rem;
-`;
+/*
+ * The reference is `styled.div` with the box and border helpers and no role; the
+ * port defaults the role to `tabpanel` and passes `id` and `aria-labelledby`
+ * through untouched, so a panel can be linked to the generated tab ids. Every
+ * consumer prop still wins, because the spread is last.
+ */
 const TabBody = forwardRef<HTMLDivElement, TabBodyProps>(
-  ({ children, ...otherProps }, ref) => {
+  ({ children, className, role = 'tabpanel', ...otherProps }, ref) => {
     return (
-      <StyledTabBody ref={ref} {...otherProps}>
+      <div
+        className={cn(
+          createBoxStyles(),
+          createBorderStyles(),
+          'relative block h-full p-[16px] text-[1rem]',
+          className
+        )}
+        ref={ref}
+        role={role}
+        {...otherProps}
+      >
         {children}
-      </StyledTabBody>
+      </div>
     );
   }
 );
