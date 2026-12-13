@@ -293,7 +293,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     return (
       <TabsContext.Provider value={contextValue}>
         <div
-          className={cn('relative', className)}
+          className={cn('relative box-content', className)}
           id={id}
           onKeyDown={handleKeyDown}
           ref={handleRef}

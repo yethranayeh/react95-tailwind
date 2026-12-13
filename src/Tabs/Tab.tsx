@@ -43,7 +43,7 @@ const tabClasses = ({
     createBoxStyles(),
     createBorderStyles(),
     'relative inline-flex items-center justify-center text-[1rem] leading-[36px]',
-    'border-b-0 rounded-t-[5px] cursor-default select-none [font-family:inherit]',
+    '[border-bottom:none] rounded-t-[5px] cursor-default select-none [font-family:inherit]',
     'before:absolute before:bottom-[-4px] before:left-[2px] before:box-content',
     'before:h-[6px] before:w-[calc(100%_-_4px)] before:bg-material',
     'focus:after:absolute focus:after:top-0 focus:after:left-0 focus:after:h-full focus:after:w-full',
