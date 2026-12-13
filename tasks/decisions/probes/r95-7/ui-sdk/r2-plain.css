@@ -1,0 +1,34 @@
+/* The fixture's own CSS. Nothing from @ui-sdk here. */
+html,
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Probe A positions: trigger 8px from the right and bottom edges. */
+#a-trigger {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+}
+
+#a-content {
+  width: 240px;
+}
+
+#a-content ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#a-content li {
+  padding: 4px 0;
+}
+
+/* Only used by the round-2 arrow comparison, so the arrow has a size at all. */
+.arrow-css {
+  width: 10px;
+  height: 10px;
+  background: black;
+}

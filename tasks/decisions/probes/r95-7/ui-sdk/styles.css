@@ -1,0 +1,43 @@
+@import "@ui-sdk/core/layer.css";
+@import "@ui-sdk/core/web.css";
+
+html,
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+/* Probe A: trigger 8px from the right and bottom edges. */
+#a-trigger {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+}
+
+#a-content {
+  width: 240px;
+}
+
+#a-content ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#a-content li {
+  padding: 4px 0;
+}
+
+#b-trigger,
+#b-after {
+  position: fixed;
+  left: 8px;
+}
+
+#b-trigger {
+  top: 8px;
+}
+
+#b-after {
+  top: 48px;
+}
