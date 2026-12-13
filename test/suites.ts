@@ -16,7 +16,9 @@ export const portedSuites: string[] = [
   'src/GroupBox/GroupBox.spec.tsx',
   'src/TextInput/TextInput.spec.tsx',
   'src/Radio/Radio.spec.tsx',
-  'src/Checkbox/Checkbox.spec.tsx'
+  'src/Checkbox/Checkbox.spec.tsx',
+  'src/MenuList/MenuList.spec.tsx',
+  'src/MenuList/MenuListItem.spec.tsx'
 ];
 
 /**
@@ -35,8 +37,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
   { path: 'src/Handle/Handle.spec.tsx', owner: 'R95-11' },
   { path: 'src/Hourglass/Hourglass.spec.tsx', owner: 'R95-11' },
-  { path: 'src/MenuList/MenuList.spec.tsx', owner: 'R95-13' },
-  { path: 'src/MenuList/MenuListItem.spec.tsx', owner: 'R95-13' },
   { path: 'src/Monitor/Monitor.spec.tsx', owner: 'R95-11' },
   { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
