@@ -24,6 +24,9 @@ const SUPPORTED_VALUES = [
   'Frame',
   'StyledButton',
   'ThemeProvider',
+  'Window',
+  'WindowContent',
+  'WindowHeader',
   'useTheme',
   'frameVariants',
   'styleReset'
@@ -90,6 +93,37 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Frame and Button');
+
+  const { Window, WindowHeader, WindowContent } = lib;
+
+  for (const [name, component] of [
+    ['Window', Window],
+    ['WindowHeader', WindowHeader],
+    ['WindowContent', WindowContent]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const windowHtml = renderToString(
+    React.createElement(
+      Window,
+      null,
+      React.createElement(WindowHeader, null, 'store.exe'),
+      React.createElement(WindowContent, null, 'Content')
+    )
+  );
+
+  for (const needle of ['store.exe', 'border-window', 'p-[16px]']) {
+    assert(
+      windowHtml.includes(needle),
+      entry + ': rendered Window HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Window, WindowHeader and WindowContent');
 }
 
 const cjs = require('react95-tailwind');
