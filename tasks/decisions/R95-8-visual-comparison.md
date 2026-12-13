@@ -569,3 +569,48 @@ reference's `focusOutline` never sets (4 pixels inside), and the hidden input in
 `font` and `color` through preflight where the reference's input keeps the UA control values.
 
 
+
+## Addendum (2026-12-13): the reference determinism bound
+
+Everything above, including all addenda, is left as written; each records the totals it was
+measured at.
+
+**What failed.** A3 and A5 held the reference to byte-equality across two fresh sessions. That
+holds on macOS — this tree reports `SELF-TEST: 16 PASS, 0 FAIL` — and not in the pinned Linux CI
+container. PR #22 reported:
+
+```
+FAIL A3 ... 1 of 268 PNGs differ (6 px in x=117..117, y=32..40): original/button/button-square-md
+```
+
+and PR #23 reported:
+
+```
+FAIL A3 ... 5 of 312 PNGs differ (original/frame/frame-inside-shadow, original/button/button-square-md, blackAndWhite/frame/..., blue/frame/..., candy/frame/...)
+FAIL A5 ... 5 of 24 stage images differ
+```
+
+`check:visual` passed in both runs, and A1, A2, A4 (within the fork's 8 px), A6 and B–D passed.
+The differing pixels are glyph edges: the probe tables are deep-equal (A1, A2), and the stage
+failures are exactly the themes whose cells failed. The same tree is 16 PASS on macOS, so this is
+the container's rasterisation, not a port difference.
+
+**The bounds.** A3 now allows 16 px per cell and A5 allows 320 px per stage image
+(`REFERENCE_CELL_PIXEL_BOUND`, `REFERENCE_STAGE_PIXEL_BOUND`, the latter 16 x 20). The worst CI
+observation was 6 px in one 24,000 px cell, so 16 is more than 2.5x headroom and still below the
+gate's own 24 px (0.1%) guard band: the bound tolerates nothing the gate calls painted. It is wider
+than the fork's 8 px because the measurement is larger — the reference's React 18/styled-components
+stack — and macOS cannot reproduce the container's rasterisation, so it cannot be tightened here. A
+stage image is exactly the 4x5 grid (20 cells of 200x120 in 800x600), so 320 px is one rule, not
+two numbers, and 0.067% of its 480,000 pixels.
+
+**A7 keeps it a gate.** The new assertion takes a real reference cell from the first session,
+re-encodes it unmutated and then mutated on the red byte of a prefix of its pixels, and compares
+through the same function A3 and A5 use: 0 px passes, exactly 16 altered px passes, 17 fails, and a
+10x10 block (100 px, 0.42% of the cell) fails. Widening the bound without making A7's expectations
+agree therefore fails A7, which a constant compared against itself could not prove. The self-test
+reports 17 PASS on this change.
+
+**Not yet validated in CI.** macOS cannot reproduce the container's rasterisation, so the next CI
+run is the real validation. The self-test reports 17 PASS on macOS; there is no CI result for this
+change yet.

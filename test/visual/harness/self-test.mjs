@@ -2,8 +2,14 @@
 //
 //   A. Determinism. Two independent sessions -- fresh browser, context and page, and
 //      the same build -- run the check's own collection path. Their probe tables must
-//      be deep-equal and every cell and stage PNG byte-identical: that is exactness,
-//      proven in one environment. The live reference stage images are then compared
+//      be deep-equal, and their reference PNGs must differ by at most the documented
+//      bounds: 16 px in a cell, 320 px in a stage image (REFERENCE_CELL_PIXEL_BOUND,
+//      REFERENCE_STAGE_PIXEL_BOUND). Byte-equality holds on macOS and cannot hold in
+//      the pinned Linux container, where glyph-edge rasterisation moves a few pixels
+//      between launches (6 px was the worst CI observation), so the bound is measured
+//      and each assertion prints the worst image it saw. A7 keeps the bound a gate: a
+//      real cell altered by 17 px, or by a 100 px block, still fails the same
+//      comparator. The live reference stage images are then compared
 //      with the committed ones at REFERENCE_DRIFT_TOLERANCE, the gate's own 5%, because
 //      the committed images were recorded on the recording platform and the gate runs
 //      in the pinned Linux container. The proof step must not be stricter than the gate
@@ -163,12 +169,40 @@ function describePixelDifference(left, right) {
   return `${count} px in x=${minX}..${maxX}, y=${minY}..${maxY}`;
 }
 
-// A3: the reference is the oracle, so its cells are compared byte for byte.
-// 4 pixel themes x 5 stages x cases.
+// The reference bound. A3 and A5 held the oracle to byte-equality, which holds on
+// macOS -- the tree reports 16 PASS here -- but not in the pinned Linux CI container:
+// glyph-edge rasterisation moves a few pixels between launches. PR #22 observed 1 of
+// 268 cells over, at 6 px (x=117..117, y=32..40) in `original/button/button-square-md`;
+// PR #23 observed 5 of 312 cells and 5 of 24 stage images over. The worst was 6 px in
+// one 24,000 px cell. 16 is more than 2.5x that observation and still below the gate's
+// own 24 px (0.1%) guard band, so the bound tolerates nothing the gate would call
+// painted. It is wider than the fork's 8 px because the measurement is larger -- the
+// reference's React 18/styled-components stack in the Linux container -- and macOS
+// cannot reproduce that rasterisation, so it cannot be tightened here. A stage image is
+// exactly the 4x5 grid: 20 cells of 200x120 in 800x600, so 320 px is 16 x 20, one rule
+// rather than two numbers, 0.067% of 480,000.
+const REFERENCE_CELL_PIXEL_BOUND = 16;
+const REFERENCE_STAGE_PIXEL_BOUND = REFERENCE_CELL_PIXEL_BOUND * 20;
+
+// Threshold 0 with antialiasing included counts every pixel whose bytes differ. The
+// check's own setting (threshold 0.1, antialiased pixels skipped) reports 0 for this
+// class of wobble, which is why the bound needs the stricter count; a real painted
+// difference is far larger than either. Shared by A3, A5, A7 and the fork's A4.
+const STRICT_PIXELS = { threshold: 0, includeAA: true };
+
+// One rule for A3, A5 and A7, so the gate A7 proves is the comparison A3 and A5 run: a
+// bound is a count of differing pixels, and "over" is that count above it, nothing else.
+function compareWithinReferenceBound(left, right, bound) {
+  const { differingPixels } = comparePixels(left, right, STRICT_PIXELS);
+  return { differingPixels, over: differingPixels > bound };
+}
+
+// A3: the reference is the oracle, so its cells are compared pixel by pixel against the
+// documented reference bound. 4 pixel themes x 5 stages x cases.
 async function compareReferenceCells(first, second) {
   let compared = 0;
-  const mismatches = [];
-  let firstDifference = null;
+  let worst = { count: 0, cell: null, box: null };
+  const overBound = [];
   for (const theme of PIXEL_THEMES) {
     for (const stage of STAGES) {
       for (const entry of casesFor(stage)) {
@@ -176,34 +210,36 @@ async function compareReferenceCells(first, second) {
         const right = second.cells.reference?.[theme]?.[stage]?.[entry.id];
         if (!left || !right) throw new Error(`missing reference cell ${theme}/${stage}/${entry.id}`);
         compared += 1;
-        if (left.equals(right)) continue;
-        mismatches.push(`${theme}/${stage}/${entry.id}`);
-        firstDifference = firstDifference ?? describePixelDifference(left, right);
+        const { differingPixels, over } = compareWithinReferenceBound(left, right, REFERENCE_CELL_PIXEL_BOUND);
+        if (differingPixels > worst.count) {
+          worst = {
+            count: differingPixels,
+            cell: `${theme}/${stage}/${entry.id}`,
+            box: describePixelDifference(left, right),
+          };
+        }
+        if (!over) continue;
+        overBound.push(`${theme}/${stage}/${entry.id}: ${differingPixels} px`);
         await writePair(path.join(diagnosticsRoot, 'determinism', 'reference', theme, stage), entry.id, left, right);
       }
     }
   }
-  if (mismatches.length > 0) {
-    const shown = mismatches.slice(0, 5).join(', ');
+  if (overBound.length > 0) {
+    const shown = overBound.slice(0, 5).join(', ');
     throw new Error(
-      `${mismatches.length} of ${compared} PNGs differ (${firstDifference} in the first): ${shown}${mismatches.length > 5 ? ', …' : ''} — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism'))}`
+      `${overBound.length} of ${compared} reference cells differ by more than ${REFERENCE_CELL_PIXEL_BOUND} px: ${shown}${overBound.length > 5 ? ', …' : ''}; worst is ${worst.cell} (${worst.box}) — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism'))}`
     );
   }
-  return `${compared} PNGs byte-identical`;
+  return `${compared} PNGs, worst ${worst.count} px${worst.count > 0 ? ` in ${worst.cell}` : ''}`;
 }
 
 // A4: the fork is the subject, not the oracle. Its cells may differ by a few
 // glyph-antialias pixels between Chromium launches -- measured 4 px, on the outermost
 // glyph-antialias column of `Aa 123` in `frame-window` and `frame-field`, in roughly
 // one launch pair in three -- so the bound is 8 px of a 24,000 px cell (0.034%). That
-// is a renderer fact, not a port difference, and it is measured, not assumed.
-//
-// Threshold 0 with antialiasing included counts every pixel whose bytes differ. The
-// check's own setting (threshold 0.1, antialiased pixels skipped) reports 0 for this
-// class of wobble, which is why the bound needs the stricter count; a real painted
-// difference is far larger than either.
+// is a renderer fact, not a port difference, and it is measured, not assumed. The count
+// is STRICT_PIXELS, declared above with the reference bound and shared by both.
 const FORK_CELL_PIXEL_BOUND = 8;
-const STRICT_PIXELS = { threshold: 0, includeAA: true };
 
 async function compareForkCells(first, second) {
   let compared = 0;
@@ -240,26 +276,37 @@ async function compareForkCells(first, second) {
   return `${compared} PNGs, worst ${worst.count} px${worst.count > 0 ? ` in ${worst.cell}` : ''}`;
 }
 
+// A5: the stage image is the grid of A3's cells, so it is held to the same per-cell rule
+// scaled to the grid: REFERENCE_STAGE_PIXEL_BOUND.
 async function compareStageImages(first, second) {
   let compared = 0;
-  const mismatches = [];
+  let worst = { count: 0, image: null, box: null };
+  const overBound = [];
   for (const theme of PIXEL_THEMES) {
     for (const stage of STAGES) {
       const left = first.stageImages[theme]?.[stage];
       const right = second.stageImages[theme]?.[stage];
       if (!left || !right) throw new Error(`missing reference stage image ${theme}/${stage}`);
       compared += 1;
-      if (left.equals(right)) continue;
-      mismatches.push(`${theme}/${stage}`);
+      const { differingPixels, over } = compareWithinReferenceBound(left, right, REFERENCE_STAGE_PIXEL_BOUND);
+      if (differingPixels > worst.count) {
+        worst = {
+          count: differingPixels,
+          image: `${theme}/${stage}`,
+          box: describePixelDifference(left, right),
+        };
+      }
+      if (!over) continue;
+      overBound.push(`${theme}/${stage}: ${differingPixels} px`);
       await writePair(path.join(diagnosticsRoot, 'determinism', 'stage'), `${theme}-${stage}`, left, right);
     }
   }
-  if (mismatches.length > 0) {
+  if (overBound.length > 0) {
     throw new Error(
-      `${mismatches.length} of ${compared} stage images differ: ${mismatches.join(', ')} — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism', 'stage'))}`
+      `${overBound.length} of ${compared} stage images differ by more than ${REFERENCE_STAGE_PIXEL_BOUND} px: ${overBound.join(', ')}; worst is ${worst.image} (${worst.box}) — both copies are under ${relative(path.join(diagnosticsRoot, 'determinism', 'stage'))}`
     );
   }
-  return `${compared} PNGs byte-identical`;
+  return `${compared} PNGs, worst ${worst.count} px${worst.count > 0 ? ` in ${worst.image}` : ''}`;
 }
 
 // The live reference capture against the committed images, with the check's own
@@ -267,8 +314,9 @@ async function compareStageImages(first, second) {
 // gate applies. The committed images are recorded wherever `--record` runs (macOS today)
 // while this may run in the pinned Linux container, so holding them to byte-equality
 // here would fail exactly where the gate passes -- a proof step stricter than the gate
-// it proves can never pass in CI. Exactness is proven in-run by A3 and A5, which compare
-// two fresh sessions in this environment byte for byte. A stale baseline beyond the
+// it proves can never pass in CI. The reference's own bounds are proven in-run by A3 and
+// A5, which compare two fresh sessions in this environment at REFERENCE_CELL_PIXEL_BOUND
+// and REFERENCE_STAGE_PIXEL_BOUND. A stale baseline beyond the
 // tolerance still fails, and names every image that is over it.
 async function compareCommittedStageImages(collected) {
   let compared = 0;
@@ -304,21 +352,99 @@ async function compareCommittedStageImages(collected) {
   return `${compared} images, worst ${(worst.ratio * 100).toFixed(2)}%${worst.image ? ` in ${worst.image}` : ''}`;
 }
 
-// The fork's A4 bound must never be read as a tolerance for the oracle. Printed as its
-// own line and derived from A3 and A5 rather than asserted again, so it cannot claim
-// byte-identity that those two did not report.
+// The fork's A4 bound must never be read as a tolerance for the oracle. Printed from A3
+// and A5's results rather than asserted again, so it cannot claim a tighter reference
+// bound than those two reported.
 function printReferenceIdentity() {
-  const strict = ['A3', 'A5'].map((id) => results.find((result) => result.id === id));
-  const failed = strict.filter((result) => result && !result.ok).map((result) => result.id);
+  const bounded = ['A3', 'A5'].map((id) => results.find((result) => result.id === id));
+  const failed = bounded.filter((result) => result && !result.ok).map((result) => result.id);
   if (failed.length === 0) {
     console.log(
-      'REFERENCE: the oracle is byte-identical across the two fresh sessions (A3 cell PNGs, A5 stage PNGs); the fork bound in A4 does not apply to it.'
+      `REFERENCE: the oracle is within its documented bounds across the two fresh sessions: A3 cell PNGs <= ${REFERENCE_CELL_PIXEL_BOUND} px, A5 stage PNGs <= ${REFERENCE_STAGE_PIXEL_BOUND} px; the fork bound in A4 does not apply to it.`
     );
     return;
   }
   console.log(
-    `REFERENCE: NOT byte-identical across the two fresh sessions (${failed.join(', ')} failed); the fork bound in A4 does not apply to the reference either.`
+    `REFERENCE: NOT within its documented bounds across the two fresh sessions (${failed.join(', ')} failed); the fork bound in A4 does not apply to the reference either.`
   );
+}
+
+// A7: the reference bound is a gate, not a description of what was measured. One real
+// reference cell from the first session is copied, byte-identical, then altered on its
+// red channel: 0 px and exactly REFERENCE_CELL_PIXEL_BOUND px pass, one pixel more fails,
+// and a 10x10 block -- 100 px, 0.42% of the 24,000 px cell, an ordinary painted
+// difference -- fails. It uses compareWithinReferenceBound, the function A3 and A5 use, so
+// widening the bound without agreeing on these expectations fails here.
+const A7_BLOCK = { x: 0, y: 0, width: 10, height: 10 };
+const A7_BLOCK_PIXELS = A7_BLOCK.width * A7_BLOCK.height;
+
+// Re-encode the decoded cell with `mutate` applied to its pixels. PNG.sync.write of an
+// unmutated copy is pixel-identical to the source, which is what makes the 0 px case a
+// statement about the comparator rather than about the encoder.
+function alteredCell(source, mutate) {
+  const decoded = PNG.sync.read(source);
+  const data = Buffer.from(decoded.data);
+  mutate(data, decoded.width, decoded.height);
+  return PNG.sync.write({ width: decoded.width, height: decoded.height, data });
+}
+
+async function proveReferenceBound(first) {
+  const theme = PIXEL_THEMES[0];
+  const stage = STAGES[0];
+  const entry = casesFor(stage)[0];
+  const cell = first.cells.reference?.[theme]?.[stage]?.[entry.id];
+  if (!cell) {
+    throw new SetupFailure(`no first-session reference cell at ${theme}/${stage}/${entry.id} for A7 to mutate`);
+  }
+
+  // The red byte of a pixel at index i is i * 4; xor 0xff changes it whatever it held.
+  const alterPixels = (count) => (data) => {
+    for (let index = 0; index < count; index += 1) data[index * 4] ^= 0xff;
+  };
+  const alterBlock = (data, width) => {
+    for (let y = A7_BLOCK.y; y < A7_BLOCK.y + A7_BLOCK.height; y += 1) {
+      for (let x = A7_BLOCK.x; x < A7_BLOCK.x + A7_BLOCK.width; x += 1) {
+        data[(y * width + x) * 4] ^= 0xff;
+      }
+    }
+  };
+
+  const cases = [
+    { name: 'identical copy', image: alteredCell(cell, () => {}), expected: 0, over: false },
+    {
+      name: `${REFERENCE_CELL_PIXEL_BOUND} altered px`,
+      image: alteredCell(cell, alterPixels(REFERENCE_CELL_PIXEL_BOUND)),
+      expected: REFERENCE_CELL_PIXEL_BOUND,
+      over: false,
+    },
+    {
+      name: `${REFERENCE_CELL_PIXEL_BOUND + 1} altered px`,
+      image: alteredCell(cell, alterPixels(REFERENCE_CELL_PIXEL_BOUND + 1)),
+      expected: REFERENCE_CELL_PIXEL_BOUND + 1,
+      over: true,
+    },
+    {
+      name: `${A7_BLOCK_PIXELS} px block`,
+      image: alteredCell(cell, (data, width) => alterBlock(data, width)),
+      expected: A7_BLOCK_PIXELS,
+      over: true,
+    },
+  ];
+
+  const observed = [];
+  for (const item of cases) {
+    const { differingPixels, over } = compareWithinReferenceBound(cell, item.image, REFERENCE_CELL_PIXEL_BOUND);
+    if (differingPixels !== item.expected) {
+      throw new Error(`${item.name}: ${differingPixels} differing px, expected ${item.expected}`);
+    }
+    if (over !== item.over) {
+      throw new Error(
+        `${item.name}: reported ${over ? 'over' : 'within'} the ${REFERENCE_CELL_PIXEL_BOUND} px bound, expected ${item.over ? 'over' : 'within'}`
+      );
+    }
+    observed.push(`${item.name} -> ${differingPixels} px ${over ? 'over' : 'within'}`);
+  }
+  return `${theme}/${stage}/${entry.id}: ${observed.join(', ')}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -739,8 +865,10 @@ async function main() {
     return `${countProbeRecords(left)} records, ${Object.keys(left).length} themes`;
   });
 
-  await check('A3', 'reference cell PNGs are byte-identical between two fresh sessions', () =>
-    compareReferenceCells(first, second)
+  await check(
+    'A3',
+    `reference cell PNGs differ by at most ${REFERENCE_CELL_PIXEL_BOUND} px per cell between two fresh sessions`,
+    () => compareReferenceCells(first, second)
   );
 
   await check(
@@ -749,8 +877,10 @@ async function main() {
     () => compareForkCells(first, second)
   );
 
-  await check('A5', 'reference stage PNGs are byte-identical between two fresh sessions', () =>
-    compareStageImages(first, second)
+  await check(
+    'A5',
+    `reference stage PNGs differ by at most ${REFERENCE_STAGE_PIXEL_BOUND} px per image between two fresh sessions`,
+    () => compareStageImages(first, second)
   );
 
   printReferenceIdentity();
@@ -760,6 +890,10 @@ async function main() {
     `the committed reference images are within the ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(2)}% drift tolerance`,
     () => compareCommittedStageImages(first)
   );
+
+  // A7 uses the first session's own reference cell: the bound is proven against a real
+  // capture from this environment, not a synthetic grid.
+  await check('A7', 'a mutated reference cell above the bound still fails', () => proveReferenceBound(first));
 
   // One more session for B and C: the mutation has to leave the determinism sessions
   // untouched, and the documents are cheaper to prove than to collect.

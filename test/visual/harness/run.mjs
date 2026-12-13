@@ -76,8 +76,9 @@ class SetupFailure extends Error {
 const caseSelector = (id) => `[data-case="${id}"]`;
 
 // Ratios are recorded with a 0.1% guard band (ceil to three decimals). The reference is
-// byte-identical across launches, but the fork's frame-window and frame-field cells can move
-// by 4 pixels of 24,000 (0.017%) on the outermost antialias column of the text between
+// bounded at 16 px of 24,000 (0.067%) between fresh sessions -- 6 px was the worst Linux
+// CI observation, on glyph edges -- and the fork's frame-window and frame-field cells can
+// move by 4 pixels (0.017%) on the outermost antialias column of the text between
 // Chromium launches; without the band a recorded maximum equal to the observed ratio would
 // fail on that wobble alone. 0.1% is 24 pixels of the cell, so a real painted difference --
 // the kind this surface exists to catch -- still fails.

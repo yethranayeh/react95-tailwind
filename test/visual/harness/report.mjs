@@ -398,7 +398,7 @@ function markdown(report) {
     '- `font-family` is lowercased and unquoted; geometry is relative to the case cell and rounded to 0.01px; numeric strings (px) compare as strings.'
   );
   lines.push(
-    '- A recorded pixel maximum is rounded up to 0.1% (24 px of a 24,000 px cell). The guard band covers what the harness proof measured: reference captures are byte-identical across fresh browser sessions, while the fork differs by 4 px in its `frame-window` and `frame-field` cells — the outermost glyph-antialias column of `Aa 123` — between Chromium launches (8 cells, observed in roughly one launch pair in three, stable within a session). A painted difference large enough to matter is far above it.'
+    '- A recorded pixel maximum is rounded up to 0.1% (24 px of a 24,000 px cell). The guard band covers what the harness proof measured: reference captures differ by at most 16 px per cell of 24,000 (0.067%) between fresh browser sessions — the worst Linux CI observation was 6 px, on glyph edges, where the reference\'s React 18/styled-components stack rasterises slightly differently between launches — while the fork differs by 4 px in its `frame-window` and `frame-field` cells — the outermost glyph-antialias column of `Aa 123` — between Chromium launches (8 cells, observed in roughly one launch pair in three, stable within a session). Both bounds sit below the guard band, so a painted difference large enough to matter is far above it.'
   );
   lines.push('');
   lines.push(
