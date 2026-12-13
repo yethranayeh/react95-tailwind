@@ -54,8 +54,12 @@ export const flatSelectWrapperClasses = ({
     disabled && 'bg-flat-light'
   );
 
+// The reference's `StyledInner` sets no `box-sizing` of its own, so on a div with no
+// border and no padding it computes `content-box` -- the UA value -- while the fork's
+// preflight makes every element `border-box`. `box-content` restores the reference's
+// value; it cannot paint, because the trigger has neither a border nor padding.
 export const innerClasses =
-  'group/inner flex h-full w-full items-center justify-between focus:outline-none';
+  'group/inner box-content flex h-full w-full items-center justify-between focus:outline-none';
 
 export const selectContentClasses = cn(
   'box-border flex h-[calc(100%_-_4px)] w-[calc(100%_-_4px)] items-center',
@@ -81,6 +85,10 @@ export const dropdownButtonClasses = ({
   cn(
     'group/dropdown w-[30px] p-0 shrink-0 h-full min-h-0',
     variant === 'flat' && 'mr-0',
+    // The reference's flat box reads its `$disabled`: a disabled flat decoration is
+    // flatLight, not canvas. Select's Button gets no `disabled` prop (the reference
+    // passes only `$disabled`), so the state comes from the class here.
+    variant === 'flat' && disabled && 'bg-flat-light',
     native &&
       (variant === 'flat'
         ? 'absolute right-0 h-full'
@@ -137,6 +145,14 @@ export const nativeSelectClasses = ({ disabled }: { disabled?: boolean }) =>
     'pl-[4px] pr-[30px] whitespace-nowrap overflow-hidden',
     // Font size first, for the same tailwind-merge reason as the menu item.
     'text-[1rem] leading-[100%] text-inherit',
+    // The reference's reset leaves `select` out of its `font: inherit` list, so
+    // react95@4.0.0's native select paints in the browser's own control font. The
+    // fork's preflight inherits the 95 stack instead; `revert` rolls the family back
+    // to the UA's value, which is what the reference shows (and what sets its width).
+    '[font-family:revert]',
+    // Preflight normalises a disabled control's `opacity` to 1; the UA fades a
+    // disabled select to 0.7 and the reference, which sets nothing, shows that fade.
+    disabled && 'opacity-70',
     'select-none appearance-none cursor-pointer',
     '[-webkit-tap-highlight-color:transparent]',
     disabled && cn(createDisabledTextStyles(), 'bg-material cursor-default')
