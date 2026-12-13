@@ -1,49 +1,144 @@
-.border-w95 {
-  border-width: 2px;
-  border-style: solid;
-}
+/*
+ * Win95 bevels.
+ *
+ * These stay hand-written CSS instead of Tailwind utilities because a Win95
+ * bevel paints a different colour on each side of a 2px border and adds up to
+ * two 1px inset rings. Expressing that per element would take four border
+ * colour utilities plus shadow utilities, and every colour has to come from
+ * the `--color-border-*` tokens so `data-theme` keeps working.
+ *
+ * The rules sit in `@layer components`, so a consumer utility still wins:
+ * `border-0`, `border-red-500`, `border-dashed`, and so on. `.border-w95`
+ * carries only the width and style and composes with exactly one bevel class.
+ *
+ * The inset rings are published through Tailwind's own `--tw-inset-shadow`
+ * slot. That way a `shadow-*` utility on the same element (Frame's `shadow`
+ * prop) adds its drop shadow to the rings instead of replacing them.
+ */
 
-/* Raised bevel: button, window, menu */
-.border-raised {
-  border-color: var(--color-border-lightest);
-  box-shadow: var(--shadow-out);
-}
+@layer components {
+  .border-w95 {
+    border-width: 2px;
+    border-style: solid;
+  }
 
-/* Sunken bevel: active button, field */
-.border-sunken {
-  border-color: var(--color-border-darkest);
-  box-shadow: var(--shadow-in);
-}
+  /* createBorderStyles({ style: 'button' }) */
+  .border-raised {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-lightest) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-light),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
 
-.border-thin-raised {
-  border: 1px solid;
-  border-color: var(--color-border-lightest) var(--color-border-darkest) var(--color-border-darkest) var(--color-border-lightest);
-}
+  /* createBorderStyles({ style: 'buttonPressed' }) */
+  .border-sunken {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-darkest) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-light);
+    box-shadow: var(--tw-inset-shadow);
+  }
 
-.border-thin-sunken {
-  border: 1px solid;
-  border-color: var(--color-border-darkest) var(--color-border-lightest) var(--color-border-lightest) var(--color-border-darkest);
-}
+  /* createBorderStyles({ style: 'buttonThin' }) -- still 2px, without the inset ring */
+  .border-thin-raised {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-lightest) var(--color-border-dark)
+      var(--color-border-dark) var(--color-border-lightest);
+  }
 
-.border-field {
-  border: 2px solid;
-  border-color: var(--color-border-dark) var(--color-border-lightest) var(--color-border-lightest) var(--color-border-dark);
-  box-shadow: inset 1px 1px 0px 1px var(--color-border-darkest);
-}
+  /* createBorderStyles({ style: 'buttonThinPressed' }) */
+  .border-thin-sunken {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+  }
 
-.border-grouping {
-  border: 2px solid;
-  border-color: var(--color-border-dark) var(--color-border-lightest) var(--color-border-lightest) var(--color-border-dark);
-}
+  /* createBorderStyles({ style: 'field' }) */
+  .border-field {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-darkest),
+      inset -1px -1px 0 1px var(--color-border-light);
+    box-shadow: var(--tw-inset-shadow);
+  }
 
-.border-window {
-  border-color: var(--color-border-light);
-  box-shadow: inset 1px 1px 0px 1px var(--color-border-lightest),
-    inset -1px -1px 0 1px var(--color-border-dark),
-    1px 1px 0 0px var(--color-border-darkest);
-}
+  /* createBorderStyles({ style: 'field', invert: true }) */
+  .border-field-invert {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-lightest) var(--color-border-dark)
+      var(--color-border-dark) var(--color-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-light),
+      inset -1px -1px 0 1px var(--color-border-darkest);
+    box-shadow: var(--tw-inset-shadow);
+  }
 
-.border-status {
-  border: 2px solid;
-  border-color: var(--color-border-dark) var(--color-border-lightest) var(--color-border-lightest) var(--color-border-dark);
+  /* createBorderStyles({ style: 'grouping' }) */
+  .border-grouping {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'grouping', invert: true }) */
+  .border-grouping-invert {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-lightest) var(--color-border-dark)
+      var(--color-border-dark) var(--color-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-lightest);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'status' }) */
+  .border-status {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+  }
+
+  /* createBorderStyles({ style: 'status', invert: true }) -- the deprecated "well" border */
+  .border-status-invert {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-lightest) var(--color-border-dark)
+      var(--color-border-dark) var(--color-border-lightest);
+  }
+
+  /* createBorderStyles({ style: 'window' }) */
+  .border-window {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-light) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-light);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'window', invert: true }) */
+  .border-window-invert {
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-lightest);
+    box-shadow: var(--tw-inset-shadow);
+  }
 }

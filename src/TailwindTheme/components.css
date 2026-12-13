@@ -1,96 +1,241 @@
-/* Hatched background for disabled/active states */
-.bg-hatched {
-  background-image:
-    linear-gradient(45deg, var(--color-material-dark) 25%, transparent 25%, transparent 75%, var(--color-material-dark) 75%),
-    linear-gradient(45deg, var(--color-material-dark) 25%, transparent 25%, transparent 75%, var(--color-material-dark) 75%);
-  background-color: var(--color-border-lightest);
-  background-size: 4px 4px;
-  background-position: 0 0, 2px 2px;
-}
+/*
+ * Win95 effects that Tailwind cannot express as utilities: the
+ * ::-webkit-scrollbar pseudo-elements, the hatch texture, and the flat
+ * variant backgrounds.
+ *
+ * The rules live in `@layer components` so consumer utilities still win. The
+ * only exception is `@utility focus-outline`, which Tailwind emits in the
+ * utilities layer so that `focus-visible:focus-outline` works as a variant.
+ */
 
-/* Dotted focus ring */
-.focus-outline:focus-visible {
+@utility focus-outline {
   outline: 2px dotted var(--color-material-text);
   outline-offset: -4px;
 }
 
-/* Disabled text effect */
-.text-disabled {
-  color: var(--color-material-text-disabled);
-  text-shadow: 1px 1px var(--color-material-text-disabled-shadow);
+@layer components {
+  /* createDisabledTextStyles() */
+  .text-disabled {
+    -webkit-text-fill-color: var(--color-material-text-disabled);
+    color: var(--color-material-text-disabled);
+    text-shadow: 1px 1px var(--color-material-text-disabled-shadow);
+  }
+
+  /*
+   * createHatchedBackground(). The colours and pixel size are variables so a
+   * component can restyle the texture with an arbitrary-property utility, such
+   * as `[--w95-hatch-color:var(--color-checkmark)]`, without new CSS.
+   */
+  .bg-hatched {
+    --w95-hatch-color: var(--color-material);
+    --w95-hatch-background: var(--color-border-lightest);
+    --w95-hatch-pixel: 2px;
+    background-image:
+      linear-gradient(
+        45deg,
+        var(--w95-hatch-color) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--w95-hatch-color) 75%
+      ),
+      linear-gradient(
+        45deg,
+        var(--w95-hatch-color) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--w95-hatch-color) 75%
+      );
+    background-color: var(--w95-hatch-background);
+    background-size: calc(var(--w95-hatch-pixel) * 2)
+      calc(var(--w95-hatch-pixel) * 2);
+    background-position: 0 0, var(--w95-hatch-pixel) var(--w95-hatch-pixel);
+  }
+
+  /* Flat variant backgrounds */
+  .bg-flat {
+    background: var(--color-flat-light);
+  }
+
+  .bg-flat-disabled {
+    background: var(--color-canvas);
+  }
+
+  /* createScrollbars('default') */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 26px;
+    height: 26px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background-color: var(--color-border-lightest);
+    background-image:
+      linear-gradient(
+        45deg,
+        var(--color-material) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--color-material) 75%
+      ),
+      linear-gradient(
+        45deg,
+        var(--color-material) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--color-material) 75%
+      );
+    background-size: 4px 4px;
+    background-position: 0 0, 2px 2px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb,
+  .custom-scrollbar::-webkit-scrollbar-button {
+    box-sizing: border-box;
+    background-color: var(--color-material);
+    border: 2px solid;
+    border-color: var(--color-border-light) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-light);
+    box-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
+      inset -1px -1px 0 1px var(--color-border-dark);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button {
+    display: block;
+    height: 26px;
+    width: 26px;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    background-position: center;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-corner {
+    background-color: var(--color-material);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button:active {
+    background-position: center calc(50% + 1px);
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    box-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-lightest);
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment:start,
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement:end,
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:increment:start,
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement:end {
+    display: none;
+  }
+
+  /* Arrow heads: a conic wedge reproduces react95's 14x7 triangle in theme colour. */
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement {
+    background-image: conic-gradient(
+      from 135deg,
+      var(--color-material-text) 0 90deg,
+      transparent 90deg
+    );
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:increment {
+    background-image: conic-gradient(
+      from 315deg,
+      var(--color-material-text) 0 90deg,
+      transparent 90deg
+    );
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement {
+    background-image: conic-gradient(
+      from 45deg,
+      var(--color-material-text) 0 90deg,
+      transparent 90deg
+    );
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment {
+    background-image: conic-gradient(
+      from 225deg,
+      var(--color-material-text) 0 90deg,
+      transparent 90deg
+    );
+  }
+
+  /* createScrollbars('flat') */
+  .custom-scrollbar-flat::-webkit-scrollbar-track {
+    background-color: var(--color-canvas);
+    background-image:
+      linear-gradient(
+        45deg,
+        var(--color-flat-light) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--color-flat-light) 75%
+      ),
+      linear-gradient(
+        45deg,
+        var(--color-flat-light) 25%,
+        transparent 25%,
+        transparent 75%,
+        var(--color-flat-light) 75%
+      );
+  }
+
+  .custom-scrollbar-flat::-webkit-scrollbar-thumb,
+  .custom-scrollbar-flat::-webkit-scrollbar-button {
+    background-color: var(--color-canvas);
+    border-color: var(--color-canvas);
+    box-shadow: none;
+    outline: 2px solid var(--color-flat-dark);
+    outline-offset: -2px;
+  }
+
+  .custom-scrollbar-flat::-webkit-scrollbar-button:active {
+    background-position: center calc(50% + 1px);
+  }
 }
 
-/* Flat variant backgrounds */
-.bg-flat {
-  background: var(--color-flat-light);
+/*
+ * Firefox has no ::-webkit-scrollbar. The guard keeps the standard properties
+ * away from Chrome and Safari, where they would turn the custom scrollbars off.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-material) var(--color-border-lightest);
+  }
 }
 
-.bg-flat-disabled {
-  background: var(--color-canvas);
-}
+@layer components {
+  /*
+   * Inset surface: the StyledScrollView frame without its scroll region, so
+   * Monitor, TextInput, Table and ScrollView can share it without importing an
+   * unported ScrollView or inheriting `overflow: auto`.
+   */
+  .inset-surface {
+    position: relative;
+    box-sizing: border-box;
+    padding: 2px;
+    font-size: 1rem;
+    line-height: 1.5;
+    border: 2px solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+  }
 
-/* Custom Scrollbars */
-.custom-scrollbar {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-material) var(--color-canvas);
-}
+  .inset-surface::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    pointer-events: none;
+  }
 
-.custom-scrollbar::-webkit-scrollbar {
-  width: 26px;
-  height: 26px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background-image:
-    linear-gradient(45deg, var(--color-material) 25%, transparent 25%, transparent 75%, var(--color-material) 75%),
-    linear-gradient(45deg, var(--color-material) 25%, transparent 25%, transparent 75%, var(--color-material) 75%);
-  background-color: var(--color-border-lightest);
-  background-size: 4px 4px;
-  background-position: 0 0, 2px 2px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-material);
-  border: 2px solid var(--color-border-lightest);
-  border-right-color: var(--color-border-darkest);
-  border-bottom-color: var(--color-border-darkest);
-  box-shadow: inset 1px 1px 0px 1px var(--color-border-light),
-    inset -1px -1px 0 1px var(--color-border-dark);
-}
-
-.custom-scrollbar::-webkit-scrollbar-button {
-  background-color: var(--color-material);
-  display: block;
-  height: 26px;
-  width: 26px;
-  background-repeat: no-repeat;
-  background-size: 100%;
-  background-position: 0 0;
-  border: 2px solid var(--color-border-lightest);
-  border-right-color: var(--color-border-darkest);
-  border-bottom-color: var(--color-border-darkest);
-  box-shadow: inset 1px 1px 0px 1px var(--color-border-light),
-    inset -1px -1px 0 1px var(--color-border-dark);
-}
-
-.custom-scrollbar::-webkit-scrollbar-button:active {
-  background-position: 0 1px;
-  border-color: var(--color-border-darkest) var(--color-border-lightest) var(--color-border-lightest) var(--color-border-darkest);
-  box-shadow: inset 1px 1px 0px 1px var(--color-border-dark);
-}
-
-.custom-scrollbar::-webkit-scrollbar-button:vertical:decrement {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI2IiB3aWR0aD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0cmFuc2Zvcm09InJvdGF0ZSgxODAgMTMgMTMpIj48cG9seWdvbiBmaWxsPSJibGFjayIgcG9pbnRzPSI2LDEwIDIwLDEwIDEzLDE3Ii8+PC9zdmc+");
-}
-
-.custom-scrollbar::-webkit-scrollbar-button:vertical:increment {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI2IiB3aWR0aD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0cmFuc2Zvcm09InJvdGF0ZSgwIDEzIDEzKSI+PHBvbHlnb24gZmlsbD0iYmxhY2siIHBvaW50cz0iNiwxMCAyMCwxMCAxMywxNyIvPjwvc3ZnPg==");
-}
-
-.custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI2IiB3aWR0aD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0cmFuc2Zvcm09InJvdGF0ZSg5MCAxMyAxMykiPjxwb2x5Z29uIGZpbGw9ImJsYWNrIiBwb2ludHM9IjYsMTAgMjAsMTAgMTMsMTciLz48L3N2Zz4=");
-}
-
-.custom-scrollbar::-webkit-scrollbar-button:horizontal:increment {
-  background-image: url("data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI2IiB3aWR0aD0iMjYiIHZpZXdCb3g9IjAgMCAyNiAyNiIgdmVyc2lvbj0iMS4xIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0cmFuc2Zvcm09InJvdGF0ZSgyNzAgMTMgMTMpIj48cG9seWdvbiBmaWxsPSJibGFjayIgcG9pbnRzPSI2LDEwIDIwLDEwIDEzLDE3Ii8+PC9zdmc+");
+  .inset-surface-shadow::before {
+    box-shadow: var(--shadow-inset-surface);
+  }
 }
