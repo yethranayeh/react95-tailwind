@@ -84,10 +84,9 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
   inside the `@theme` block to define other variables; use the underlying `--t-*`
   properties instead.
-- **Layering:** the fork's component CSS is layered (`@layer components` and `@layer utilities`),
-  while `styleReset` is unlayered — and unlayered declarations win regardless of specificity. Its
-  `div { border: 0 }` cancels the Frame bevel and its `button { outline: none }` cancels the Button
-  focus ring. R95-10/R95-4 own the fix.
+- **Layering:** `styleReset` now sits in `@layer base` (R95-10), so its unlayered declarations no
+  longer cancel the Frame bevel or the Button focus ring; components and utilities stay layered, so
+  consumer utilities still win, and unlayered consumer CSS still wins over the reset.
 
 ## Commands
 
