@@ -1,4 +1,4 @@
-// Ported from the inherited styled-components era suite: plain `render`, no
+// Ported from the inherited CSS-in-JS era suite: plain `render`, no
 // ThemeProvider and no style rules.
 //
 // The reference has no keyboard model (`// TODO keyboard controls`). The port's
