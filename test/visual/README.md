@@ -15,8 +15,9 @@ is `tasks/decisions/R95-8-visual-comparison.md`.
 **Status.** Implemented and at parity. `npm run check:visual` passes with 0 recorded
 differences: 0 differing computed keys, 0 DOM paths, 0 accessibility differences and 0 pixel
 cases. R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
-the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. Section 11 of the design
-record says what the comparison found.
+the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. R95-20 extended the harness
+with a third stage, the Window stage, in `tasks/decisions/R95-20-window-family.md`. Section 11 of
+the design record says what the comparison found.
 
 ## Layout
 
