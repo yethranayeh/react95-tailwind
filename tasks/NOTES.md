@@ -9,8 +9,9 @@
 The tree has **28 component families** (directories under `src`, excluding `assets`,
 `common`, `legacy`, `TailwindTheme`):
 
-- **2 converted, source only:** `Frame` and `Button`. Their Tailwind source exists;
-  behaviour and visual parity are unverified.
+- **2 converted and verified:** `Frame` and `Button`. R95-10 closed their rendering, focus and
+  form differences against `react95@4.0.0`; see
+  `tasks/decisions/R95-10-frame-button-parity.md`.
 - **26 pending.** 37 implementation `.ts`/`.tsx` files still import `styled-components`
   (stories and specs excluded), and `npm run check:migration` reports `2/28`. Beyond
   `Frame` and `Button`, these families have source on disk but are not reachable from
@@ -45,17 +46,18 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   fails when the built ESM, CJS or declaration surface drifts from that manifest, and
   `scripts/check-api.mjs` self-tests that a missing supported name is caught.
 - **R95-8 is implemented.** `test/visual/` holds a dev-only comparison against `react95@4.0.0`
-  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 509 computed-style
-  differences, 18 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
-  `test/visual/baselines/exceptions.json` and owned by R95-10.
+  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 211 computed-style
+  differences, 0 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
+  `test/visual/baselines/exceptions.json` and owned by R95-10. R95-10 closed the rest; the 211
+  colour keys remain for the R95-6 token fix.
 
 ## Next work
 
 - **R95-4** (TODO): implement the shared Win95 styles and inset surface — this is what
   turns the stub helpers into behaviour.
 - **R95-7** (TODO): choose the interaction layer and prove popup positioning.
-- **R95-10** (Backlog): restore Frame and Button rendering, focus and form behaviour.
-  Parity and behaviour work here waits on R95-4 and R95-8.
+- **R95-10** (Review): Frame and Button parity is committed; the remaining 211 colour keys need
+  the R95-6 theme-selector fix.
 
 ## Key information for future agents
 

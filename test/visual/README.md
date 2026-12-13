@@ -13,8 +13,9 @@ The design record — what is compared, which probe, which normalisations, which
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
 **Status.** Implemented. `npm run check:visual` passes with 32 recorded differences owned by
-R95-10: 509 differing computed keys, 18 DOM paths, 0 accessibility differences and 32 pixel
-cases. Section 11 of the design record says what the comparison found.
+R95-10: 211 differing computed keys, 0 DOM paths, 0 accessibility differences and 32 pixel
+cases. Every remaining key is a colour, caused by the 29-theme token gap recorded on R95-10's
+escalation for R95-6. Section 11 of the design record says what the comparison found.
 
 ## Layout
 
