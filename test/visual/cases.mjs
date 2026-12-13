@@ -2,10 +2,10 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Four stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
-// `button`), TextInput or GroupBox (stage `form`). `text` is the cell's label. `focus`
-// means the case is captured with the subject focused. `form` means the button is
-// rendered inside a <form>.
+// Five stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`).
+// `text` is the cell's label. `focus` means the case is captured with the subject
+// focused. `form` means the button is rendered inside a <form>.
 //
 // `subject` names the element inside the cell that carries `data-subject`, which is
 // the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
@@ -13,7 +13,9 @@
 // the native field for TextInput (the component renders a wrapper div and the
 // input/textarea inside it) or the fieldset for GroupBox; for the Window stage it is one
 // part of the composed Window, because the case renders a tree and the surface under
-// test can be the window, its header, a button inside the header, or its content.
+// test can be the window, its header, a button inside the header, or its content; for
+// the Switch stage it is the hidden native input, which both libraries spread their
+// remaining props onto, so the whole control is one leaf read there.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
 // Window's own props, `header` (optional) is `{ text, active, button }` for the
@@ -45,6 +47,21 @@ const formCase = (id, { component, subject, props = {}, label = null, content = 
   props,
   label,
   content,
+});
+
+// One Switch-stage entry. The fifteen radio and checkbox cases share this shape:
+// `component` selects which control the fixtures render, `subject` is the hidden native
+// input both libraries spread their remaining props onto, and `label` is the control's
+// own label text (rendered as the `label` prop, not as children).
+const switchCase = (id, { component, props = {}, focus = false }) => ({
+  id,
+  stage: 'switch',
+  owner: 'R95-16',
+  component,
+  subject: 'input',
+  props,
+  label: component === 'radio' ? 'Radio' : 'Checkbox',
+  focus,
 });
 
 export const CASES = [
@@ -182,9 +199,32 @@ export const CASES = [
     props: {},
     content: 'Some content here',
   }),
+
+  switchCase('radio-unchecked', { component: 'radio', props: {} }),
+  switchCase('radio-checked', { component: 'radio', props: { checked: true } }),
+  switchCase('radio-disabled', { component: 'radio', props: { disabled: true } }),
+  switchCase('radio-checked-disabled', { component: 'radio', props: { checked: true, disabled: true } }),
+  switchCase('radio-flat', { component: 'radio', props: { variant: 'flat' } }),
+  switchCase('radio-flat-checked', { component: 'radio', props: { variant: 'flat', checked: true } }),
+  switchCase('radio-focus', { component: 'radio', props: {}, focus: true }),
+
+  switchCase('checkbox-unchecked', { component: 'checkbox', props: {} }),
+  switchCase('checkbox-checked', { component: 'checkbox', props: { checked: true, readOnly: true } }),
+  switchCase('checkbox-indeterminate', { component: 'checkbox', props: { indeterminate: true } }),
+  switchCase('checkbox-disabled', { component: 'checkbox', props: { disabled: true } }),
+  switchCase('checkbox-checked-disabled', {
+    component: 'checkbox',
+    props: { checked: true, readOnly: true, disabled: true },
+  }),
+  switchCase('checkbox-flat', { component: 'checkbox', props: { variant: 'flat' } }),
+  switchCase('checkbox-flat-checked', {
+    component: 'checkbox',
+    props: { variant: 'flat', checked: true, readOnly: true },
+  }),
+  switchCase('checkbox-focus', { component: 'checkbox', props: {}, focus: true }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

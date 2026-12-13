@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -100,6 +100,11 @@ function Case({ entry, index }) {
           {entry.content}
         </GroupBox>
       );
+  } else if (entry.stage === 'switch') {
+    // Both libraries spread their remaining props onto the hidden native input, so
+    // `data-subject` lands on the control's real <input> element.
+    const Control = entry.component === 'radio' ? Radio : Checkbox;
+    subject = <Control {...entry.props} label={entry.label} {...markSubject(entry, 'input')} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
