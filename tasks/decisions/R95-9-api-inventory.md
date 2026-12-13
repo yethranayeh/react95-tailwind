@@ -199,6 +199,9 @@ ported reference name does.
 
 ## 7. CSS and theme entry points
 
+> Superseded for the theme contract by `tasks/decisions/R95-6-theme-repair.md`: the rows below
+> record what this inventory measured before that repair.
+
 | Concern | Reference 4.0.0 | Fork |
 | --- | --- | --- |
 | CSS | No CSS file ships. `styleReset` is a string for `createGlobalStyle`; styled-components injects every component's CSS at runtime | One stylesheet, `react95-tailwind/dist/index.css`, a documented deep import already in the README |

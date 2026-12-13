@@ -122,10 +122,30 @@ function createProbe(useTheme) {
   return function ThemeProbe() {
     const { theme, setTheme } = useTheme();
     assert(
+      theme !== null && typeof theme === 'object',
+      'useTheme did not return a theme object'
+    );
+    assert(
+      theme.name === 'original',
+      'useTheme theme.name is ' + theme.name + ', expected original'
+    );
+    assert(
+      typeof theme.material === 'string',
+      'useTheme theme.material is not a string'
+    );
+    assert(
+      !theme.material.startsWith('var('),
+      'useTheme theme.material is still a var() reference: ' + theme.material
+    );
+    assert(
       typeof setTheme === 'function',
       'useTheme did not return a setTheme function'
     );
-    return React.createElement('span', null, 'theme:' + theme);
+    return React.createElement(
+      'span',
+      null,
+      'theme:' + theme.name + ':' + theme.material
+    );
   };
 }
 
@@ -138,10 +158,16 @@ for (const [entry, lib] of entries) {
       React.createElement(ThemeProbe)
     )
   );
-  assert(
-    html.includes('theme:original'),
-    entry + ': SSR did not render theme:original, got ' + html
-  );
+  for (const needle of [
+    'theme:original:',
+    'data-theme="original"',
+    'display:contents'
+  ]) {
+    assert(
+      html.includes(needle),
+      entry + ': SSR did not render ' + needle + ', got ' + html
+    );
+  }
 }
 console.log('PASS SSR of Frame, Button, ThemeProvider and useTheme');
 
@@ -186,6 +212,7 @@ import type {
   Orientation,
   Sizes,
   Theme,
+  ThemeName,
   WindowsTheme
 } from 'react95-tailwind';
 
@@ -203,7 +230,12 @@ export const buttonProps: ButtonProps = { children: 'OK', size: 'sm' };
 export const frameProps: FrameProps = { variant: 'window', shadow: true };
 
 declare const theme: Theme;
-export const themeName: string = theme.name;
+export const themeNameFromTheme: string = theme.name;
+
+export const themeName: ThemeName = 'blue';
+
+// @ts-expect-error 'notATheme' is not a theme name
+export const badThemeName: ThemeName = 'notATheme';
 
 declare const windowsTheme: WindowsTheme;
 export const windowsWindow: Color = windowsTheme.Window;

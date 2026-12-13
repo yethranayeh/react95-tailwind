@@ -2,7 +2,8 @@
 // resolve React from different trees and must not share a module that imports it.
 //
 // COMPARISON_THEMES is exactly the 59 themes react95@4.0.0 exports from dist/themes.
-// `monochrome` is fork-only and excluded; comparing it would compare a fork gap.
+// `monochrome` is fork-only. It is populated now, but it has no reference palette, so it
+// stays excluded: there is nothing to compare it against.
 
 export const COMPARISON_THEMES = [
   'aiee',

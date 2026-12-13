@@ -31,12 +31,12 @@
   `styled-components` (stories and specs excluded).
 - `npm run check:migration` reports `Progress: 2/28 families migrated`,
   `Stories (reported separately): 28 files, 26 mention styled-components`,
-  `Specs (reported separately): 38 files, 0 mention styled-components`,
+  `Specs (reported separately): 39 files, 0 mention styled-components`,
   `Compiler scope: in sync (23 src files covered)`.
-- **The package root exports little.** `src/index.ts` exports `styleReset`, the
-  `ThemeProvider` module and `useTheme`, the shared types, and the `Frame` and `Button`
-  families; the other 26 families have source on disk but are not reachable from the
-  package root. R95-26 owns completing the barrel.
+- **The package root exports little.** `src/index.ts` exports `styleReset`, `ThemeProvider` and
+  `useTheme`, `ThemeName`, the shared types, and the `Frame` and `Button` families; the other 26
+  families have source on disk but are not reachable from the package root. R95-26 owns
+  completing the barrel.
 
 ### Runtime
 
@@ -57,11 +57,15 @@
 
 ### Themes
 
-- `src/TailwindTheme/tokens.css` contains **60** `[data-theme=...]` selectors, **59**
-  populated; the `monochrome` block is empty.
-- `src/TailwindTheme/tokens.ts` has **60** theme keys.
-- The `Theme` type in `src/types.ts` has `name` plus **30** colour fields.
-- R95-6 owns the repair.
+- `src/TailwindTheme/themes.ts` is the source of truth: **60** themes with literal colour values,
+  the 59 from `react95@4.0.0` plus fork-only `monochrome`, derived from `original` by luminance.
+- `npm run themes` generates `src/TailwindTheme/tokens.css`: **60** populated
+  `[data-theme=...]` blocks, with `original` as
+  `:root:not([data-theme]), [data-theme="original"]`. `npm run check:themes` fails on drift.
+- `src/TailwindTheme/tokens.ts` is gone: the hook returns a `Theme` object, not a name.
+- The `Theme` type in `src/types.ts` has `name` plus **30** colour fields, the reference's 31.
+- R95-6 closed the repair; `tasks/decisions/R95-6-theme-repair.md` says why the selector and the
+  provider look the way they do.
 
 ### Subcomponents
 
@@ -97,12 +101,12 @@ browser comes from the container image.
 
 ### Tests and stories
 
-Stories and specs are on disk but nothing runs them. `src` holds **27** `*.stories.tsx`
+Specs run through `npm test`; stories still run nothing. `src` holds **27** `*.stories.tsx`
 files plus `Select.stories.data.ts` (**28** story files, **26** mention
-styled-components) and **38** `*.spec.*` files. There is no test or Storybook dependency
-and no `test` or `storybook` script. `.storybook/` is the old webpack-era config, and
-`test/utils.tsx` imports `styled-components` and a `src/common/themes` module that no
-longer exists.
+styled-components) and **39** `*.spec.*` files. `npm test` (Vitest) runs the three ported
+suites — Frame, Button and `ThemeProvider` — and the other 36 specs are listed as pending in
+`test/suites.ts`. There is no Storybook dependency and no `storybook` script. `.storybook/` is
+the old webpack-era config, and `test/utils.tsx` uses the local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders Frame and Button
 against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels, DOM and

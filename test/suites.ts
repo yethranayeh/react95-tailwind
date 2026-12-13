@@ -8,7 +8,8 @@ export type PendingSuite = {
 /** Suites that run today. `vitest.config.ts` includes them before collection. */
 export const portedSuites: string[] = [
   'src/Frame/Frame.spec.tsx',
-  'src/Button/Button.spec.tsx'
+  'src/Button/Button.spec.tsx',
+  'src/TailwindTheme/ThemeProvider.spec.tsx'
 ];
 
 /**

@@ -77,3 +77,6 @@ jobs:
 
       - name: Prove the harness
         run: npm run check:visual:self-test
+
+      - name: Check theme scopes in a browser
+        run: npm run check:theme

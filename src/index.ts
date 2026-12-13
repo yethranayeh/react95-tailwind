@@ -1,6 +1,7 @@
 import './global.css';
 export { default as styleReset } from './common/styleReset';
 export * from './TailwindTheme/ThemeProvider';
+export type { ThemeName } from './TailwindTheme/themes';
 export * from './types';
 
 export * from './Frame';

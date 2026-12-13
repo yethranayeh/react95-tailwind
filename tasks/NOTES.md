@@ -22,15 +22,19 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   `createDisabledTextStyles`, `createBoxStyles`, `createHatchedBackground`,
   `createFlatBoxStyles`, `createBorderStyles`, `createWellBorderStyles`, `focusOutline`,
   `createScrollbars`. R95-4 owns the repair.
-- **Themes:** 60 `[data-theme=...]` selectors in `src/TailwindTheme/tokens.css`, 59
-  populated, `monochrome` empty; 60 theme keys in `src/TailwindTheme/tokens.ts`; the
-  `Theme` type has `name` plus 30 colour fields. R95-6 owns the repair.
-- **Tests: toolchain plus two ported suites.** `npm test` runs Vitest (jsdom, Testing
+- **Themes:** `src/TailwindTheme/themes.ts` is the source of truth: 60 themes with literal colour
+  values, 59 from `react95@4.0.0` plus fork-only `monochrome`. `npm run themes` generates
+  `src/TailwindTheme/tokens.css` (60 populated `[data-theme=...]` blocks, `original` as
+  `:root:not([data-theme]), [data-theme="original"]`), and `npm run check:themes` fails on drift.
+  `src/TailwindTheme/tokens.ts` is gone; the `Theme` type has `name` plus 30 colour fields.
+  R95-6 closed the repair.
+- **Tests: toolchain plus three ported suites.** `npm test` runs Vitest (jsdom, Testing
   Library, jest-dom, user-event) in non-watch mode over the suites that `test/suites.ts`
-  marks ported: `src/Frame/Frame.spec.tsx` and `src/Button/Button.spec.tsx`. The other 36
-  of the 38 inherited `*.spec.*` files are listed there as pending, each with the board
-  task that ports it, and are excluded before collection so a broken import cannot abort
-  the run. `test/suite-inventory.spec.ts` fails when the lists and the spec files on disk
+  marks ported: `src/Frame/Frame.spec.tsx`, `src/Button/Button.spec.tsx` and
+  `src/TailwindTheme/ThemeProvider.spec.tsx`. The other 36 spec files (39 on disk: the 38
+  inherited ones plus the `ThemeProvider` suite) are listed there as pending, each with the board
+  task that ports it, and are excluded before collection so a broken import cannot abort the run.
+  `test/suite-inventory.spec.ts` fails when the lists and the spec files on disk
   drift apart; porting a suite means making it pass, moving its entry into `portedSuites`
   and deleting the pending entry. Storybook stays absent: `src` still holds 28 story files
   (26 mention `styled-components`), `.storybook/` is the old webpack-era config, and there
@@ -46,18 +50,18 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   fails when the built ESM, CJS or declaration surface drifts from that manifest, and
   `scripts/check-api.mjs` self-tests that a missing supported name is caught.
 - **R95-8 is implemented.** `test/visual/` holds a dev-only comparison against `react95@4.0.0`
-  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 211 computed-style
-  differences, 0 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
-  `test/visual/baselines/exceptions.json` and owned by R95-6. R95-10 closed the rest; the 211
-  colour keys follow the theme selector, which the lead assigned to R95-6.
+  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). It reports 0
+  computed-style differences, 0 DOM differences, 0 accessibility differences and 0 pixel cases,
+  and `test/visual/baselines/exceptions.json` is empty today. R95-10 closed the Frame and Button
+  port; R95-6 closed the last 211 colour keys, which followed the theme selector.
 
 ## Next work
 
 - **R95-4** (TODO): implement the shared Win95 styles and inset surface — this is what
   turns the stub helpers into behaviour.
 - **R95-7** (TODO): choose the interaction layer and prove popup positioning.
-- **R95-10** (Review): Frame and Button parity is committed. The remaining 211 colour keys are
-  R95-6's, not something R95-10 waits on.
+- **R95-10** (Review): Frame and Button parity is committed. The 211 colour keys it was waiting on
+  are closed by R95-6 (`8577da9`); `check:visual` now reports 0 differences.
 
 ## Key information for future agents
 
@@ -72,10 +76,13 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Tailwind v4 tokens:** custom colours and shadows live in `src/global.css`. Changeable
   tokens are CSS custom properties prefixed `--t-` and are mapped to `--color-*` in the
   `@theme` block.
-- **Theme switching:** happens through `data-theme` on the root element, set by
-  `src/TailwindTheme/ThemeProvider.tsx` and its context. Generated ids now come from
-  `React.useId` (`src/common/hooks/useId.ts`), so they look like `_r_0_` / `_R_0_`
-  (React 19), not the old `:r0:` form.
+- **Theme switching:** `src/TailwindTheme/ThemeProvider.tsx` renders its own scope element with
+  `display: contents` and `data-theme`; it never writes `document.documentElement`, so a nested
+  provider themes only its subtree, and a document-wide theme (plus first paint) is the
+  consumer's `data-theme` on `<html>`. `useTheme()` returns `{ theme, setTheme }` with the
+  resolved `Theme` object (literal colours), and `setTheme` takes a name or an object. Generated
+  ids now come from `React.useId` (`src/common/hooks/useId.ts`), so they look like `_r_0_` /
+  `_R_0_` (React 19), not the old `:r0:` form.
 - **`StyledButton`:** exported from `src/Button/Button.tsx` alongside `Button`. Pending
   components compose it (e.g. `WindowHeader`, `ColorInput`, `NumberInput`), so keep it
   exported through the conversion.
@@ -106,7 +113,7 @@ npm run check:visual
 npm run check:visual:self-test
 ```
 
-`npm test` covers the two ported suites only; the 36 pending suites and every story still run nothing.
+`npm test` covers the three ported suites only; the 36 pending suites and every story still run nothing.
 
 `npm run check:visual` needs the reference fixture and a browser on a first run:
 `npm ci --prefix test/visual/reference` and `npx playwright install chromium`. The pinned Playwright

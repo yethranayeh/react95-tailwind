@@ -45,4 +45,44 @@ const App = () => (
 export default App;
 ```
 
+## Theming
+
+The library ships **60 named themes**, and `ThemeProvider` accepts either one of those names or
+your own `Theme` object. It renders a single layout-transparent element (`display: contents`)
+carrying `data-theme`, so a nested provider themes only its own subtree and no provider ever
+writes `<html>`. For a document-wide theme, set `data-theme` on `<html>` yourself — that also
+gives the first paint — and the provider's attribute is already in its markup, so SSR survives
+hydration without a flash. The `theme` prop wins whenever it changes, `setTheme` applies a name
+or an object immediately, and `useTheme()` returns `{ theme, setTheme }` where `theme` is the
+resolved `Theme` with literal colour values (`'rgb(198, 198, 198)'`, not `var(--t-material)`) that
+JS can read.
+
+```jsx
+import React, { useMemo } from 'react';
+import { ThemeProvider, useTheme, type Theme } from 'react95-tailwind';
+
+const Palette = () => {
+  const { theme, setTheme } = useTheme();
+  // Derive a custom theme from the current one, then keep it stable with useMemo:
+  // an object rebuilt on every render counts as a new theme.
+  const custom: Theme = useMemo(
+    () => ({ ...theme, name: 'sunset', material: '#f4a261' }),
+    [theme]
+  );
+
+  return (
+    <div style={{ background: theme.material }}>
+      <button onClick={() => setTheme('candy')}>Candy</button>
+      <button onClick={() => setTheme(custom)}>Sunset</button>
+    </div>
+  );
+};
+
+export default () => (
+  <ThemeProvider theme='original'>
+    <Palette />
+  </ThemeProvider>
+);
+```
+
 
