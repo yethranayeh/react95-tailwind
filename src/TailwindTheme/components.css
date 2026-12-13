@@ -100,6 +100,20 @@
   }
 
   /*
+   * SwitchBase's sibling focus ring: the reference's `input:focus ~ span` and
+   * `input:not(:disabled) ~ span:active`. The fork's convention is
+   * `:focus-visible` instead of `:focus` (R95-10), so a mouse click does not
+   * paint the ring. `.switch-input` and `.switch-label-text` are the identity
+   * classes on the input and its text span; the styles below are the reference's
+   * `focusOutline`.
+   */
+  .switch-input:focus-visible ~ .switch-label-text,
+  .switch-input:not(:disabled) ~ .switch-label-text:active {
+    outline: 2px dotted var(--t-material-text);
+    outline-offset: -4px;
+  }
+
+  /*
    * createHatchedBackground(). The colours and pixel size are variables so a
    * component can restyle the texture with an arbitrary-property utility, such
    * as `[--w95-hatch-color:var(--t-checkmark)]`, without new CSS.

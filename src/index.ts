@@ -9,5 +9,7 @@ export * from './Button';
 export * from './GroupBox';
 export * from './TextInput';
 export * from './Window';
+export * from './Radio';
+export * from './Checkbox';
 
 // We'll export more as we build components

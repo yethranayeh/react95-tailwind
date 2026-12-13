@@ -1,17 +1,10 @@
-import React, { forwardRef, useCallback } from 'react';
-import styled, { css } from 'styled-components';
+import React, { forwardRef, useCallback, useEffect, useRef } from 'react';
 
-import { createHatchedBackground } from '../common';
+import { createInsetSurface } from '../common';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
-import {
-  LabelText,
-  size,
-  StyledInput,
-  StyledLabel
-} from '../common/SwitchBase';
-import { noOp } from '../common/utils';
-import { StyledScrollView } from '../ScrollView/ScrollView';
-import { CommonThemeProps } from '../types';
+import useForkRef from '../common/hooks/useForkRef';
+import { LabelText, StyledInput, StyledLabel } from '../common/SwitchBase';
+import { cn, noOp } from '../common/utils';
 
 type CheckboxProps = {
   checked?: boolean;
@@ -38,98 +31,71 @@ type CheckboxProps = {
   | 'value'
 >;
 
-type CheckmarkProps = {
-  $disabled: boolean;
-  variant: 'default' | 'flat';
+/* The reference's `sharedCheckboxStyles`. */
+const sharedBoxClasses = 'w-5 h-5 flex items-center justify-around mr-2';
+
+/*
+ * The reference is `styled(StyledScrollView)` with `box-shadow: none`: the shared
+ * inset surface without its shadow, and square corners.
+ */
+const defaultBoxClasses = (disabled: boolean) =>
+  cn(
+    createInsetSurface({ shadow: false }),
+    sharedBoxClasses,
+    disabled ? 'bg-material' : 'bg-canvas'
+  );
+
+/*
+ * The reference's flat box is built from scratch, not from
+ * `createFlatBoxStyles()`: 16x16 (the shared size less its 2px border), a 2px
+ * `flatDark` border, no outline and no pseudo-element.
+ */
+const flatBoxClasses = (disabled: boolean) =>
+  cn(
+    'relative box-border flex items-center justify-around mr-2 w-4 h-4',
+    'border-2 border-flat-dark',
+    disabled ? 'bg-flat-light' : 'bg-canvas'
+  );
+
+const boxClasses = {
+  flat: flatBoxClasses,
+  default: defaultBoxClasses
 };
 
-const sharedCheckboxStyles = css`
-  width: ${size}px;
-  height: ${size}px;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  margin-right: 0.5rem;
-`;
-const StyledCheckbox = styled(StyledScrollView)<CommonThemeProps>`
-  ${sharedCheckboxStyles}
-  width: ${size}px;
-  height: ${size}px;
-  background: ${({ $disabled, theme }) =>
-    $disabled ? theme.material : theme.canvas};
-  &:before {
-    box-shadow: none;
-  }
-`;
-const StyledFlatCheckbox = styled.div<CommonThemeProps>`
-  position: relative;
-  box-sizing: border-box;
-  display: inline-block;
-  background: ${({ $disabled, theme }) =>
-    $disabled ? theme.flatLight : theme.canvas};
-  ${sharedCheckboxStyles}
-  width: ${size - 4}px;
-  height: ${size - 4}px;
-  outline: none;
-  border: 2px solid ${({ theme }) => theme.flatDark};
-  background: ${({ $disabled, theme }) =>
-    $disabled ? theme.flatLight : theme.canvas};
-`;
+/*
+ * The reference's `CheckmarkIcon::after`: a 3x7 box with only its right and
+ * bottom borders, rotated 45deg into a check.
+ */
+const checkmarkClasses = (disabled: boolean) =>
+  cn(
+    'inline-block relative w-full h-full',
+    'after:absolute after:left-1/2 after:top-[calc(50%-1px)]',
+    'after:block after:h-[7px] after:w-[3px]',
+    'after:border-solid after:border-[3px] after:border-t-0 after:border-l-0',
+    'after:[transform:translate(-50%,-50%)_rotate(45deg)]',
+    disabled ? 'after:border-checkmark-disabled' : 'after:border-checkmark'
+  );
 
-const CheckmarkIcon = styled.span.attrs(() => ({
-  'data-testid': 'checkmarkIcon'
-}))<CheckmarkProps>`
-  display: inline-block;
-  position: relative;
-  width: 100%;
-  height: 100%;
-  &:after {
-    content: '';
-    display: block;
-    position: absolute;
-    left: 50%;
-    top: calc(50% - 1px);
-    width: 3px;
-    height: 7px;
+/*
+ * The reference's `IndeterminateIcon::after` is `createHatchedBackground({
+ * mainColor: checkmark })` with its default transparent secondary colour, i.e.
+ * two 45deg gradients over a transparent 4px tile, offset by 2px. `bg-hatched`
+ * holds the same texture but lives in the components layer, so the `after:`
+ * variant cannot reach it; the texture is spelled out here instead, with the
+ * colour read from `--w95-hatch-color` (set on the span below, so the disabled
+ * variant needs no second copy).
+ */
+const indeterminateClasses = cn(
+  'inline-block relative w-full h-full',
+  'after:block after:h-full after:w-full',
+  'after:[background-image:linear-gradient(45deg,var(--w95-hatch-color)_25%,transparent_25%,transparent_75%,var(--w95-hatch-color)_75%),linear-gradient(45deg,var(--w95-hatch-color)_25%,transparent_25%,transparent_75%,var(--w95-hatch-color)_75%)]',
+  'after:[background-position:0_0,2px_2px] after:[background-size:4px_4px]'
+);
 
-    border: solid
-      ${({ $disabled, theme }) =>
-        $disabled ? theme.checkmarkDisabled : theme.checkmark};
-    border-width: 0 3px 3px 0;
-    transform: translate(-50%, -50%) rotate(45deg);
-
-    border-color: ${p =>
-      p.$disabled ? p.theme.checkmarkDisabled : p.theme.checkmark};
-  }
-`;
-const IndeterminateIcon = styled.span.attrs(() => ({
-  'data-testid': 'indeterminateIcon'
-}))<CheckmarkProps>`
-  display: inline-block;
-  position: relative;
-
-  width: 100%;
-  height: 100%;
-
-  &:after {
-    content: '';
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    ${({ $disabled, theme }) =>
-      createHatchedBackground({
-        mainColor: $disabled ? theme.checkmarkDisabled : theme.checkmark
-      })}
-    background-position: 0px 0px, 2px 2px;
-  }
-`;
-
-const CheckboxComponents = {
-  flat: StyledFlatCheckbox,
-  default: StyledCheckbox
-};
+const hatchColorClasses = (disabled: boolean) =>
+  disabled
+    ? '[--w95-hatch-color:var(--t-checkmark-disabled)]'
+    : '[--w95-hatch-color:var(--t-checkmark)]';
 
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
   (
@@ -156,21 +122,41 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     });
 
     const handleChange = useCallback(
-      (e: React.ChangeEvent<HTMLInputElement>) => {
-        const newState = e.target.checked;
-        setState(newState);
-        onChange(e);
+      (event: React.ChangeEvent<HTMLInputElement>) => {
+        setState(event.target.checked);
+        onChange(event);
       },
       [onChange, setState]
     );
 
-    const CheckboxComponent = CheckboxComponents[variant];
+    const inputRef = useRef<HTMLInputElement>(null);
+    const handleInputRef = useForkRef(ref, inputRef);
 
-    let Icon = null;
+    /*
+     * `indeterminate` is a DOM property with no HTML attribute, and React never
+     * writes it, so it is synchronised here in both directions.
+     */
+    useEffect(() => {
+      if (inputRef.current) {
+        inputRef.current.indeterminate = indeterminate;
+      }
+    }, [indeterminate]);
+
+    let icon: React.ReactNode = null;
     if (indeterminate) {
-      Icon = IndeterminateIcon;
+      icon = (
+        <span
+          data-testid='indeterminateIcon'
+          className={cn(indeterminateClasses, hatchColorClasses(disabled))}
+        />
+      );
     } else if (state) {
-      Icon = CheckmarkIcon;
+      icon = (
+        <span
+          data-testid='checkmarkIcon'
+          className={checkmarkClasses(disabled)}
+        />
+      );
     }
 
     return (
@@ -183,12 +169,12 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
           value={value}
           checked={state}
           data-indeterminate={indeterminate}
-          ref={ref}
+          ref={handleInputRef}
           {...otherProps}
         />
-        <CheckboxComponent $disabled={disabled} role='presentation'>
-          {Icon && <Icon $disabled={disabled} variant={variant} />}
-        </CheckboxComponent>
+        <div role='presentation' className={boxClasses[variant](disabled)}>
+          {icon}
+        </div>
         {label && <LabelText>{label}</LabelText>}
       </StyledLabel>
     );
@@ -197,4 +183,5 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 
 Checkbox.displayName = 'Checkbox';
 
-export { Checkbox, CheckboxProps };
+export { Checkbox };
+export type { CheckboxProps };
