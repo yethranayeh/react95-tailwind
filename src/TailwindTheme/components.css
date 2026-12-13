@@ -129,7 +129,7 @@
   /* Arrow heads: a conic wedge reproduces react95's 14x7 triangle in theme colour. */
   .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement {
     background-image: conic-gradient(
-      from 315deg,
+      from 135deg,
       var(--color-material-text) 0 90deg,
       transparent 90deg
     );
@@ -137,7 +137,7 @@
 
   .custom-scrollbar::-webkit-scrollbar-button:vertical:increment {
     background-image: conic-gradient(
-      from 135deg,
+      from 315deg,
       var(--color-material-text) 0 90deg,
       transparent 90deg
     );
@@ -145,7 +145,7 @@
 
   .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement {
     background-image: conic-gradient(
-      from 225deg,
+      from 45deg,
       var(--color-material-text) 0 90deg,
       transparent 90deg
     );
@@ -153,7 +153,7 @@
 
   .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment {
     background-image: conic-gradient(
-      from 45deg,
+      from 225deg,
       var(--color-material-text) 0 90deg,
       transparent 90deg
     );
