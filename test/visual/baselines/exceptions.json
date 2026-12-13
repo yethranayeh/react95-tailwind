@@ -182,6 +182,75 @@
       ],
       "a11y": false,
       "maxDiffRatio": 0
+    },
+    "tabs-body": {
+      "owner": "R95-21",
+      "justification": "DOM and accessibility (1 path): the fork defaults a `TabBody` to `role=\"tabpanel\"`, so a panel can be linked to the generated tab ids (`id` and `aria-labelledby` pass through untouched), while the reference renders a plain div with no role. The role reaches the accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key.",
+      "computed": [],
+      "dom": [
+        "root.attrs.role"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "tabs-default": {
+      "owner": "R95-21",
+      "justification": "DOM only (2 paths): the tabs inside `Tabs` carry the generated `aria-controls` and the roving `tabindex` (`0` on the focused tab, `-1` on the others) that this task's keyboard model requires, where react95@4.0.0 sets neither on a tab; the generated `id` it pairs with is not a DOM path, because the surface drops `id` by design. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-controls",
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tabs-multirow": {
+      "owner": "R95-21",
+      "justification": "DOM only (2 paths): the tabs inside `Tabs` carry the generated `aria-controls` and the roving `tabindex` (`0` on the focused tab, `-1` on the others) that this task's keyboard model requires, where react95@4.0.0 sets neither on a tab; the generated `id` it pairs with is not a DOM path, because the surface drops `id` by design. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-controls",
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tabs-multirow-reorder": {
+      "owner": "R95-21",
+      "justification": "DOM only (2 paths): the tabs inside `Tabs` carry the generated `aria-controls` and the roving `tabindex` (`0` on the focused tab, `-1` on the others) that this task's keyboard model requires, where react95@4.0.0 sets neither on a tab; the generated `id` it pairs with is not a DOM path, because the surface drops `id` by design. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-controls",
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tabs-selected": {
+      "owner": "R95-21",
+      "justification": "DOM only (2 paths): the tabs inside `Tabs` carry the generated `aria-controls` and the roving `tabindex` (`0` on the focused tab, `-1` on the others) that this task's keyboard model requires, where react95@4.0.0 sets neither on a tab; the generated `id` it pairs with is not a DOM path, because the surface drops `id` by design. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-controls",
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tabs-tablist": {
+      "owner": "R95-21",
+      "justification": "DOM only (6 paths): the tabs inside `Tabs` carry the generated `aria-controls` and the roving `tabindex` (`0` on the focused tab, `-1` on the others) that this task's keyboard model requires, where react95@4.0.0 sets neither on a tab; the generated `id` it pairs with is not a DOM path, because the surface drops `id` by design. This case measures the root, so the same two attributes show on its three child tabs, 2 paths each, and the root's own paint is at parity. 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].children[0].attrs.aria-controls",
+        "root.children[0].children[0].attrs.tabindex",
+        "root.children[0].children[1].attrs.aria-controls",
+        "root.children[0].children[1].attrs.tabindex",
+        "root.children[0].children[2].attrs.aria-controls",
+        "root.children[0].children[2].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
     }
   }
 }
