@@ -18,7 +18,7 @@ const frameVariants = cva(
         well: 'border-status'
       },
       shadow: {
-        true: 'shadow-tooltip'
+        true: 'frame-shadow'
       }
     },
     defaultVariants: {

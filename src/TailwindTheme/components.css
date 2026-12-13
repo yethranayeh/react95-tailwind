@@ -254,6 +254,27 @@
   .custom-scrollbar-flat::-webkit-scrollbar-button:active {
     background-position: center calc(50% + 1px);
   }
+
+  /*
+   * Frame's `shadow` prop. Tailwind's `shadow-*` utilities compose `box-shadow`
+   * from five variables, three of which stay empty on a bevel, so the computed
+   * value carries three `rgba(0, 0, 0, 0) 0 0 0 0` layers the reference does
+   * not have. These rules paint the drop shadow directly instead: on its own
+   * where the bevel has no inset rings (`border-status`, `border-status-invert`),
+   * and ahead of the bevel's rings where it has them, which is the reference's
+   * paint order.
+   */
+  .frame-shadow {
+    box-shadow: var(--shadow-tooltip);
+  }
+
+  .border-window.frame-shadow,
+  .border-raised.frame-shadow,
+  .border-sunken.frame-shadow,
+  .border-field.frame-shadow,
+  .border-window-invert.frame-shadow {
+    box-shadow: var(--shadow-tooltip), var(--tw-inset-shadow);
+  }
 }
 
 /*

@@ -432,7 +432,6 @@
         "bevel.borderLeftColor",
         "bevel.borderRightColor",
         "bevel.borderTopColor",
-        "bevel.boxShadow",
         "color"
       ],
       "dom": [],
@@ -463,7 +462,6 @@
         "bevel.borderLeftColor",
         "bevel.borderRightColor",
         "bevel.borderTopColor",
-        "bevel.boxShadow",
         "color"
       ],
       "dom": [],

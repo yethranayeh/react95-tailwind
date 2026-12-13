@@ -53,7 +53,7 @@ describe('<Frame />', () => {
 
     expect(frame).toHaveClass('border-field');
     expect(frame).toHaveClass('bg-canvas');
-    expect(frame).toHaveClass('shadow-tooltip');
+    expect(frame).toHaveClass('frame-shadow');
   });
 
   it('should render the base box styles as classes', () => {
