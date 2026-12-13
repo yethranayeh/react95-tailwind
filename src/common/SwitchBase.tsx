@@ -9,9 +9,16 @@ export const size = 20;
  * The reference's `StyledInput`: the real control, invisible, laid over the
  * label. `switch-input` is the hook for the sibling focus ring in
  * components.css (the reference nests that rule inside `LabelText`).
+ *
+ * `font: revert` and `color: revert` undo preflight's `font: inherit` and
+ * `color: inherit` on form controls. The reference's input declares neither, so
+ * it keeps the UA control font (13.3333px Arial, `line-height: normal`) and the
+ * UA control colour (black, and the platform's grey when disabled); the control
+ * is invisible, so this only keeps the element's computed style what the
+ * reference's is, rather than inheriting the label's.
  */
 const inputClasses = cn(
-  'absolute left-0 m-0 w-5 h-5 opacity-0 z-[-1]',
+  'absolute left-0 m-0 w-5 h-5 opacity-0 z-[-1] [font:revert] [color:revert]',
   'switch-input'
 );
 

@@ -64,13 +64,16 @@ const boxClasses = {
 
 /*
  * The reference's `CheckmarkIcon::after`: a 3x7 box with only its right and
- * bottom borders, rotated 45deg into a check.
+ * bottom borders, rotated 45deg into a check. `after:box-content` is what the
+ * reference computes (its reset sets no `box-sizing`), so its 3px borders add to
+ * the 3x7 box; preflight's border-box would shrink the visible check by that
+ * much and move its centre.
  */
 const checkmarkClasses = (disabled: boolean) =>
   cn(
     'inline-block relative w-full h-full',
     'after:absolute after:left-1/2 after:top-[calc(50%-1px)]',
-    'after:block after:h-[7px] after:w-[3px]',
+    'after:block after:box-content after:h-[7px] after:w-[3px]',
     'after:border-solid after:border-[3px] after:border-t-0 after:border-l-0',
     'after:[transform:translate(-50%,-50%)_rotate(45deg)]',
     disabled ? 'after:border-checkmark-disabled' : 'after:border-checkmark'

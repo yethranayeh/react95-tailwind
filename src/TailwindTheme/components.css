@@ -105,12 +105,12 @@
    * `:focus-visible` instead of `:focus` (R95-10), so a mouse click does not
    * paint the ring. `.switch-input` and `.switch-label-text` are the identity
    * classes on the input and its text span; the styles below are the reference's
-   * `focusOutline`.
+   * `focusOutline`, which sets no `outline-offset`, so the ring sits outside the
+   * span's border box (offset -4px would draw it inside, 4px off on every side).
    */
   .switch-input:focus-visible ~ .switch-label-text,
   .switch-input:not(:disabled) ~ .switch-label-text:active {
     outline: 2px dotted var(--t-material-text);
-    outline-offset: -4px;
   }
 
   /*
