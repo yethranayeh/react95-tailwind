@@ -22,6 +22,9 @@
 //      Pure assertions on applyExceptions, without a browser or a baseline: the
 //      measured CI overshoot passes, the boundary passes, one tenth of a point above
 //      it fails, and a case with no recorded maximum still tolerates zero pixels.
+//      A fourth, in the same pure style, proves the zero-width bevel normalisation on
+//      the probe's own `normalise`: two unpainted bevels collapse to one record, while a
+//      border that paints still differs on its width and style.
 //
 // Nothing here retries: a determinism failure is reported as a failure.
 //
@@ -46,7 +49,7 @@ import {
   PIXEL_PLATFORM_TOLERANCE,
   REFERENCE_DRIFT_TOLERANCE,
 } from './compare.mjs';
-import { flattenProbes, readProbes } from './probe.mjs';
+import { flattenProbes, normalise, readProbes } from './probe.mjs';
 import { captureCase, caseSelector, collectSession, hintFor, settle, SetupFailure } from './run.mjs';
 
 const SIDES = ['reference', 'fork'];
@@ -161,7 +164,7 @@ function describePixelDifference(left, right) {
 }
 
 // A3: the reference is the oracle, so its cells are compared byte for byte.
-// 4 pixel themes x 2 stages x cases.
+// 4 pixel themes x 3 stages x cases.
 async function compareReferenceCells(first, second) {
   let compared = 0;
   const mismatches = [];
@@ -538,6 +541,27 @@ async function proveIsolationStructure({ sides }) {
 // input, not an assertion.
 const SELF_TEST_RECORDED_MAX = 0.043;
 
+// A flattened bevel record for D4, with all four sides settable through the top one. The
+// probe's own `normalise` collapses the styles and colours of a zero-width bevel, so the
+// assertion below builds the two shapes that rule has to tell apart: no painted side, and
+// exactly one.
+const BEVEL_TEST_SIDES = ['Top', 'Right', 'Bottom', 'Left'];
+
+function bevelRecord({ topWidth = '0px', style = 'none', colour = 'rgb(10, 10, 10)' }) {
+  const record = {};
+  for (const side of BEVEL_TEST_SIDES) {
+    record[`bevel.border${side}Width`] = side === 'Top' ? topWidth : '0px';
+    record[`bevel.border${side}Style`] = style;
+    record[`bevel.border${side}Color`] = colour;
+  }
+  return record;
+}
+
+const differingRecordKeys = (left, right) =>
+  Object.keys(left)
+    .filter((key) => JSON.stringify(left[key]) !== JSON.stringify(right[key]))
+    .sort();
+
 function pixelObservation(stage, ratio) {
   const totalPixels = 24000;
   return {
@@ -623,6 +647,32 @@ async function provePixelBudget(exceptions) {
       );
     }
     return `${(ratio * 100).toFixed(2)}% fails at an allowed 0.00%`;
+  });
+
+  // The normalisation D4 proves is the probe's own, not a copy of it: the two records
+  // below differ exactly where the fork's preflight (`border: 0 solid`) and the
+  // reference's element-only reset do, on a bevel that paints nothing either way.
+  await check('D4', 'a zero-width bevel normalises equal while a painted one still differs', () => {
+    const unpainted = differingRecordKeys(
+      normalise(bevelRecord({ style: 'none', colour: 'rgb(10, 10, 10)' })),
+      normalise(bevelRecord({ style: 'solid', colour: 'rgb(198, 198, 198)' }))
+    );
+    if (unpainted.length > 0) {
+      throw new Error(`the two unpainted bevels still differ on ${unpainted.join(', ')}`);
+    }
+
+    // The same pair with the top width at 2px on one side only: the rule must not run for
+    // either side, so that border's width, style and colour all stay compared.
+    const painted = differingRecordKeys(
+      normalise(bevelRecord({ style: 'none', colour: 'rgb(10, 10, 10)' })),
+      normalise(bevelRecord({ topWidth: '2px', style: 'solid', colour: 'rgb(198, 198, 198)' }))
+    );
+    for (const key of ['bevel.borderTopWidth', 'bevel.borderTopStyle']) {
+      if (!painted.includes(key)) {
+        throw new Error(`${key} is no longer compared when the border paints (differing: ${painted.join(', ') || 'nothing'})`);
+      }
+    }
+    return `0 keys on the unpainted pair, ${painted.length} on the painted one, ${painted.join(', ')}`;
   });
 }
 

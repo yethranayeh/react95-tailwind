@@ -22,13 +22,13 @@ record says what the comparison found.
 
 | Path         | Contents                                                                                                              |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `cases.mjs`  | The shared case list, consumed by both entries: 14 Frame and 18 Button cases, so a case cannot exist on one side only |
+| `cases.mjs`  | The shared case list both entries consume: 14 Frame, 18 Button and 7 Window cases, so no case exists on one side only |
 | `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
-| `layout.mjs` | Two stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                     |
+| `layout.mjs` | Three stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                   |
 | `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |
 | `fork/`      | The fork-side entry, which imports the repository's `src/index.ts`                                                    |
 | `harness/`   | `build`, `server`, `capture`, `probe`, `dom`, `a11y`, `compare`, `report`, `run`, `self-test`                         |
-| `baselines/` | The 8 committed reference images (4 themes x 2 stages) and `exceptions.json`                                          |
+| `baselines/` | The 12 committed reference images (4 themes x 3 stages) and `exceptions.json`                                         |
 | `.out/`      | Generated screenshots, probe tables and reports; not committed                                                        |
 
 ## Install
@@ -46,11 +46,11 @@ container already ships the browser.
 
 ## Commands
 
-| Command                            | What it does                                                                                                                                                                                                |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error |
-| `npm run check:visual -- --record` | Re-records the 8 reference images (reference side only) and `exceptions.json` from the current fork, then runs the whole check and exits on its result                                                      |
-| `npm run check:visual:self-test`   | The harness proof: 15 assertions over determinism, mutation with isolation, the structure of the two documents and the pixel budget. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error           |
+| Command                            | What it does                                                                                                                                                                                                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error                           |
+| `npm run check:visual -- --record` | Re-records the 12 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
+| `npm run check:visual:self-test`   | The harness proof: 16 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
 
 ## How it compares
 
@@ -69,8 +69,10 @@ and belongs to the pixel surface, not to the computed-style read. The bevel is t
 `::before` when the element has no border of its own, because the reference draws bevels on
 the pseudo-element and the fork draws them on the element. An outline whose style is `none`
 compares as absent, since it paints nothing and `outline-color` would otherwise differ with
-the text colour. `box-shadow` and `background-image` compare as unordered sets of top-level
-layers. Every normalisation is listed with what it could hide in the report legend.
+the text colour; for the same reason a bevel whose four widths are all `0px` compares its
+styles as `none` and its colours as transparent. `box-shadow` and `background-image` compare
+as unordered sets of top-level layers. Every normalisation is listed with what it could hide
+in the report legend.
 
 ## Exceptions
 
@@ -79,6 +81,12 @@ today, and that is the current state: every case is at parity, so a new entry is
 that needs the task owning the difference plus a justification. Each entry carries `owner`,
 `justification`, `computed` (the differing keys), `dom` (the differing paths), `a11y` (a
 boolean) and `maxDiffRatio` (the largest differing-pixel ratio tolerated).
+
+`owner` is per case, not one task for the whole file: a case entry in `cases.mjs` may name
+its owner (`owner: 'R95-20'` on the seven window cases, `R95-20` being the task that owns
+the Window port), and a case that names none falls back to `DEFAULT_OWNER` — `R95-6`, the
+task that owned the comparison when the Frame and Button cases were recorded. A recorded
+difference therefore carries the task whose port owns it.
 
 - A differing key or path that is not recorded fails the run.
 - A pixel ratio above the recorded maximum fails the run. A case with no exception tolerates
@@ -111,7 +119,7 @@ styles cover all 59 reference themes.
 The self-test runs the check's own collection path in two independent sessions — each with a fresh
 browser, context and page — and compares them.
 
-- The reference side is byte-identical across them: 8 stage images and 128 cell images.
+- The reference side is byte-identical across them: 12 stage images and 156 cell images.
 - The fork side is bounded at 8 pixels per cell (of 24,000, 0.034%) instead of byte-identical:
   `frame-window` and `frame-field` on all four pixel themes can move by 4 pixels, always in the
   outermost antialias column of `Aa 123`, between Chromium launches. The bound is measured, not
@@ -132,6 +140,9 @@ every image that is over it.
 D proves the pixel budget rather than the baseline it was measured from: it uses the exception
 file's recorded maximum when there is one, and a representative synthetic maximum on a real case
 when the file is empty, so the bound stays proven now that the fork is at parity and records none.
+D's last assertion proves the zero-width bevel normalisation on the probe's own `normalise`: two
+bevels that paint nothing collapse to one record, while a border that paints still differs on its
+width and style.
 
 ## Reference images
 
@@ -148,6 +159,14 @@ reference exports — `monochrome` is fork-only and excluded. Run `--record` onl
 new reference case: it rewrites the committed images and the exception file. A difference the
 new case reveals is recorded under the task that owns the port, not as a loosened comparison
 and never as a fork render in a baseline.
+
+`--record` no longer refuses a run in which nothing differs. That refusal existed because
+agreement on every surface was the signature of a fixture rendering the same bundle twice, and
+now that the fork is at parity it is the normal state: a parity run records the 12 reference
+images and writes an empty `exceptions.json`. The protection is kept structurally instead —
+before anything is written, the browser is asked whether the reference document carries
+styled-components' injected `style[data-styled]` tags and the fork document carries none. One
+bundle pointed at both sides fails that assertion, loudly.
 
 ## Troubleshooting
 

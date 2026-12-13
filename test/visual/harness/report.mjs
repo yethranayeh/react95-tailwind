@@ -392,6 +392,9 @@ function markdown(report) {
     '- An outline with `outline-style: none` paints nothing, so its width, colour and offset normalise to `none` too. `outline-color` computes to `currentColor`, which would otherwise make every case differ whenever the text colour differs. Could hide an outline one side disables while the other paints it -- it cannot: `outline-style` is one of the four keys, so both sides collapse only when neither paints a ring.'
   );
   lines.push(
+    '- A bevel whose four `bevel.border*Width` values are all `0px` paints nothing, so its four styles normalise to `none` and its four colours to `rgba(0, 0, 0, 0)` too. What this exists for: the fork ships Tailwind\'s preflight (`border: 0 solid` on every element and pseudo-element) while the reference\'s reset lists elements only, so a subject with no bevel of its own is `solid` on the fork\'s `::before` and `none` on the reference\'s -- two resets, not two components. Could hide a border one side disables while the other paints it -- it cannot: every width is still compared, and the rule only runs when all four are `0px`, so a painted border still fails on its width, style and colour.'
+  );
+  lines.push(
     '- `font-family` is lowercased and unquoted; geometry is relative to the case cell and rounded to 0.01px; numeric strings (px) compare as strings.'
   );
   lines.push(
