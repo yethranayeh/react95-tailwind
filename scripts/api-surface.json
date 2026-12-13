@@ -1,0 +1,322 @@
+{
+  "reference": {
+    "package": "react95",
+    "version": "4.0.0",
+    "publishedAt": "2022-11-13T15:38:32.198Z",
+    "integrity": "sha512-C/2Ecws+ShHMJa3/ki6d3ufCukEYyZ+up45NJhX+uecFh5sXNdkEX8bPZ4pKTGl0mSTMkiCJTGOJB1Gmf1W3dA==",
+    "baseCommit": "871d5335daebdda1469f66f81266523f4191a595",
+    "values": [
+      "Anchor",
+      "AppBar",
+      "Avatar",
+      "Bar",
+      "Button",
+      "Checkbox",
+      "ColorInput",
+      "Counter",
+      "Cutout",
+      "DatePicker__UNSTABLE",
+      "Desktop",
+      "Divider",
+      "Fieldset",
+      "Frame",
+      "GroupBox",
+      "Handle",
+      "Hourglass",
+      "List",
+      "ListItem",
+      "MenuList",
+      "MenuListItem",
+      "Monitor",
+      "NumberField",
+      "NumberInput",
+      "Panel",
+      "Progress",
+      "ProgressBar",
+      "Radio",
+      "ScrollView",
+      "Select",
+      "SelectNative",
+      "Separator",
+      "Slider",
+      "StyledButton",
+      "StyledColorInput",
+      "StyledListItem",
+      "StyledMenuListItem",
+      "StyledScrollView",
+      "Tab",
+      "TabBody",
+      "Table",
+      "TableBody",
+      "TableDataCell",
+      "TableHead",
+      "TableHeadCell",
+      "TableRow",
+      "Tabs",
+      "TextField",
+      "TextInput",
+      "Toolbar",
+      "Tooltip",
+      "Tree",
+      "TreeView",
+      "Window",
+      "WindowContent",
+      "WindowHeader",
+      "createScrollbars",
+      "styleReset"
+    ],
+    "types": [
+      "AnchorProps",
+      "AppBarProps",
+      "AvatarProps",
+      "BarProps",
+      "ButtonProps",
+      "CheckboxProps",
+      "ColorInputProps",
+      "CounterProps",
+      "CutoutProps",
+      "DatePickerProps",
+      "DesktopProps",
+      "DividerProps",
+      "FieldsetProps",
+      "FrameProps",
+      "GroupBoxProps",
+      "HandleProps",
+      "HourglassProps",
+      "ListItemProps",
+      "ListProps",
+      "MenuListItemProps",
+      "MenuListProps",
+      "MonitorProps",
+      "NumberFieldProps",
+      "NumberInputProps",
+      "PanelProps",
+      "ProgressBarProps",
+      "ProgressProps",
+      "RadioProps",
+      "ScrollViewProps",
+      "SelectNativeProps",
+      "SelectProps",
+      "SeparatorProps",
+      "SliderOnChangeHandler",
+      "SliderProps",
+      "TabBodyProps",
+      "TabProps",
+      "TableBodyProps",
+      "TableDataCellProps",
+      "TableHeadCellProps",
+      "TableHeadProps",
+      "TableProps",
+      "TableRowProps",
+      "TabsProps",
+      "TextFieldProps",
+      "TextInputProps",
+      "TooltipProps",
+      "TreeLeaf",
+      "TreeProps",
+      "TreeViewProps",
+      "WindowContentProps",
+      "WindowHeaderProps",
+      "WindowProps"
+    ]
+  },
+  "supported": {
+    "values": [
+      "Button",
+      "Frame",
+      "StyledButton",
+      "ThemeProvider",
+      "frameVariants",
+      "styleReset",
+      "useTheme"
+    ],
+    "types": [
+      "BorderStyles",
+      "ButtonProps",
+      "Color",
+      "CommonStyledProps",
+      "CommonThemeProps",
+      "DimensionValue",
+      "Direction",
+      "FrameProps",
+      "HTMLDataAttributes",
+      "Orientation",
+      "Sizes",
+      "Theme",
+      "WindowsTheme"
+    ]
+  },
+  "additions": {
+    "values": ["ThemeProvider", "frameVariants", "useTheme"],
+    "types": [
+      "BorderStyles",
+      "Color",
+      "CommonStyledProps",
+      "CommonThemeProps",
+      "DimensionValue",
+      "Direction",
+      "HTMLDataAttributes",
+      "Orientation",
+      "Sizes",
+      "Theme",
+      "WindowsTheme"
+    ]
+  },
+  "compatibility": [
+    {
+      "name": "StyledButton",
+      "owner": "R95-26",
+      "note": "plain alias of Button; not a styled-component; className is the supported composition path"
+    }
+  ],
+  "pending": {
+    "R95-11": {
+      "values": ["Anchor", "Avatar", "Handle", "Hourglass", "Monitor", "Separator"],
+      "types": [
+        "AnchorProps",
+        "AvatarProps",
+        "HandleProps",
+        "HourglassProps",
+        "MonitorProps",
+        "SeparatorProps"
+      ]
+    },
+    "R95-12": {
+      "values": ["AppBar", "Toolbar"],
+      "types": ["AppBarProps"]
+    },
+    "R95-13": {
+      "values": ["MenuList", "MenuListItem"],
+      "types": ["MenuListItemProps", "MenuListProps"]
+    },
+    "R95-14": {
+      "values": [
+        "ScrollView",
+        "Table",
+        "TableBody",
+        "TableDataCell",
+        "TableHead",
+        "TableHeadCell",
+        "TableRow"
+      ],
+      "types": [
+        "ScrollViewProps",
+        "TableBodyProps",
+        "TableDataCellProps",
+        "TableHeadCellProps",
+        "TableHeadProps",
+        "TableProps",
+        "TableRowProps"
+      ]
+    },
+    "R95-15": {
+      "values": ["GroupBox", "TextInput"],
+      "types": ["GroupBoxProps", "TextInputProps"]
+    },
+    "R95-16": {
+      "values": ["Checkbox", "Radio"],
+      "types": ["CheckboxProps", "RadioProps"]
+    },
+    "R95-17": {
+      "values": ["Select", "SelectNative"],
+      "types": ["SelectNativeProps", "SelectProps"]
+    },
+    "R95-18": {
+      "values": ["Slider"],
+      "types": ["SliderOnChangeHandler", "SliderProps"]
+    },
+    "R95-19": {
+      "values": ["ColorInput", "NumberInput"],
+      "types": ["ColorInputProps", "NumberInputProps"]
+    },
+    "R95-20": {
+      "values": ["Window", "WindowContent", "WindowHeader"],
+      "types": ["WindowContentProps", "WindowHeaderProps", "WindowProps"]
+    },
+    "R95-21": {
+      "values": ["Tab", "TabBody", "Tabs"],
+      "types": ["TabBodyProps", "TabProps", "TabsProps"]
+    },
+    "R95-22": {
+      "values": ["Tooltip"],
+      "types": ["TooltipProps"]
+    },
+    "R95-23": {
+      "values": ["Counter", "ProgressBar"],
+      "types": ["CounterProps", "ProgressBarProps"]
+    },
+    "R95-24": {
+      "values": ["TreeView"],
+      "types": ["TreeLeaf", "TreeViewProps"]
+    },
+    "R95-25": {
+      "values": ["DatePicker__UNSTABLE"],
+      "types": ["DatePickerProps"]
+    },
+    "R95-26": {
+      "values": [
+        "Bar",
+        "Cutout",
+        "Desktop",
+        "Divider",
+        "Fieldset",
+        "List",
+        "ListItem",
+        "NumberField",
+        "Panel",
+        "Progress",
+        "TextField",
+        "Tree",
+        "createScrollbars"
+      ],
+      "types": [
+        "BarProps",
+        "CutoutProps",
+        "DesktopProps",
+        "DividerProps",
+        "FieldsetProps",
+        "ListItemProps",
+        "ListProps",
+        "NumberFieldProps",
+        "PanelProps",
+        "ProgressProps",
+        "TextFieldProps",
+        "TreeProps"
+      ]
+    }
+  },
+  "replacements": [
+    {
+      "name": "StyledColorInput",
+      "kind": "value",
+      "state": "absent",
+      "owner": "R95-19",
+      "replacement": "ColorInput forwards className/style to the native input[type=color]"
+    },
+    {
+      "name": "StyledListItem",
+      "kind": "value",
+      "state": "absent",
+      "owner": "R95-26",
+      "replacement": "ListItem/MenuListItem with className"
+    },
+    {
+      "name": "StyledMenuListItem",
+      "kind": "value",
+      "state": "absent",
+      "owner": "R95-13",
+      "replacement": "MenuListItem with className; disabled prop"
+    },
+    {
+      "name": "StyledScrollView",
+      "kind": "value",
+      "state": "absent",
+      "owner": "R95-14",
+      "replacement": "ScrollView with className; createInsetSurface() or .inset-surface for a non-scrolling inset box"
+    }
+  ],
+  "optional": {
+    "R95-30": "window drag/resize hooks subpath (deferred; outside the 1.0 inventory)",
+    "R95-31": "popup Menu wrapper (deferred; outside the 1.0 inventory)"
+  }
+}
