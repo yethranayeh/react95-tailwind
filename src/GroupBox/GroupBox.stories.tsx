@@ -1,18 +1,31 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useState } from 'react';
-import { Checkbox, GroupBox, ScrollView, Window, WindowContent } from 'react95';
-import styled from 'styled-components';
+import { Checkbox } from '../Checkbox/Checkbox';
+import { Window, WindowContent } from '../Window';
+import { GroupBox } from './GroupBox';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+// The old decorator class, kept as an inline style prop instead of a styled wrapper
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
+
+const canvasStyle: React.CSSProperties = {
+  padding: '1rem',
+  background: 'white',
+  width: '300px'
+};
 
 export default {
   title: 'Controls/GroupBox',
   component: GroupBox,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof GroupBox>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
@@ -44,9 +57,7 @@ export function Flat() {
   return (
     <Window>
       <WindowContent>
-        <ScrollView
-          style={{ padding: '1rem', background: 'white', width: '300px' }}
-        >
+        <div style={canvasStyle}>
           <GroupBox variant='flat' label='Label here'>
             Some content here
             <span role='img' aria-label='😍'>
@@ -60,7 +71,7 @@ export function Flat() {
               😍
             </span>
           </GroupBox>
-        </ScrollView>
+        </div>
       </WindowContent>
     </Window>
   );
