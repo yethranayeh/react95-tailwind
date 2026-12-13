@@ -19,6 +19,28 @@ const EMBEDDED_RUNTIME_MARKERS = [
   'react-jsx-runtime.development'
 ];
 
+const SUPPORTED_VALUES = [
+  'Button',
+  'Frame',
+  'StyledButton',
+  'ThemeProvider',
+  'useTheme',
+  'frameVariants',
+  'styleReset'
+];
+
+const CSS_NEEDLES = [
+  '[data-theme=original]',
+  '[data-theme=aiee]',
+  '--t-canvas:',
+  '--color-canvas:',
+  '@font-face',
+  'border-window'
+];
+
+const CSS_MIN_LENGTH = 10000;
+const CSS_MIN_THEME_SELECTORS = 59;
+
 // Written into the temporary fixture. Kept as a string so the check owns the
 // fixture end to end and does not depend on files in the repository.
 const RENDER_SCRIPT = `import { createRequire } from 'node:module';
@@ -70,9 +92,157 @@ function renderEntry(entry, lib) {
   console.log('PASS ' + entry + ' rendered Frame and Button');
 }
 
-renderEntry('cjs', require('react95-tailwind'));
-renderEntry('esm', await import('react95-tailwind/dist/index.mjs'));
+const cjs = require('react95-tailwind');
+const esm = await import('react95-tailwind/dist/index.mjs');
+const entries = [
+  ['cjs', cjs],
+  ['esm', esm]
+];
+
+renderEntry('cjs', cjs);
+renderEntry('esm', esm);
+
+const SUPPORTED_VALUES = ${JSON.stringify(SUPPORTED_VALUES)};
+
+for (const [entry, lib] of entries) {
+  for (const name of SUPPORTED_VALUES) {
+    assert(
+      lib[name] !== undefined && lib[name] !== null,
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+  assert(
+    lib.StyledButton === lib.Button,
+    entry + ': StyledButton and Button are different values'
+  );
+}
+console.log('PASS supported values in ESM and CJS');
+
+function createProbe(useTheme) {
+  return function ThemeProbe() {
+    const { theme, setTheme } = useTheme();
+    assert(
+      typeof setTheme === 'function',
+      'useTheme did not return a setTheme function'
+    );
+    return React.createElement('span', null, 'theme:' + theme);
+  };
+}
+
+for (const [entry, lib] of entries) {
+  const ThemeProbe = createProbe(lib.useTheme);
+  const html = renderToString(
+    React.createElement(
+      lib.ThemeProvider,
+      { theme: 'original' },
+      React.createElement(ThemeProbe)
+    )
+  );
+  assert(
+    html.includes('theme:original'),
+    entry + ': SSR did not render theme:original, got ' + html
+  );
+}
+console.log('PASS SSR of Frame, Button, ThemeProvider and useTheme');
+
+const styleReset = esm.styleReset;
+assert(typeof styleReset === 'string', 'styleReset is not a string');
+assert(
+  styleReset.length > 500,
+  'styleReset is too short: ' + styleReset.length + ' characters'
+);
+assert(
+  styleReset.includes('margin: 0'),
+  'styleReset does not contain "margin: 0"'
+);
+
+assert(
+  typeof esm.frameVariants === 'function',
+  'frameVariants is not a function'
+);
+const frameClasses = esm.frameVariants({ variant: 'window' });
+assert(
+  typeof frameClasses === 'string',
+  'frameVariants did not return a string'
+);
+assert(
+  frameClasses.includes('border-window'),
+  'frameVariants output is missing border-window'
+);
+console.log('PASS helpers styleReset and frameVariants');
 `;
+
+const TYPES_SCRIPT = `import * as lib from 'react95-tailwind';
+import type {
+  BorderStyles,
+  ButtonProps,
+  Color,
+  CommonStyledProps,
+  CommonThemeProps,
+  DimensionValue,
+  Direction,
+  FrameProps,
+  HTMLDataAttributes,
+  Orientation,
+  Sizes,
+  Theme,
+  WindowsTheme
+} from 'react95-tailwind';
+
+export const size: Sizes = 'md';
+export const color: Color = '#000000';
+export const borderStyle: BorderStyles = 'window';
+export const direction: Direction = 'up';
+export const orientation: Orientation = 'vertical';
+export const dimension: DimensionValue = '50%';
+
+export const styledProps: CommonStyledProps = { as: 'div', className: 'x' };
+export const dataAttributes: HTMLDataAttributes = { 'data-probe': 'theme' };
+export const themeProps: CommonThemeProps = { shadow: true, $disabled: false };
+export const buttonProps: ButtonProps = { children: 'OK', size: 'sm' };
+export const frameProps: FrameProps = { variant: 'window', shadow: true };
+
+declare const theme: Theme;
+export const themeName: string = theme.name;
+
+declare const windowsTheme: WindowsTheme;
+export const windowsWindow: Color = windowsTheme.Window;
+
+export const resetStyle: string = lib.styleReset;
+export const windowClasses: string = lib.frameVariants({ variant: 'window' });
+
+export const values = [
+  lib.Button,
+  lib.Frame,
+  lib.StyledButton,
+  lib.ThemeProvider,
+  lib.useTheme
+];
+
+export const badVariant: ButtonProps = {
+  // @ts-expect-error 'menu2' is not a Button variant
+  variant: 'menu2'
+};
+
+// @ts-expect-error 'xl' is not a supported size
+export const badSize: Sizes = 'xl';
+`;
+
+const TSCONFIG = {
+  compilerOptions: {
+    target: 'ES2020',
+    module: 'ESNext',
+    moduleResolution: 'bundler',
+    jsx: 'react-jsx',
+    lib: ['ES2020', 'DOM'],
+    strict: true,
+    noEmit: true,
+    skipLibCheck: false,
+    noUncheckedSideEffectImports: true,
+    types: []
+  },
+  files: ['types.tsx']
+};
 
 function fail(message) {
   throw new Error(message);
@@ -112,7 +282,7 @@ function assertNoEmbeddedRuntime(source, label) {
   }
 }
 
-function installedVersion(name) {
+function readInstalledVersion(name) {
   const manifestPath = path.join(ROOT, 'node_modules', name, 'package.json');
   let manifest;
   try {
@@ -120,12 +290,17 @@ function installedVersion(name) {
   } catch (error) {
     fail(`cannot read ${name} version from node_modules: ${error.message}`);
   }
-  if (typeof manifest.version !== 'string' || !manifest.version.startsWith('19.')) {
-    fail(
-      `${name} ${manifest.version} is not React 19. Apply the R95-2 dependency commit.`
-    );
+  if (typeof manifest.version !== 'string' || manifest.version.length === 0) {
+    fail(`${name} has no version in node_modules/${name}/package.json`);
   }
   return manifest.version;
+}
+
+function requireReact19(name, version) {
+  if (!version.startsWith('19.')) {
+    fail(`${name} ${version} is not React 19. Apply the R95-2 dependency commit.`);
+  }
+  return version;
 }
 
 function main() {
@@ -152,8 +327,14 @@ function main() {
   console.log('PASS bundle uses the consumer React runtime (esm, cjs)');
 
   // 3. The repository itself must be installed against React 19.
-  const reactVersion = installedVersion('react');
-  const reactDomVersion = installedVersion('react-dom');
+  const reactVersion = requireReact19('react', readInstalledVersion('react'));
+  const reactDomVersion = requireReact19(
+    'react-dom',
+    readInstalledVersion('react-dom')
+  );
+  const typescriptVersion = readInstalledVersion('typescript');
+  const typesReactVersion = readInstalledVersion('@types/react');
+  const typesReactDomVersion = readInstalledVersion('@types/react-dom');
 
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'r95-consumer-'));
   try {
@@ -201,7 +382,10 @@ function main() {
       dependencies: {
         react: reactVersion,
         'react-dom': reactDomVersion,
-        'react95-tailwind': `file:${tarball}`
+        'react95-tailwind': `file:${tarball}`,
+        typescript: typescriptVersion,
+        '@types/react': typesReactVersion,
+        '@types/react-dom': typesReactDomVersion
       }
     };
     fs.writeFileSync(
@@ -209,6 +393,11 @@ function main() {
       `${JSON.stringify(fixtureManifest, null, 2)}\n`
     );
     fs.writeFileSync(path.join(fixtureDir, 'render.mjs'), RENDER_SCRIPT);
+    fs.writeFileSync(path.join(fixtureDir, 'types.tsx'), TYPES_SCRIPT);
+    fs.writeFileSync(
+      path.join(fixtureDir, 'tsconfig.json'),
+      `${JSON.stringify(TSCONFIG, null, 2)}\n`
+    );
 
     try {
       execFileSync(
@@ -227,7 +416,7 @@ function main() {
     }
     console.log(`PASS installed react95-tailwind into a React ${reactVersion} fixture`);
 
-    // 7. The installed tarball must use the consumer React runtime too.
+    // 6. The installed tarball must use the consumer React runtime too.
     const installedEsm = fs.readFileSync(
       path.join(fixtureDir, 'node_modules', 'react95-tailwind', 'dist', 'index.mjs'),
       'utf8'
@@ -236,7 +425,30 @@ function main() {
     assertNoEmbeddedRuntime(installedEsm, 'installed dist/index.mjs');
     console.log('PASS installed tarball imports the consumer React runtime');
 
-    // 6. Render Frame and Button through both entry points.
+    // The packed CSS must ship the theme tokens and borders consumers style with.
+    const installedCss = fs.readFileSync(
+      path.join(fixtureDir, 'node_modules', 'react95-tailwind', 'dist', 'index.css'),
+      'utf8'
+    );
+    if (installedCss.length <= CSS_MIN_LENGTH) {
+      fail(
+        `installed dist/index.css is too small: ${installedCss.length} characters`
+      );
+    }
+    for (const needle of CSS_NEEDLES) {
+      if (!installedCss.includes(needle)) {
+        fail(`installed dist/index.css is missing ${needle}`);
+      }
+    }
+    const themeSelectorCount = (installedCss.match(/\[data-theme=/g) || []).length;
+    if (themeSelectorCount < CSS_MIN_THEME_SELECTORS) {
+      fail(
+        `installed dist/index.css has ${themeSelectorCount} [data-theme=] selectors, expected at least ${CSS_MIN_THEME_SELECTORS}`
+      );
+    }
+    console.log('PASS installed CSS exposes the theme tokens');
+
+    // 7. Render Frame and Button through both entry points.
     let renderOutput;
     try {
       renderOutput = execFileSync(process.execPath, ['render.mjs'], {
@@ -251,6 +463,37 @@ function main() {
       fail(`fixture render failed: ${error.message}`);
     }
     process.stdout.write(renderOutput);
+
+    // 8. The fixture's own TypeScript must accept the emitted declarations.
+    const tscPath = path.join(
+      fixtureDir,
+      'node_modules',
+      'typescript',
+      'bin',
+      'tsc'
+    );
+    let tscOutput;
+    try {
+      tscOutput = execFileSync(
+        process.execPath,
+        [tscPath, '-p', 'tsconfig.json'],
+        {
+          cwd: fixtureDir,
+          encoding: 'utf8',
+          timeout: 120000,
+          stdio: ['ignore', 'pipe', 'pipe']
+        }
+      );
+    } catch (error) {
+      const stdout = error.stdout ? error.stdout.trim() : '';
+      const stderr = error.stderr ? error.stderr.trim() : '';
+      const detail = [stdout, stderr].filter(Boolean).join('\n');
+      fail(
+        `fixture type-check failed: ${error.message}${detail ? `\n${detail}` : ''}`
+      );
+    }
+    if (tscOutput.trim()) process.stdout.write(tscOutput);
+    console.log('PASS fixture declarations type-check against the installed package');
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
