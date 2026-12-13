@@ -48,3 +48,32 @@ jobs:
 
       - name: Check migration status
         run: npm run check:migration
+
+  visual:
+    name: Visual comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The digest pins Chromium 160.0.8195.19 for reproducible rendering.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    steps:
+      - name: Git Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install the reference fixture
+        run: npm ci --prefix test/visual/reference
+
+      - name: Compare the fork against react95@4.0.0
+        run: npm run check:visual
+
+      - name: Prove the harness
+        run: npm run check:visual:self-test
