@@ -49,7 +49,6 @@
     "src/TextInput",
     "src/Toolbar",
     "src/Tooltip",
-    "src/TreeView",
-    "src/Window"
+    "src/TreeView"
   ]
 }

@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
-import styled, { css } from 'styled-components';
-import { StyledButton } from '../Button/Button';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type WindowHeaderProps = {
@@ -9,43 +8,44 @@ type WindowHeaderProps = {
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-const StyledWindowHeader = styled.div<Pick<WindowHeaderProps, 'active'>>`
-  height: 33px;
-  line-height: 33px;
-  padding-left: 0.25rem;
-  padding-right: 3px;
-  font-weight: bold;
-  border: 2px solid ${({ theme }) => theme.material};
-  ${({ active }) =>
-    active === false
-      ? css`
-          background: ${({ theme }) => theme.headerNotActiveBackground};
-          color: ${({ theme }) => theme.headerNotActiveText};
-        `
-      : css`
-          background: ${({ theme }) => theme.headerBackground};
-          color: ${({ theme }) => theme.headerText};
-        `}
-
-  ${StyledButton} {
-    padding-left: 0;
-    padding-right: 0;
-    height: 27px;
-    width: 31px;
-  }
-`;
+/*
+ * `window-header` paints nothing; it is the scope for the unlayered
+ * `.window-header .button-layer` rule in components.css, which is how the
+ * reference's nested `StyledButton` rule reaches a header button.
+ *
+ * `box-content` because the reference sets `height: 33px` with no box-sizing of
+ * its own (its reset sets none), so 33px is the content box and the 2px border
+ * makes the header 37px tall.
+ */
+const windowHeaderClasses = cn(
+  'box-content h-[33px] leading-[33px] pl-[0.25rem] pr-[3px] font-bold border-2 border-solid border-material window-header'
+);
 
 // TODO - should we add some aria label indicating if window is currently active?
 const WindowHeader = forwardRef<HTMLDivElement, WindowHeaderProps>(
-  function WindowHeader({ active = true, children, ...otherProps }, ref) {
+  function WindowHeader(
+    { active = true, children, as: Component = 'div', className, ...otherProps },
+    ref
+  ) {
     return (
-      <StyledWindowHeader active={active} ref={ref} {...otherProps}>
+      <Component
+        ref={ref}
+        className={cn(
+          windowHeaderClasses,
+          active
+            ? 'bg-header-background text-header-text'
+            : 'bg-header-not-active-background text-header-not-active-text',
+          className
+        )}
+        {...otherProps}
+      >
         {children}
-      </StyledWindowHeader>
+      </Component>
     );
   }
 );
 
 WindowHeader.displayName = 'WindowHeader';
 
-export { WindowHeader, WindowHeaderProps };
+export { WindowHeader };
+export type { WindowHeaderProps };

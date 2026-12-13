@@ -6,5 +6,6 @@ export * from './types';
 
 export * from './Frame';
 export * from './Button';
+export * from './Window';
 
 // We'll export more as we build components
