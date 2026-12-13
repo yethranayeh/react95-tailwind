@@ -150,9 +150,11 @@ export const nativeSelectClasses = ({ disabled }: { disabled?: boolean }) =>
     // fork's preflight inherits the 95 stack instead; `revert` rolls the family back
     // to the UA's value, which is what the reference shows (and what sets its width).
     '[font-family:revert]',
-    // Preflight normalises a disabled control's `opacity` to 1; the UA fades a
-    // disabled select to 0.7 and the reference, which sets nothing, shows that fade.
-    disabled && 'opacity-70',
+    // Preflight normalises a disabled control's `opacity` to 1; the reference sets
+    // nothing and shows the UA's disabled fade. `revert` rolls the author origin back
+    // to the UA value rather than pinning Chromium's measured 0.7, the same way
+    // TextInput's placeholder colour is restored.
+    disabled && '[opacity:revert]',
     'select-none appearance-none cursor-pointer',
     '[-webkit-tap-highlight-color:transparent]',
     disabled && cn(createDisabledTextStyles(), 'bg-material cursor-default')
