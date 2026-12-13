@@ -16,6 +16,11 @@ type GroupBoxProps = {
  * and `flatDark` when flat, and the two 1px `borderDark` rings that only the default
  * variant paints. The rings are a `box-shadow` with no Tailwind shadow utility in
  * front of it, so they are one arbitrary property over the `--t-border-dark` token.
+ *
+ * `box-content` restores the reference's box: no reset gives its fieldset a
+ * `box-sizing`, so it computes `content-box` and its `width`/`height` are the content
+ * box, while preflight's universal `border-box` reports the painted one. The painted
+ * rect is the same either way; the computed `width`/`height` are not.
  */
 const fieldsetClasses = ({
   disabled,
@@ -25,7 +30,7 @@ const fieldsetClasses = ({
   variant: 'default' | 'flat';
 }) =>
   cn(
-    'relative border-w95 p-[16px] mt-[8px] text-[1rem] text-material-text',
+    'relative box-content border-w95 p-[16px] mt-[8px] text-[1rem] text-material-text',
     variant === 'flat'
       ? 'border-flat-dark'
       : 'border-border-lightest [box-shadow:-1px_-1px_0_1px_var(--t-border-dark),inset_-1px_-1px_0_1px_var(--t-border-dark)]',

@@ -86,9 +86,18 @@ const flatWrapperClasses = ({
   );
 
 /* The reference's `sharedInputStyles`, plus the per-element padding and scrollbars. */
+// `leading-[normal]` is not in the reference's `sharedInputStyles` because the
+// reference needs no declaration for it: neither its reset nor styled-components gives
+// a control `line-height`, so the field computes `normal`. Preflight's
+// `font: inherit` on form controls passes the document's 1.5 down instead, which
+// changes `rows`-derived textarea heights (70px vs 88px) and moves the text in every
+// field, so the untouched value is spelled out.
 const sharedInputClasses = cn(
   'block box-border w-full h-full outline-none border-none bg-transparent',
-  'text-[1rem] min-h-[27px] [font-family:inherit] text-canvas-text'
+  'text-[1rem] leading-[normal] min-h-[27px] [font-family:inherit] text-canvas-text',
+  // Identity class: `.textinput-field::placeholder` in components.css is the
+  // unlayered rule that puts the placeholder back on the UA colour.
+  'textinput-field'
 );
 
 const fieldClasses = ({
