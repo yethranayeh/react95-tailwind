@@ -1,0 +1,111 @@
+// Fork document: the repository's own src/index on React 19, inside its own iframe.
+//
+// The fork has no createGlobalStyle, so styleReset is applied as a document-level
+// <style> before the app renders. Theme handling uses the consumer contract, the
+// data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Frame, Button, styleReset } from '../../../src/index';
+import { COMPARISON_THEMES } from '../themes.mjs';
+import { CASES, STAGES, casesFor } from '../cases.mjs';
+import { cellStyle, stageStyle } from '../layout.mjs';
+
+// Sorted theme names. The fork ships all 59 comparison themes (plus monochrome, which
+// is fork-only and excluded from the comparison).
+const themeNames = [...COMPARISON_THEMES].sort();
+const caseIds = CASES.map((entry) => entry.id);
+
+// The fork has no createGlobalStyle. Apply its styleReset as a <style> element before
+// the app renders, immediately before the side's stylesheet link, so the fork's own
+// global.css rules (font faces, body family) still win the cascade -- exactly as they
+// do on the reference side, where the reset is the first block inside createGlobalStyle.
+function applyStyleReset() {
+  const styleElement = document.createElement('style');
+  styleElement.dataset.visualReset = 'true';
+  styleElement.textContent = styleReset;
+  const stylesheet = document.head.querySelector('link[rel="stylesheet"]');
+  if (stylesheet) {
+    document.head.insertBefore(styleElement, stylesheet);
+  } else {
+    document.head.appendChild(styleElement);
+  }
+}
+
+applyStyleReset();
+
+function Case({ entry, index }) {
+  const subjectProps = { ...entry.props, 'data-subject': '' };
+
+  let subject;
+  if (entry.stage === 'frame') {
+    subject = <Frame {...subjectProps}>{entry.text}</Frame>;
+  } else {
+    const button = <Button {...subjectProps}>{entry.text}</Button>;
+    subject = entry.form ? (
+      <form onSubmit={(event) => event.preventDefault()}>{button}</form>
+    ) : (
+      button
+    );
+  }
+
+  return (
+    <div data-case={entry.id} style={cellStyle(index)}>
+      {subject}
+    </div>
+  );
+}
+
+function App() {
+  const [stage, setStageState] = useState('frame');
+  const [themeName, setThemeName] = useState('original');
+  const stageRef = useRef(stage);
+  stageRef.current = stage;
+
+  // "Once applied": both attributes are written after the commit that carries the value.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = themeName;
+    document.documentElement.dataset.visualTheme = themeName;
+  }, [themeName]);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.visualStage = stage;
+  }, [stage]);
+
+  useEffect(() => {
+    window.__visual = {
+      themes: themeNames,
+      cases: caseIds,
+      stages: STAGES,
+      setTheme(name) {
+        setThemeName(name);
+      },
+      setStage(name) {
+        if (!STAGES.includes(name)) {
+          throw new Error(`Unknown stage: ${name}`);
+        }
+        setStageState(name);
+      },
+      get stage() {
+        return stageRef.current;
+      },
+    };
+
+    window.__visualReady = new Promise((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.fonts.ready.then(() => resolve());
+        });
+      });
+    });
+  }, []);
+
+  return (
+    <div style={stageStyle()}>
+      {casesFor(stage).map((entry, index) => (
+        <Case key={entry.id} entry={entry} index={index} />
+      ))}
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);

@@ -1,0 +1,13 @@
+{
+  "name": "react95-visual-reference",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Isolated react95@4.0.0 reference for the R95-8 comparison. Never imported by src or shipped.",
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react95": "4.0.0",
+    "styled-components": "5.3.11"
+  }
+}
