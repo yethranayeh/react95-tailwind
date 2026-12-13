@@ -418,3 +418,23 @@
 .textinput-field::placeholder {
   color: revert;
 }
+
+/*
+ * The reference's switch label reset inside a menu item: SwitchBase's
+ * `${StyledMenuListItem} &` (`margin: 0; height: 100%`) and
+ * `${StyledMenuListItem}:hover &` (the inverted colour, enabled labels only).
+ * R95-16 deferred both to R95-13, which owns the menu family; this is that
+ * deferred rule. Unlayered for the same reason as the rules above: the label's
+ * margin, height and colour are utilities, and a rule in `@layer components`
+ * loses to them. `.menu-list-item` and `.switch-label` are identity classes that
+ * paint nothing themselves, and `switch-label-disabled` is the `$disabled` marker
+ * the reference tested with `!$disabled`.
+ */
+.menu-list-item .switch-label {
+  margin: 0;
+  height: 100%;
+}
+
+.menu-list-item:hover .switch-label:not(.switch-label-disabled) {
+  color: var(--t-material-text-invert);
+}
