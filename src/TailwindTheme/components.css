@@ -299,6 +299,14 @@
    * Inset surface: the StyledScrollView frame without its scroll region, so
    * Monitor, TextInput, Table and ScrollView can share it without importing an
    * unported ScrollView or inheriting `overflow: auto`.
+   *
+   * `box-sizing: content-box` on `::before` completes the copy of the reference's
+   * `StyledScrollView:before`, which declares no `box-sizing` and so computes
+   * `content-box`: its 2px borders paint outside the `calc(100% - 4px)` width. The
+   * fork's base-layer `*` rule (R95-20 moved it into `@layer base`) makes the
+   * pseudo-element `border-box`, which paints the same borders 4px inside and
+   * shortens the bevel. TextInput is the class's first user; nothing else consumes
+   * it today, so this only affects fields.
    */
   .inset-surface {
     position: relative;
@@ -316,6 +324,7 @@
     position: absolute;
     left: 0;
     top: 0;
+    box-sizing: content-box;
     width: calc(100% - 4px);
     height: calc(100% - 4px);
     border-style: solid;
@@ -380,4 +389,18 @@
   width: 31px;
   padding-left: 0;
   padding-right: 0;
+}
+
+/*
+ * TextInput's placeholder colour. The reference has no placeholder rule of its own,
+ * so its fields show the UA's placeholder colour; preflight sets
+ * `color: color-mix(in oklab, currentcolor 50%, transparent)` on `::placeholder`,
+ * which paints a semi-transparent grey over the field's canvas instead. `revert`
+ * rolls the author origin back to the UA value, so this matches the reference in
+ * every browser and theme rather than pinning the `rgb(117, 117, 117)` Chromium
+ * happens to compute. Unlayered for the same reason as the rule above:
+ * `.textinput-field`'s own utilities live in the `utilities` layer.
+ */
+.textinput-field::placeholder {
+  color: revert;
 }

@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -73,6 +73,15 @@ function Case({ entry, index }) {
     );
   } else if (entry.stage === 'window') {
     subject = <WindowCase entry={entry} />;
+  } else if (entry.stage === 'form') {
+    subject =
+      entry.component === 'textinput' ? (
+        <TextInput {...entry.props} {...markSubject(entry, 'input')} />
+      ) : (
+        <GroupBox {...entry.props} label={entry.label} {...markSubject(entry, 'groupbox')}>
+          {entry.content}
+        </GroupBox>
+      );
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

@@ -132,6 +132,11 @@ moved its six names — `Window`, `WindowHeader`, `WindowContent`, `WindowProps`
 `npm run check:api` now reports `Supported: 10 values, 17 types` and `Pending: 94 names
 (47 values, 47 types)`. The two pending tables keep their historical counts.
 
+**Update (R95-15, 2026-12-13).** R95-15 moved its four names — `GroupBox`, `TextInput`,
+`GroupBoxProps`, `TextInputProps` — from pending to supported in `433b597`, so `npm run check:api`
+now reports `Supported: 12 values, 19 types` and `Pending: 90 names (45 values, 45 types)`. The
+tables above keep their historical counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

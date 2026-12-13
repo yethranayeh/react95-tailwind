@@ -12,7 +12,9 @@ export const portedSuites: string[] = [
   'src/TailwindTheme/ThemeProvider.spec.tsx',
   'src/Window/Window.spec.tsx',
   'src/Window/WindowContent.spec.tsx',
-  'src/Window/WindowHeader.spec.tsx'
+  'src/Window/WindowHeader.spec.tsx',
+  'src/GroupBox/GroupBox.spec.tsx',
+  'src/TextInput/TextInput.spec.tsx'
 ];
 
 /**
@@ -30,7 +32,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Checkbox/Checkbox.spec.tsx', owner: 'R95-16' },
   { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
-  { path: 'src/GroupBox/GroupBox.spec.tsx', owner: 'R95-15' },
   { path: 'src/Handle/Handle.spec.tsx', owner: 'R95-11' },
   { path: 'src/Hourglass/Hourglass.spec.tsx', owner: 'R95-11' },
   { path: 'src/MenuList/MenuList.spec.tsx', owner: 'R95-13' },
@@ -53,7 +54,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Tabs/Tab.spec.tsx', owner: 'R95-21' },
   { path: 'src/Tabs/TabBody.spec.tsx', owner: 'R95-21' },
   { path: 'src/Tabs/Tabs.spec.tsx', owner: 'R95-21' },
-  { path: 'src/TextInput/TextInput.spec.tsx', owner: 'R95-15' },
   { path: 'src/Toolbar/Toolbar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Tooltip/Tooltip.spec.tsx', owner: 'R95-22' },
   { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' }

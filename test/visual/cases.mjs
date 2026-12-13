@@ -2,15 +2,18 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Props are passed verbatim to Frame (stage `frame`) or Button (stage `button`).
-// `text` is the cell's label. `focus` means the case is captured with the subject
-// focused. `form` means the button is rendered inside a <form>.
+// Four stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// `button`), TextInput or GroupBox (stage `form`). `text` is the cell's label. `focus`
+// means the case is captured with the subject focused. `form` means the button is
+// rendered inside a <form>.
 //
 // `subject` names the element inside the cell that carries `data-subject`, which is
 // the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
-// the Frame and Button stages it is the stage's own component; for the Window stage it
-// is one part of the composed Window, because the case renders a tree and the surface
-// under test can be the window, its header, a button inside the header, or its content.
+// the Frame and Button stages it is the stage's own component; for the Form stage it is
+// the native field for TextInput (the component renders a wrapper div and the
+// input/textarea inside it) or the fieldset for GroupBox; for the Window stage it is one
+// part of the composed Window, because the case renders a tree and the surface under
+// test can be the window, its header, a button inside the header, or its content.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
 // Window's own props, `header` (optional) is `{ text, active, button }` for the
@@ -27,6 +30,20 @@ const windowCase = (id, subject, { props = {}, header = null, content = null }) 
   owner: 'R95-20',
   props,
   header,
+  content,
+});
+
+// One Form-stage entry. The nine textinput and four groupbox cases share this shape:
+// `component` selects which element the fixtures render, `subject` names the one the
+// four surfaces read, `label` is the GroupBox legend and `content` its children.
+const formCase = (id, { component, subject, props = {}, label = null, content = null }) => ({
+  id,
+  stage: 'form',
+  owner: 'R95-15',
+  component,
+  subject,
+  props,
+  label,
   content,
 });
 
@@ -91,9 +108,83 @@ export const CASES = [
   windowCase('window-content', 'window-content', {
     content: { text: 'Aa 123' },
   }),
+
+  formCase('textinput-default', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-auto', {
+    component: 'textinput',
+    subject: 'input',
+    props: { defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-flat', {
+    component: 'textinput',
+    subject: 'input',
+    props: { variant: 'flat', fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-multiline', {
+    component: 'textinput',
+    subject: 'input',
+    props: { multiline: true, rows: 3, fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-placeholder', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, placeholder: 'Type here...' },
+  }),
+  formCase('textinput-disabled', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-disabled-flat', {
+    component: 'textinput',
+    subject: 'input',
+    props: { variant: 'flat', fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-disabled-multiline', {
+    component: 'textinput',
+    subject: 'input',
+    props: { multiline: true, rows: 2, fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-no-shadow', {
+    component: 'textinput',
+    subject: 'input',
+    props: { shadow: false, fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+
+  formCase('groupbox-default', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: {},
+    label: 'Label here',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-flat', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: { variant: 'flat' },
+    label: 'Label here',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-disabled', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: { disabled: true },
+    label: 'Disabled',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-no-label', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: {},
+    content: 'Some content here',
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window'];
+export const STAGES = ['frame', 'button', 'window', 'form'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
