@@ -145,6 +145,29 @@ describe('<MenuListItem />', () => {
     });
   });
 
+  describe('hover', () => {
+    // Only the class composition is asserted: jsdom has no hover, so the paint a
+    // browser produces from these utilities is not asserted anywhere here.
+    it('composes the hover classes when enabled and none when disabled, asserting classes and not the paint', () => {
+      const { getByRole, rerender } = render(<MenuListItem />);
+
+      expect(getByRole('menuitem')).toHaveClass(
+        'hover:text-material-text-invert',
+        'hover:bg-hover-background',
+        'hover:cursor-default'
+      );
+
+      rerender(<MenuListItem disabled />);
+
+      const item = getByRole('menuitem');
+
+      expect(item).toHaveClass('text-disabled', 'pointer-events-none');
+      expect(item).not.toHaveClass('hover:text-material-text-invert');
+      expect(item).not.toHaveClass('hover:bg-hover-background');
+      expect(item).not.toHaveClass('hover:cursor-default');
+    });
+  });
+
   describe('prop: className and style', () => {
     it('merges the className on the li, after its own classes', () => {
       const { getByRole } = render(<MenuListItem className='custom-item' />);
