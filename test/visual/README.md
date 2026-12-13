@@ -12,11 +12,11 @@ for consumers.
 The design record — what is compared, which probe, which normalisations, which exceptions —
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
-**Status.** Implemented. `npm run check:visual` passes with 32 recorded differences owned by
-R95-6: 211 differing computed keys, 0 DOM paths, 0 accessibility differences and 32 pixel
-cases. Every remaining key is a colour, caused by the 29-theme token gap, which the lead
-assigned to R95-6 (R95-10's escalation and the decision record say why). Section 11 of the
-design record says what the comparison found.
+**Status.** Implemented and at parity. `npm run check:visual` passes with 0 recorded
+differences: 0 differing computed keys, 0 DOM paths, 0 accessibility differences and 0 pixel
+cases. R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
+the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. Section 11 of the design
+record says what the comparison found.
 
 ## Layout
 
@@ -74,11 +74,11 @@ layers. Every normalisation is listed with what it could hide in the report lege
 
 ## Exceptions
 
-A known difference is recorded per case in `baselines/exceptions.json`, under the task that
-owns it (`R95-6` for the theme-selector differences; R95-10 owned the Frame and Button port
-differences it closed). Each entry carries `owner`, `justification`, `computed`
-(the differing keys), `dom` (the differing paths), `a11y` (a boolean) and `maxDiffRatio` (the
-largest differing-pixel ratio tolerated).
+A known difference is recorded per case in `baselines/exceptions.json`. The file is empty
+today, and that is the current state: every case is at parity, so a new entry is a decision
+that needs the task owning the difference plus a justification. Each entry carries `owner`,
+`justification`, `computed` (the differing keys), `dom` (the differing paths), `a11y` (a
+boolean) and `maxDiffRatio` (the largest differing-pixel ratio tolerated).
 
 - A differing key or path that is not recorded fails the run.
 - A pixel ratio above the recorded maximum fails the run. A case with no exception tolerates

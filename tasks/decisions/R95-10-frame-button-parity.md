@@ -65,6 +65,10 @@ selector is correct. The three candidates stay listed for R95-6: `:root:not([dat
 32 recorded cases in `test/visual/baselines/exceptions.json` are owned by R95-6, and
 `harness/run.mjs` records that owner for any future `--record`.
 
+**Closed by R95-6** (commit `8577da9`; 211 keys -> 0): the selector chosen is
+`:root:not([data-theme]), [data-theme="original"]`, and `test/visual/baselines/exceptions.json` is
+now empty. See `tasks/decisions/R95-6-theme-repair.md`.
+
 ## 5. Verification
 
 `npm run check:visual`, `npm run check:visual:self-test`, `npm test`, `npm run lint`,
