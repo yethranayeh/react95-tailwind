@@ -45,12 +45,14 @@ export const useSelectState = <T>({
   const activeIndex = useRef(0);
 
   // Buffer to focus option after it is rendered and the reference becomes known
-  const focusIndexWhenSet = useRef<number>();
+  const focusIndexWhenSet = useRef<number | undefined>(undefined);
 
   // Typing state references so callbacks are not reset on every change
   const typingMode = useRef<'search' | 'cycleFirstLetter'>('search');
   const typedString = useRef<string>('');
-  const typingTimer = useRef<ReturnType<typeof setTimeout>>();
+  const typingTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
 
   // Open state
   const [open, setOpen] = useControlledOrUncontrolled({

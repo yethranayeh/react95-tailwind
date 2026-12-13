@@ -7,13 +7,19 @@ import React, {
 } from 'react';
 
 import { useId } from '../common/hooks/useId';
+import {
+  hidePopover,
+  position,
+  PositionCleanup,
+  showPopover
+} from '../common/position';
 import { CommonStyledProps } from '../types';
 
 import {
-  StyledDropdownMenu,
-  StyledDropdownMenuItem,
-  StyledInner,
-  StyledSelectContent
+  dropdownMenuClasses,
+  dropdownMenuItemClasses,
+  innerClasses,
+  selectContentClasses
 } from './Select.styles';
 import { SelectOption, SelectInnerProps, SelectRef } from './Select.types';
 import { useSelectCommon } from './useSelectCommon';
@@ -57,9 +63,9 @@ function SelectInnerOption<T>({
   const id = useId();
 
   return (
-    <StyledDropdownMenuItem
-      active={active}
+    <li
       aria-selected={selected ? 'true' : undefined}
+      className={dropdownMenuItemClasses({ active })}
       data-value={option.value}
       id={id}
       onClick={onClick}
@@ -69,7 +75,7 @@ function SelectInnerOption<T>({
       tabIndex={0}
     >
       {option.label}
-    </StyledDropdownMenuItem>
+    </li>
   );
 }
 
@@ -129,6 +135,8 @@ function SelectInner<T>(
   const inputRef = useRef<HTMLInputElement | null>(null);
   const selectRef = useRef<HTMLDivElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const dropdownElementRef = useRef<HTMLUListElement | null>(null);
+  const positionCleanup = useRef<PositionCleanup | null>(null);
 
   const {
     activeOption,
@@ -182,7 +190,7 @@ function SelectInner<T>(
         : selectedOption.label,
     [formatDisplay, selectedOption]
   );
-  const tabIndex = isEnabled ? 1 : undefined;
+  const tabIndex = isEnabled ? 0 : undefined;
 
   const dropdownMenuStyle = useMemo(
     () =>
@@ -193,6 +201,44 @@ function SelectInner<T>(
   );
 
   const dropdownMenuId = useId();
+
+  /*
+   * The list only exists while the dropdown is open, so its ref callback is
+   * where the popover is shown and the engine takes over placement. Showing it
+   * first is what makes it measurable: a `popover` element that is not showing
+   * is `display: none`, and the option focus below reads the list's height. The
+   * null call runs before React removes the element, so the popover is hidden
+   * while it is still in the document; the unmount path is defensive, because
+   * removal from the document drops it from the top layer anyway.
+   */
+  const handleDropdownRef = useCallback(
+    (element: HTMLUListElement | null) => {
+      const previous = dropdownElementRef.current;
+
+      positionCleanup.current?.();
+      positionCleanup.current = null;
+      if (previous !== element) {
+        hidePopover(previous);
+      }
+      dropdownElementRef.current = element;
+
+      if (element) {
+        showPopover(element);
+      }
+
+      handleSetDropdownRef(element);
+
+      const wrapperElement = wrapperRef.current;
+      if (element && wrapperElement) {
+        positionCleanup.current = position(wrapperElement, element, {
+          align: 'start',
+          side: 'bottom',
+          sideOffset: 2
+        });
+      }
+    },
+    [handleSetDropdownRef]
+  );
 
   const optionsContent = useMemo(
     () =>
@@ -227,7 +273,7 @@ function SelectInner<T>(
   return (
     <Wrapper
       {...wrapperProps}
-      $disabled={disabled}
+      disabled={disabled}
       ref={wrapperRef}
       shadow={shadow}
       style={{ ...style, width }}
@@ -239,13 +285,14 @@ function SelectInner<T>(
         value={String(value)}
         {...inputProps}
       />
-      <StyledInner
+      <div
         aria-disabled={disabled}
         aria-expanded={open}
         aria-haspopup='listbox'
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy ?? labelId}
         aria-owns={isEnabled && open ? dropdownMenuId : undefined}
+        className={innerClasses}
         onBlur={handleBlur}
         onFocus={handleFocus}
         onKeyDown={handleButtonKeyDown}
@@ -255,22 +302,23 @@ function SelectInner<T>(
         tabIndex={tabIndex}
         {...otherProps}
       >
-        <StyledSelectContent>{displayLabel}</StyledSelectContent>
+        <div className={selectContentClasses}>{displayLabel}</div>
 
         {DropdownButton}
-      </StyledInner>
+      </div>
       {isEnabled && open && (
-        <StyledDropdownMenu
+        <ul
+          className={dropdownMenuClasses({ variant })}
           id={dropdownMenuId}
           onKeyDown={handleDropdownKeyDown}
-          ref={handleSetDropdownRef}
+          popover='manual'
+          ref={handleDropdownRef}
           role='listbox'
           style={dropdownMenuStyle}
           tabIndex={0}
-          variant={variant}
         >
           {optionsContent}
-        </StyledDropdownMenu>
+        </ul>
       )}
     </Wrapper>
   );

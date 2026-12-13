@@ -12,5 +12,6 @@ export * from './Window';
 export * from './Radio';
 export * from './Checkbox';
 export * from './MenuList';
+export * from './Select';
 
 // We'll export more as we build components

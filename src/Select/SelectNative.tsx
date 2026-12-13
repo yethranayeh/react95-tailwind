@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback } from 'react';
 
 import { noOp } from '../common/utils';
 
-import { StyledInner, StyledNativeSelect } from './Select.styles';
+import { innerClasses, nativeSelectClasses } from './Select.styles';
 import { SelectCommonProps } from './Select.types';
 import { useSelectCommon } from './useSelectCommon';
 
@@ -59,9 +59,10 @@ const SelectNative = forwardRef<HTMLSelectElement, SelectNativeProps>(
 
     return (
       <Wrapper className={className} style={{ ...style, width }}>
-        <StyledInner>
-          <StyledNativeSelect
+        <div className={innerClasses}>
+          <select
             {...otherProps}
+            className={nativeSelectClasses({ disabled })}
             disabled={disabled}
             onChange={isEnabled ? handleChange : noOp}
             ref={ref}
@@ -72,9 +73,9 @@ const SelectNative = forwardRef<HTMLSelectElement, SelectNativeProps>(
                 {option.label ?? option.value}
               </option>
             ))}
-          </StyledNativeSelect>
+          </select>
           {DropdownButton}
-        </StyledInner>
+        </div>
       </Wrapper>
     );
   }
