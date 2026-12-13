@@ -48,7 +48,7 @@ container already ships the browser.
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error |
 | `npm run check:visual -- --record` | Re-records the 8 reference images (reference side only) and `exceptions.json` from the current fork, then runs the whole check and exits on its result                                                      |
-| `npm run check:visual:self-test`   | The harness proof: 12 assertions over determinism, mutation with isolation, and the structure of the two documents. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error                            |
+| `npm run check:visual:self-test`   | The harness proof: 15 assertions over determinism, mutation with isolation, the structure of the two documents and the pixel budget. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error           |
 
 ## How it compares
 
@@ -89,6 +89,16 @@ cause is measured, not assumed: the outermost antialias column of `Aa 123` can m
 pixels between two Chromium launches, which is below the band and would otherwise fail a
 recorded maximum on its own wobble. A painted difference large enough to matter is far above
 it.
+
+A case with a recorded maximum is allowed that maximum plus a 1.00% cross-platform
+rasterisation budget, 240 pixels of the cell. The maxima were recorded on macOS and CI runs
+the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 32 recorded
+maxima in one direction, worst +0.35 points (`button-raised-active` 4.65% against 4.30%).
+The budget is absolute because the overshoots do not scale with the case's ratio — the 23.10%
+case overshot 0.06 points — so a proportional band would allow the most where the drift is
+smallest. It applies only to cases with a recorded maximum: a new case, or a case whose pixels
+were never recorded, still tolerates zero differing pixels, and a drift above the budget still
+fails.
 
 Pixels are compared on four themes (`original`, `blackAndWhite`, `blue`, `candy`); computed
 styles cover all 59 reference themes.

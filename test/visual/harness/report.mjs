@@ -3,8 +3,24 @@
 // to decide whether a difference is a port bug or an accepted gap.
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { PIXEL_PLATFORM_TOLERANCE } from './compare.mjs';
 
 const pct = (value) => `${((value ?? 0) * 100).toFixed(2)}%`;
+
+// The pixel bound a case was measured against is two numbers: the maximum recorded in
+// the exception file and the cross-platform budget added to it (compare.mjs). They are
+// printed together so a failure shows both the drift and the room it was given.
+const pixelAllowed = (pixels) => pixels.allowedRatio ?? pixels.maxDiffRatio ?? 0;
+
+const pixelBoundParts = (pixels) => {
+  const recorded = pixels.maxDiffRatio ?? 0;
+  const allowed = pixelAllowed(pixels);
+  return allowed > recorded
+    ? `${pct(allowed)} (recorded ${pct(recorded)} + ${pct(PIXEL_PLATFORM_TOLERANCE)} platform budget)`
+    : pct(allowed);
+};
+
+const pixelBoundDetail = (pixels) => `at most ${pixelBoundParts(pixels)}`;
 
 const SURFACES = ['computed', 'dom', 'a11y', 'pixels'];
 
@@ -66,11 +82,12 @@ function knownDifferences(exceptions) {
       owner: group.owner,
       surface: group.surface,
       property: group.property,
-      // A pixel row carries the recorded tolerance range: the property is the same for
-      // every case but the maximum is not.
+      // A pixel row carries the recorded tolerance range and the effective range the
+      // platform budget makes of it: the property is the same for every case but the
+      // maximum is not, and the gate applies recorded + budget.
       propertyWithRange:
         group.ratios.length > 0
-          ? `${group.property} (${pct(Math.min(...group.ratios))}–${pct(Math.max(...group.ratios))})`
+          ? `${group.property} (${pct(Math.min(...group.ratios) + PIXEL_PLATFORM_TOLERANCE)}–${pct(Math.max(...group.ratios) + PIXEL_PLATFORM_TOLERANCE)}, recorded ${pct(Math.min(...group.ratios))}–${pct(Math.max(...group.ratios))} + ${pct(PIXEL_PLATFORM_TOLERANCE)} budget)`
           : group.property,
       cases: group.cases.size,
     }))
@@ -212,7 +229,7 @@ function unexpectedRows(report) {
         'pixels',
         'ratio',
         `${pct(entry.pixels.ratio)} (${entry.pixels.differingPixels}/${entry.pixels.totalPixels} px)`,
-        `at most ${pct(entry.pixels.maxDiffRatio)}`,
+        pixelBoundDetail(entry.pixels),
       ]);
     }
   }
@@ -382,6 +399,10 @@ function markdown(report) {
   );
   lines.push('');
   lines.push(
+    `- A case with a recorded pixel maximum is allowed that maximum plus a ${pct(PIXEL_PLATFORM_TOLERANCE)} cross-platform budget (240 px of a 24,000 px cell). The maxima are recorded on macOS and CI runs the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 32 recorded maxima in one direction, worst +0.35 pp (\`button-raised-active\` 4.65% against 4.30%, \`frame-inside-shadow\` 11.21% against 11.00%, \`button-fullwidth\` 23.16% against 23.10%). The budget is absolute rather than proportional because the overshoots do not scale with the case's ratio: the worst was on a 4.30% case and the 23.10% case overshot 0.06 pp, so a proportional band would allow the most where the drift is smallest. It applies only to cases with a recorded maximum; a case with no exception still tolerates zero differing pixels.`
+  );
+  lines.push('');
+  lines.push(
     'Accessibility exceptions store a boolean, not line-level paths into the snapshot: a path into indented snapshot text would break on any reordering and would say nothing a reader cannot see by comparing the two strings in the report.'
   );
   lines.push('');
@@ -419,13 +440,16 @@ export function printSummary(report) {
   console.log(
     `known differences: ${summary.recorded.cases} cases recorded${summary.recorded.owners.length > 0 ? ` (${summary.recorded.owners.map((entry) => `${entry.owner}: ${entry.cases}`).join(', ')})` : ''}`
   );
+  console.log(
+    `pixel platform budget: ${pct(PIXEL_PLATFORM_TOLERANCE)} on cases with a recorded maximum`
+  );
   for (const id of Object.keys(report.unexpected).sort()) {
     const entry = report.unexpected[id];
     const parts = [];
     if (entry.computed.length > 0) parts.push(`computed ${entry.computed.map((item) => item.key).join(', ')}`);
     if (entry.dom.length > 0) parts.push(`dom ${entry.dom.map((item) => item.path).join(', ')}`);
     if (entry.a11y) parts.push('a11y');
-    if (entry.pixels) parts.push(`pixels ${pct(entry.pixels.ratio)} > ${pct(entry.pixels.maxDiffRatio)}`);
+    if (entry.pixels) parts.push(`pixels ${pct(entry.pixels.ratio)} > ${pixelBoundParts(entry.pixels)}`);
     console.log(`UNEXPECTED ${id}: ${parts.join('; ')}`);
   }
 }

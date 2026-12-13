@@ -109,6 +109,19 @@ export async function writeExceptions(file, exceptions) {
 // ---------------------------------------------------------------------------
 // Applying the exceptions
 
+// Cross-platform rasterisation budget, in ratio points: 1.00% is 240 pixels of a
+// 24,000 px cell. Recorded maxima are measured on macOS; CI runs the same pinned
+// Chromium build inside the Linux container, and the first Linux run exceeded 19 of the
+// 32 recorded maxima in one direction, worst +0.35 pp (`button-raised-active` 4.65%
+// against 4.30%). This absolute budget is about three times that overshoot.
+//
+// Absolute, not proportional: the measured overshoots do not scale with the case's
+// ratio. The worst was +0.35 pp on a 4.30% case (`button-raised-active`), +0.21 pp on
+// an 11.00% one (`frame-inside-shadow`), and +0.06 pp on the 23.10% case with the most
+// room (`button-fullwidth`). A proportional budget would have allowed the least where
+// the drift was largest and the most where it was smallest, which is the wrong shape.
+export const PIXEL_PLATFORM_TOLERANCE = 0.01;
+
 // `observations` is `{ [caseId]: observation }`, where an observation carries only the
 // differences found for that case:
 //   computed: { [key]: { reference, fork, themes } }
@@ -133,7 +146,14 @@ export function applyExceptions(observations, exceptions) {
     const allowedComputed = new Set(exception?.computed ?? []);
     const allowedDom = new Set(exception?.dom ?? []);
     const allowedA11y = exception?.a11y === true;
-    const allowedRatio = exception?.maxDiffRatio ?? 0;
+    // The pixel bound has two parts. A case with a recorded maximum may exceed it by the
+    // platform budget, because the maximum was measured where the baselines were recorded
+    // and CI rasterises the same browser on another OS. A recorded maximum of 0 gets no
+    // budget: that case's pixels were never accepted as differing (`--record` writes an
+    // entry for a computed or DOM difference with no pixel difference), so the gate must
+    // still hold it to pixel-identical, exactly as a case with no entry at all.
+    const recordedRatio = exception?.maxDiffRatio ?? 0;
+    const allowedRatio = recordedRatio > 0 ? recordedRatio + PIXEL_PLATFORM_TOLERANCE : 0;
 
     const observedComputed = Object.keys(observation.computed).sort();
     const observedDom = Object.keys(observation.dom).sort();
@@ -143,8 +163,9 @@ export function applyExceptions(observations, exceptions) {
     const computedUnexpected = observedComputed.filter((key) => !allowedComputed.has(key));
     const domUnexpected = observedDom.filter((entry) => !allowedDom.has(entry));
     const a11yUnexpected = observation.a11y.different && !allowedA11y;
-    // Exactly "above": a ratio equal to the recorded maximum passes, and so does a
-    // lower one. A case with no exception has an allowed maximum of 0.
+    // Exactly "above": a ratio equal to the effective bound passes, and so does a lower
+    // one. The bound is the recorded maximum plus the platform budget, or 0 when the case
+    // has no record to offset.
     const pixelsUnexpected = ratio > allowedRatio;
 
     if (computedUnexpected.length > 0 || domUnexpected.length > 0 || a11yUnexpected || pixelsUnexpected) {
@@ -154,7 +175,7 @@ export function applyExceptions(observations, exceptions) {
         dom: domUnexpected.map((entry) => ({ path: entry, ...observation.dom[entry] })),
         a11y: a11yUnexpected ? observation.a11y : null,
         pixels: pixelsUnexpected
-          ? { ...observation.pixels, maxDiffRatio: allowedRatio }
+          ? { ...observation.pixels, maxDiffRatio: recordedRatio, allowedRatio }
           : null,
       };
     }
