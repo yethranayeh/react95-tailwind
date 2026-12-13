@@ -39,6 +39,11 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   pending families, `src/legacy`, stories and specs are outside the program. The build
   emits `dist/index.mjs`, `index.cjs`, `index.css`, `index.d.ts` and 22 `.d.ts` files in
   total.
+- **Public API surface is pinned.** `scripts/api-surface.json` records the root exports of
+  `react95@4.0.0` (58 values, 52 types, base commit `871d533`) and classifies every one as
+  supported, pending under its owning task, or an absent replacement. `npm run check:api`
+  fails when the built ESM, CJS or declaration surface drifts from that manifest, and
+  `scripts/check-api.mjs` self-tests that a missing supported name is caught.
 
 ## Next work
 
@@ -84,6 +89,7 @@ npm run test:watch
 npm run lint
 npm run typescript
 npm run build
+npm run check:api
 npm run check:package
 npm run check:consumer
 npm run check:migration

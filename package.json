@@ -29,6 +29,7 @@
     "lint": "oxlint src",
     "format": "oxfmt src",
     "typescript": "tsc --noEmit",
+    "check:api": "node scripts/check-api.mjs",
     "check:migration": "node scripts/check-migration.mjs",
     "check:package": "node scripts/check-package.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",

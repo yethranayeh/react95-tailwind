@@ -87,7 +87,8 @@ families, `src/legacy`, stories and specs are outside the program.
 ### CI
 
 `.github/workflows/ci.yml` runs, in order: install (`npm ci`), lint, type check, build,
-verify package artifacts, consumer smoke test, check migration status.
+check the public API surface, verify package artifacts, consumer smoke test, check
+migration status.
 
 ### Tests and stories
 
