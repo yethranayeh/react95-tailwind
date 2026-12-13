@@ -52,10 +52,18 @@ cases paint differently** and `original` matches the reference on every probed k
 generated file is alphabetical, so that block sits after `olive` and overrides the 29 themes
 before it: with `data-theme=blue` the fork computes `--t-material: #c6c6c6` and
 `--t-border-dark: #848584`, the original palette, although its own block is correct. The 30
-themes from `original` to `wmii` are unaffected. This is R95-6's file and R95-6 owns SSR and
-first paint; the choice between `:root:not([data-theme]), [data-theme="original"]`, emitting
-the original block first, and dropping `:root` is recorded as an escalation on R95-10. Until
-it is answered the 211 keys stay recorded, with `original` exact.
+themes from `original` to `wmii` are unaffected.
+
+Measured effect: with the selector corrected, temporarily and without keeping it, 7 keys
+remained -- all `bevel.boxShadow` on the shadow cases, closed by `0f4a3d5` -- and **0 of the 32
+cases painted differently**; every other key in this task's list disappeared.
+
+**The lead decided that R95-6 owns the fix** and that R95-10 must not change theme generation,
+because R95-6's redesign (scoped switching, SSR first paint, custom Theme objects) decides which
+selector is correct. The three candidates stay listed for R95-6: `:root:not([data-theme]),
+[data-theme="original"]`, emitting the original block first, or dropping `:root` altogether. The
+32 recorded cases in `test/visual/baselines/exceptions.json` are owned by R95-6, and
+`harness/run.mjs` records that owner for any future `--record`.
 
 ## 5. Verification
 

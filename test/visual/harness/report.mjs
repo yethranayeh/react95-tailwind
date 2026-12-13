@@ -1,5 +1,5 @@
 // The report: one JSON file for machines and one markdown file for a person. Values
-// are kept side by side (reference next to fork) because the reader is R95-10, who has
+// are kept side by side (reference next to fork) because the reader is R95-6, who has
 // to decide whether a difference is a port bug or an accepted gap.
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -45,7 +45,7 @@ function countBySurface(unexpected) {
 }
 
 // Every recorded (owner, surface, property) triple with the number of cases behind it:
-// this is the table R95-10 works down.
+// this is the table R95-6 works down.
 function knownDifferences(exceptions) {
   const groups = new Map();
   const add = (owner, surface, property, id) => {

@@ -2,8 +2,8 @@
   "$comment": "Known differences between the fork and the react95@4.0.0 reference. A property listed here is expected to differ; remove it when the port reaches parity. Regenerate with: node test/visual/harness/run.mjs --record",
   "cases": {
     "button-default": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -18,8 +18,8 @@
       "maxDiffRatio": 0.048
     },
     "button-default-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "backgroundImage",
@@ -35,8 +35,8 @@
       "maxDiffRatio": 0.036
     },
     "button-disabled": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -52,8 +52,8 @@
       "maxDiffRatio": 0.05
     },
     "button-flat": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -67,8 +67,8 @@
       "maxDiffRatio": 0.013
     },
     "button-flat-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -82,8 +82,8 @@
       "maxDiffRatio": 0.013
     },
     "button-flat-focus": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -97,8 +97,8 @@
       "maxDiffRatio": 0.013
     },
     "button-focus": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -113,8 +113,8 @@
       "maxDiffRatio": 0.043
     },
     "button-fullwidth": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -129,8 +129,8 @@
       "maxDiffRatio": 0.229
     },
     "button-in-form": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -145,8 +145,8 @@
       "maxDiffRatio": 0.048
     },
     "button-menu": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "color"
@@ -156,8 +156,8 @@
       "maxDiffRatio": 0.06
     },
     "button-primary": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -172,8 +172,8 @@
       "maxDiffRatio": 0.048
     },
     "button-primary-disabled": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -189,8 +189,8 @@
       "maxDiffRatio": 0.051
     },
     "button-raised": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -205,8 +205,8 @@
       "maxDiffRatio": 0.048
     },
     "button-raised-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "backgroundImage",
@@ -222,8 +222,8 @@
       "maxDiffRatio": 0.036
     },
     "button-size-lg": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -238,8 +238,8 @@
       "maxDiffRatio": 0.06
     },
     "button-size-sm": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -254,8 +254,8 @@
       "maxDiffRatio": 0.035
     },
     "button-square-md": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -270,8 +270,8 @@
       "maxDiffRatio": 0.042
     },
     "button-thin": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "color"
@@ -281,8 +281,8 @@
       "maxDiffRatio": 0.06
     },
     "frame-button": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -297,8 +297,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-button-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -313,8 +313,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-field": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -329,8 +329,8 @@
       "maxDiffRatio": 0.018
     },
     "frame-field-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -345,8 +345,8 @@
       "maxDiffRatio": 0.018
     },
     "frame-inside": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -361,8 +361,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-inside-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -377,8 +377,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-outside": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -393,8 +393,8 @@
       "maxDiffRatio": 0.042
     },
     "frame-outside-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -409,8 +409,8 @@
       "maxDiffRatio": 0.042
     },
     "frame-status": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -424,8 +424,8 @@
       "maxDiffRatio": 0.04
     },
     "frame-status-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -439,8 +439,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-well": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -454,8 +454,8 @@
       "maxDiffRatio": 0.04
     },
     "frame-well-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -469,8 +469,8 @@
       "maxDiffRatio": 0.041
     },
     "frame-window": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -485,8 +485,8 @@
       "maxDiffRatio": 0.042
     },
     "frame-window-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
