@@ -116,6 +116,16 @@ browser, context and page — and compares them.
   while it passes. `check:visual` is not affected: both sides are captured in one launch, and its
   0.1% guard band (24 pixels) covers the same wobble.
 
+A3 and A5 are the exact assertions, and they are exact because they run in-run: two fresh sessions
+in this environment must produce byte-identical reference cells and stage images. A6 is a different
+comparison — the committed oracle against the live capture — and it uses the gate's own 5.00% drift
+tolerance (`REFERENCE_DRIFT_TOLERANCE` in `harness/compare.mjs`), not zero. The committed images are
+recorded wherever `--record` runs, macOS today, while the gate runs in the pinned Linux container, so
+a capture can sit a fraction of a percent away from them without any component changing. Two
+tolerances for one comparison deadlock CI: the gate passes at 5.00% and the proof meant to establish
+the oracle can never pass at 0%. A baseline stale beyond the tolerance still fails A6, which names
+every image that is over it.
+
 ## Reference images
 
 The committed images under `baselines/reference` come from the reference side only, never from

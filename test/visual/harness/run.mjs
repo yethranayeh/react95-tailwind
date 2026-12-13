@@ -6,7 +6,9 @@
 //   4. on the four pixel themes: screenshot each cell on both sides, and the
 //      reference stage once;
 //   5. check the live reference capture against the committed reference images
-//      (a 5% tolerance: they are captured on macOS, CI runs in the Linux container);
+//      (REFERENCE_DRIFT_TOLERANCE, 5%, from compare.mjs: they are captured on
+//      macOS, CI runs in the Linux container, and the self-test's A6 holds the same
+//      images to the same bound);
 //   6. compare, apply the exceptions, write .out/report.json and .out/report.md;
 //   7. exit 0 pass, 1 unexpected differences or reference drift, 2 harness error.
 //
@@ -40,6 +42,7 @@ import {
   compareProbes,
   EXCEPTIONS_COMMENT,
   loadExceptions,
+  REFERENCE_DRIFT_TOLERANCE,
   writeExceptions,
 } from './compare.mjs';
 import { diffDomEntries, readDom } from './dom.mjs';
@@ -48,7 +51,6 @@ import { buildReport, printSummary, writeReport } from './report.mjs';
 
 const SIDES = ['reference', 'fork'];
 const OWNER = 'R95-10';
-const MAX_DRIFT_RATIO = 0.05;
 const baselinesRoot = path.join(visualRoot, 'baselines');
 const exceptionsFile = path.join(baselinesRoot, 'exceptions.json');
 const referenceImageRoot = path.join(baselinesRoot, 'reference');
@@ -338,7 +340,7 @@ async function collectPixels(sides, observations, { record, cells, stageImages }
         stage,
         baseline: includedInReport(baselineFile),
         ratio: comparison.ratio,
-        status: comparison.ratio > MAX_DRIFT_RATIO ? 'failed' : 'compared',
+        status: comparison.ratio > REFERENCE_DRIFT_TOLERANCE ? 'failed' : 'compared',
       });
     }
   }
@@ -478,7 +480,7 @@ async function main() {
     browserVersion: collected.browserVersion,
     deviceScaleFactor: collected.deviceScaleFactor,
     recorded: options.record,
-    maxDriftRatio: MAX_DRIFT_RATIO,
+    maxDriftRatio: REFERENCE_DRIFT_TOLERANCE,
     exceptionsFile: includedInReport(exceptionsFile),
   };
 
@@ -497,7 +499,7 @@ async function main() {
   const driftFailures = collected.drift.filter((entry) => entry.status === 'failed');
   for (const failure of driftFailures) {
     console.error(
-      `reference drift: ${failure.theme}/${failure.stage} differs from the committed image by ${(failure.ratio * 100).toFixed(2)}% (limit ${(MAX_DRIFT_RATIO * 100).toFixed(1)}%)`
+      `reference drift: ${failure.theme}/${failure.stage} differs from the committed image by ${(failure.ratio * 100).toFixed(2)}% (limit ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(1)}%)`
     );
   }
 

@@ -68,6 +68,26 @@ export function comparePixels(referencePng, forkPng, { threshold = 0.1, includeA
   return { differingPixels, totalPixels, ratio: totalPixels === 0 ? 0 : differingPixels / totalPixels };
 }
 
+// How far a live reference capture may sit from the committed reference image, in
+// differing-pixel ratio: 5%, 24,000 pixels of an 800x600 stage image. One tolerance,
+// shared by everything that compares a capture against a committed image, so the proof
+// step can never be stricter or looser than the gate it proves.
+//
+// It is the oracle's tolerance, not a component tolerance. The reference images are
+// recorded wherever `--record` runs (macOS today), while the gate runs in the pinned
+// Linux container; the same rasterisation difference that makes exact pixel bounds
+// environment-bound (see PIXEL_PLATFORM_TOLERANCE) also makes these images differ by a
+// fraction of a percent between the two. Holding the images to byte-equality outside
+// the recording environment would fail them for a rendering difference no component
+// caused, and a proof step stricter than its gate deadlocks CI: the gate passes, the
+// self-test it claims to prove cannot.
+//
+// In-run exactness is asserted separately: the self-test's A3 (reference cell PNGs) and
+// A5 (reference stage PNGs) compare two fresh sessions in one environment byte for
+// byte. That is where "repeated reference runs agree" is actually proven; this constant
+// is only the bound on comparing across environments.
+export const REFERENCE_DRIFT_TOLERANCE = 0.05;
+
 // ---------------------------------------------------------------------------
 // The exception file
 

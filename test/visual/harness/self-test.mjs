@@ -2,9 +2,12 @@
 //
 //   A. Determinism. Two independent sessions -- fresh browser, context and page, and
 //      the same build -- run the check's own collection path. Their probe tables must
-//      be deep-equal, every cell and stage PNG byte-identical, and the live reference
-//      stage images must equal the committed ones exactly: a stale baseline is not a
-//      determinism result, it is a stale baseline.
+//      be deep-equal and every cell and stage PNG byte-identical: that is exactness,
+//      proven in one environment. The live reference stage images are then compared
+//      with the committed ones at REFERENCE_DRIFT_TOLERANCE, the gate's own 5%, because
+//      the committed images were recorded on the recording platform and the gate runs
+//      in the pinned Linux container. The proof step must not be stricter than the gate
+//      it proves: at 0% it could never pass where the gate does.
 //   B. Mutation and isolation. One style declaration injected into the FORK document
 //      only must reach the fork's probe, be reported as unexpected by
 //      applyExceptions (the gate would fail), change the fork's cell in pixels -- and
@@ -35,7 +38,14 @@ import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { PIXEL_THEMES } from '../themes.mjs';
 import { buildAll, outRoot, repoRoot, visualRoot } from './build.mjs';
 import { applyStage, applyTheme, assertCaseIds, withSession } from './capture.mjs';
-import { applyExceptions, comparePixels, compareProbes, loadExceptions, PIXEL_PLATFORM_TOLERANCE } from './compare.mjs';
+import {
+  applyExceptions,
+  comparePixels,
+  compareProbes,
+  loadExceptions,
+  PIXEL_PLATFORM_TOLERANCE,
+  REFERENCE_DRIFT_TOLERANCE,
+} from './compare.mjs';
 import { flattenProbes, readProbes } from './probe.mjs';
 import { captureCase, caseSelector, collectSession, hintFor, settle, SetupFailure } from './run.mjs';
 
@@ -250,12 +260,17 @@ async function compareStageImages(first, second) {
 }
 
 // The live reference capture against the committed images, with the check's own
-// comparator and a zero tolerance: the committed images must be current, not merely
-// inside the 5% macOS/Linux band the check allows.
+// comparator and the check's own tolerance: REFERENCE_DRIFT_TOLERANCE, the same 5% the
+// gate applies. The committed images are recorded wherever `--record` runs (macOS today)
+// while this may run in the pinned Linux container, so holding them to byte-equality
+// here would fail exactly where the gate passes -- a proof step stricter than the gate
+// it proves can never pass in CI. Exactness is proven in-run by A3 and A5, which compare
+// two fresh sessions in this environment byte for byte. A stale baseline beyond the
+// tolerance still fails, and names every image that is over it.
 async function compareCommittedStageImages(collected) {
   let compared = 0;
-  const drifted = [];
-  let worst = 0;
+  const above = [];
+  let worst = { ratio: 0, image: null };
   for (const theme of PIXEL_THEMES) {
     for (const stage of STAGES) {
       const live = collected.stageImages[theme]?.[stage];
@@ -269,21 +284,21 @@ async function compareCommittedStageImages(collected) {
       }
       const { ratio } = comparePixels(live, await readFile(baselineFile));
       compared += 1;
-      worst = Math.max(worst, ratio);
-      if (ratio !== 0) {
-        drifted.push(`${theme}/${stage} ${(ratio * 100).toFixed(2)}%`);
-        const directory = path.join(diagnosticsRoot, 'drift', theme);
-        await mkdir(directory, { recursive: true });
-        await writeFile(path.join(directory, `${stage}.live.png`), live);
-      }
+      const image = `${theme}/${stage}`;
+      if (ratio > worst.ratio) worst = { ratio, image };
+      if (ratio <= REFERENCE_DRIFT_TOLERANCE) continue;
+      above.push(`${image} ${(ratio * 100).toFixed(2)}%`);
+      const directory = path.join(diagnosticsRoot, 'drift', theme);
+      await mkdir(directory, { recursive: true });
+      await writeFile(path.join(directory, `${stage}.live.png`), live);
     }
   }
-  if (drifted.length > 0) {
+  if (above.length > 0) {
     throw new Error(
-      `${drifted.length} of ${compared} images differ from ${relative(referenceImageRoot)}: ${drifted.join(', ')} — the committed images are stale; the live captures are under ${relative(path.join(diagnosticsRoot, 'drift'))}`
+      `${above.length} of ${compared} images are above the ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(2)}% drift tolerance against ${relative(referenceImageRoot)}: ${above.join(', ')} — the committed images are stale beyond the tolerance; the live captures are under ${relative(path.join(diagnosticsRoot, 'drift'))}; if the reference changed on purpose, re-record it with node test/visual/harness/run.mjs --record`
     );
   }
-  return `${compared} images at ${(worst * 100).toFixed(2)}%`;
+  return `${compared} images, worst ${(worst.ratio * 100).toFixed(2)}%${worst.image ? ` in ${worst.image}` : ''}`;
 }
 
 // The fork's A4 bound must never be read as a tolerance for the oracle. Printed as its
@@ -676,8 +691,10 @@ async function main() {
 
   printReferenceIdentity();
 
-  await check('A6', 'the live reference stage images equal the committed baselines exactly', () =>
-    compareCommittedStageImages(first)
+  await check(
+    'A6',
+    `the committed reference images are within the ${(REFERENCE_DRIFT_TOLERANCE * 100).toFixed(2)}% drift tolerance`,
+    () => compareCommittedStageImages(first)
   );
 
   // One more session for B and C: the mutation has to leave the determinism sessions

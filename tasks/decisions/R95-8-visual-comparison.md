@@ -210,6 +210,20 @@ side only. They act as a tolerant oracle, at most 5% differing pixels, because t
 macOS while CI runs in the Linux container. The authoritative parity gate is the in-run comparison
 of both sides in the same browser, which is platform-independent.
 
+The tolerance is measured, not merely reasoned. The same tree, unchanged, renders 0.30–0.57% away
+from the committed images in a different run or environment — measured on another machine, where
+`check:visual` passed its own 5% drift gate while A6, at zero tolerance, failed on every image that
+drifted. That is the same rasterisation difference that makes exact pixel bounds environment-bound
+(see the pixel budget above), and it is why the committed-image comparison has exactly one
+tolerance: `REFERENCE_DRIFT_TOLERANCE` in `harness/compare.mjs`, 5.00%, imported by both the gate
+and the self-test's A6. A6 at zero tolerance was a second, stricter rule for the same comparison; in
+CI — where the live render is the Linux container and the baselines are macOS images — it could
+never pass once the gate did, so the proof would be stricter than the gate it exists to justify.
+Exactness is asserted in-run instead, by A3 and A5 in the self-test (section 9), where two fresh
+sessions in one environment must produce byte-identical reference cells and stage images. The CI run
+has not validated this yet: the first one failed earlier, at `check:visual`, so A6 was never
+exercised there.
+
 ## 9. Harness proof
 
 Two properties have to be established before any diff is believed:
@@ -233,9 +247,12 @@ build), so the proof cannot drift from the code the verdict comes from.
   and the 8 reference stage images (A5) are compared byte-for-byte; the 128 fork cell PNGs (A4) are
   bounded at 8 pixels per cell of 24,000 (0.034%), and the assertion prints the worst cell so a
   regression to a large number stays visible while it passes. A6 additionally compares the live
-  reference stage images with the committed baselines at zero tolerance: a stale baseline is a stale
-  baseline, not a determinism result. All six pass; A4 reports 0 pixels on most launches and 4
-  pixels when the antialias column moves.
+  reference stage images with the committed baselines inside the gate's own 5.00% drift tolerance
+  (`REFERENCE_DRIFT_TOLERANCE`): the baselines are recorded on macOS and the gate runs in the Linux
+  container, and an exact A6 could never pass where the gate does, which would deadlock CI — the
+  proof would be stricter than the gate it proves. A6 prints the worst image and its ratio, and a
+  baseline stale beyond the tolerance still fails, naming every image over it. All six pass; A4
+  reports 0 pixels on most launches and 4 pixels when the antialias column moves.
 - **B, mutation and isolation (B1–B4).** One `(case, property)` pair that is not already recorded
   in the exception file is chosen (B1); injecting a recorded key would prove nothing, because the
   gate already expects it. One declaration is injected into the fork document only, with
@@ -363,13 +380,15 @@ cases, 0 accessibility cases, 32 pixel cases, 32 exception entries, and 8 refere
   fail the gate, so the maxima are a record of the current gap, not a safety margin; for that class
   of change the computed and DOM surfaces are the guard. The bound is a macOS measurement with a
   Linux allowance reasoned from one failed run, not a container measurement.
-- The reference-image drift check allows 5%, so a small change to the reference rendering — one
-  that stays under the tolerance — is not caught by it. The in-run comparison is the gate; the
-  images catch a gross change.
+- The committed images catch gross drift, more than 5%, and not a subtle change to the reference
+  rendering; the gate's drift check and the self-test's A6 use the same tolerance. The gate's in-run
+  comparison is what holds components to exact computed values; the images are the oracle's smoke
+  check.
 - The flattening rule and the seven normalisations are each capable of hiding a difference. The
   pixel gate reduces that risk on the four pixel themes; it does not remove it elsewhere.
 - Committed reference images are captured on macOS and compared in the Linux container at a 5%
-  tolerance. They are a smoke oracle, not the gate; the gate is the in-run two-sided comparison.
+  tolerance, one shared constant (`REFERENCE_DRIFT_TOLERANCE`) for the gate and for A6. They are a
+  smoke oracle, not the gate; the gate is the in-run two-sided comparison.
 - The comparison covers Frame and Button only, the two families ported so far. Every other family
   is outside it until its port lands and adds cases.
 - The comparison says nothing about behaviour, theme token correctness or the shipped artifacts,
