@@ -32,7 +32,6 @@
     "src/ColorInput",
     "src/Counter",
     "src/DatePicker",
-    "src/GroupBox",
     "src/Handle",
     "src/Hourglass",
     "src/MenuList",
@@ -46,7 +45,6 @@
     "src/Slider",
     "src/Table",
     "src/Tabs",
-    "src/TextInput",
     "src/Toolbar",
     "src/Tooltip",
     "src/TreeView"

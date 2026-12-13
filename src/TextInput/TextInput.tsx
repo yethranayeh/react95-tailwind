@@ -1,14 +1,12 @@
 import React, { forwardRef, useMemo } from 'react';
-import styled, { css } from 'styled-components';
 import {
   createDisabledTextStyles,
   createFlatBoxStyles,
+  createInsetSurface,
   createScrollbars
 } from '../common';
-import { blockSizes } from '../common/utils';
-import { noOp } from '../common/utils';
-import { StyledScrollView } from '../ScrollView/ScrollView';
-import { CommonStyledProps, CommonThemeProps } from '../types';
+import { cn, noOp } from '../common/utils';
+import { CommonStyledProps } from '../types';
 
 type TextInputInputProps = {
   multiline?: false | undefined;
@@ -39,61 +37,75 @@ type TextInputProps = {
 } & (TextInputInputProps | TextInputTextAreaProps) &
   CommonStyledProps;
 
-type WrapperProps = Pick<TextInputProps, 'fullWidth' | 'variant'> &
-  CommonThemeProps;
+/*
+ * The reference's `sharedWrapperStyles`, on both variants. `min-height` is
+ * `blockSizes.md` from `common/system.js`, which is 36px -- not the field's own
+ * literal 27px -- and the width comes from `fullWidth`. Both are literals here
+ * because Tailwind only scans classes that appear in the source.
+ */
+const sharedWrapperClasses = 'flex items-center min-h-[36px]';
 
-const sharedWrapperStyles = css<WrapperProps>`
-  display: flex;
-  align-items: center;
-  width: ${({ fullWidth }) => (fullWidth ? '100%' : 'auto')};
-  min-height: ${blockSizes.md};
-`;
+/*
+ * The reference's `Wrapper` is `styled(StyledScrollView)` with no scroll region of
+ * its own, which is exactly `createInsetSurface` (the shared inset style) plus the
+ * `$disabled` background. `shadow` feeds the surface's inner shadow and is consumed.
+ */
+const defaultWrapperClasses = ({
+  disabled,
+  fullWidth,
+  shadow
+}: {
+  disabled: boolean;
+  fullWidth?: boolean;
+  shadow?: boolean;
+}) =>
+  cn(
+    createInsetSurface({ shadow }),
+    sharedWrapperClasses,
+    fullWidth ? 'w-full' : '',
+    disabled ? 'bg-material' : 'bg-canvas'
+  );
 
-const Wrapper = styled(StyledScrollView).attrs({
-  'data-testid': 'variant-default'
-})<WrapperProps>`
-  ${sharedWrapperStyles}
-  background: ${({ $disabled, theme }) =>
-    $disabled ? theme.material : theme.canvas};
-`;
+/*
+ * `createFlatBoxStyles()` already carries `position: relative`. Its background is
+ * `flatLight` while disabled and `canvas` otherwise; the helper has no such switch,
+ * so the disabled case is the `bg-flat-light` class (as in Button).
+ */
+const flatWrapperClasses = ({
+  disabled,
+  fullWidth
+}: {
+  disabled: boolean;
+  fullWidth?: boolean;
+}) =>
+  cn(
+    createFlatBoxStyles(),
+    sharedWrapperClasses,
+    fullWidth ? 'w-full' : '',
+    disabled && 'bg-flat-light'
+  );
 
-const FlatWrapper = styled.div.attrs({
-  'data-testid': 'variant-flat'
-})<WrapperProps>`
-  ${createFlatBoxStyles()}
-  ${sharedWrapperStyles}
-  position: relative;
-`;
+/* The reference's `sharedInputStyles`, plus the per-element padding and scrollbars. */
+const sharedInputClasses = cn(
+  'block box-border w-full h-full outline-none border-none bg-transparent',
+  'text-[1rem] min-h-[27px] [font-family:inherit] text-canvas-text'
+);
 
-type InputProps = Pick<TextInputProps, 'disabled' | 'fullWidth' | 'variant'>;
-
-const sharedInputStyles = css<InputProps>`
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  outline: none;
-  border: none;
-  background: none;
-  font-size: 1rem;
-  min-height: 27px;
-  font-family: inherit;
-  color: ${({ theme }) => theme.canvasText};
-  ${({ disabled, variant }) =>
-    variant !== 'flat' && disabled && createDisabledTextStyles()}
-`;
-
-const StyledTextInput = styled.input<InputProps>`
-  ${sharedInputStyles}
-  padding: 0 8px;
-`;
-
-const StyledTextArea = styled.textarea<InputProps>`
-  ${sharedInputStyles}
-  padding: 8px;
-  resize: none;
-  ${({ variant }) => createScrollbars(variant)}
-`;
+const fieldClasses = ({
+  disabled,
+  variant,
+  multiline
+}: {
+  disabled: boolean;
+  variant: 'default' | 'flat';
+  multiline?: boolean;
+}) =>
+  cn(
+    sharedInputClasses,
+    multiline ? 'p-[8px] resize-none' : 'px-[8px]',
+    multiline && createScrollbars(variant),
+    disabled && variant !== 'flat' && createDisabledTextStyles()
+  );
 
 const TextInput = forwardRef<
   HTMLInputElement | HTMLTextAreaElement,
@@ -108,51 +120,66 @@ const TextInput = forwardRef<
       shadow = true,
       style,
       variant = 'default',
+      as,
       ...otherProps
     },
     ref
   ) => {
-    const WrapperComponent = variant === 'flat' ? FlatWrapper : Wrapper;
+    const field = useMemo(() => {
+      const inputClasses = fieldClasses({
+        disabled,
+        variant,
+        multiline: otherProps.multiline
+      });
 
-    const field = useMemo(
-      () =>
-        otherProps.multiline ? (
-          <StyledTextArea
+      if (otherProps.multiline) {
+        const TextArea: React.ElementType = as ?? 'textarea';
+
+        return (
+          <TextArea
             disabled={disabled}
             onChange={disabled ? undefined : onChange}
             readOnly={disabled}
             ref={ref}
-            variant={variant}
+            className={inputClasses}
             {...otherProps}
           />
-        ) : (
-          <StyledTextInput
-            disabled={disabled}
-            onChange={disabled ? undefined : onChange}
-            readOnly={disabled}
-            ref={ref}
-            type={otherProps.type ?? 'text'}
-            variant={variant}
-            {...otherProps}
-          />
-        ),
-      [disabled, onChange, otherProps, ref, variant]
-    );
+        );
+      }
+
+      const Input: React.ElementType = as ?? 'input';
+
+      return (
+        <Input
+          disabled={disabled}
+          onChange={disabled ? undefined : onChange}
+          readOnly={disabled}
+          ref={ref}
+          type={otherProps.type ?? 'text'}
+          className={inputClasses}
+          {...otherProps}
+        />
+      );
+    }, [as, disabled, onChange, otherProps, ref, variant]);
 
     return (
-      <WrapperComponent
-        className={className}
-        fullWidth={fullWidth}
-        $disabled={disabled}
-        shadow={shadow}
+      <div
+        data-testid={variant === 'flat' ? 'variant-flat' : 'variant-default'}
+        className={cn(
+          variant === 'flat'
+            ? flatWrapperClasses({ disabled, fullWidth })
+            : defaultWrapperClasses({ disabled, fullWidth, shadow }),
+          className
+        )}
         style={style}
       >
         {field}
-      </WrapperComponent>
+      </div>
     );
   }
 );
 
 TextInput.displayName = 'TextInput';
 
-export { TextInput, TextInputProps };
+export { TextInput };
+export type { TextInputProps };
