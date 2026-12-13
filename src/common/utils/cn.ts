@@ -6,10 +6,18 @@ import { extendTailwindMerge } from 'tailwind-merge';
 // them separately keeps the width independent of a bevel, lets bevels override each other
 // (so a consumer's className wins over the component's variant), and leaves real colour
 // utilities such as `border-red-500` free to coexist.
-const twMerge = extendTailwindMerge<'w95-border-width' | 'w95-border-bevel'>({
+const twMerge = extendTailwindMerge<
+  'w95-border-width' | 'w95-border-bevel' | 'w95-button-bevel'
+>({
   extend: {
     classGroups: {
       'w95-border-width': ['border-w95'],
+      'w95-button-bevel': [
+        'button-bevel-raised',
+        'button-bevel-window',
+        'button-bevel-sunken',
+        'button-bevel-window-invert',
+      ],
       'w95-border-bevel': [
         'border-raised',
         'border-sunken',

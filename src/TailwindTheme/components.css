@@ -13,6 +13,79 @@
 }
 
 @layer components {
+  /*
+   * Button layers. The reference paints the bevel on `::before` and the focus ring
+   * on `::after`, so neither takes part in layout and the element keeps its own
+   * border box. The geometry lives on `.button-bevel`, which only the variants that
+   * have a `::before` in the reference carry; the colours come from exactly one
+   * `.button-bevel-*` class, declared in that order so a later one wins.
+   */
+  .button-bevel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-width: 2px;
+    border-style: solid;
+  }
+
+  /* createBorderStyles({ style: 'button' }) */
+  .button-bevel-raised::before {
+    border-color: var(--color-border-lightest) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-light),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'window' }) */
+  .button-bevel-window::before {
+    border-color: var(--color-border-light) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-light);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'buttonPressed' }) */
+  .button-bevel-sunken::before {
+    border-color: var(--color-border-darkest) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-light);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'window', invert: true }) */
+  .button-bevel-window-invert::before {
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-lightest);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  .button-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .button-layer:focus-visible::after {
+    outline: 2px dotted var(--color-material-text);
+    outline-offset: -8px;
+  }
+
+  .button-layer-flat:focus-visible::after {
+    outline-offset: -4px;
+  }
+
+  /* primary: an inset bevel one 2px ring in from the edge, plus a dark outline */
+  .button-primary::before {
+    inset: 2px;
+    outline: 2px solid var(--color-border-darkest);
+  }
+
   /* createDisabledTextStyles() */
   .text-disabled {
     -webkit-text-fill-color: var(--color-material-text-disabled);

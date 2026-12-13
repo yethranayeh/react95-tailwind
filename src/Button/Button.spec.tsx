@@ -136,13 +136,37 @@ describe('<Button />', () => {
       <Button {...defaultProps} variant='raised' />
     );
 
-    expect(getByRole('button')).toHaveClass('border-window');
-    expect(getByRole('button')).not.toHaveClass('border-raised');
+    expect(getByRole('button')).toHaveClass('button-bevel-window');
+    expect(getByRole('button')).not.toHaveClass('button-bevel-raised');
 
     rerender(<Button {...defaultProps} variant='raised' active />);
 
-    expect(getByRole('button')).toHaveClass('border-window-invert');
+    expect(getByRole('button')).toHaveClass('button-bevel-window-invert');
     expect(getByRole('button')).toHaveClass('bg-hatched');
+  });
+
+  it('should paint the bevel on ::before and the focus ring on ::after', () => {
+    // The reference draws both on pseudo-elements, so neither costs layout: the
+    // element carries no border of its own and no focus outline.
+    const { getByRole, rerender } = render(<Button {...defaultProps} />);
+    const button = getByRole('button');
+
+    expect(button).toHaveClass('button-layer');
+    expect(button).toHaveClass('button-bevel');
+    expect(button).toHaveClass('button-bevel-raised');
+    expect(button).not.toHaveClass('border-w95');
+    expect(button).not.toHaveClass('focus-outline');
+
+    rerender(<Button {...defaultProps} active />);
+
+    expect(button).toHaveClass('button-bevel-sunken');
+    // tailwind-merge keeps the later bevel only
+    expect(button).not.toHaveClass('button-bevel-raised');
+
+    rerender(<Button {...defaultProps} primary />);
+
+    expect(button).toHaveClass('button-primary');
+    expect(button).not.toHaveClass('border-solid');
   });
 
   it('should border thin and menu in transparent, hatching nothing when active', () => {
@@ -168,6 +192,8 @@ describe('<Button />', () => {
     const { getByRole } = render(<Button {...defaultProps} variant='flat' />);
     const button = getByRole('button');
 
+    expect(button).toHaveClass('button-layer');
+    expect(button).toHaveClass('button-layer-flat');
     expect(button).toHaveClass('bg-canvas');
     expect(button).toHaveClass('border-flat-dark');
     expect(button).toHaveClass('outline-2');

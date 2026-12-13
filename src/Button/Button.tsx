@@ -4,13 +4,13 @@ import { cn, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 const buttonVariants = cva(
-  'relative inline-flex items-center justify-center text-[1rem] leading-[normal] px-[10px] bg-material text-material-text select-none enabled:cursor-pointer border-w95 focus-visible:focus-outline',
+  'relative inline-flex items-center justify-center text-[1rem] leading-[normal] px-[10px] bg-material text-material-text select-none enabled:cursor-pointer button-layer',
   {
     variants: {
       variant: {
-        default: 'border-raised bg-material',
-        raised: 'border-window bg-material',
-        flat: 'bg-canvas border-w95 border-flat-dark outline-2 outline-transparent outline-offset-[-4px]',
+        default: 'button-bevel button-bevel-raised bg-material',
+        raised: 'button-bevel button-bevel-window bg-material',
+        flat: 'button-layer-flat bg-canvas border-w95 border-flat-dark outline-2 outline-transparent outline-offset-[-4px]',
         thin: 'border-w95 border-transparent bg-material',
         menu: 'border-w95 border-transparent bg-material' // deprecated
       },
@@ -23,7 +23,7 @@ const buttonVariants = cva(
         true: 'pt-[2px]'
       },
       primary: {
-        true: 'border border-solid border-[--color-border-darkest]'
+        true: 'button-primary'
       },
       fullWidth: {
         true: 'w-full'
@@ -37,11 +37,11 @@ const buttonVariants = cva(
     },
     compoundVariants: [
       // Active states
-      { variant: 'default', active: true, class: 'border-sunken bg-hatched' },
+      { variant: 'default', active: true, class: 'button-bevel-sunken bg-hatched' },
       {
         variant: 'raised',
         active: true,
-        class: 'border-window-invert bg-hatched'
+        class: 'button-bevel-window-invert bg-hatched'
       },
       { variant: 'thin', active: true, class: 'border-thin-sunken' },
       { variant: 'menu', active: true, class: 'border-thin-sunken' },
