@@ -82,7 +82,7 @@ function renderEntry(entry, lib) {
     )
   );
 
-  for (const needle of ['OK', 'border-window', 'border-raised']) {
+  for (const needle of ['OK', 'border-window', 'button-bevel-raised']) {
     assert(
       html.includes(needle),
       entry + ': rendered HTML is missing ' + needle

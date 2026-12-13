@@ -3,8 +3,8 @@ const styleReset = `
    not cancelled by unlayered reset declarations: an unlayered declaration beats a layered
    one regardless of specificity, so \`div { border: 0 }\` and \`button { outline: none }\`
    here would otherwise erase the Frame bevel and the Button focus ring. The reference
-   styled-components build gets the same effect from injection order (its reset is emitted
-   before the component styles); \`base\` is the layer equivalent of that order. Unlayered
+   build gets the same effect from injection order (its reset is emitted before the
+   component styles); \`base\` is the layer equivalent of that order. Unlayered
    consumer CSS still wins over this reset, exactly as before. */
 @layer base {
   html,
