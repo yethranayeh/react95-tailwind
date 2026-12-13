@@ -50,7 +50,7 @@ import { flattenProbes, readProbes } from './probe.mjs';
 import { buildReport, printSummary, writeReport } from './report.mjs';
 
 const SIDES = ['reference', 'fork'];
-const OWNER = 'R95-10';
+const OWNER = 'R95-6';
 const baselinesRoot = path.join(visualRoot, 'baselines');
 const exceptionsFile = path.join(baselinesRoot, 'exceptions.json');
 const referenceImageRoot = path.join(baselinesRoot, 'reference');
@@ -392,7 +392,7 @@ export async function collectSession({ page, sides }, { record = false } = {}) {
 // Recording
 
 // Every observation that differs on any surface becomes one exception entry: the
-// current fork's differences, owned by R95-10 until the port reaches parity.
+// current fork's differences, owned by R95-6, whose theme selector causes them.
 function buildExceptionFile(observations) {
   const cases = {};
   for (const id of Object.keys(observations).sort()) {
@@ -407,7 +407,7 @@ function buildExceptionFile(observations) {
     cases[id] = {
       owner: OWNER,
       justification:
-        'Recorded from the current fork render: the port is in progress and R95-10 closes this difference.',
+        'Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.',
       computed,
       dom,
       a11y,
@@ -456,7 +456,7 @@ async function main() {
       `RECORDED ${includedInReport(exceptionsFile)}: ${Object.keys(exceptions.cases).length} cases from the current fork.`
     );
     console.log(
-      'These exceptions describe the current fork, are owned by R95-10, and must shrink: remove each item when the port reaches parity.'
+      'These exceptions describe the current fork, are owned by R95-6, and must shrink: remove each item once the theme selector no longer resolves the original palette.'
     );
     console.log(
       `RECORDED ${collected.writtenBaselines} reference images under test/visual/baselines/reference (reference side only).`
@@ -506,7 +506,7 @@ async function main() {
   const unexpectedCount = Object.keys(unexpected).length;
   if (unexpectedCount > 0) {
     console.error(
-      `visual comparison failed: ${unexpectedCount} case(s) differ from the reference outside the recorded exceptions — see ${includedInReport(written.markdownFile)}; a port fix belongs to R95-10, a new known difference needs --record and a justification`
+      `visual comparison failed: ${unexpectedCount} case(s) differ from the reference outside the recorded exceptions — see ${includedInReport(written.markdownFile)}; a component fix belongs to R95-10, a theme-selector fix to R95-6, a new known difference needs --record and a justification`
     );
   }
   if (driftFailures.length > 0) {

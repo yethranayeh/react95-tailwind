@@ -9,8 +9,9 @@
 The tree has **28 component families** (directories under `src`, excluding `assets`,
 `common`, `legacy`, `TailwindTheme`):
 
-- **2 converted, source only:** `Frame` and `Button`. Their Tailwind source exists;
-  behaviour and visual parity are unverified.
+- **2 converted and verified:** `Frame` and `Button`. R95-10 closed their rendering, focus and
+  form differences against `react95@4.0.0`; see
+  `tasks/decisions/R95-10-frame-button-parity.md`.
 - **26 pending.** 37 implementation `.ts`/`.tsx` files still import `styled-components`
   (stories and specs excluded), and `npm run check:migration` reports `2/28`. Beyond
   `Frame` and `Button`, these families have source on disk but are not reachable from
@@ -45,17 +46,18 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   fails when the built ESM, CJS or declaration surface drifts from that manifest, and
   `scripts/check-api.mjs` self-tests that a missing supported name is caught.
 - **R95-8 is implemented.** `test/visual/` holds a dev-only comparison against `react95@4.0.0`
-  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 509 computed-style
-  differences, 18 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
-  `test/visual/baselines/exceptions.json` and owned by R95-10.
+  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 211 computed-style
+  differences, 0 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
+  `test/visual/baselines/exceptions.json` and owned by R95-6. R95-10 closed the rest; the 211
+  colour keys follow the theme selector, which the lead assigned to R95-6.
 
 ## Next work
 
 - **R95-4** (TODO): implement the shared Win95 styles and inset surface — this is what
   turns the stub helpers into behaviour.
 - **R95-7** (TODO): choose the interaction layer and prove popup positioning.
-- **R95-10** (Backlog): restore Frame and Button rendering, focus and form behaviour.
-  Parity and behaviour work here waits on R95-4 and R95-8.
+- **R95-10** (Review): Frame and Button parity is committed. The remaining 211 colour keys are
+  R95-6's, not something R95-10 waits on.
 
 ## Key information for future agents
 
@@ -84,10 +86,9 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
   inside the `@theme` block to define other variables; use the underlying `--t-*`
   properties instead.
-- **Layering:** the fork's component CSS is layered (`@layer components` and `@layer utilities`),
-  while `styleReset` is unlayered — and unlayered declarations win regardless of specificity. Its
-  `div { border: 0 }` cancels the Frame bevel and its `button { outline: none }` cancels the Button
-  focus ring. R95-10/R95-4 own the fix.
+- **Layering:** `styleReset` now sits in `@layer base` (R95-10), so its declarations no
+  longer cancel the Frame bevel or the Button focus ring; components and utilities stay layered, so
+  consumer utilities still win, and unlayered consumer CSS still wins over the reset.
 
 ## Commands
 

@@ -2,8 +2,8 @@
   "$comment": "Known differences between the fork and the react95@4.0.0 reference. A property listed here is expected to differ; remove it when the port reaches parity. Regenerate with: node test/visual/harness/run.mjs --record",
   "cases": {
     "button-default": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -11,24 +11,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.048
     },
     "button-default-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "backgroundImage",
@@ -37,149 +28,77 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
-      "a11y": false,
-      "maxDiffRatio": 0.041
-    },
-    "button-disabled": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
-      "computed": [
-        "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderLeftColor",
-        "bevel.borderRightColor",
-        "bevel.borderTopColor",
-        "bevel.boxShadow",
-        "color",
-        "cursor",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "textShadow",
-        "width"
-      ],
-      "dom": [
-        "root.attrs.type"
-      ],
-      "a11y": false,
-      "maxDiffRatio": 0.055
-    },
-    "button-flat": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
-      "computed": [
-        "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
-        "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
-        "bevel.borderRightColor",
-        "bevel.borderRightWidth",
-        "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
-      ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
       "maxDiffRatio": 0.036
     },
-    "button-flat-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+    "button-disabled": {
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
+        "bevel.boxShadow",
         "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
-        "width"
+        "textShadow"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.02
+      "maxDiffRatio": 0.05
+    },
+    "button-flat": {
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "color"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.013
+    },
+    "button-flat-active": {
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
+      "computed": [
+        "backgroundColor",
+        "bevel.borderBottomColor",
+        "bevel.borderLeftColor",
+        "bevel.borderRightColor",
+        "bevel.borderTopColor",
+        "color"
+      ],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.013
     },
     "button-flat-focus": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "focus.outlineColor",
-        "focus.outlineOffset",
-        "focus.outlineStyle",
-        "focus.outlineWidth",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.039
+      "maxDiffRatio": 0.013
     },
     "button-focus": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -187,24 +106,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.043
     },
     "button-fullwidth": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -212,22 +122,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.231
+      "maxDiffRatio": 0.229
     },
     "button-in-form": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -235,108 +138,59 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.048
     },
     "button-menu": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderLeftColor",
-        "bevel.borderRightColor",
-        "bevel.borderTopColor",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.061
+      "maxDiffRatio": 0.06
     },
     "button-primary": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.049
+      "maxDiffRatio": 0.048
     },
     "button-primary-disabled": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
         "color",
-        "cursor",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "textShadow",
-        "width"
+        "textShadow"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.051
     },
     "button-raised": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -344,26 +198,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingBottom",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.052
+      "maxDiffRatio": 0.048
     },
     "button-raised-active": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "backgroundImage",
@@ -372,26 +215,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingBottom",
-        "paddingLeft",
-        "paddingRight",
-        "paddingTop",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.043
+      "maxDiffRatio": 0.036
     },
     "button-size-lg": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -399,24 +231,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.065
+      "maxDiffRatio": 0.06
     },
     "button-size-sm": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -424,24 +247,15 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.039
+      "maxDiffRatio": 0.035
     },
     "button-square-md": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
@@ -449,390 +263,242 @@
         "bevel.borderRightColor",
         "bevel.borderTopColor",
         "bevel.boxShadow",
-        "color",
-        "fontFamily",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.044
+      "maxDiffRatio": 0.042
     },
     "button-thin": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
-        "bevel.borderBottomColor",
-        "bevel.borderLeftColor",
-        "bevel.borderRightColor",
-        "bevel.borderTopColor",
-        "color",
-        "fontFamily",
-        "geometry.width",
-        "lineHeight",
-        "paddingLeft",
-        "paddingRight",
-        "position",
-        "width"
+        "color"
       ],
-      "dom": [
-        "root.attrs.type"
-      ],
+      "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.061
+      "maxDiffRatio": 0.06
     },
     "frame-button": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.071
+      "maxDiffRatio": 0.041
     },
     "frame-button-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.103
+      "maxDiffRatio": 0.041
     },
     "frame-field": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.059
+      "maxDiffRatio": 0.018
     },
     "frame-field-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.095
+      "maxDiffRatio": 0.018
     },
     "frame-inside": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.072
+      "maxDiffRatio": 0.041
     },
     "frame-inside-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.11
+      "maxDiffRatio": 0.041
     },
     "frame-outside": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.062
+      "maxDiffRatio": 0.042
     },
     "frame-outside-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.094
+      "maxDiffRatio": 0.042
     },
     "frame-status": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.071
+      "maxDiffRatio": 0.04
     },
     "frame-status-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.107
+      "maxDiffRatio": 0.041
     },
     "frame-well": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.071
+      "maxDiffRatio": 0.04
     },
     "frame-well-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
-        "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.107
+      "maxDiffRatio": 0.041
     },
     "frame-window": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.062
+      "maxDiffRatio": 0.042
     },
     "frame-window-shadow": {
-      "owner": "R95-10",
-      "justification": "Recorded from the current fork render: the port is in progress and R95-10 closes this difference.",
+      "owner": "R95-6",
+      "justification": "Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.",
       "computed": [
         "backgroundColor",
         "bevel.borderBottomColor",
-        "bevel.borderBottomWidth",
         "bevel.borderLeftColor",
-        "bevel.borderLeftWidth",
         "bevel.borderRightColor",
-        "bevel.borderRightWidth",
         "bevel.borderTopColor",
-        "bevel.borderTopWidth",
         "bevel.boxShadow",
-        "color",
-        "display",
-        "geometry.height",
-        "geometry.width",
-        "height",
-        "width"
+        "color"
       ],
       "dom": [],
       "a11y": false,
-      "maxDiffRatio": 0.094
+      "maxDiffRatio": 0.042
     }
   }
 }

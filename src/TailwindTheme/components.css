@@ -1,7 +1,6 @@
 /*
  * Win95 effects that Tailwind cannot express as utilities: the
- * ::-webkit-scrollbar pseudo-elements, the hatch texture, and the flat
- * variant backgrounds.
+ * ::-webkit-scrollbar pseudo-elements and the hatch texture.
  *
  * The rules live in `@layer components` so consumer utilities still win. The
  * only exception is `@utility focus-outline`, which Tailwind emits in the
@@ -14,6 +13,85 @@
 }
 
 @layer components {
+  /*
+   * Button layers. The reference paints the bevel on `::before` and the focus ring
+   * on `::after`, so neither takes part in layout and the element keeps its own
+   * border box. The geometry lives on `.button-bevel`, which only the variants that
+   * have a `::before` in the reference carry; the colours come from exactly one
+   * `.button-bevel-*` class, declared in that order so a later one wins.
+   */
+  .button-bevel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border-width: 2px;
+    border-style: solid;
+  }
+
+  /* createBorderStyles({ style: 'button' }) */
+  .button-bevel-raised::before {
+    border-color: var(--color-border-lightest) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-light),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'window' }) */
+  .button-bevel-window::before {
+    border-color: var(--color-border-light) var(--color-border-darkest)
+      var(--color-border-darkest) var(--color-border-light);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
+      inset -1px -1px 0 1px var(--color-border-dark);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'buttonPressed' }) */
+  .button-bevel-sunken::before {
+    border-color: var(--color-border-darkest) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-light);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  /* createBorderStyles({ style: 'window', invert: true }) */
+  .button-bevel-window-invert::before {
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
+      inset -1px -1px 0 1px var(--color-border-lightest);
+    box-shadow: var(--tw-inset-shadow);
+  }
+
+  .button-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .button-layer:focus-visible::after {
+    outline: 2px dotted var(--color-material-text);
+    outline-offset: -8px;
+  }
+
+  /* The reference paints no focus ring on an active or disabled button. */
+  .button-active:focus-visible::after,
+  .button-disabled:focus-visible::after {
+    outline-style: none;
+  }
+
+  .button-layer-flat:focus-visible::after {
+    outline-offset: -4px;
+  }
+
+  /* primary: an inset bevel one 2px ring in from the edge, plus a dark outline */
+  .button-primary::before {
+    inset: 2px;
+    outline: 2px solid var(--color-border-darkest);
+  }
+
   /* createDisabledTextStyles() */
   .text-disabled {
     -webkit-text-fill-color: var(--color-material-text-disabled);
@@ -49,15 +127,6 @@
     background-size: calc(var(--w95-hatch-pixel) * 2)
       calc(var(--w95-hatch-pixel) * 2);
     background-position: 0 0, var(--w95-hatch-pixel) var(--w95-hatch-pixel);
-  }
-
-  /* Flat variant backgrounds */
-  .bg-flat {
-    background: var(--color-flat-light);
-  }
-
-  .bg-flat-disabled {
-    background: var(--color-canvas);
   }
 
   /* createScrollbars('default') */
@@ -190,6 +259,27 @@
 
   .custom-scrollbar-flat::-webkit-scrollbar-button:active {
     background-position: center calc(50% + 1px);
+  }
+
+  /*
+   * Frame's `shadow` prop. Tailwind's `shadow-*` utilities compose `box-shadow`
+   * from five variables, three of which stay empty on a bevel, so the computed
+   * value carries three `rgba(0, 0, 0, 0) 0 0 0 0` layers the reference does
+   * not have. These rules paint the drop shadow directly instead: on its own
+   * where the bevel has no inset rings (`border-status`, `border-status-invert`),
+   * and ahead of the bevel's rings where it has them, which is the reference's
+   * paint order.
+   */
+  .frame-shadow {
+    box-shadow: var(--shadow-tooltip);
+  }
+
+  .border-window.frame-shadow,
+  .border-raised.frame-shadow,
+  .border-sunken.frame-shadow,
+  .border-field.frame-shadow,
+  .border-window-invert.frame-shadow {
+    box-shadow: var(--shadow-tooltip), var(--tw-inset-shadow);
   }
 }
 

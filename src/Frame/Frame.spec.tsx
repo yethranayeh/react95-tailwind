@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react';
 import React from 'react';
 
-import { Frame } from './Frame';
+import { Frame, type FrameProps } from './Frame';
 
 describe('<Frame />', () => {
   it('should render frame', () => {
@@ -53,7 +53,43 @@ describe('<Frame />', () => {
 
     expect(frame).toHaveClass('border-field');
     expect(frame).toHaveClass('bg-canvas');
-    expect(frame).toHaveClass('shadow-tooltip');
+    expect(frame).toHaveClass('frame-shadow');
+  });
+
+  it('should render the base box styles as classes', () => {
+    const { container } = render(<Frame />);
+    const frame = container.firstElementChild;
+
+    expect(frame).toHaveClass('relative');
+    expect(frame).toHaveClass('box-border');
+    expect(frame).toHaveClass('inline-block');
+    expect(frame).toHaveClass('bg-material');
+    expect(frame).toHaveClass('text-material-text');
+    expect(frame).toHaveClass('text-[1rem]');
+  });
+
+  it('should map every variant to the reference bevel classes', () => {
+    const expected: Record<string, string[]> = {
+      window: ['border-window'],
+      button: ['border-raised'],
+      field: ['border-field', 'bg-canvas', 'text-canvas-text'],
+      status: ['border-status'],
+      // Deprecated
+      outside: ['border-window'],
+      inside: ['border-raised'],
+      well: ['border-status']
+    };
+
+    const { container, rerender } = render(<Frame />);
+    const frame = container.firstElementChild;
+
+    Object.entries(expected).forEach(([variant, classes]) => {
+      rerender(<Frame variant={variant as FrameProps['variant']} />);
+
+      classes.forEach(className => {
+        expect(frame).toHaveClass(className);
+      });
+    });
   });
 
   it('should render a custom element', () => {
