@@ -921,6 +921,37 @@
 }
 
 [data-theme="monochrome"] {
+  --t-name: monochrome;
+  --t-anchor: rgb(53,53,53);
+  --t-anchor-visited: rgb(26,26,26);
+  --t-border-dark: rgb(133,133,133);
+  --t-border-darkest: rgb(10,10,10);
+  --t-border-light: rgb(223,223,223);
+  --t-border-lightest: rgb(254,254,254);
+  --t-canvas: rgb(255,255,255);
+  --t-canvas-text: rgb(10,10,10);
+  --t-canvas-text-disabled: rgb(133,133,133);
+  --t-canvas-text-disabled-shadow: rgb(254,254,254);
+  --t-canvas-text-invert: rgb(254,254,254);
+  --t-checkmark: rgb(10,10,10);
+  --t-checkmark-disabled: rgb(133,133,133);
+  --t-desktop-background: rgb(101,101,101);
+  --t-flat-dark: rgb(158,158,158);
+  --t-flat-light: rgb(216,216,216);
+  --t-focus-secondary: rgb(236,236,236);
+  --t-header-background: rgb(11,11,11);
+  --t-header-not-active-background: rgb(122,122,122);
+  --t-header-not-active-text: rgb(198,198,198);
+  --t-header-text: rgb(254,254,254);
+  --t-hover-background: rgb(11,11,11);
+  --t-material: rgb(198,198,198);
+  --t-material-dark: rgb(157,157,157);
+  --t-material-text: rgb(10,10,10);
+  --t-material-text-disabled: rgb(133,133,133);
+  --t-material-text-disabled-shadow: rgb(254,254,254);
+  --t-material-text-invert: rgb(254,254,254);
+  --t-progress: rgb(11,11,11);
+  --t-tooltip: rgb(248,248,248);
 }
 
 [data-theme="ninjaTurtles"] {
@@ -991,7 +1022,7 @@
   --t-tooltip: #fefbcc;
 }
 
-:root, [data-theme="original"] {
+:root:not([data-theme]), [data-theme="original"] {
   --t-name: original;
   --t-anchor: #1034a6;
   --t-anchor-visited: #440381;

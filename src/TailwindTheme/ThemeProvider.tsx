@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect } from 'react';
-import { ThemeName } from './tokens';
+import { ThemeName } from './themes';
 
 const ThemeContext = createContext<{
   theme: ThemeName;

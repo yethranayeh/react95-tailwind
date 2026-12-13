@@ -1,60 +1,79 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import ts from 'typescript';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const themesDir = path.resolve(__dirname, '../common/themes');
+const sourceFile = path.resolve(__dirname, './themes.ts');
 const outputCssFile = path.resolve(__dirname, './tokens.css');
-const outputTsFile = path.resolve(__dirname, './tokens.ts');
 
-async function generate() {
-  const themeFiles = fs.readdirSync(themesDir).filter(f => f.endsWith('.ts') && f !== 'index.ts' && f !== 'types.ts');
+const HEADER = '/* Generated file - do not edit manually */\n\n';
 
-  let cssContent = '/* Generated file - do not edit manually */\n\n';
-  let tsContent = '/* Generated file - do not edit manually */\n\nexport const themes = {\n';
+// Themes are authored in TypeScript, so compile in memory and import the
+// JavaScript through a data: URL rather than parsing the source as text.
+async function loadThemes() {
+  const source = fs.readFileSync(sourceFile, 'utf8');
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2020
+    },
+    fileName: sourceFile
+  });
 
-  for (const file of themeFiles) {
-    const themeName = file.replace('.ts', '');
-    const themePath = path.join(themesDir, file);
+  const url = `data:text/javascript;base64,${Buffer.from(outputText).toString('base64')}`;
+  const module = await import(url);
 
-    // We need to use dynamic import because themes are TS files
-    // But since they are ESM and we are in a script, we might need a trick or just read them as strings if they are simple objects
-    // Actually, they are exported as default objects.
-
-    const fileContent = fs.readFileSync(themePath, 'utf8');
-    // Simple regex to extract keys and values assuming the format is:
-    // export default {
-    //   key: 'value',
-    // }
-    const matches = fileContent.matchAll(/(\w+):\s*'([^']+)'/g);
-    const tokens = {};
-    for (const match of matches) {
-      tokens[match[1]] = match[2];
-    }
-
-    const selector = themeName === 'original' ? ':root, [data-theme="original"]' : `[data-theme="${themeName}"]`;
-    cssContent += `${selector} {\n`;
-    tsContent += `  ${themeName}: {\n`;
-
-    for (const [key, value] of Object.entries(tokens)) {
-      // Convert camelCase to kebab-case for CSS variables
-      const cssKey = key.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
-      cssContent += `  --t-${cssKey}: ${value};\n`;
-      tsContent += `    ${key}: 'var(--t-${cssKey})',\n`;
-    }
-
-    cssContent += '}\n\n';
-    tsContent += '  },\n';
-  }
-
-  tsContent += '} as const;\n\nexport type ThemeName = keyof typeof themes;\n';
-
-  fs.writeFileSync(outputCssFile, cssContent);
-  fs.writeFileSync(outputTsFile, tsContent);
-
-  console.log('Successfully generated tokens.css and tokens.ts');
+  return module.themes;
 }
 
-generate().catch(console.error);
+const toKebabCase = key => key.replace(/[A-Z]/g, m => `-${m.toLowerCase()}`);
+
+function renderCss(themes) {
+  const names = Object.keys(themes).sort();
+  const blocks = names.map(name => {
+    const theme = themes[name];
+    const selector =
+      name === 'original'
+        ? `:root:not([data-theme]), [data-theme="${name}"]`
+        : `[data-theme="${name}"]`;
+
+    const declarations = Object.entries(theme)
+      .map(([key, value]) => `  --t-${toKebabCase(key)}: ${value};\n`)
+      .join('');
+
+    return `${selector} {\n${declarations}}\n`;
+  });
+
+  return { css: HEADER + blocks.join('\n'), count: names.length };
+}
+
+async function main() {
+  const check = process.argv.includes('--check');
+  const themes = await loadThemes();
+  const { css, count } = renderCss(themes);
+
+  if (check) {
+    const committed = fs.existsSync(outputCssFile) ? fs.readFileSync(outputCssFile, 'utf8') : '';
+
+    if (committed !== css) {
+      console.error(
+        'tokens.css is out of date with themes.ts. Run `npm run themes` and commit the result.'
+      );
+      process.exit(1);
+    }
+
+    console.log(`tokens.css is up to date (${count} themes)`);
+    return;
+  }
+
+  fs.writeFileSync(outputCssFile, css);
+  console.log(`Wrote tokens.css (${count} themes)`);
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exit(1);
+});

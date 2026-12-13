@@ -2,7 +2,7 @@ import { render } from '@testing-library/react';
 import React from 'react';
 
 import { ThemeProvider } from '../src/TailwindTheme/ThemeProvider';
-import { themes } from '../src/TailwindTheme/tokens';
+import { themes } from '../src/TailwindTheme/themes';
 
 export const theme = themes.original;
 
