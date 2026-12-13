@@ -3,7 +3,7 @@
 @import "./TailwindTheme/borders.css";
 @import "./TailwindTheme/components.css";
 
-@theme {
+@theme inline {
   --color-anchor: var(--t-anchor);
   --color-anchor-visited: var(--t-anchor-visited);
   --color-border-dark: var(--t-border-dark);

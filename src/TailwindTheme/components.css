@@ -8,7 +8,7 @@
  */
 
 @utility focus-outline {
-  outline: 2px dotted var(--color-material-text);
+  outline: 2px dotted var(--t-material-text);
   outline-offset: -4px;
 }
 
@@ -31,37 +31,37 @@
 
   /* createBorderStyles({ style: 'button' }) */
   .button-bevel-raised::before {
-    border-color: var(--color-border-lightest) var(--color-border-darkest)
-      var(--color-border-darkest) var(--color-border-lightest);
-    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-light),
-      inset -1px -1px 0 1px var(--color-border-dark);
+    border-color: var(--t-border-lightest) var(--t-border-darkest)
+      var(--t-border-darkest) var(--t-border-lightest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--t-border-light),
+      inset -1px -1px 0 1px var(--t-border-dark);
     box-shadow: var(--tw-inset-shadow);
   }
 
   /* createBorderStyles({ style: 'window' }) */
   .button-bevel-window::before {
-    border-color: var(--color-border-light) var(--color-border-darkest)
-      var(--color-border-darkest) var(--color-border-light);
-    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
-      inset -1px -1px 0 1px var(--color-border-dark);
+    border-color: var(--t-border-light) var(--t-border-darkest)
+      var(--t-border-darkest) var(--t-border-light);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--t-border-lightest),
+      inset -1px -1px 0 1px var(--t-border-dark);
     box-shadow: var(--tw-inset-shadow);
   }
 
   /* createBorderStyles({ style: 'buttonPressed' }) */
   .button-bevel-sunken::before {
-    border-color: var(--color-border-darkest) var(--color-border-lightest)
-      var(--color-border-lightest) var(--color-border-darkest);
-    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
-      inset -1px -1px 0 1px var(--color-border-light);
+    border-color: var(--t-border-darkest) var(--t-border-lightest)
+      var(--t-border-lightest) var(--t-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--t-border-dark),
+      inset -1px -1px 0 1px var(--t-border-light);
     box-shadow: var(--tw-inset-shadow);
   }
 
   /* createBorderStyles({ style: 'window', invert: true }) */
   .button-bevel-window-invert::before {
-    border-color: var(--color-border-darkest) var(--color-border-light)
-      var(--color-border-light) var(--color-border-darkest);
-    --tw-inset-shadow: inset 1px 1px 0 1px var(--color-border-dark),
-      inset -1px -1px 0 1px var(--color-border-lightest);
+    border-color: var(--t-border-darkest) var(--t-border-light)
+      var(--t-border-light) var(--t-border-darkest);
+    --tw-inset-shadow: inset 1px 1px 0 1px var(--t-border-dark),
+      inset -1px -1px 0 1px var(--t-border-lightest);
     box-shadow: var(--tw-inset-shadow);
   }
 
@@ -72,7 +72,7 @@
   }
 
   .button-layer:focus-visible::after {
-    outline: 2px dotted var(--color-material-text);
+    outline: 2px dotted var(--t-material-text);
     outline-offset: -8px;
   }
 
@@ -89,24 +89,24 @@
   /* primary: an inset bevel one 2px ring in from the edge, plus a dark outline */
   .button-primary::before {
     inset: 2px;
-    outline: 2px solid var(--color-border-darkest);
+    outline: 2px solid var(--t-border-darkest);
   }
 
   /* createDisabledTextStyles() */
   .text-disabled {
-    -webkit-text-fill-color: var(--color-material-text-disabled);
-    color: var(--color-material-text-disabled);
-    text-shadow: 1px 1px var(--color-material-text-disabled-shadow);
+    -webkit-text-fill-color: var(--t-material-text-disabled);
+    color: var(--t-material-text-disabled);
+    text-shadow: 1px 1px var(--t-material-text-disabled-shadow);
   }
 
   /*
    * createHatchedBackground(). The colours and pixel size are variables so a
    * component can restyle the texture with an arbitrary-property utility, such
-   * as `[--w95-hatch-color:var(--color-checkmark)]`, without new CSS.
+   * as `[--w95-hatch-color:var(--t-checkmark)]`, without new CSS.
    */
   .bg-hatched {
-    --w95-hatch-color: var(--color-material);
-    --w95-hatch-background: var(--color-border-lightest);
+    --w95-hatch-color: var(--t-material);
+    --w95-hatch-background: var(--t-border-lightest);
     --w95-hatch-pixel: 2px;
     background-image:
       linear-gradient(
@@ -136,21 +136,21 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
-    background-color: var(--color-border-lightest);
+    background-color: var(--t-border-lightest);
     background-image:
       linear-gradient(
         45deg,
-        var(--color-material) 25%,
+        var(--t-material) 25%,
         transparent 25%,
         transparent 75%,
-        var(--color-material) 75%
+        var(--t-material) 75%
       ),
       linear-gradient(
         45deg,
-        var(--color-material) 25%,
+        var(--t-material) 25%,
         transparent 25%,
         transparent 75%,
-        var(--color-material) 75%
+        var(--t-material) 75%
       );
     background-size: 4px 4px;
     background-position: 0 0, 2px 2px;
@@ -159,12 +159,12 @@
   .custom-scrollbar::-webkit-scrollbar-thumb,
   .custom-scrollbar::-webkit-scrollbar-button {
     box-sizing: border-box;
-    background-color: var(--color-material);
+    background-color: var(--t-material);
     border: 2px solid;
-    border-color: var(--color-border-light) var(--color-border-darkest)
-      var(--color-border-darkest) var(--color-border-light);
-    box-shadow: inset 1px 1px 0 1px var(--color-border-lightest),
-      inset -1px -1px 0 1px var(--color-border-dark);
+    border-color: var(--t-border-light) var(--t-border-darkest)
+      var(--t-border-darkest) var(--t-border-light);
+    box-shadow: inset 1px 1px 0 1px var(--t-border-lightest),
+      inset -1px -1px 0 1px var(--t-border-dark);
   }
 
   .custom-scrollbar::-webkit-scrollbar-button {
@@ -177,15 +177,15 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-corner {
-    background-color: var(--color-material);
+    background-color: var(--t-material);
   }
 
   .custom-scrollbar::-webkit-scrollbar-button:active {
     background-position: center calc(50% + 1px);
-    border-color: var(--color-border-darkest) var(--color-border-light)
-      var(--color-border-light) var(--color-border-darkest);
-    box-shadow: inset 1px 1px 0 1px var(--color-border-dark),
-      inset -1px -1px 0 1px var(--color-border-lightest);
+    border-color: var(--t-border-darkest) var(--t-border-light)
+      var(--t-border-light) var(--t-border-darkest);
+    box-shadow: inset 1px 1px 0 1px var(--t-border-dark),
+      inset -1px -1px 0 1px var(--t-border-lightest);
   }
 
   .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment:start,
@@ -199,7 +199,7 @@
   .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement {
     background-image: conic-gradient(
       from 135deg,
-      var(--color-material-text) 0 90deg,
+      var(--t-material-text) 0 90deg,
       transparent 90deg
     );
   }
@@ -207,7 +207,7 @@
   .custom-scrollbar::-webkit-scrollbar-button:vertical:increment {
     background-image: conic-gradient(
       from 315deg,
-      var(--color-material-text) 0 90deg,
+      var(--t-material-text) 0 90deg,
       transparent 90deg
     );
   }
@@ -215,7 +215,7 @@
   .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement {
     background-image: conic-gradient(
       from 45deg,
-      var(--color-material-text) 0 90deg,
+      var(--t-material-text) 0 90deg,
       transparent 90deg
     );
   }
@@ -223,37 +223,37 @@
   .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment {
     background-image: conic-gradient(
       from 225deg,
-      var(--color-material-text) 0 90deg,
+      var(--t-material-text) 0 90deg,
       transparent 90deg
     );
   }
 
   /* createScrollbars('flat') */
   .custom-scrollbar-flat::-webkit-scrollbar-track {
-    background-color: var(--color-canvas);
+    background-color: var(--t-canvas);
     background-image:
       linear-gradient(
         45deg,
-        var(--color-flat-light) 25%,
+        var(--t-flat-light) 25%,
         transparent 25%,
         transparent 75%,
-        var(--color-flat-light) 75%
+        var(--t-flat-light) 75%
       ),
       linear-gradient(
         45deg,
-        var(--color-flat-light) 25%,
+        var(--t-flat-light) 25%,
         transparent 25%,
         transparent 75%,
-        var(--color-flat-light) 75%
+        var(--t-flat-light) 75%
       );
   }
 
   .custom-scrollbar-flat::-webkit-scrollbar-thumb,
   .custom-scrollbar-flat::-webkit-scrollbar-button {
-    background-color: var(--color-canvas);
-    border-color: var(--color-canvas);
+    background-color: var(--t-canvas);
+    border-color: var(--t-canvas);
     box-shadow: none;
-    outline: 2px solid var(--color-flat-dark);
+    outline: 2px solid var(--t-flat-dark);
     outline-offset: -2px;
   }
 
@@ -290,7 +290,7 @@
 @supports not selector(::-webkit-scrollbar) {
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: var(--color-material) var(--color-border-lightest);
+    scrollbar-color: var(--t-material) var(--t-border-lightest);
   }
 }
 
@@ -307,8 +307,8 @@
     font-size: 1rem;
     line-height: 1.5;
     border: 2px solid;
-    border-color: var(--color-border-dark) var(--color-border-lightest)
-      var(--color-border-lightest) var(--color-border-dark);
+    border-color: var(--t-border-dark) var(--t-border-lightest)
+      var(--t-border-lightest) var(--t-border-dark);
   }
 
   .inset-surface::before {
@@ -320,8 +320,8 @@
     height: calc(100% - 4px);
     border-style: solid;
     border-width: 2px;
-    border-color: var(--color-border-darkest) var(--color-border-light)
-      var(--color-border-light) var(--color-border-darkest);
+    border-color: var(--t-border-darkest) var(--t-border-light)
+      var(--t-border-light) var(--t-border-darkest);
     pointer-events: none;
   }
 
