@@ -40,9 +40,17 @@
   --shadow-inset-surface: inset 2px 2px 3px rgba(0, 0, 0, 0.2);
 }
 
-/* Global resets carried from styleReset */
-*, *::before, *::after {
-  box-sizing: border-box;
+/*
+ * Preflight's `box-sizing: border-box`, restated here in the `base` layer. The
+ * layer is the point: the reference declares no box-sizing at all, so a
+ * component whose reference box model is content-box can opt back out with
+ * `box-content`, while consumer utilities keep winning over both this rule and
+ * the component classes.
+ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
 }
 
 @font-face {

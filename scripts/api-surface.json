@@ -126,6 +126,9 @@
       "Frame",
       "StyledButton",
       "ThemeProvider",
+      "Window",
+      "WindowContent",
+      "WindowHeader",
       "frameVariants",
       "styleReset",
       "useTheme"
@@ -144,6 +147,9 @@
       "Sizes",
       "Theme",
       "ThemeName",
+      "WindowContentProps",
+      "WindowHeaderProps",
+      "WindowProps",
       "WindowsTheme"
     ]
   },
@@ -230,10 +236,6 @@
     "R95-19": {
       "values": ["ColorInput", "NumberInput"],
       "types": ["ColorInputProps", "NumberInputProps"]
-    },
-    "R95-20": {
-      "values": ["Window", "WindowContent", "WindowHeader"],
-      "types": ["WindowContentProps", "WindowHeaderProps", "WindowProps"]
     },
     "R95-21": {
       "values": ["Tab", "TabBody", "Tabs"],

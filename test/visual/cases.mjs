@@ -5,6 +5,30 @@
 // Props are passed verbatim to Frame (stage `frame`) or Button (stage `button`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
+//
+// `subject` names the element inside the cell that carries `data-subject`, which is
+// the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
+// the Frame and Button stages it is the stage's own component; for the Window stage it
+// is one part of the composed Window, because the case renders a tree and the surface
+// under test can be the window, its header, a button inside the header, or its content.
+//
+// A window case's tree is described by the same data on both sides: `props` are the
+// Window's own props, `header` (optional) is `{ text, active, button }` for the
+// WindowHeader and a Button inside it, and `content` (optional) is `{ text, span }` for
+// the WindowContent. Neither fixture adds a node the other does not render.
+
+// One Window-stage entry. The seven window cases are composed trees rather than a single
+// element with props, so the shape they share is built here once: `subject` says which
+// element is measured, and `owner` says which task owns any difference the case finds.
+const windowCase = (id, subject, { props = {}, header = null, content = null }) => ({
+  id,
+  stage: 'window',
+  subject,
+  owner: 'R95-20',
+  props,
+  header,
+  content,
+});
 
 export const CASES = [
   { id: 'frame-window', stage: 'frame', subject: 'frame', props: { variant: 'window', shadow: false }, text: 'Aa 123' },
@@ -40,9 +64,36 @@ export const CASES = [
   { id: 'button-focus', stage: 'button', subject: 'button', props: { variant: 'default' }, text: 'OK', focus: true },
   { id: 'button-flat-focus', stage: 'button', subject: 'button', props: { variant: 'flat' }, text: 'OK', focus: true },
   { id: 'button-in-form', stage: 'button', subject: 'button', props: { variant: 'default' }, text: 'OK', form: true },
+
+  windowCase('window', 'window', {
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-no-shadow', 'window', {
+    props: { shadow: false },
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-resizable', 'window', {
+    props: { resizable: true },
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-header', 'window-header', {
+    header: { text: 'Window' },
+  }),
+  windowCase('window-header-inactive', 'window-header', {
+    header: { text: 'Window', active: false },
+  }),
+  windowCase('window-header-button', 'button', {
+    header: { text: 'Window', button: 'X' },
+  }),
+  windowCase('window-content', 'window-content', {
+    content: { text: 'Aa 123' },
+  }),
 ];
 
-export const STAGES = ['frame', 'button'];
+export const STAGES = ['frame', 'button', 'window'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

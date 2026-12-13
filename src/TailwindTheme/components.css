@@ -328,4 +328,56 @@
   .inset-surface-shadow::before {
     box-shadow: var(--shadow-inset-surface);
   }
+
+  /*
+   * Window's `resizable` grip: react95's six-stop diagonal gradient sampled at
+   * 8.49px and clipped to a corner triangle. As an arbitrary utility it would
+   * be one `bg-[linear-gradient(...)]` string twice the length of the rest of
+   * the component, so it stays a class. The handle is passive: it paints, and
+   * carries no pointer, keyboard or state behaviour of its own.
+   */
+  .window-resize-handle {
+    display: inline-block;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 25px;
+    height: 25px;
+    background-image: linear-gradient(
+      135deg,
+      var(--t-border-lightest) 16.67%,
+      var(--t-material) 16.67%,
+      var(--t-material) 33.33%,
+      var(--t-border-dark) 33.33%,
+      var(--t-border-dark) 50%,
+      var(--t-border-lightest) 50%,
+      var(--t-border-lightest) 66.67%,
+      var(--t-material) 66.67%,
+      var(--t-material) 83.33%,
+      var(--t-border-dark) 83.33%,
+      var(--t-border-dark) 100%
+    );
+    background-size: 8.49px 8.49px;
+    clip-path: polygon(100% 0px, 0px 100%, 100% 100%);
+    cursor: nwse-resize;
+  }
+}
+
+/*
+ * WindowHeader's nested button rule. The reference targets its styled Button
+ * component, so every Button inside a header becomes 31x27 with no horizontal
+ * padding. Button's geometry is utilities, and utilities live in the
+ * `utilities` layer: a rule in `@layer components` loses to them no matter how
+ * specific it is. This rule is therefore deliberately unlayered — that is what
+ * lets it beat `px-[10px]`, `h-[36px]` and `min-h-[36px]` — and `.window-header`
+ * exists only as its scope, painting nothing itself. `.button-layer` is
+ * Button's own identity class, so an `as`-rendered Button is matched too.
+ * `min-height` is reset because the reference Button declares no minimum.
+ */
+.window-header .button-layer {
+  height: 27px;
+  min-height: 0;
+  width: 31px;
+  padding-left: 0;
+  padding-right: 0;
 }

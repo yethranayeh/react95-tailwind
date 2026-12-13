@@ -1,72 +1,67 @@
 import React, { forwardRef } from 'react';
-import styled, { css } from 'styled-components';
 import { createBorderStyles, createBoxStyles } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type WindowProps = {
   children?: React.ReactNode;
+  /**
+   * Adds the passive resize grip in the bottom right corner. The component owns
+   * the grip's paint and nothing else: no drag handling and no listeners.
+   */
   resizable?: boolean;
   resizeRef?: React.Ref<HTMLSpanElement>;
+  /** The same drop shadow as Frame's `shadow`; consumed here, never forwarded. */
   shadow?: boolean;
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-const StyledWindow = styled.div`
-  position: relative;
-  padding: 4px;
-  font-size: 1rem;
-  ${createBorderStyles({ style: 'window' })}
-  ${createBoxStyles()}
-`;
-
-const ResizeHandle = styled.span`
-  ${({ theme }) => css`
-    display: inline-block;
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
-    width: 25px;
-    height: 25px;
-    background-image: linear-gradient(
-      135deg,
-      ${theme.borderLightest} 16.67%,
-      ${theme.material} 16.67%,
-      ${theme.material} 33.33%,
-      ${theme.borderDark} 33.33%,
-      ${theme.borderDark} 50%,
-      ${theme.borderLightest} 50%,
-      ${theme.borderLightest} 66.67%,
-      ${theme.material} 66.67%,
-      ${theme.material} 83.33%,
-      ${theme.borderDark} 83.33%,
-      ${theme.borderDark} 100%
-    );
-    background-size: 8.49px 8.49px;
-    clip-path: polygon(100% 0px, 0px 100%, 100% 100%);
-    cursor: nwse-resize;
-  `}
-`;
+/*
+ * `createBorderStyles({ style: 'window' })` + `createBoxStyles()`. The list
+ * carries `border-w95` and `border-window` together, as Frame does: `border-w95`
+ * is a project class with its own tailwind-merge group, so `cn` keeps it, and
+ * the bevel repeats the same 2px width and solid style it sets. `box-border` is
+ * the reference's `createBoxStyles()`, so Window itself stays border-box.
+ */
+const windowClasses = cn(
+  'relative p-[4px] text-[1rem]',
+  createBorderStyles({ style: 'window' }),
+  createBoxStyles()
+);
 
 const Window = forwardRef<HTMLDivElement, WindowProps>(
   (
-    { children, resizable = false, resizeRef, shadow = true, ...otherProps },
+    {
+      children,
+      resizable = false,
+      resizeRef,
+      shadow = true,
+      as: Component = 'div',
+      className,
+      ...otherProps
+    },
     ref
   ) => {
     return (
-      <StyledWindow ref={ref} shadow={shadow} {...otherProps}>
+      <Component
+        ref={ref}
+        className={cn(windowClasses, shadow && 'frame-shadow', className)}
+        {...otherProps}
+      >
         {children}
         {resizable && (
-          <ResizeHandle data-testid='resizeHandle' ref={resizeRef} />
+          <span
+            data-testid='resizeHandle'
+            ref={resizeRef}
+            className='window-resize-handle'
+          />
         )}
-      </StyledWindow>
+      </Component>
     );
   }
 );
 
 Window.displayName = 'Window';
 
-export * from './WindowContent';
-
-export * from './WindowHeader';
-
-export { Window, WindowProps };
+export { Window };
+export type { WindowProps };

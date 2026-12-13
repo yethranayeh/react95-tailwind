@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -33,14 +33,52 @@ function applyStyleReset() {
 
 applyStyleReset();
 
-function Case({ entry, index }) {
-  const subjectProps = { ...entry.props, 'data-subject': '' };
+// `data-subject` goes on the one element the case names (see cases.mjs): the whole cell
+// is screenshotted, but the probe, the DOM tree and the aria snapshot read that element.
+const markSubject = (entry, part) => (entry.subject === part ? { 'data-subject': '' } : {});
 
+// One composed Window, built from the case's own fields so the reference fixture renders
+// the same tree with the same props.
+function WindowCase({ entry }) {
+  const header = entry.header ? (
+    <WindowHeader active={entry.header.active ?? true} {...markSubject(entry, 'window-header')}>
+      {entry.header.text}
+      {entry.header.button ? (
+        <Button {...markSubject(entry, 'button')}>{entry.header.button}</Button>
+      ) : null}
+    </WindowHeader>
+  ) : null;
+
+  const content = entry.content ? (
+    <WindowContent {...markSubject(entry, 'window-content')}>
+      {entry.content.span ? <span /> : entry.content.text}
+    </WindowContent>
+  ) : null;
+
+  return (
+    <Window {...entry.props} {...markSubject(entry, 'window')}>
+      {header}
+      {content}
+    </Window>
+  );
+}
+
+function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
-    subject = <Frame {...subjectProps}>{entry.text}</Frame>;
+    subject = (
+      <Frame {...entry.props} {...markSubject(entry, 'frame')}>
+        {entry.text}
+      </Frame>
+    );
+  } else if (entry.stage === 'window') {
+    subject = <WindowCase entry={entry} />;
   } else {
-    const button = <Button {...subjectProps}>{entry.text}</Button>;
+    const button = (
+      <Button {...entry.props} {...markSubject(entry, 'button')}>
+        {entry.text}
+      </Button>
+    );
     subject = entry.form ? (
       <form onSubmit={(event) => event.preventDefault()}>{button}</form>
     ) : (

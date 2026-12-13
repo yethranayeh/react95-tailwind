@@ -4,7 +4,7 @@ import { cn, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 const buttonVariants = cva(
-  'relative inline-flex items-center justify-center text-[1rem] leading-[normal] px-[10px] bg-material text-material-text select-none enabled:cursor-pointer button-layer',
+  'relative inline-flex items-center justify-center text-[1rem] leading-[normal] font-normal px-[10px] bg-material text-material-text select-none enabled:cursor-pointer button-layer',
   {
     variants: {
       variant: {

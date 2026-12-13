@@ -393,3 +393,64 @@ cases, 0 accessibility cases, 32 pixel cases, 32 exception entries, and 8 refere
   is outside it until its port lands and adds cases.
 - The comparison says nothing about behaviour, theme token correctness or the shipped artifacts,
   and the fixtures are dev-only.
+
+## Addendum (2026-12-13): the Window stage
+
+Everything above is the record as measured for Frame and Button; it is left as written. This
+addendum records the third stage, added by R95-20 (`3be2d1a`), and supersedes the two lines
+that said the comparison covered only the two families.
+
+**A third stage.** `STAGES` is now `frame`, `button`, `window`, and `cases.mjs` carries seven
+window cases. `layout.mjs` is untouched, so every committed Frame and Button baseline still
+applies and each window cell sits in the same 4x5 grid.
+
+| Case | Subject (the element all four surfaces read) | Tree |
+| --- | --- | --- |
+| `window` | the `Window` | header `Window`, content |
+| `window-no-shadow` | the `Window` | `shadow: false` |
+| `window-resizable` | the `Window` | `resizable` |
+| `window-header` | the `WindowHeader` | active |
+| `window-header-inactive` | the `WindowHeader` | `active: false` |
+| `window-header-button` | the `Button` inside the header | header with a close button |
+| `window-content` | the `WindowContent` | content with text |
+
+A window case is a composed tree, not one element with props, so each case names its `subject`
+and both fixtures build the tree from the same data (`props` for the Window, `header` for the
+header and its button, `content` for the content). Total: **39 cases** — 14 Frame, 18 Button,
+7 Window — and **12** committed reference stage images (4 pixel themes x 3 stages), with **156**
+cell images per determinism session (39 cases x 4 pixel themes) instead of 128. The run recorded
+here reports 0 differing computed keys across 0 cases, 0 DOM paths, 0 accessibility snapshots and
+0 pixel cases.
+
+**Exception owner is per case.** A case entry may carry `owner`; the seven window cases carry
+`R95-20`. Everything else falls back to `DEFAULT_OWNER = 'R95-6'`, the task that owned the
+comparison when those entries were recorded, and `--record` stamps the owner it actually used
+into each entry and prints the set. Section 8's entry schema is unchanged; only the value of
+`owner` is now derived from the case.
+
+**`--record` works at parity.** The old guard refused a run in which nothing differed, because
+agreement on every surface was the signature of a fixture rendering one bundle on both sides.
+At parity that is the normal state, so the guard asserts the cause instead:
+`assertDistinctBundles` requires the reference document to carry at least one styled-components
+`style[data-styled]` tag and the fork document none, before a single image or entry is written.
+One bundle pointed at both sides either loses those tags on the reference or gains them on the
+fork, so the failure it used to catch still fails — read from where the isolation actually lives,
+the same property C1 and C2 prove from the other side. `exceptions.json` is still empty.
+
+**Zero-width bevel normalisation.** An eighth normalisation (section 7 lists seven) runs after
+the layer flattening, and only when all four `bevel.border*Width` values are `0px`: the four
+styles normalise to `none` and the four colours to `rgba(0, 0, 0, 0)`. It exists because the fork
+ships Tailwind's preflight — `border: 0 solid` on every element and pseudo-element — while the
+reference's reset lists elements only, so a subject with no bevel of its own reads `solid` on the
+fork's `::before` and `none` on the reference's. That is a difference between two resets, not
+between two components. What it could hide: a border that one side disables while the other
+paints it. It cannot: the widths stay compared, and the rule only runs when every width is `0px`,
+so a painted border still fails on width, style and colour. `D4` in the self-test proves exactly
+that pair (0 differing keys on two unpainted bevels, 9 on the painted one) and runs on the probe's
+own `normalise`, not a copy. The self-test is now **16** assertions: A1–A6, B1–B4, C1–C2, D1–D4.
+
+**What the stage found.** Two defects, neither in Window, both fixed where they live and recorded
+in `tasks/decisions/R95-20-window-family.md`: the header painted nothing on the 32 themes whose
+`headerBackground` is a gradient, and a Button inside a bold header inherited the bold weight
+because preflight sets `font: inherit` where the reference keeps the UA's `font: 400`.
+
