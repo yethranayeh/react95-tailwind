@@ -80,9 +80,11 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(
     const listRef = useRef<HTMLUListElement>(null);
     const handleListRef = useForkRef(ref, listRef);
     const [activeItem, setActiveItem] = useState<HTMLElement | null>(null);
-    const typeaheadRef = useRef<{ buffer: string; timeout?: number }>({
-      buffer: ''
-    });
+    const typeaheadRef = useRef<{
+      buffer: string;
+      cycling: boolean;
+      timeout?: number;
+    }>({ buffer: '', cycling: false });
 
     /*
      * Roving tabindex: the list always has an active item while it has an
@@ -185,24 +187,54 @@ const MenuList = forwardRef<HTMLUListElement, MenuListProps>(
       /* Escape belongs to the consumer: it closes the menu, the list does not. */
 
       /*
-       * Typeahead. One repeated character searches after the current item, so
-       * pressing "b" twice cycles the items that start with "b"; a longer buffer
-       * continues from the current item as a prefix.
+       * Typeahead. One character searches after the current item; repeating it
+       * cycles the items that start with it, and a different character after
+       * that starts a new one-character search. A buffer built without a
+       * repetition continues from the current item as a prefix.
        */
       if (key.length !== 1 || key === ' ') return;
 
       const typeahead = typeaheadRef.current;
-      typeahead.buffer += key;
       window.clearTimeout(typeahead.timeout);
       typeahead.timeout = window.setTimeout(() => {
         typeahead.buffer = '';
+        typeahead.cycling = false;
       }, TYPEAHEAD_TIMEOUT);
 
-      const repeated = typeahead.buffer
-        .split('')
-        .every(character => character === typeahead.buffer[0]);
-      const needle = repeated ? typeahead.buffer[0] : typeahead.buffer;
-      const from = repeated ? index + 1 : Math.max(index, 0);
+      let needle: string;
+      let from: number;
+
+      if (typeahead.buffer.length === 0) {
+        /* A fresh buffer: one character, from the item after the current one. */
+        typeahead.buffer = key;
+        needle = key;
+        from = index + 1;
+      } else if (typeahead.cycling) {
+        /*
+         * Cycling: the same character again moves on to the next match, and any
+         * other character starts a new one-character search from the item after
+         * the current one. Appending would search "bbc", which matches nothing.
+         */
+        typeahead.buffer = key;
+        needle = key;
+        from = index + 1;
+      } else if (
+        key === typeahead.buffer[typeahead.buffer.length - 1] &&
+        typeahead.buffer
+          .split('')
+          .every(character => character === typeahead.buffer[0])
+      ) {
+        /* The buffer is already one repeated character: this repeat cycles. */
+        typeahead.cycling = true;
+        typeahead.buffer += key;
+        needle = key;
+        from = index + 1;
+      } else {
+        typeahead.buffer += key;
+        needle = typeahead.buffer;
+        from = Math.max(index, 0);
+      }
+
       const match = findItem(items, needle.toLowerCase(), from);
 
       if (match !== null) {

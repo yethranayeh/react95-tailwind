@@ -223,8 +223,6 @@ describe('<MenuList />', () => {
   });
 
   describe('keyboard: typeahead', () => {
-    // Each case starts from a fresh list, because the buffer is what the case is
-    // about: the reference's timeout is what expires it, not a new keystroke.
     const renderTypeahead = () =>
       renderMenu(['Apple', 'Banana', 'Blueberry', 'Cherry']);
 
@@ -259,6 +257,22 @@ describe('<MenuList />', () => {
       focus(items[0]);
       fireEvent.keyDown(items[0], { key: 'c' });
 
+      expect(items[3]).toHaveFocus();
+      expect(tabIndexes(items)).toEqual(['-1', '-1', '-1', '0']);
+    });
+
+    it('starts a new search when a different character follows a cycle', () => {
+      const { getAllByRole } = renderTypeahead();
+      const items = getAllByRole('menuitem');
+
+      focus(items[0]);
+      fireEvent.keyDown(items[0], { key: 'b' });
+      expect(items[1]).toHaveFocus();
+
+      fireEvent.keyDown(items[1], { key: 'b' });
+      expect(items[2]).toHaveFocus();
+
+      fireEvent.keyDown(items[2], { key: 'c' });
       expect(items[3]).toHaveFocus();
       expect(tabIndexes(items)).toEqual(['-1', '-1', '-1', '0']);
     });
