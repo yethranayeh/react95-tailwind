@@ -21,8 +21,10 @@ const EMBEDDED_RUNTIME_MARKERS = [
 
 const SUPPORTED_VALUES = [
   'Button',
+  'Checkbox',
   'Frame',
   'GroupBox',
+  'Radio',
   'StyledButton',
   'TextInput',
   'ThemeProvider',
@@ -171,6 +173,65 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered GroupBox and TextInput');
+
+  const { Checkbox, Radio } = lib;
+
+  for (const [name, component] of [
+    ['Checkbox', Checkbox],
+    ['Radio', Radio]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const radioHtml = renderToString(
+    React.createElement(Radio, {
+      checked: true,
+      label: 'Pear',
+      name: 'fruits',
+      onChange: () => {},
+      value: 'Pear'
+    })
+  );
+
+  for (const needle of [
+    'role="presentation"',
+    'type="radio"',
+    'data-testid="checkmarkIcon"',
+    'switch-input',
+    'inset-surface'
+  ]) {
+    assert(
+      radioHtml.includes(needle),
+      entry + ': rendered Radio HTML is missing ' + needle
+    );
+  }
+
+  const checkboxHtml = renderToString(
+    React.createElement(Checkbox, {
+      checked: true,
+      label: 'Extra cheese',
+      onChange: () => {},
+      value: 'cheese'
+    })
+  );
+
+  for (const needle of [
+    'role="presentation"',
+    'type="checkbox"',
+    'data-testid="checkmarkIcon"',
+    'switch-input',
+    'inset-surface'
+  ]) {
+    assert(
+      checkboxHtml.includes(needle),
+      entry + ': rendered Checkbox HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Radio and Checkbox');
 }
 
 const cjs = require('react95-tailwind');

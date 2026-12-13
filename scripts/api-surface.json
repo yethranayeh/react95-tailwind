@@ -123,8 +123,10 @@
   "supported": {
     "values": [
       "Button",
+      "Checkbox",
       "Frame",
       "GroupBox",
+      "Radio",
       "StyledButton",
       "TextInput",
       "ThemeProvider",
@@ -138,6 +140,7 @@
     "types": [
       "BorderStyles",
       "ButtonProps",
+      "CheckboxProps",
       "Color",
       "CommonStyledProps",
       "CommonThemeProps",
@@ -147,6 +150,7 @@
       "GroupBoxProps",
       "HTMLDataAttributes",
       "Orientation",
+      "RadioProps",
       "Sizes",
       "TextInputProps",
       "Theme",
@@ -220,10 +224,6 @@
         "TableProps",
         "TableRowProps"
       ]
-    },
-    "R95-16": {
-      "values": ["Checkbox", "Radio"],
-      "types": ["CheckboxProps", "RadioProps"]
     },
     "R95-17": {
       "values": ["Select", "SelectNative"],
