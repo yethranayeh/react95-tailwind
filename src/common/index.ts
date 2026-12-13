@@ -1,20 +1,32 @@
 import type { BorderStyles, Theme } from '../types';
-import { borderStyleMap, invertedBorderStyleMap } from './styleEngine';
+import {
+  backgroundClassMap,
+  borderStyleMap,
+  foregroundClassMap,
+  invertedBorderStyleMap
+} from './styleEngine';
 import { cn } from './utils';
 
 export const shadow = '4px 4px 10px 0 rgba(0, 0, 0, 0.35)';
 export const insetShadow = 'inset 2px 2px 3px rgba(0,0,0,0.2)';
 
-export const createDisabledTextStyles = () => '';
+export const createDisabledTextStyles = () => 'text-disabled';
 
-export const createBoxStyles = (
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _args: {
-    background?: keyof Theme;
-    color?: keyof Theme;
-  } = {}
-) => '';
+export const createBoxStyles = ({
+  background = 'material',
+  color = 'materialText'
+}: { background?: keyof Theme; color?: keyof Theme } = {}) =>
+  cn(
+    'box-border inline-block',
+    backgroundClassMap[background],
+    foregroundClassMap[color]
+  );
 
+/**
+ * The hatch texture is the `.bg-hatched` class now; its colours and pixel size
+ * are the `--w95-hatch-*` variables. The old parameters stay until the
+ * remaining call sites are migrated (R95-16, R95-18, R95-23).
+ */
 export const createHatchedBackground = (
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _args: {
@@ -22,9 +34,10 @@ export const createHatchedBackground = (
     secondaryColor?: string;
     pixelSize?: number;
   } = {}
-) => '';
+) => 'bg-hatched';
 
-export const createFlatBoxStyles = () => '';
+export const createFlatBoxStyles = () =>
+  'relative box-border inline-block bg-canvas text-material-text border-2 border-canvas outline-2 outline-flat-dark outline-offset-[-4px]';
 
 export const createBorderStyles = ({
   invert = false,
@@ -36,6 +49,11 @@ export const createBorderStyles = ({
 export const createWellBorderStyles = (invert = false) =>
   createBorderStyles({ invert: !invert, style: 'status' });
 
-export const focusOutline = () => '';
+export const focusOutline = () => 'focus-outline';
 
-export const createScrollbars = (_variant = 'default') => '';
+/**
+ * Win95 scrollbar skin. Put it on the element that scrolls (`overflow-auto`);
+ * it only styles that element's own scrollbars, and adds no overflow itself.
+ */
+export const createScrollbars = (variant: 'default' | 'flat' = 'default') =>
+  cn('custom-scrollbar', variant === 'flat' && 'custom-scrollbar-flat');
