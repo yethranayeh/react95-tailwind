@@ -129,6 +129,10 @@ tolerances for one comparison deadlock CI: the gate passes at 5.00% and the proo
 the oracle can never pass at 0%. A baseline stale beyond the tolerance still fails A6, which names
 every image that is over it.
 
+D proves the pixel budget rather than the baseline it was measured from: it uses the exception
+file's recorded maximum when there is one, and a representative synthetic maximum on a real case
+when the file is empty, so the bound stays proven now that the fork is at parity and records none.
+
 ## Reference images
 
 The committed images under `baselines/reference` come from the reference side only, never from

@@ -79,7 +79,9 @@ only use CSS token utilities pay for strings they do not read, but not for any n
 `npm run check:visual` against `react95@4.0.0`: 211 differing computed keys to 0, 32 recorded
 cases to 0 unexpected and 0 resolved, and every pixel case identical (32 recorded maxima to none
 required). `test/visual/baselines/exceptions.json` is emptied to `"cases": {}` — the required
-state for the task, 0 recorded differences. `tokens.css` holds 60 blocks, all populated, and
+state for the task, 0 recorded differences. Emptying the file also required the self-test's D group
+to fall back to a synthetic recorded maximum on a real case, since the file no longer records one;
+no assertion and no budget changed. `tokens.css` holds 60 blocks, all populated, and
 `npm run check:themes` reports it up to date with no hand edits. `npm run check:theme` is the
 browser check that found the `@theme` defect in section 1; it is 19 assertions — computed
 background and border for the document default, a named scope, a custom `Theme` object and a

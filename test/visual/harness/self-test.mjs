@@ -527,7 +527,17 @@ async function proveIsolationStructure({ sides }) {
 // The gate's pixel bound has two parts: the maximum recorded in the exception file and
 // PIXEL_PLATFORM_TOLERANCE, added only when there is a recorded maximum to add it to.
 // These are assertions on the gate's own function, with no browser, no capture and no
-// baseline: one synthetic observation per case, against the real exception file.
+// baseline: one synthetic observation per case, against an exception object.
+//
+// D runs in two modes. When the exception file records a pixel maximum, D uses that case
+// and its recorded maximum, exactly as the gate would. When the file records none -- the
+// parity state, and the intended permanent one -- D supplies a representative recorded
+// maximum on a real case id and passes a synthetic exception object to the gate instead.
+// Neither mode weakens the proof: D asserts the arithmetic applyExceptions performs on a
+// recorded maximum, not what this fork currently measures, so an empty file removes an
+// input, not an assertion.
+const SELF_TEST_RECORDED_MAX = 0.043;
+
 function pixelObservation(stage, ratio) {
   const totalPixels = 24000;
   return {
@@ -543,25 +553,29 @@ async function provePixelBudget(exceptions) {
   const recordedCase = Object.keys(exceptions.cases)
     .sort()
     .find((id) => (exceptions.cases[id].maxDiffRatio ?? 0) > 0);
-  if (!recordedCase) {
-    throw new SetupFailure(
-      `no case in ${relative(exceptionsFile)} records a pixel maximum; the budget has nothing to bound`,
-      'record the current fork differences first: node test/visual/harness/run.mjs --record'
-    );
-  }
 
-  const recorded = exceptions.cases[recordedCase].maxDiffRatio;
+  // With no recorded maximum to read, the case and its maximum are supplied here and the
+  // gate is handed a synthetic exception object rather than the file. Any value above 0
+  // exercises the same arithmetic.
+  const synthetic = !recordedCase;
+  const caseId = recordedCase ?? CASES[0].id;
+  const recorded = synthetic ? SELF_TEST_RECORDED_MAX : exceptions.cases[caseId].maxDiffRatio;
+  const file = synthetic ? { cases: { [caseId]: { maxDiffRatio: recorded } } } : exceptions;
+  const note = synthetic
+    ? ` (synthetic ${(recorded * 100).toFixed(2)}% entry: the exception file records no pixel maximum)`
+    : '';
+
   const allowed = recorded + PIXEL_PLATFORM_TOLERANCE;
-  const stage = CASES.find((entry) => entry.id === recordedCase)?.stage ?? 'default';
-  const observe = (ratio, file = exceptions) => applyExceptions({ [recordedCase]: pixelObservation(stage, ratio) }, file);
+  const stage = CASES.find((entry) => entry.id === caseId)?.stage ?? 'default';
+  const observe = (ratio, from = file) => applyExceptions({ [caseId]: pixelObservation(stage, ratio) }, from);
 
   await check(
     'D1',
-    `the measured CI overshoot on ${recordedCase} passes inside the ${(PIXEL_PLATFORM_TOLERANCE * 100).toFixed(2)}% budget`,
+    `the measured CI overshoot on ${caseId} passes inside the ${(PIXEL_PLATFORM_TOLERANCE * 100).toFixed(2)}% budget${note}`,
     () => {
       const ratio = recorded + 0.0035;
       const { unexpected } = observe(ratio);
-      if (unexpected[recordedCase]) {
+      if (unexpected[caseId]) {
         throw new Error(
           `${(ratio * 100).toFixed(2)}% was reported unexpected against ${(allowed * 100).toFixed(2)}% (recorded ${(recorded * 100).toFixed(2)}% + budget)`
         );
@@ -572,14 +586,14 @@ async function provePixelBudget(exceptions) {
 
   await check(
     'D2',
-    'the boundary passes and one tenth of a point above it fails',
+    `the boundary passes and one tenth of a point above it fails${note}`,
     () => {
       const atBoundary = observe(allowed);
-      if (atBoundary.unexpected[recordedCase]) {
+      if (atBoundary.unexpected[caseId]) {
         throw new Error(`the boundary ${(allowed * 100).toFixed(2)}% was reported unexpected; the recorded maximum is inclusive`);
       }
       const ratio = allowed + 0.001;
-      const over = observe(ratio).unexpected[recordedCase];
+      const over = observe(ratio).unexpected[caseId];
       if (!over?.pixels) {
         throw new Error(`${(ratio * 100).toFixed(2)}% was not reported as an unexpected pixel difference`);
       }
@@ -592,14 +606,14 @@ async function provePixelBudget(exceptions) {
     }
   );
 
-  // The real file with this case's entry removed: the budget must not be a global
+  // The same file with this case's entry removed: the budget must not be a global
   // allowance, so a case the file says nothing about still tolerates zero pixels.
-  const withoutEntry = { cases: { ...exceptions.cases } };
-  delete withoutEntry.cases[recordedCase];
+  const withoutEntry = { cases: { ...file.cases } };
+  delete withoutEntry.cases[caseId];
 
-  await check('D3', `${recordedCase} without an exception entry still fails any pixel difference`, () => {
+  await check('D3', `${caseId} without an exception entry still fails any pixel difference`, () => {
     const ratio = 0.001;
-    const over = observe(ratio, withoutEntry).unexpected[recordedCase];
+    const over = observe(ratio, withoutEntry).unexpected[caseId];
     if (!over?.pixels) {
       throw new Error(`${(ratio * 100).toFixed(2)}% was not reported as an unexpected pixel difference`);
     }
