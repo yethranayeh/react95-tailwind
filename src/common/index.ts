@@ -1,4 +1,6 @@
-import { Theme, BorderStyles } from '../types';
+import type { BorderStyles, Theme } from '../types';
+import { borderStyleMap, invertedBorderStyleMap } from './styleEngine';
+import { cn } from './utils';
 
 export const shadow = '4px 4px 10px 0 rgba(0, 0, 0, 0.35)';
 export const insetShadow = 'inset 2px 2px 3px rgba(0,0,0,0.2)';
@@ -24,13 +26,15 @@ export const createHatchedBackground = (
 
 export const createFlatBoxStyles = () => '';
 
-export const createBorderStyles = (
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  _args: { invert?: boolean; style?: BorderStyles } = {}
-) => '';
+export const createBorderStyles = ({
+  invert = false,
+  style = 'button'
+}: { invert?: boolean; style?: BorderStyles } = {}) =>
+  cn('border-w95', invert ? invertedBorderStyleMap[style] : borderStyleMap[style]);
 
 /** @deprecated Use `createBorderStyles` instead */
-export const createWellBorderStyles = (_invert = false) => '';
+export const createWellBorderStyles = (invert = false) =>
+  createBorderStyles({ invert: !invert, style: 'status' });
 
 export const focusOutline = () => '';
 
