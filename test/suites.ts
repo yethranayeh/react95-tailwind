@@ -9,7 +9,10 @@ export type PendingSuite = {
 export const portedSuites: string[] = [
   'src/Frame/Frame.spec.tsx',
   'src/Button/Button.spec.tsx',
-  'src/TailwindTheme/ThemeProvider.spec.tsx'
+  'src/TailwindTheme/ThemeProvider.spec.tsx',
+  'src/Window/Window.spec.tsx',
+  'src/Window/WindowContent.spec.tsx',
+  'src/Window/WindowHeader.spec.tsx'
 ];
 
 /**
@@ -53,8 +56,5 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/TextInput/TextInput.spec.tsx', owner: 'R95-15' },
   { path: 'src/Toolbar/Toolbar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Tooltip/Tooltip.spec.tsx', owner: 'R95-22' },
-  { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' },
-  { path: 'src/Window/Window.spec.tsx', owner: 'R95-20' },
-  { path: 'src/Window/WindowContent.spec.tsx', owner: 'R95-20' },
-  { path: 'src/Window/WindowHeader.spec.tsx', owner: 'R95-20' }
+  { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' }
 ];
