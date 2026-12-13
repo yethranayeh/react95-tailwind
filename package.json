@@ -37,6 +37,7 @@
     "check:themes": "node src/TailwindTheme/generate-themes.mjs --check",
     "check:visual": "node test/visual/harness/run.mjs",
     "check:visual:self-test": "node test/visual/harness/self-test.mjs",
+    "check:theme": "node test/theme/run.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
