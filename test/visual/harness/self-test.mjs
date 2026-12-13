@@ -164,7 +164,7 @@ function describePixelDifference(left, right) {
 }
 
 // A3: the reference is the oracle, so its cells are compared byte for byte.
-// 4 pixel themes x 3 stages x cases.
+// 4 pixel themes x 4 stages x cases.
 async function compareReferenceCells(first, second) {
   let compared = 0;
   const mismatches = [];

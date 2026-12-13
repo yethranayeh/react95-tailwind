@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -91,6 +91,15 @@ function Case({ entry, index }) {
     );
   } else if (entry.stage === 'window') {
     subject = <WindowCase entry={entry} />;
+  } else if (entry.stage === 'form') {
+    subject =
+      entry.component === 'textinput' ? (
+        <TextInput {...entry.props} {...markSubject(entry, 'input')} />
+      ) : (
+        <GroupBox {...entry.props} label={entry.label} {...markSubject(entry, 'groupbox')}>
+          {entry.content}
+        </GroupBox>
+      );
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
