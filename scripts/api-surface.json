@@ -124,7 +124,9 @@
     "values": [
       "Button",
       "Frame",
+      "GroupBox",
       "StyledButton",
+      "TextInput",
       "ThemeProvider",
       "Window",
       "WindowContent",
@@ -142,9 +144,11 @@
       "DimensionValue",
       "Direction",
       "FrameProps",
+      "GroupBoxProps",
       "HTMLDataAttributes",
       "Orientation",
       "Sizes",
+      "TextInputProps",
       "Theme",
       "ThemeName",
       "WindowContentProps",
@@ -216,10 +220,6 @@
         "TableProps",
         "TableRowProps"
       ]
-    },
-    "R95-15": {
-      "values": ["GroupBox", "TextInput"],
-      "types": ["GroupBoxProps", "TextInputProps"]
     },
     "R95-16": {
       "values": ["Checkbox", "Radio"],

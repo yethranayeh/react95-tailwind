@@ -22,7 +22,9 @@ const EMBEDDED_RUNTIME_MARKERS = [
 const SUPPORTED_VALUES = [
   'Button',
   'Frame',
+  'GroupBox',
   'StyledButton',
+  'TextInput',
   'ThemeProvider',
   'Window',
   'WindowContent',
@@ -124,6 +126,51 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Window, WindowHeader and WindowContent');
+
+  const { GroupBox, TextInput } = lib;
+
+  for (const [name, component] of [
+    ['GroupBox', GroupBox],
+    ['TextInput', TextInput]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const textInputHtml = renderToString(
+    React.createElement(TextInput, { defaultValue: 'form family', placeholder: 'type' })
+  );
+
+  for (const needle of [
+    'data-testid="variant-default"',
+    'inset-surface',
+    'form family'
+  ]) {
+    assert(
+      textInputHtml.includes(needle),
+      entry + ': rendered TextInput HTML is missing ' + needle
+    );
+  }
+
+  const groupBoxHtml = renderToString(
+    React.createElement(GroupBox, { label: 'Sound' }, 'Body')
+  );
+
+  for (const needle of [
+    '<legend',
+    'Sound',
+    'border-border-lightest',
+    'aria-disabled="false"'
+  ]) {
+    assert(
+      groupBoxHtml.includes(needle),
+      entry + ': rendered GroupBox HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered GroupBox and TextInput');
 }
 
 const cjs = require('react95-tailwind');
