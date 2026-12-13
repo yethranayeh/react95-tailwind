@@ -14,7 +14,9 @@ export const portedSuites: string[] = [
   'src/Window/WindowContent.spec.tsx',
   'src/Window/WindowHeader.spec.tsx',
   'src/GroupBox/GroupBox.spec.tsx',
-  'src/TextInput/TextInput.spec.tsx'
+  'src/TextInput/TextInput.spec.tsx',
+  'src/Radio/Radio.spec.tsx',
+  'src/Checkbox/Checkbox.spec.tsx'
 ];
 
 /**
@@ -29,7 +31,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Anchor/Anchor.spec.tsx', owner: 'R95-11' },
   { path: 'src/AppBar/AppBar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Avatar/Avatar.spec.tsx', owner: 'R95-11' },
-  { path: 'src/Checkbox/Checkbox.spec.tsx', owner: 'R95-16' },
   { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
   { path: 'src/Handle/Handle.spec.tsx', owner: 'R95-11' },
@@ -39,7 +40,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Monitor/Monitor.spec.tsx', owner: 'R95-11' },
   { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
-  { path: 'src/Radio/Radio.spec.tsx', owner: 'R95-16' },
   { path: 'src/ScrollView/ScrollView.spec.tsx', owner: 'R95-14' },
   { path: 'src/Select/Select.spec.tsx', owner: 'R95-17' },
   { path: 'src/Select/SelectNative.spec.tsx', owner: 'R95-17' },
