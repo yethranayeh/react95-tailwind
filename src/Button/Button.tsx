@@ -20,7 +20,7 @@ const buttonVariants = cva(
         lg: 'h-[44px] min-h-[44px]'
       },
       active: {
-        true: 'pt-[2px]'
+        true: 'pt-[2px] button-active'
       },
       primary: {
         true: 'button-primary'
@@ -32,7 +32,7 @@ const buttonVariants = cva(
         true: ''
       },
       disabled: {
-        true: 'text-disabled'
+        true: 'text-disabled button-disabled'
       }
     },
     compoundVariants: [

@@ -145,6 +145,26 @@ describe('<Button />', () => {
     expect(getByRole('button')).toHaveClass('bg-hatched');
   });
 
+  it('should mark the active and disabled states that suppress the focus ring', () => {
+    // The reference paints no dotted ring on a pressed or disabled button, so
+    // each state carries a marker class the stylesheet keys off.
+    const { getByRole, rerender } = render(<Button {...defaultProps} />);
+    const button = getByRole('button');
+
+    expect(button).not.toHaveClass('button-active');
+    expect(button).not.toHaveClass('button-disabled');
+
+    rerender(<Button {...defaultProps} active />);
+
+    expect(button).toHaveClass('button-active');
+    expect(button).not.toHaveClass('button-disabled');
+
+    rerender(<Button {...defaultProps} disabled />);
+
+    expect(button).toHaveClass('button-disabled');
+    expect(button).not.toHaveClass('button-active');
+  });
+
   it('should paint the bevel on ::before and the focus ring on ::after', () => {
     // The reference draws both on pseudo-elements, so neither costs layout: the
     // element carries no border of its own and no focus outline.

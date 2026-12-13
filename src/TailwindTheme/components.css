@@ -76,6 +76,12 @@
     outline-offset: -8px;
   }
 
+  /* The reference paints no focus ring on an active or disabled button. */
+  .button-active:focus-visible::after,
+  .button-disabled:focus-visible::after {
+    outline-style: none;
+  }
+
   .button-layer-flat:focus-visible::after {
     outline-offset: -4px;
   }
