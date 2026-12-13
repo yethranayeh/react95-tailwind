@@ -35,14 +35,9 @@
   --color-progress: var(--t-progress);
   --color-tooltip: var(--t-tooltip);
 
-  /* Shadows (Win95 bevel effects) */
-  --shadow-out: inset 1px 1px 0px 1px var(--color-border-lightest),
-    inset 0 0 0 1px var(--color-border-dark),
-    1px 1px 0 0px var(--color-border-darkest);
-  --shadow-in: inset 1px 1px 0px 1px var(--color-border-dark),
-    inset 0 0 0 1px var(--color-border-light),
-    1px 1px 0 0px var(--color-border-lightest);
+  /* Shadows. Bevels carry their own inset rings in borders.css. */
   --shadow-tooltip: 4px 4px 10px 0 rgba(0, 0, 0, 0.35);
+  --shadow-inset-surface: inset 2px 2px 3px rgba(0, 0, 0, 0.2);
 }
 
 /* Global resets carried from styleReset */

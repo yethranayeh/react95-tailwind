@@ -203,3 +203,39 @@
     scrollbar-color: var(--color-material) var(--color-border-lightest);
   }
 }
+
+@layer components {
+  /*
+   * Inset surface: the StyledScrollView frame without its scroll region, so
+   * Monitor, TextInput, Table and ScrollView can share it without importing an
+   * unported ScrollView or inheriting `overflow: auto`.
+   */
+  .inset-surface {
+    position: relative;
+    box-sizing: border-box;
+    padding: 2px;
+    font-size: 1rem;
+    line-height: 1.5;
+    border: 2px solid;
+    border-color: var(--color-border-dark) var(--color-border-lightest)
+      var(--color-border-lightest) var(--color-border-dark);
+  }
+
+  .inset-surface::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--color-border-darkest) var(--color-border-light)
+      var(--color-border-light) var(--color-border-darkest);
+    pointer-events: none;
+  }
+
+  .inset-surface-shadow::before {
+    box-shadow: var(--shadow-inset-surface);
+  }
+}

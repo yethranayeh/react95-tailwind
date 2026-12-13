@@ -57,3 +57,13 @@ export const focusOutline = () => 'focus-outline';
  */
 export const createScrollbars = (variant: 'default' | 'flat' = 'default') =>
   cn('custom-scrollbar', variant === 'flat' && 'custom-scrollbar-flat');
+
+/**
+ * The shared inset surface: the `StyledScrollView` frame without its scroll
+ * region, for Monitor, TextInput, Table and ScrollView wrappers. It adds no
+ * `overflow`, so scrolling stays with the element that needs it.
+ */
+export const createInsetSurface = ({
+  shadow = true
+}: { shadow?: boolean } = {}) =>
+  cn('inset-surface', shadow && 'inset-surface-shadow');
