@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -63,6 +63,27 @@ function WindowCase({ entry }) {
   );
 }
 
+// One MenuList, built from the case's own fields so the reference fixture renders the
+// same tree with the same props: `data-subject` goes on the list or on the one item the
+// case names.
+function MenuCase({ entry }) {
+  return (
+    <MenuList {...entry.listProps} {...markSubject(entry, 'menu')}>
+      {entry.items.map((item, index) => (
+        <MenuListItem
+          key={index}
+          {...item.props}
+          {...(entry.subject === 'menuitem' && index === entry.subjectIndex
+            ? { 'data-subject': '' }
+            : {})}
+        >
+          {item.switch ? <Checkbox label='Extra' /> : item.text}
+        </MenuListItem>
+      ))}
+    </MenuList>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -87,6 +108,8 @@ function Case({ entry, index }) {
     // `data-subject` lands on the control's real <input> element.
     const Control = entry.component === 'radio' ? Radio : Checkbox;
     subject = <Control {...entry.props} label={entry.label} {...markSubject(entry, 'input')} />;
+  } else if (entry.stage === 'menu') {
+    subject = <MenuCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

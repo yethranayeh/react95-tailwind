@@ -2,10 +2,11 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Five stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
-// `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`).
-// `text` is the cell's label. `focus` means the case is captured with the subject
-// focused. `form` means the button is rendered inside a <form>.
+// Six stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
+// MenuList or MenuListItem (stage `menu`). `text` is the cell's label. `focus` means the
+// case is captured with the subject focused. `form` means the button is rendered inside
+// a <form>.
 //
 // `subject` names the element inside the cell that carries `data-subject`, which is
 // the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
@@ -15,7 +16,9 @@
 // part of the composed Window, because the case renders a tree and the surface under
 // test can be the window, its header, a button inside the header, or its content; for
 // the Switch stage it is the hidden native input, which both libraries spread their
-// remaining props onto, so the whole control is one leaf read there.
+// remaining props onto, so the whole control is one leaf read there; for the Menu stage
+// it is either the list itself (the `ul`) or one item of it (the `li` at
+// `subjectIndex`), because the item's own roving tabindex is what the case measures.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
 // Window's own props, `header` (optional) is `{ text, active, button }` for the
@@ -61,6 +64,26 @@ const switchCase = (id, { component, props = {}, focus = false }) => ({
   subject: 'input',
   props,
   label: component === 'radio' ? 'Radio' : 'Checkbox',
+  focus,
+});
+
+// One Menu-stage entry. The eleven menu cases render the same tree, a MenuList of
+// MenuListItems, so the shape they share is built here once: `listProps` go to the list,
+// each item is `{ text, props, switch }` (a `switch` item renders a `Checkbox` labelled
+// 'Extra' instead of text, which is the label-in-menu reset the Switch port deferred to
+// this one), `subject` is 'menu' (the `ul`) or 'menuitem' (the `li` at `subjectIndex`),
+// and `focus` means the case is captured with that subject focused.
+const menuCase = (
+  id,
+  { listProps = {}, items, subject = 'menu', subjectIndex = 0, focus = false }
+) => ({
+  id,
+  stage: 'menu',
+  owner: 'R95-13',
+  listProps,
+  items,
+  subject,
+  subjectIndex,
   focus,
 });
 
@@ -222,9 +245,81 @@ export const CASES = [
     props: { variant: 'flat', checked: true, readOnly: true },
   }),
   switchCase('checkbox-focus', { component: 'checkbox', props: {}, focus: true }),
+
+  menuCase('menu-list', {
+    items: [
+      { text: 'Open', props: { size: 'sm' } },
+      { text: 'Close', props: { size: 'sm' } },
+    ],
+  }),
+  menuCase('menu-list-inline', {
+    listProps: { inline: true },
+    items: [
+      { text: 'Open', props: { size: 'sm' } },
+      { text: 'Save', props: { size: 'sm' } },
+      { text: 'Close', props: { size: 'sm' } },
+    ],
+  }),
+  menuCase('menu-list-fullwidth', {
+    listProps: { fullWidth: true },
+    items: [
+      { text: 'Open', props: { size: 'sm' } },
+      { text: 'Close', props: { size: 'sm' } },
+    ],
+  }),
+  menuCase('menu-item-primary', {
+    items: [
+      { text: 'Open', props: { size: 'sm', primary: true } },
+      { text: 'Close', props: { size: 'sm' } },
+    ],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
+  menuCase('menu-item-disabled', {
+    items: [
+      { text: 'Open', props: { size: 'sm' } },
+      { text: 'Close', props: { size: 'sm', disabled: true } },
+    ],
+    subject: 'menuitem',
+    subjectIndex: 1,
+  }),
+  menuCase('menu-item-square', {
+    items: [{ text: '🌿', props: { square: true } }],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
+  menuCase('menu-item-size-sm', {
+    items: [{ text: 'Open', props: { size: 'sm' } }],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
+  menuCase('menu-item-size-md', {
+    items: [{ text: 'Open', props: { size: 'md' } }],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
+  menuCase('menu-item-size-lg', {
+    items: [{ text: 'Open' }],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
+  menuCase('menu-list-focus', {
+    items: [
+      { text: 'Open', props: { size: 'sm', tabIndex: 0 } },
+      { text: 'Close', props: { size: 'sm' } },
+    ],
+    subject: 'menuitem',
+    subjectIndex: 0,
+    focus: true,
+  }),
+  menuCase('menu-item-switch', {
+    items: [{ switch: true }],
+    subject: 'menuitem',
+    subjectIndex: 0,
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

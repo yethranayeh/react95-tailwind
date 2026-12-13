@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -81,6 +81,27 @@ function WindowCase({ entry }) {
   );
 }
 
+// One MenuList, built from the case's own fields so the fork fixture renders the same
+// tree with the same props: `data-subject` goes on the list or on the one item the case
+// names.
+function MenuCase({ entry }) {
+  return (
+    <MenuList {...entry.listProps} {...markSubject(entry, 'menu')}>
+      {entry.items.map((item, index) => (
+        <MenuListItem
+          key={index}
+          {...item.props}
+          {...(entry.subject === 'menuitem' && index === entry.subjectIndex
+            ? { 'data-subject': '' }
+            : {})}
+        >
+          {item.switch ? <Checkbox label='Extra' /> : item.text}
+        </MenuListItem>
+      ))}
+    </MenuList>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -105,6 +126,8 @@ function Case({ entry, index }) {
     // `data-subject` lands on the control's real <input> element.
     const Control = entry.component === 'radio' ? Radio : Checkbox;
     subject = <Control {...entry.props} label={entry.label} {...markSubject(entry, 'input')} />;
+  } else if (entry.stage === 'menu') {
+    subject = <MenuCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
