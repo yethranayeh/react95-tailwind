@@ -90,6 +90,11 @@ families, `src/legacy`, stories and specs are outside the program.
 check the public API surface, verify package artifacts, consumer smoke test, check
 migration status.
 
+A second job, `visual`, runs `npm run check:visual` and `npm run check:visual:self-test` in the
+pinned Playwright container, after `npm ci` and `npm ci --prefix test/visual/reference`. It
+compares the fork against `react95@4.0.0` and proves the harness that does the comparing; the
+browser comes from the container image.
+
 ### Tests and stories
 
 Stories and specs are on disk but nothing runs them. `src` holds **27** `*.stories.tsx`
@@ -98,6 +103,11 @@ styled-components) and **38** `*.spec.*` files. There is no test or Storybook de
 and no `test` or `storybook` script. `.storybook/` is the old webpack-era config, and
 `test/utils.tsx` imports `styled-components` and a `src/common/themes` module that no
 longer exists.
+
+The visual comparison exists separately from `npm test`: `test/visual/` renders Frame and Button
+against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels, DOM and
+an accessibility snapshot for each case. It measures rendering parity for the two ported families
+— it does not verify behaviour or theme-token correctness.
 
 ## Status vocabulary
 

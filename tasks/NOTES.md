@@ -44,6 +44,10 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   supported, pending under its owning task, or an absent replacement. `npm run check:api`
   fails when the built ESM, CJS or declaration surface drifts from that manifest, and
   `scripts/check-api.mjs` self-tests that a missing supported name is caught.
+- **R95-8 is implemented.** `test/visual/` holds a dev-only comparison against `react95@4.0.0`
+  (isolated React 18 fixture, two same-origin iframes, 32 cases, 59 themes). 509 computed-style
+  differences, 18 DOM differences, 0 accessibility differences and 32 pixel cases are recorded in
+  `test/visual/baselines/exceptions.json` and owned by R95-10.
 
 ## Next work
 
@@ -80,6 +84,10 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 - **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
   inside the `@theme` block to define other variables; use the underlying `--t-*`
   properties instead.
+- **Layering:** the fork's component CSS is layered (`@layer components` and `@layer utilities`),
+  while `styleReset` is unlayered — and unlayered declarations win regardless of specificity. Its
+  `div { border: 0 }` cancels the Frame bevel and its `button { outline: none }` cancels the Button
+  focus ring. R95-10/R95-4 own the fix.
 
 ## Commands
 
@@ -93,6 +101,12 @@ npm run check:api
 npm run check:package
 npm run check:consumer
 npm run check:migration
+npm run check:visual
+npm run check:visual:self-test
 ```
 
 `npm test` covers the two ported suites only; the 36 pending suites and every story still run nothing.
+
+`npm run check:visual` needs the reference fixture and a browser on a first run:
+`npm ci --prefix test/visual/reference` and `npx playwright install chromium`. The pinned Playwright
+container ships the browser, so CI runs only the fixture install.

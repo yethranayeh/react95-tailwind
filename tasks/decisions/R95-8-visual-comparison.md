@@ -1,0 +1,352 @@
+# R95-8 Visual and accessibility comparison — decision record
+
+Date 2026-12-13. Task R95-8. This record fixes how the fork is compared, for visual and
+accessibility parity, against the published `react95@4.0.0`: which artifacts are pinned, how the
+two sides are isolated, what is captured, by which probe, and which differences are tolerated.
+It was written as a design record before the harness existed; it now describes the harness as
+implemented in `test/visual/`. The commands, the layout and the install steps are in
+`test/visual/README.md`; section 11 records what the first full comparison found.
+
+## 1. Shape of the comparison
+
+The reference is the oracle. The fork is measured against it, not the other way round, and no fork
+regression is baked into a reference image. Four surfaces are captured and reported separately, so
+that a difference in one does not read as a failure of another.
+
+| # | Surface         | Coverage                                            | What a failure means                                             |
+| - | --------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
+| 1 | Computed styles | every comparison theme                              | A style property differs from the reference for that case        |
+| 2 | Pixels          | themes `original`, `blackAndWhite`, `blue`, `candy` | Something is painted that the computed-style probe does not name |
+| 3 | DOM             | normalised semantic tree                            | Structure or attributes differ from the reference                |
+| 4 | Accessibility   | Playwright aria snapshot                            | The accessible tree or role differs from the reference           |
+
+Both sides receive identical props, the same fonts, the same theme and the same state. The
+reference side is the 4.0.0 tarball exactly as published; nothing is patched on it.
+
+Probes are read unfocused, by design: focus is a state change, so it belongs to the pixel
+surface. There it is exercised per side, because focus is per document — each iframe is focused,
+asserted to match `:focus-visible`, measured and screenshotted while it still has focus, then
+blurred. A focus ring that never matched cannot read as a pixel difference with no cause.
+
+## 2. Pinned artifacts
+
+| Item                       | Value                                                                                                                |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Reference package          | `react95`, exact `4.0.0` (published 2022-11-13)                                                                      |
+| Tarball                    | `https://registry.npmjs.org/react95/-/react95-4.0.0.tgz`                                                             |
+| Integrity                  | `sha512-C/2Ecws+ShHMJa3/ki6d3ufCukEYyZ+up45NJhX+uecFh5sXNdkEX8bPZ4pKTGl0mSTMkiCJTGOJB1Gmf1W3dA==`                    |
+| Downloaded tarball SHA-256 | `100e0ca3989c24bc41fae1d10098777173cb1f87cc4b6bef9a9326f3223336b5`                                                   |
+| Reference module formats   | CJS `dist/*.js` and ESM `dist/*.mjs`; the theme map `dist/themes` is CJS only                                        |
+| Reference CSS              | no CSS file; styled-components injects CSS at runtime                                                                |
+| Reference themes           | 59 in `dist/themes`                                                                                                  |
+| styled-components          | `5.3.11` (the reference peer range is `>= 5.3.3`)                                                                    |
+| Reference runtime          | React and React DOM `18.3.1`                                                                                         |
+| Fork runtime               | React and React DOM `19.3.1` (the repository's own)                                                                  |
+| Fork build                 | Vite `5.4.21`, `@tailwindcss/vite` and `tailwindcss` `4.3.0`, CSS through the fork's own `src/index.ts` pipeline     |
+| Browser driver             | Playwright `1.66.0`                                                                                                  |
+| Chromium                   | `160.0.8195.19`, revision 1259                                                                                       |
+| CI image                   | `mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe` |
+
+**Why the reference gets its own React.** The reference runtime is React and React DOM `18.3.1`,
+installed in an isolated fixture package, `test/visual/reference/package.json`, so that the
+library's React 19 stays untouched. `react95@4.0.0`'s styled-components v5 stack predates React 19,
+so it is not rendered in the fork's tree at all: the reference document gets its own React realm
+inside an iframe. The two runtimes never share a module registry, a hook dispatcher or a scheduler.
+
+## 3. Isolation model
+
+One harness page holds two same-origin iframes. Each iframe is a separate HTML document: one loads
+the reference bundle, the other the fork bundle. Each document is 800x600 CSS pixels at device
+scale factor 1.
+
+Isolation is the point of this arrangement, not a convenience:
+
+- each document has its own `:root`, so the fork's `[data-theme=...]` selectors cannot reach the
+  reference document;
+- the fork's `*{box-sizing:border-box}` reset cannot reach the reference document;
+- styled-components' injected `<style>` tags cannot reach the fork.
+
+Two separate Playwright pages would not prove any of this. Two iframes in one page do: the reference
+and the fork are resolved against the same browser process, the same device scale and the same
+viewport, while remaining separate documents. A leak between them is exactly what the duplicate
+`:root` would expose.
+
+Both sides apply their own `styleReset` string and wire the same MS Sans Serif font files. The
+reference follows its README recipe, an `@font-face` built from `react95/dist/fonts/*.woff2`; the
+fork receives the same family from `src/global.css`. Both render the same text.
+
+## 4. What is compared
+
+One shared case list is consumed by both entries, so a case cannot be added to one side only.
+
+| Stage  | Cases                                                                                                                                                                                                                                           |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Frame  | variants `window`, `button`, `field`, `status`, `outside`, `inside`, `well` x `shadow` false/true, with text `Aa 123`                                                                                                                           |
+| Button | text `OK`; variants `default`, `raised`, `flat`, `thin`, `menu`; states and options `active`, `disabled`, `primary`, `square`, `fullWidth`, `size sm`, `size md`, `size lg`; focused default; focused flat; a button rendered inside a `<form>` |
+
+The Frame stage is 14 cells by construction, 7 variants x 2 `shadow` values; the Button stage is
+18. Both stages live in the same 800x600 document and are switched one at a time (`setStage`),
+because stacking them would make the document 800x1200. Each stage is laid out in one fixed 4x5
+grid of 200x120 cells inside that document, and one screenshot is taken per case cell.
+
+## 5. Themes
+
+The computed-style surface runs on every theme the reference exports: the 59 names in
+`react95@4.0.0`'s `dist/themes`. `monochrome` is fork-only and empty, so it is excluded — comparing
+it would compare a fork gap, not a parity question. The pixel surface runs on four of them:
+`original`, `blackAndWhite`, `blue`, `candy`.
+
+## 6. Capture protocol
+
+Every stage is captured under the same conditions, so a difference between two runs cannot come
+from the environment:
+
+- `prefers-reduced-motion: reduce` and `color-scheme: light` on the browser context;
+- transitions and animations disabled by an injected stylesheet;
+- `document.fonts.ready` awaited in each frame, with both font weights asserted loaded;
+- the stage switched by name (`setStage`) on both sides, one stage rendered into the 800x600
+  document at a time, so the two stages never share a document;
+- the theme switched by name on both sides, then asserted applied: each document reports the
+  theme and stage it has committed through a `data-*` marker, so a read cannot race the render;
+- two animation frames of settle after each theme or stage change, so the screenshot lands on a
+  painted frame;
+- one fixed 4x5 grid of 200x120 cells per stage, and one screenshot per case cell.
+
+Both font weights are loaded explicitly, because the fixture text only requests weight 400: the
+bold face is declared but never requested by layout, so without the explicit load a broken bold
+file would go unnoticed. The assertion is not cosmetic. The text content is identical on both
+sides, so a missing font face would otherwise surface as a pixel difference with no style
+difference behind it.
+
+Focused cases add the focus protocol above to the capture of both sides, and the reference stage
+image is taken after every focus has been released, so no baseline carries a ring that only exists
+because the capture asked for it.
+
+## 7. Probe contract
+
+Per case, the probe reads the computed styles of the subject element and of its `::before` and
+`::after` pseudo-elements: display, box-sizing, position, width/height, padding and margin, border
+widths/styles/colours, box-shadow, outline, colour, background, font family/size/weight/line-height,
+letter-spacing, text-shadow, vertical-align, overflow, cursor, opacity, text-decoration, content,
+plus `getBoundingClientRect`.
+
+**Layer flattening.** `react95` draws Button bevels on `::before` and its focus ring on `::after`,
+while the fork draws them on the element. A raw property-by-property comparison would therefore
+report every button as different. The probe flattens the layers with one documented rule:
+
+| Layer                                                               | Reference  | Fork    | Layer read                                                                 |
+| ------------------------------------------------------------------- | ---------- | ------- | -------------------------------------------------------------------------- |
+| Bevel: border colours/widths/styles, `border-radius` and box-shadow | `::before` | element | the element when its `border-top-width` is not `0px`, otherwise `::before` |
+| Focus ring: outline                                                 | `::after`  | element | the element when its `outline-style` is not `none`, otherwise `::after`    |
+
+`border-radius` sits on the bevel layer because the layer that draws the border also draws the
+corner. It was read but not compared in the first version of the probe, so a radius-only
+difference relied on the pixel surface; it now fails on the computed surface as
+`bevel.borderRadius`.
+
+The pixel comparison guards this flattening: a layer move that changes what is painted still fails
+the pixel gate.
+
+**Normalisation.** Seven normalisations run before comparison. Each one could hide a difference,
+which is why each is written down.
+
+| Normalisation                                              | What it could hide                                                                                                                                                                                                                        |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Collapse whitespace                                        | A real text-layout difference, not only the whitespace difference in the markup                                                                                                                                                           |
+| Treat `transparent` as `rgba(0, 0, 0, 0)`                  | A colour that is written two ways but is not the same colour, if the spelling differs elsewhere too                                                                                                                                       |
+| Compare box-shadow as an unordered set of top-level layers | A paint-order difference between layers that overlap                                                                                                                                                                                      |
+| Treat `none` and the empty string as equal                 | A value that one side spells `none` and the other leaves unset while computing to something else                                                                                                                                          |
+| Treat an outline whose style is `none` as absent           | Nothing painted, because it paints nothing: width, colour and offset normalise to `none` with it. The alternative is noise, because `outline-color` follows the text colour and would differ on every case that already differs in colour |
+| Lowercase `font-family` and strip its quotes               | A quoted family name that is not the same family. The font assertion in the capture rig keeps the faces honest                                                                                                                            |
+| Round geometry to 0.01px, relative to the case cell        | A sub-0.01px offset below the pixel gate's resolution, and the two documents' absolute page offsets, which differ by construction                                                                                                         |
+
+The pixel gate is what keeps the normalisations honest: a normalisation that swallows a real
+difference still shows up as painted pixels.
+
+## 8. Differences, exceptions and reference images
+
+Existing fork differences are recorded per case, keyed by case id, in
+`test/visual/baselines/exceptions.json`. Each entry carries:
+
+| Field           | Meaning                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------- |
+| `owner`         | the task that owns the difference; `R95-10` owns Frame and Button                           |
+| `justification` | one line, stating why the difference is accepted                                            |
+| `computed`      | the differing computed-style keys, exactly as the probe names them (`bevel.borderTopWidth`) |
+| `dom`           | the differing DOM paths, exactly as the tree diff names them (`root.attrs.type`)            |
+| `a11y`          | whether an accessibility difference is recorded: a boolean, not a path                      |
+| `maxDiffRatio`  | the largest differing-pixel ratio tolerated for that case                                   |
+
+The check fails when a computed key or a DOM path that is not recorded appears, when an
+accessibility difference is observed on a case whose `a11y` is not `true`, when a pixel ratio
+exceeds the recorded maximum, or when the exception file is missing. A case with no entry
+tolerates nothing: `maxDiffRatio` defaults to 0, so it must be pixel-identical, and every observed
+difference is unexpected. An exception whose differences have disappeared is reported under
+"Resolved exceptions to remove" and points at the file to edit; it does not fail the run.
+
+Recorded pixel maxima are rounded up to a 0.1% guard band, 24 pixels of a 200x120 cell. The cause
+is measured: the outermost antialias column of `Aa 123` moves by 4 pixels on 8 cells between two
+Chromium launches, which is 0.017% of the cell and would otherwise fail a recorded maximum equal
+to the observed ratio on its own wobble. The band is far below a painted difference worth catching.
+
+**Reference images.** Reference images for the four pixel themes are committed from the reference
+side only. They act as a tolerant oracle, at most 5% differing pixels, because they are captured on
+macOS while CI runs in the Linux container. The authoritative parity gate is the in-run comparison
+of both sides in the same browser, which is platform-independent.
+
+## 9. Harness proof
+
+Two properties have to be established before any diff is believed:
+
+1. **Determinism.** Repeated reference captures in fresh contexts must be byte-identical, and their
+   probe tables equal. The fork is held to the same probe equality and bounded at 8 pixels per cell
+   on the pixel surface, because one glyph edge in the fork's unbordered Frame rasterises
+   differently between Chromium launches. A harness that is not deterministic cannot distinguish a
+   regression from noise.
+2. **Mutation and isolation.** A deliberate style change injected into the fork document must fail
+   the comparison and name the mutated case, while the reference probes stay unchanged. The second
+   half is what proves the documents are isolated: a mutation that moved the reference numbers
+   would mean the two sides share a document or a style scope.
+
+As implemented, `npm run check:visual:self-test` is 12 assertions in three groups, run on the
+check's own collection path (two independent sessions: fresh browser, context and page, one
+build), so the proof cannot drift from the code the verdict comes from.
+
+- **A, determinism (A1–A6).** The two sessions' probe tables must be deep-equal for the reference
+  (A1) and for the fork (A2), 1888 records over 59 themes each. The 128 reference cell PNGs (A3)
+  and the 8 reference stage images (A5) are compared byte-for-byte; the 128 fork cell PNGs (A4) are
+  bounded at 8 pixels per cell of 24,000 (0.034%), and the assertion prints the worst cell so a
+  regression to a large number stays visible while it passes. A6 additionally compares the live
+  reference stage images with the committed baselines at zero tolerance: a stale baseline is a stale
+  baseline, not a determinism result. All six pass; A4 reports 0 pixels on most launches and 4
+  pixels when the antialias column moves.
+- **B, mutation and isolation (B1–B4).** One `(case, property)` pair that is not already recorded
+  in the exception file is chosen (B1); injecting a recorded key would prove nothing, because the
+  gate already expects it. One declaration is injected into the fork document only, with
+  `!important`, as a frame-scoped `<style>` element. B2 asserts the fork probe reads it, B3 asserts
+  that `applyExceptions` — the gate's own function — reports it as unexpected and does not resolve
+  it, and B4 asserts the fork cell changes in pixels while the reference document's probe records
+  stay byte-identical. The run recorded here mutated `frame-window`'s `font-size` from 16px to
+  21px: 982 pixels (4.09%) of the fork cell changed, and all 14 reference records stayed put.
+- **C, isolation structure (C1–C2).** Only the fork document carries `data-theme` (C1), and the two
+  sides are different `Frame` objects with different document roots, each holding exactly one
+  `#root` (C2), written with two distinct marks that would overwrite each other if the roots were
+  shared.
+
+The determinism split is worth stating precisely, because the two sides are not equally stable.
+Each of the two sessions is its own Chromium launch. The reference side is byte-identical across
+them: 8 stage images and 128 cell images, every run. The fork side is bounded at 8 pixels per cell
+instead: 8 of its 128 cells — `frame-window` and `frame-field`, on all four pixel themes — can move
+by 4 pixels, always in the outermost antialias column of `Aa 123`. That is the wobble the 0.1%
+guard band exists for (section 8). The bound is measured, not assumed, and sits far below both the
+gate's 24-pixel band and the smallest recorded cell ratio (2.00%, 480 pixels), so a real paint
+regression still fails. `check:visual` is unaffected, because it captures both sides in one launch.
+
+## 10. CI and scope
+
+A separate `visual` job runs on `ubuntu-latest` with a 20-minute timeout, in the pinned Playwright
+container
+`mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe`.
+The digest is pinned on purpose: it fixes Chromium `160.0.8195.19`, the browser the reference
+images were recorded with, so rendering does not move under a tag.
+
+| Step                          | Command                                 |
+| ----------------------------- | --------------------------------------- |
+| Install root dependencies     | `npm ci`                                |
+| Install the reference fixture | `npm ci --prefix test/visual/reference` |
+| Compare both sides            | `npm run check:visual`                  |
+| Prove the harness             | `npm run check:visual:self-test`        |
+
+There is no `npx playwright install chromium` step: the container image ships the browser. The job
+is separate from `test` because it needs the container image and a second dependency tree that the
+unit suite does not, and because a visual failure has a different owner.
+
+**Out of scope.**
+
+| Excluded                            | Why                                                                                             |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Browser engines other than Chromium | This record pins Chromium only; other engines would need their own reference captures           |
+| Component behaviour                 | R95-10 owns behaviour; this comparison covers rendering only                                    |
+| Theme token correctness             | R95-6 owns the tokens; a wrong token that renders identically on both sides is not visible here |
+| Components not yet ported           | Each port task adds its own cases as it lands                                                   |
+| The shipped bundle and tarball      | The fixture is dev-only; the reference never enters `src` or `dist`                             |
+
+## 11. What the comparison found
+
+The first full run recorded 32 cases: 509 differing computed keys, 18 DOM paths, 0 accessibility
+differences and 32 pixel cases, all owned by R95-10. One defect explains most of it; the rest is
+the port's unfinished variant work. In the table, values are fork vs reference.
+
+**Layering explains most Frame differences.** The fork's component CSS lives in
+`@layer components`/`@layer utilities`, while `styleReset` — still exported and still part of the
+supported public surface — is unlayered. Unlayered declarations beat layered ones regardless of
+specificity. `frame-window` matches `.border-window`, whose rule declares its 2px solid border
+with the right colours, yet computes `border-top-width: 0px`, `border-style: none` and
+`border-top-color: rgb(0, 0, 0)`, because `styleReset`'s `div { border: 0 }` wins. The reference
+escapes it because styled-components injects its component CSS unlayered, after the reset. The
+same split cancels the fork's focus ring: `styleReset` sets `button { outline: none }`, which beats
+`focus-visible:focus-outline` in `@layer utilities`.
+
+| Surface       | Cases          | What differs                                                                                                                                                                                                                                                                                                       |
+| ------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Computed      | Frame, all 14  | `display: block` vs `inline-block`; no bevel (0px vs 2px on all four sides); background `transparent` vs `rgb(198, 198, 198)`, except `field`, which matches at `rgb(255, 255, 255)`; foreground `rgb(0, 0, 0)` vs `rgb(10, 10, 10)`; height 24px vs 28px; width fills the cell (168px) vs content width (50.53px) |
+| Computed      | Button, all 18 | `position: static` vs `relative`; `padding-left`/`padding-right` 8px vs 10px; `font-family` `ui-sans-serif, system-ui, …` vs `ms_sans_serif, sans-serif`; `line-height: 24px` vs `normal`; width differs (default 42.27px vs 40.36px); `cursor: pointer` on the two disabled cases vs `default`                    |
+| DOM           | Button, all 18 | no `type="button"` attribute: 18 DOM paths, and the only DOM difference the comparison found                                                                                                                                                                                                                       |
+| Computed      | flat variant   | background `rgb(216, 216, 216)` vs `rgb(255, 255, 255)` on `button-flat` and `button-flat-focus`, width 22.27px vs 44.36px, padding 0 vs 10px, and a static `outline: 2px solid transparent` on the reference where the fork has none                                                                              |
+| Pixels        | 2 focus cases  | the reference paints a 2px dotted `::after` ring; the fork's ring is cancelled by the layering defect above. Focusing changes 104–128 pixels of the reference cell and 0 pixels of the fork's, for `button-focus` and `button-flat-focus`                                                                          |
+| Accessibility | 0 cases        | identical on all 32 cases (roles, names, disabled state), so the differences above are painting and structure, not semantics                                                                                                                                                                                       |
+| Pixels        | all 32         | recorded maxima span 2.00% to 23.10%, worst `button-fullwidth`. Each is a known difference owned by R95-10, not a tolerance for regressions                                                                                                                                                                        |
+
+The counts behind the table: 509 differing computed keys across 32 cases, 18 DOM paths across 18
+cases, 0 accessibility cases, 32 pixel cases, 32 exception entries, and 8 reference images at
+0.00% drift.
+
+## Evidence
+
+- Pins are recorded from the published artifact: `react95@4.0.0`, the tarball integrity
+  `sha512-C/2Ecws+ShHMJa3/ki6d3ufCukEYyZ+up45NJhX+uecFh5sXNdkEX8bPZ4pKTGl0mSTMkiCJTGOJB1Gmf1W3dA==`
+  and the downloaded tarball SHA-256
+  `100e0ca3989c24bc41fae1d10098777173cb1f87cc4b6bef9a9326f3223336b5`.
+- Counts: 59 reference themes; 4 pixel themes; 2 stages; 20 cells per 4x5 grid; 14 Frame cells by
+  construction (7 variants x 2 `shadow` values) and 18 Button cells.
+- Implemented counts, from the run recorded here: 32 cases, 509 differing computed keys, 18 DOM
+  paths, 0 accessibility cases, 32 pixel cases, 32 exception entries, 8 reference images at 0.00%
+  drift, Chromium `160.0.8195.19`. `npm run check:visual` exits 0 with 0 unexpected and 0 resolved.
+- The self-test reports 12 of 12 assertions only when the fork's antialias column does not move;
+  otherwise it reports 11 PASS, 1 FAIL at A4, as section 9 describes. The check itself is not
+  affected.
+- Runtimes on the recording machine, wall clock including `npm` startup: `npm run check:visual`
+  about 24 s, `npm run check:visual:self-test` about 45 s.
+- The isolation argument is structural and measured: separate documents mean separate `:root`
+  scopes and separate styled-components injection points, and C1, C2 and B4 in the self-test are
+  the captures that would fail if it were untrue.
+- Nothing was added to the repository by this record: no source code, no dependency, no
+  `package.json` change.
+
+## Limits
+
+- Chromium only. Nothing here says anything about the other engines.
+- One viewport, 800x600 at device scale factor 1. Layout at other sizes and at other scale factors
+  is not compared.
+- Pixels are compared on four themes. The other 55 themes are covered by computed styles only, so a
+  painted difference with no computed-style difference survives on those themes.
+- Probes are read unfocused. The focus ring is judged on the pixel surface for the two focused
+  cases only; a focus style that differs without painting there is not seen.
+- The fork-cell determinism allowance is 8 pixels per cell while the reference is byte-identical. It
+  exists because one glyph edge in the fork's Frame rasterises differently between Chromium launches
+  (measured: 4 pixels on 8 cells); the assertion prints the worst cell, so a regression to a large
+  number stays visible, but the proof does not hold the fork to byte-identity.
+- A case that is already known to differ tolerates up to its recorded pixel ratio. A regression
+  that stays inside that band on an already-different case would not fail the gate, so the maxima
+  are a record of the current gap, not a safety margin.
+- The reference-image drift check allows 5%, so a small change to the reference rendering — one
+  that stays under the tolerance — is not caught by it. The in-run comparison is the gate; the
+  images catch a gross change.
+- The flattening rule and the seven normalisations are each capable of hiding a difference. The
+  pixel gate reduces that risk on the four pixel themes; it does not remove it elsewhere.
+- Committed reference images are captured on macOS and compared in the Linux container at a 5%
+  tolerance. They are a smoke oracle, not the gate; the gate is the in-run two-sided comparison.
+- The comparison covers Frame and Button only, the two families ported so far. Every other family
+  is outside it until its port lands and adds cases.
+- The comparison says nothing about behaviour, theme token correctness or the shipped artifacts,
+  and the fixtures are dev-only.
