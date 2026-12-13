@@ -454,3 +454,70 @@ in `tasks/decisions/R95-20-window-family.md`: the header painted nothing on the 
 `headerBackground` is a gradient, and a Button inside a bold header inherited the bold weight
 because preflight sets `font: inherit` where the reference keeps the UA's `font: 400`.
 
+## Addendum (2026-12-13): the Form stage
+
+Everything above, including the Window addendum, is left as written; each records the totals it was
+measured at. This addendum records the fourth stage, added by R95-15 (`be2bd07`), which brings the
+comparison to every family the tree has ported so far.
+
+**A fourth stage.** `STAGES` is now `frame`, `button`, `window`, `form`, and `cases.mjs` carries
+thirteen form cases. A form case names the `component` to render (`textinput` or `groupbox`), the
+`subject` the four surfaces read — the native field for a TextInput, because the component's wrapper
+is a div — and its `props`, with optional `label` and `content` for the GroupBox legend and
+children. Both fixtures build the identical tree from that data. `layout.mjs` is untouched, so every
+committed Frame, Button and Window baseline still applies and each form cell takes a slot in the
+same 4x5 grid.
+
+| Case | Subject (the element all four surfaces read) | Tree |
+| --- | --- | --- |
+| `textinput-default` | the native `input` | `fullWidth`, `defaultValue: 'Aa 123'` |
+| `textinput-auto` | the native `input` | `defaultValue` only, wrapper at content width |
+| `textinput-flat` | the native `input` | `variant: 'flat'`, `fullWidth`, value |
+| `textinput-multiline` | the native `textarea` | `multiline`, `rows: 3`, `fullWidth`, value |
+| `textinput-placeholder` | the native `input` | `fullWidth`, `placeholder: 'Type here...'` |
+| `textinput-disabled` | the native `input` | `fullWidth`, `disabled`, value |
+| `textinput-disabled-flat` | the native `input` | `variant: 'flat'`, `fullWidth`, `disabled`, value |
+| `textinput-disabled-multiline` | the native `textarea` | `multiline`, `rows: 2`, `fullWidth`, `disabled`, value |
+| `textinput-no-shadow` | the native `input` | `shadow: false`, `fullWidth`, value |
+| `groupbox-default` | the fieldset | label `Label here`, content `Some content here` |
+| `groupbox-flat` | the fieldset | the same, `variant: 'flat'` |
+| `groupbox-disabled` | the fieldset | label `Disabled`, `disabled`, content |
+| `groupbox-no-label` | the fieldset | content only, no legend |
+
+There is no focus case: a focused text field shows a blinking caret, which makes the pixel surface
+nondeterministic. Focus behaviour is the specs'.
+
+Total: **52 cases** — 14 Frame, 18 Button, 7 Window, **13 Form** — and **16** committed reference
+stage images (4 pixel themes x 4 stages), with **208** cell images per determinism session (52 cases
+x 4 pixel themes) instead of 156. The run recorded here reports 0 differing computed keys across 0
+cases, 0 DOM paths, 0 accessibility snapshots and 0 pixel cases, and `exceptions.json` is still
+empty.
+
+**Exception owner is per case.** The thirteen form cases carry `owner: 'R95-15'`. Everything else
+keeps its owner or falls back to `DEFAULT_OWNER = 'R95-6'`, and `--record` stamps the owner it used
+into each entry. Section 8's entry schema is unchanged.
+
+**No new normalisation.** The eight of section 7 plus the Window addendum's zero-width bevel rule
+are the whole set; nothing was added or widened for this stage. The self-test is unchanged at
+**16** assertions (A1–A6, B1–B4, C1–C2, D1–D4) and reports `SELF-TEST: 16 PASS, 0 FAIL`, A5's
+16 stage images, and A6 at 0.00% for every committed image.
+
+**What the stage found.** Four differences, all reset differences rather than component decisions,
+each one line here and recorded with its cause and fix in
+`tasks/decisions/R95-15-textinput-groupbox.md`:
+
+- The field's `line-height` was the document's 1.5 where the reference computes `normal` — preflight's
+  `font: inherit` on form controls — which moved every field's text and made a `rows: 3` textarea
+  88px against 70px. Fixed with `leading-[normal]`.
+- The GroupBox fieldset's computed box was `168x60` against `132x24`: preflight's universal
+  `border-box` where the reference's fieldset computes `content-box`. Fixed with `box-content`; the
+  painted rect never moved.
+- `.inset-surface::before` painted its 2px bevel 4px inside: the base-layer `* { box-sizing }` rule
+  this record's Window addendum describes made the pseudo-element `border-box`, where the
+  reference's `StyledScrollView:before` computes `content-box`. Fixed on the shared class, which is
+  R95-4's.
+- The placeholder colour was preflight's translucent `color-mix` (`oklab(… / 0.5)`) instead of the
+  UA's `rgb(117, 117, 117)` — 485 differing pixels — because the reference has no placeholder rule.
+  Fixed with an unlayered `color: revert` on the field's identity class.
+
+

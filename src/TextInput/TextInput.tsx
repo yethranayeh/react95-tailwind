@@ -87,8 +87,8 @@ const flatWrapperClasses = ({
 
 /* The reference's `sharedInputStyles`, plus the per-element padding and scrollbars. */
 // `leading-[normal]` is not in the reference's `sharedInputStyles` because the
-// reference needs no declaration for it: neither its reset nor styled-components gives
-// a control `line-height`, so the field computes `normal`. Preflight's
+// reference needs no declaration for it: neither its reset nor the styled template layer
+// gives a control a `line-height`, so the field computes `normal`. Preflight's
 // `font: inherit` on form controls passes the document's 1.5 down instead, which
 // changes `rows`-derived textarea heights (70px vs 88px) and moves the text in every
 // field, so the untouched value is spelled out.
