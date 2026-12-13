@@ -1,30 +1,29 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useState } from 'react';
-import {
-  Anchor,
-  Checkbox,
-  GroupBox,
-  NumberInput,
-  Tab,
-  TabBody,
-  Tabs,
-  Window,
-  WindowContent,
-  WindowHeader
-} from 'react95';
-import styled from 'styled-components';
+import { Checkbox } from '../Checkbox';
+import { GroupBox } from '../GroupBox';
+import { TextInput } from '../TextInput';
+import { Window, WindowContent, WindowHeader } from '../Window';
+import { Tab, TabBody, Tabs } from './index';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+// The old decorator's wrapper, kept as inline style props instead of a styled
+// wrapper
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Controls/Tabs',
   component: Tabs,
   subcomponents: { Tab, TabBody },
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Tabs>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [state, setState] = useState({
@@ -54,7 +53,7 @@ export function Default() {
             <div>
               <GroupBox label='Order:'>
                 <div style={{ padding: '0.5em 0 0.5em 0' }}>Amount:</div>
-                <NumberInput width='100%' min={0} defaultValue={0} />
+                <TextInput fullWidth defaultValue={0} />
                 <br />
                 <Checkbox
                   name='shipping'
@@ -116,9 +115,14 @@ export function MultiRow() {
           <br />
           <p>
             Keep in mind that multi row tabs are{' '}
-            <Anchor href='http://hallofshame.gp.co.at/tabs.htm' target='_blank'>
+            <a
+              href='http://hallofshame.gp.co.at/tabs.htm'
+              target='_blank'
+              rel='noreferrer'
+              style={{ color: 'var(--t-anchor)' }}
+            >
               REALLY bad UX
-            </Anchor>
+            </a>
             . We&apos;ve added them just because it was a thing back in the day,
             but there are better ways to handle navigation with many options.
           </p>
