@@ -33,6 +33,7 @@ const SUPPORTED_VALUES = [
   'MenuListItem',
   'Monitor',
   'Radio',
+  'ScrollView',
   'Select',
   'SelectNative',
   'Separator',
@@ -40,6 +41,12 @@ const SUPPORTED_VALUES = [
   'StyledButton',
   'Tab',
   'TabBody',
+  'Table',
+  'TableBody',
+  'TableDataCell',
+  'TableHead',
+  'TableHeadCell',
+  'TableRow',
   'Tabs',
   'TextInput',
   'ThemeProvider',
@@ -526,7 +533,7 @@ function renderEntry(entry, lib) {
 
   console.log('PASS ' + entry + ' rendered TreeView');
 
-  const { Anchor, AppBar, Avatar, Handle, Hourglass, Monitor, Separator, Toolbar } = lib;
+  const { Anchor, AppBar, Avatar, Handle, Hourglass, Monitor, Separator, Toolbar, ScrollView, Table, TableBody, TableDataCell, TableHead, TableHeadCell, TableRow } = lib;
 
   for (const [name, component] of [
     ['Anchor', Anchor],
@@ -536,7 +543,14 @@ function renderEntry(entry, lib) {
     ['Hourglass', Hourglass],
     ['Monitor', Monitor],
     ['Separator', Separator],
-    ['Toolbar', Toolbar]
+    ['Toolbar', Toolbar],
+    ['ScrollView', ScrollView],
+    ['Table', Table],
+    ['TableBody', TableBody],
+    ['TableDataCell', TableDataCell],
+    ['TableHead', TableHead],
+    ['TableHeadCell', TableHeadCell],
+    ['TableRow', TableRow]
   ]) {
     assert(
       component && (typeof component === 'function' || typeof component === 'object'),
@@ -666,6 +680,50 @@ function renderEntry(entry, lib) {
     )
   );
 
+  const scrollViewHtml = renderToString(
+    React.createElement(ScrollView, { shadow: true }, 'Scrolling content')
+  );
+
+  for (const needle of [
+    'inset-surface',
+    'inset-surface-shadow',
+    'custom-scrollbar',
+    'overflow-auto',
+    'box-border',
+    'Scrolling content'
+  ]) {
+    assert(
+      scrollViewHtml.includes(needle),
+      entry + ': rendered ScrollView HTML is missing ' + needle
+    );
+  }
+
+  const tableHtml = renderToString(
+    React.createElement(
+      Table,
+      null,
+      React.createElement(
+        TableHead,
+        null,
+        React.createElement(
+          TableRow,
+          null,
+          React.createElement(TableHeadCell, { sort: 'asc' }, 'Name'),
+          React.createElement(TableHeadCell, { disabled: true }, 'Size')
+        )
+      ),
+      React.createElement(
+        TableBody,
+        null,
+        React.createElement(
+          TableRow,
+          null,
+          React.createElement(TableDataCell, null, 'README.TXT')
+        )
+      )
+    )
+  );
+
   for (const needle of [
     '<header',
     'border-raised',
@@ -684,6 +742,23 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered AppBar and Toolbar');
+
+  for (const needle of [
+    'inset-surface',
+    '<table',
+    'table-head-cell',
+    'aria-sort="ascending"',
+    'aria-disabled="true"',
+    'table-row-group',
+    'px-[8px]'
+  ]) {
+    assert(
+      tableHtml.includes(needle),
+      entry + ': rendered Table HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered ScrollView and Table');
 }
 
 const cjs = require('react95-tailwind');
