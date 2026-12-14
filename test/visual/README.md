@@ -58,7 +58,7 @@ container already ships the browser.
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error                           |
 | `npm run check:visual -- --record` | Re-records the 36 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
-| `npm run check:visual:self-test`   | The harness proof: 17 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Determinism is bounded, not exact: the reference at 16 px per cell and 320 px per stage image, the fork at 8 px per cell, and A7 proves the reference bound still fails a real change. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
+| `npm run check:visual:self-test`   | The harness proof: 18 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Determinism is bounded, not exact: the reference at 16 px per cell and 320 px per stage image, the fork at 24 px per cell, and A7 and A8 prove both bounds still fail a real change. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
 
 ## How it compares
 
@@ -162,16 +162,24 @@ browser, context and page — and compares them.
   moves a few pixels between launches: PR #22 saw 1 of 268 cells over at 6 px (`original/button/button-square-md`,
   x=117..117, y=32..40) and PR #23 saw 5 of 312 cells and 5 of 24 stage images over. 16 is more
   than 2.5x that 6 px worst case and still below the gate's own 24 px (0.1%) guard band, so it
-  tolerates nothing the gate would call painted; it is wider than the fork's 8 because the
-  measurement is larger (the reference's React 18/styled-components stack in the container) and
-  macOS cannot reproduce it to tighten it. A stage image is exactly the 4x5 grid of cells, so 320
-  is 16 x 20 — one rule, not two numbers.
-- The fork side is bounded at 8 pixels per cell (of 24,000, 0.034%) instead of byte-identical:
-  `frame-window` and `frame-field` on all four pixel themes can move by 4 pixels, always in the
-  outermost antialias column of `Aa 123`, between Chromium launches. The bound is measured, not
-  assumed, and the assertion prints the worst cell, so a regression to a large number stays visible
-  while it passes. `check:visual` is not affected: both sides are captured in one launch, and its
-  0.1% guard band (24 pixels) covers the same wobble.
+  tolerates nothing the gate would call painted. It is separate from the fork's 24 px and is not
+  widened to it: the reference's measurement is its own (the reference's React 18 stack in the
+  container) and macOS cannot reproduce the container's rasterisation to tighten it further. A stage
+  image is exactly the 4x5 grid of cells, so 320 is 16 x 20 — one rule, not two numbers.
+- The fork side is bounded at 24 pixels per cell (of 24,000, 0.1%) instead of byte-identical: the
+  two sessions' probe tables, including geometry rounded to 0.01 px, are deep-equal (A1, A2) while
+  one antialias column 14 pixels tall (235 against 255, a faint fringe against the cell background)
+  differs on the outermost edge of a glyph/border run — `button-default`, `frame-window` and
+  `tooltip-top` across themes. The set of differing cells varies between runs; the geometry does
+  not, and the columns either side of the fringe are byte-identical, so no edge moved. A synthetic
+  1 px horizontal shift of the same cell differs by 390–470 pixels, 28–34x that count, so a real
+  layout move looks nothing like this. 14 px is 0.058% of the cell, and 24 px is the gate's own
+  0.1% guard band, so the bound tolerates nothing the gate would call painted; the reference bound
+  (16/320) is unaffected. A8 keeps it a gate: it mutates a real fork cell from the first session
+  and, through the comparator A4 uses, requires 0 px and 24 px to pass, 25 px to fail and a 10x10
+  block (100 px) to fail. The assertion prints the worst cell, so a regression to a large number
+  stays visible while it passes. `check:visual` is not affected: both sides are captured in one
+  launch, and its 0.1% guard band (24 pixels) covers the same wobble.
 
 A3 and A5 are the reference determinism assertions, and they are bounded because they run in-run:
 two fresh sessions in this environment must produce reference cells within 16 px and stage images
@@ -179,7 +187,8 @@ within 320 px of each other; both print the worst image they saw. A7 keeps that 
 than a description: it alters one real reference cell from the first session and requires 0 px and
 16 px to pass, 17 px to fail and a 10x10 block (100 px, 0.42% of the cell) to fail, through the
 same comparator A3 and A5 use — so widening the bound without agreeing on these expectations fails
-A7. A6 is a different
+A7. A8 does the same for the fork's 24 px bound through the comparator A4 uses: 0 px and 24 px
+pass, 25 px fails and the 10x10 block fails. A6 is a different
 comparison — the committed oracle against the live capture — and it uses the gate's own 5.00% drift
 tolerance (`REFERENCE_DRIFT_TOLERANCE` in `harness/compare.mjs`), not zero. The committed images are
 recorded wherever `--record` runs, macOS today, while the gate runs in the pinned Linux container, so

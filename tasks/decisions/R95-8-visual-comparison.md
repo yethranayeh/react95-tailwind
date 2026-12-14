@@ -673,3 +673,43 @@ reports 17 PASS on this change.
 **Not yet validated in CI.** macOS cannot reproduce the container's rasterisation, so the next CI
 run is the real validation. The self-test reports 17 PASS on macOS; there is no CI result for this
 change yet.
+
+## Addendum (2026-12-14): the fork determinism bound
+
+Everything above, including all addenda, is left as written; each records the totals it was
+measured at.
+
+**What failed.** A4 held the fork's cell PNGs to 8 px per cell between two fresh sessions. On this
+tree it reported:
+
+```
+FAIL A4 fork cell PNGs differ by at most 8 px per cell between two fresh sessions: 3 of 404 fork cells differ by more than 8 px: original/button/button-default: 14 px, blackAndWhite/frame/frame-window: 14 px, candy/frame/frame-window: 14 px; worst is original/button/button-default (14 px in x=15..15, y=20..33)
+```
+
+A second run reported 5 cells — the same three plus `blackAndWhite/tooltip/tooltip-top` and
+`candy/tooltip/tooltip-top`: the failing set varies between runs, the geometry does not.
+`check:visual` and A1, A2, A3 (16 px), A5 (320 px) and A6 passed in the same run.
+
+**What the pixels show.** The pair images under `test/visual/.out/self-test/determinism/fork/` hold
+exactly 14 differing pixels, every one in the single column x=15, y=20..33, and the larger value is
+235 in one session against 255 in the other — a faint antialias fringe against the cell background.
+The columns either side are byte-identical between sessions, so no edge moved. A1/A2 pass: the two
+sessions' probe tables, including `geometry.x/y/width/height` rounded to 0.01 px, are deep-equal,
+so every element's geometry is identical across sessions and only one paint edge's coverage
+differs. A synthetic 1 px horizontal shift of the same cell differs by 390–470 pixels, 28–34x the
+observed count; a real layout move is nothing like this. 14 px is 0.058% of a 24,000 px cell.
+
+**The bound.** `FORK_CELL_PIXEL_BOUND` is now 24 px (0.1%), the gate's own guard band: below it the
+gate would not call a difference painted, so the bound tolerates nothing the gate would call
+painted. The reference bound is untouched (A3/A5 stay at 16/320). The comparison is
+`compareWithinForkBound`, the same shape as `compareWithinReferenceBound`, shared by A4 and A8.
+
+**A8 keeps it a gate.** The new assertion takes a real fork cell from the first session and, like
+A7, re-encodes it unmutated and then mutated on the red byte of a prefix of its pixels and of a
+10x10 block, comparing through `compareWithinForkBound` at `FORK_CELL_PIXEL_BOUND`: identical copy
+→ 0 within, exactly 24 altered px → within, 25 → over, 100 px block → over. A7 keeps its
+16/17/100 expectations and shares the mutation table. The self-test reports 18 PASS.
+
+**Not yet validated in CI.** macOS cannot reproduce the container's rasterisation, so the next CI
+run is the real validation. The self-test reports 18 PASS on macOS; there is no CI result for this
+change yet.
