@@ -35,6 +35,7 @@ const SUPPORTED_VALUES = [
   'Tabs',
   'TextInput',
   'ThemeProvider',
+  'Tooltip',
   'Window',
   'WindowContent',
   'WindowHeader',
@@ -396,6 +397,47 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Tabs, Tab and TabBody');
+
+  const { Tooltip } = lib;
+
+  assert(
+    Tooltip && (typeof Tooltip === 'function' || typeof Tooltip === 'object'),
+    entry + ': Tooltip export is missing'
+  );
+
+  const tooltipHtml = renderToString(
+    React.createElement(
+      Tooltip,
+      { text: 'Order details' },
+      React.createElement('span', null, 'Hover me')
+    )
+  );
+
+  for (const needle of [
+    'data-testid="tooltip-wrapper"',
+    'data-testid="tooltip"',
+    'role="tooltip"',
+    'tabindex="0"',
+    'aria-describedby="',
+    'Order details',
+    'Hover me'
+  ]) {
+    assert(
+      tooltipHtml.includes(needle),
+      entry + ': rendered Tooltip HTML is missing ' + needle
+    );
+  }
+
+  const tooltipDescribedBy = tooltipHtml.match(/aria-describedby="([^"]+)"/);
+  const tooltipId = tooltipHtml.match(
+    /<span[^>]*data-testid="tooltip"[^>]*id="([^"]+)"/
+  );
+  assert(
+    tooltipDescribedBy && tooltipId && tooltipDescribedBy[1] === tooltipId[1],
+    entry + ': Tooltip aria-describedby does not name the tip id'
+  );
+
+  console.log('PASS ' + entry + ' rendered Tooltip');
 }
 
 const cjs = require('react95-tailwind');

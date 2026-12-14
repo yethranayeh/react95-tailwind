@@ -251,6 +251,56 @@
       ],
       "a11y": false,
       "maxDiffRatio": 0
+    },
+    "tooltip-top": {
+      "owner": "R95-22",
+      "justification": "DOM only (1 path): the fork's tip carries `role=\"tooltip\"` so the tooltip is identifiable to assistive technology, as R95-22 requires, while react95@4.0.0's tip span has no role. The hidden tip is otherwise at parity: the port re-spells the reference's placement declarations as arbitrary properties, so every computed key is equal across all 59 themes, with 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.role"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tooltip-bottom": {
+      "owner": "R95-22",
+      "justification": "DOM only (1 path): the fork's tip carries `role=\"tooltip\"` so the tooltip is identifiable to assistive technology, as R95-22 requires, while react95@4.0.0's tip span has no role. The hidden tip is otherwise at parity: the port re-spells the reference's placement declarations as arbitrary properties, so every computed key is equal across all 59 themes, with 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.role"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tooltip-left": {
+      "owner": "R95-22",
+      "justification": "DOM only (1 path): the fork's tip carries `role=\"tooltip\"` so the tooltip is identifiable to assistive technology, as R95-22 requires, while react95@4.0.0's tip span has no role. The hidden tip is otherwise at parity: the port re-spells the reference's placement declarations as arbitrary properties, so every computed key is equal across all 59 themes, with 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.role"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tooltip-right": {
+      "owner": "R95-22",
+      "justification": "DOM only (1 path): the fork's tip carries `role=\"tooltip\"` so the tooltip is identifiable to assistive technology, as R95-22 requires, while react95@4.0.0's tip span has no role. The hidden tip is otherwise at parity: the port re-spells the reference's placement declarations as arbitrary properties, so every computed key is equal across all 59 themes, with 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.role"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "tooltip-trigger": {
+      "owner": "R95-22",
+      "justification": "DOM only (1 path): the fork moves `aria-describedby` from the wrapper onto the focusable child, so the Button is the real trigger and carries the generated tip id, as R95-22 requires; react95@4.0.0 describes nothing on the button. The wrapper's second tab stop is gone too, but this case measures the Button, so only that one attribute path differs. 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-describedby"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
     }
   }
 }

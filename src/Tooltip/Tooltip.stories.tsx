@@ -1,18 +1,25 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Button, Tooltip } from 'react95';
-import styled from 'styled-components';
+import { Button } from '../Button';
+import { Tooltip } from './index';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+// The old decorator's wrapper, kept as inline style props instead of a styled
+// wrapper
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Controls/Tooltip',
   component: Tooltip,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Tooltip>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (

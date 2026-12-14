@@ -2,10 +2,10 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Eight stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Nine stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
-// MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`), or
-// Tabs, Tab or TabBody (stage `tabs`).
+// MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
+// Tabs, Tab or TabBody (stage `tabs`), or Tooltip (stage `tooltip`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -23,7 +23,9 @@
 // the Select stage it is the custom control's trigger (`role="button"`, the element both
 // libraries spread their remaining props onto) or the native control's `select`; for the
 // Tabs stage it is the list root (`role="tablist"`), one tab inside that list (the one at
-// `subjectIndex`), or the standalone Tab or TabBody the case renders on its own.
+// `subjectIndex`), or the standalone Tab or TabBody the case renders on its own; for the
+// Tooltip stage it is the tip span (both libraries spread their remaining props onto it),
+// or the Button child the case renders.
 // Never the wrapper: neither library forwards props to it, so nothing could mark it.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
@@ -148,6 +150,19 @@ const tabsCase = (
   subjectIndex,
   focus,
   text,
+});
+
+// One Tooltip-stage entry. The five cases share this shape: `position` is the placement
+// prop both fixtures pass to Tooltip, and `subject` names the element carrying
+// `data-subject` -- the tip span (`'tip'`, where both libraries spread their remaining
+// props) or the Button child (`'button'`). The child is always `Hover me`, as a plain
+// span unless it is the Button.
+const tooltipCase = (id, { position = 'top', subject = 'tip' } = {}) => ({
+  id,
+  stage: 'tooltip',
+  owner: 'R95-22',
+  position,
+  subject,
 });
 
 export const CASES = [
@@ -460,9 +475,15 @@ export const CASES = [
     text: 'Order details',
     subject: 'tabbody',
   }),
+
+  tooltipCase('tooltip-top', { position: 'top' }),
+  tooltipCase('tooltip-bottom', { position: 'bottom' }),
+  tooltipCase('tooltip-left', { position: 'left' }),
+  tooltipCase('tooltip-right', { position: 'right' }),
+  tooltipCase('tooltip-trigger', { subject: 'button' }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
