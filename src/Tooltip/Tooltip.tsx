@@ -41,6 +41,12 @@ type TooltipProps = {
 > &
   CommonStyledProps;
 
+/*
+ * The four placement sets are the hidden-state spelling only: they keep the
+ * tip's computed styles identical to the reference at rest. While shown, the
+ * positioning engine writes inline `position: fixed` and inset, so applying a
+ * transform here would shift the tip a second time.
+ */
 const placementClasses: Record<TooltipPosition, string> = {
   top: '[top:-4px] [left:50%] [transform:translate(-50%,-100%)]',
   bottom: '[bottom:-4px] [left:50%] [transform:translate(-50%,100%)]',
@@ -263,7 +269,7 @@ const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
           className={cn(
             'absolute z-[1] box-content p-1 border-2 border-border-darkest bg-tooltip text-center text-[1rem] [box-shadow:var(--shadow-tooltip)]',
             show ? 'block' : 'hidden',
-            placementClasses[position],
+            !show && placementClasses[position],
             className
           )}
           data-testid='tooltip'
