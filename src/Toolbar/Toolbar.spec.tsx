@@ -307,6 +307,9 @@ describe('<Toolbar />', () => {
 
       expect(tabIndexes([bold, underline])).toEqual(['0', '-1']);
       expect(tabIndexes([left, right])).toEqual(['0', '-1']);
+      expect(outer).toContainElement(bold);
+      expect(outer).toContainElement(underline);
+      expect(inner).not.toContainElement(bold);
 
       // The outer toolbar moves only between its own items.
       focus(bold);
