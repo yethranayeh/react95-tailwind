@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -130,6 +130,23 @@ function TabsCase({ entry }) {
   );
 }
 
+// One Tooltip-stage tree, built from the case's own fields so the reference fixture
+// renders the same one: `data-subject` goes on the tip span (both libraries spread
+// their remaining props onto it), or on the Button child.
+function TooltipCase({ entry }) {
+  const child =
+    entry.subject === 'button' ? (
+      <Button {...markSubject(entry, 'button')}>Hover me</Button>
+    ) : (
+      <span>Hover me</span>
+    );
+  return (
+    <Tooltip position={entry.position} text='Tooltip text' {...markSubject(entry, 'tip')}>
+      {child}
+    </Tooltip>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -160,6 +177,8 @@ function Case({ entry, index }) {
     subject = <SelectCase entry={entry} />;
   } else if (entry.stage === 'tabs') {
     subject = <TabsCase entry={entry} />;
+  } else if (entry.stage === 'tooltip') {
+    subject = <TooltipCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
