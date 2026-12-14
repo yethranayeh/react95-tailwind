@@ -304,6 +304,56 @@
       "a11y": false,
       "maxDiffRatio": 0
     },
+    "toolbar-focus": {
+      "owner": "R95-12",
+      "justification": "DOM and accessibility (1 path): the fork's named toolbar is a `role=\"toolbar\"` composite widget whose roving tabindex puts `0` on the active Button and `-1` on the others, so the focused first Button carries its own `tabindex=\"0\"`; react95@4.0.0 renders a plain div with no role and sets no tabindex. The toolbar role reaches Chromium's accessibility snapshot (measured a11y: true). Nothing paints differently: 0 differing pixels on all four pixel themes with both sides matching `:focus-visible`, and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "toolbar-input": {
+      "owner": "R95-12",
+      "justification": "DOM and accessibility (4 paths): the fork's named toolbar is a `role=\"toolbar\"` composite widget with `aria-orientation=\"horizontal\"` and a roving tabindex on its two Buttons (`0` on the active first Button, `-1` on the second); react95@4.0.0 renders a plain div with neither attribute and sets no tabindex. The TextInput between the buttons is not a toolbar candidate, so its input keeps its own tab stop with no tabindex change and records no path. The role and orientation reach Chromium's accessibility snapshot (measured a11y: true). Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-orientation",
+        "root.attrs.role",
+        "root.children[0].attrs.tabindex",
+        "root.children[2].attrs.tabindex"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "toolbar-named": {
+      "owner": "R95-12",
+      "justification": "DOM and accessibility (5 paths): the fork's named toolbar is a `role=\"toolbar\"` composite widget with `aria-orientation=\"horizontal\"` and a roving tabindex on its three Buttons (`0` on the active first Button, `-1` on the other two), as R95-12's keyboard model requires; react95@4.0.0 renders a plain div with neither attribute and sets no tabindex on its children. The role and orientation reach Chromium's accessibility snapshot (measured a11y: true). Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-orientation",
+        "root.attrs.role",
+        "root.children[0].attrs.tabindex",
+        "root.children[1].attrs.tabindex",
+        "root.children[2].attrs.tabindex"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "toolbar-popup": {
+      "owner": "R95-12",
+      "justification": "DOM and accessibility (4 paths): the fork's named toolbar is a `role=\"toolbar\"` composite widget with `aria-orientation=\"horizontal\"` and a roving tabindex on its two Buttons (`0` on the active first Button, `-1` on the second); react95@4.0.0 renders a plain div with neither attribute and sets no tabindex. The `<Button aria-haspopup=\"listbox\">` popup trigger is excluded from the roving set, so it carries no tabindex on either side and records no path. The role and orientation reach Chromium's accessibility snapshot (measured a11y: true). Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-orientation",
+        "root.attrs.role",
+        "root.children[0].attrs.tabindex",
+        "root.children[1].attrs.tabindex"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
     "tooltip-top": {
       "owner": "R95-22",
       "justification": "DOM only (1 path): the fork's tip carries `role=\"tooltip\"` so the tooltip is identifiable to assistive technology, as R95-22 requires, while react95@4.0.0's tip span has no role. The hidden tip is otherwise at parity: the port re-spells the reference's placement declarations as arbitrary properties, so every computed key is equal across all 59 themes, with 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",

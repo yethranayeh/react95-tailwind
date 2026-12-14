@@ -6,8 +6,9 @@
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
-// `slider`), TreeView (stage `tree`, whose `tree` field is the node data), or
-// Anchor, Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`).
+// `slider`), TreeView (stage `tree`, whose `tree` field is the node data), Anchor,
+// Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`), or Toolbar and
+// AppBar (stage `toolbar`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -291,6 +292,50 @@ const primitivesCase = (id, { component, props = {}, children = undefined }) => 
 // the same pixels without a network request.
 const AVATAR_SVG =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect width='50' height='50' fill='%23008080'/%3E%3Ccircle cx='25' cy='20' r='10' fill='%23ffffff'/%3E%3Crect x='12' y='32' width='26' height='14' fill='%23ffffff'/%3E%3C/svg%3E";
+// One Toolbar-stage entry. `props` go straight to Toolbar (where `aria-label` is what
+// makes a toolbar named, so the fork gives it role/toolbar and roving tabindexes),
+// `buttons` are the Button labels in order, `input` (a placeholder string or null)
+// renders a TextInput between the first and second button, and `popup` (a label or
+// null) appends a `<Button aria-haspopup='listbox'>` trigger. `subject` is `'toolbar'`
+// (the root, where both libraries spread their remaining props) or `'button'` (the
+// first Button, marked and focused); `focus` means the case is captured with that
+// subject focused.
+const toolbarCase = (
+  id,
+  {
+    props = {},
+    buttons = [],
+    input = null,
+    popup = null,
+    focus = false,
+    subject = 'toolbar',
+  } = {}
+) => ({
+  id,
+  stage: 'toolbar',
+  owner: 'R95-12',
+  component: 'toolbar',
+  props,
+  buttons,
+  input,
+  popup,
+  focus,
+  subject,
+});
+
+// One AppBar-stage entry. `props` go straight to AppBar and `wrapper` is the inline
+// style of a wrapping div that establishes the containing block (`null` for no
+// wrapper); the fixtures render the same unnamed Toolbar with two Buttons inside it.
+// Both libraries spread `data-subject` onto the AppBar root itself.
+const appbarCase = (id, { props = {}, wrapper = null } = {}) => ({
+  id,
+  stage: 'toolbar',
+  owner: 'R95-12',
+  component: 'appbar',
+  subject: 'appbar',
+  props,
+  wrapper,
+});
 
 export const CASES = [
   { id: 'frame-window', stage: 'frame', subject: 'frame', props: { variant: 'window', shadow: false }, text: 'Aa 123' },
@@ -711,9 +756,47 @@ export const CASES = [
     children: 'Hi!',
   }),
   primitivesCase('hourglass-default', { component: 'hourglass', props: { size: 32 } }),
+  toolbarCase('toolbar-default', {
+    buttons: ['Bold', 'Italic', 'Underline'],
+  }),
+  toolbarCase('toolbar-no-padding', {
+    props: { noPadding: true },
+    buttons: ['Bold', 'Italic', 'Underline'],
+  }),
+  toolbarCase('toolbar-named', {
+    props: { 'aria-label': 'Formatting' },
+    buttons: ['Bold', 'Italic', 'Underline'],
+  }),
+  toolbarCase('toolbar-focus', {
+    props: { 'aria-label': 'Formatting' },
+    buttons: ['Bold', 'Italic', 'Underline'],
+    subject: 'button',
+    focus: true,
+  }),
+  toolbarCase('toolbar-input', {
+    props: { 'aria-label': 'Formatting' },
+    buttons: ['Bold', 'Italic'],
+    input: 'Search...',
+  }),
+  toolbarCase('toolbar-popup', {
+    props: { 'aria-label': 'Formatting' },
+    buttons: ['Cut', 'Copy'],
+    popup: 'Open',
+  }),
+
+  appbarCase('appbar-fixed', {
+    wrapper: { position: 'relative', transform: 'translateZ(0)', width: '100%', height: '100%' },
+  }),
+  appbarCase('appbar-absolute', {
+    props: { fixed: false },
+    wrapper: { position: 'relative', width: '100%', height: '100%' },
+  }),
+  appbarCase('appbar-sticky', {
+    props: { position: 'sticky' },
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
