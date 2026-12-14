@@ -18,30 +18,30 @@
 
 ## Verified state
 
-> Measured at commit `cd76d4d` on 2026-12-13. Every figure below comes from the commands
+> Measured at commit `44ecd87` on 2026-12-14. Every figure below comes from the commands
 > listed in this file's companion notes, not from the old plan.
 
 ### Conversion
 
 - **28 component families** are directories under `src` (excluding `assets`, `common`,
   `legacy`, `TailwindTheme`).
-- **10 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
+- **11 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
   `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`, the
   `MenuList` family (`MenuList`, `MenuListItem`), the `Select` family (`Select`,
-  `SelectNative`) and the `Tabs` family (`Tabs`, `Tab`, `TabBody`). Their Tailwind source exists
-  and rendering parity is measured; R95-10, R95-20, R95-15, R95-16, R95-13, R95-17 and R95-21 own
-  the records.
-- **18 families are pending.** **24** implementation `.ts`/`.tsx` files still import
+  `SelectNative`), the `Tabs` family (`Tabs`, `Tab`, `TabBody`) and the `Tooltip` family
+  (`Tooltip`). Their Tailwind source exists and rendering parity is measured; R95-10, R95-20,
+  R95-15, R95-16, R95-13, R95-17, R95-21 and R95-22 own the records.
+- **17 families are pending.** **23** implementation `.ts`/`.tsx` files still import
   `styled-components` (stories and specs excluded).
-- `npm run check:migration` reports `Progress: 10/28 families migrated`,
-  `Stories (reported separately): 28 files, 18 mention styled-components`,
+- `npm run check:migration` reports `Progress: 11/28 families migrated`,
+  `Stories (reported separately): 28 files, 17 mention styled-components`,
   `Specs (reported separately): 39 files, 0 mention styled-components`,
-  `Compiler scope: in sync (52 src files covered)`.
+  `Compiler scope: in sync (54 src files covered)`.
 - **The package root exports little.** `src/index.ts` exports `styleReset`, `ThemeProvider` and
   `useTheme`, `ThemeName`, the shared types, and the `Frame`, `Button`, `GroupBox`, `TextInput`,
-  `Radio`, `Checkbox`, `Window`, `MenuList`, `Select` and `Tabs` families; the other 18 families
-  have source on disk but are not reachable from the package root. R95-26 owns completing the
-  barrel.
+  `Radio`, `Checkbox`, `Window`, `MenuList`, `Select`, `Tabs` and `Tooltip` families; the other 17
+  families have source on disk but are not reachable from the package root. R95-26 owns completing
+  the barrel.
 
 ### Runtime
 
@@ -93,7 +93,7 @@ from their own family modules.
 
 `scripts/api-surface.json` pins the 110 published names of `react95@4.0.0` and classifies every
 one as supported, pending under its owning task, or an absent replacement. `npm run check:api`
-reports **`Supported: 21 values, 28 types`** and **`Pending: 72 names (36 values, 36 types)`**,
+reports **`Supported: 22 values, 29 types`** and **`Pending: 70 names (35 values, 35 types)`**,
 and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 owns the inventory;
 `tasks/decisions/R95-9-api-inventory.md` says what moved and when.
 
@@ -104,11 +104,11 @@ and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 o
 
 ### Build
 
-`npm run build` emits `dist/index.mjs` (225.07 kB, gzip 45.62), `dist/index.cjs` (136.66 kB,
-gzip 35.47), `dist/index.css` (115.76 kB, gzip 29.87) and `dist/index.d.ts`, plus
-`dist/global.css.d.ts` — **51** `.d.ts` files in total under `dist`.
+`npm run build` emits `dist/index.mjs` (229.33 kB, gzip 46.76), `dist/index.cjs` (139.66 kB,
+gzip 36.41), `dist/index.css` (116.21 kB, gzip 29.97) and `dist/index.d.ts`, plus
+`dist/global.css.d.ts` — **53** `.d.ts` files in total under `dist`.
 
-`npm run typescript` type-checks **52 `src` files**: production source only. Pending
+`npm run typescript` type-checks **54 `src` files**: production source only. Pending
 families, `src/legacy`, stories and specs are outside the program.
 
 ### CI
@@ -125,28 +125,30 @@ browser comes from the container image.
 ### Tests and stories
 
 Specs run through `npm test`; stories still run nothing. `src` holds **27** `*.stories.tsx`
-files plus `Select.stories.data.ts` (**28** story files, **18** mention
-styled-components) and **39** `*.spec.*` files. `npm test` (Vitest) runs **18 files and 324
-tests**: the seventeen ported suites — Frame, Button, `ThemeProvider`, the three Window suites
+files plus `Select.stories.data.ts` (**28** story files, **17** mention
+styled-components) and **39** `*.spec.*` files. `npm test` (Vitest) runs **19 files and 357
+tests**: the eighteen ported suites — Frame, Button, `ThemeProvider`, the three Window suites
 (`Window`, `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`,
-`MenuList`, `MenuListItem`, `Select`, `SelectNative`, `Tabs`, `Tab` and `TabBody` — plus
-`test/suite-inventory.spec.ts`. The other 22 spec files are listed as pending in `test/suites.ts`.
+`MenuList`, `MenuListItem`, `Select`, `SelectNative`, `Tabs`, `Tab`, `TabBody` and `Tooltip` —
+plus `test/suite-inventory.spec.ts`. The other 21 spec files are listed as pending in
+`test/suites.ts`.
 There is no Storybook dependency and no `storybook` script. `.storybook/` is the old webpack-era
 config, and `test/utils.tsx` uses the local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders the ported
 families against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels,
-DOM and an accessibility snapshot for each case. It reports **96 cases in 8 stages** (14 Frame,
-18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs), 0 unexpected differences with
-**24 recorded** exceptions (R95-13: 9, R95-16: 3, R95-17: 6, R95-21: 6), and commits **32**
-reference stage images; see `tasks/decisions/R95-8-visual-comparison.md` for the method,
-`tasks/decisions/R95-20-window-family.md` for the Window stage,
+DOM and an accessibility snapshot for each case. It reports **101 cases in 9 stages** (14 Frame,
+18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip), 0 unexpected
+differences with **29 recorded** exceptions (R95-13: 9, R95-16: 3, R95-17: 6, R95-21: 6, R95-22: 5),
+and commits **36** reference stage images; see `tasks/decisions/R95-8-visual-comparison.md` for the
+method, `tasks/decisions/R95-20-window-family.md` for the Window stage,
 `tasks/decisions/R95-15-textinput-groupbox.md` for the Form stage,
 `tasks/decisions/R95-16-radio-checkbox.md` for the Switch stage,
 `tasks/decisions/R95-13-menulist.md` for the Menu stage,
-`tasks/decisions/R95-17-select.md` for the Select stage and
-`tasks/decisions/R95-21-tabs.md` for the Tabs stage. It measures rendering parity for
-the ten ported families — it does not verify behaviour or theme-token correctness.
+`tasks/decisions/R95-17-select.md` for the Select stage,
+`tasks/decisions/R95-21-tabs.md` for the Tabs stage and
+`tasks/decisions/R95-22-tooltip.md` for the Tooltip stage. It measures rendering parity for
+the eleven ported families — it does not verify behaviour or theme-token correctness.
 
 ## Status vocabulary
 
@@ -154,15 +156,16 @@ the ten ported families — it does not verify behaviour or theme-token correctn
 - **Verified** — behaviour and visuals have been checked against `react95@4`
   (R95-8 for the comparison method, R95-10 for Frame and Button, R95-20 for the Window family,
   R95-15 for TextInput and GroupBox, R95-16 for Radio and Checkbox, R95-13 for the MenuList
-  family, R95-17 for Select and SelectNative, R95-21 for the Tabs family).
+  family, R95-17 for Select and SelectNative, R95-21 for the Tabs family, R95-22 for Tooltip).
 - **Complete** — Done on the Zinn board.
 
 The old "Complete" in the phase docs only ever meant "the source work described in that
 file was done"; it never meant verified parity or test coverage. Tasks 03-05 now read
 `Reopened` to retract those claims: when they were retracted 03's helpers were stubs and 04-05
 had source conversions only. R95-4 has since implemented the helpers (table above) and R95-10,
-R95-20, R95-15, R95-16, R95-13, R95-17 and R95-21 have verified Frame, Button, the Window family,
-TextInput, GroupBox, Radio, Checkbox, the MenuList family, the Select family and the Tabs family.
+R95-20, R95-15, R95-16, R95-13, R95-17, R95-21 and R95-22 have verified Frame, Button, the Window
+family, TextInput, GroupBox, Radio, Checkbox, the MenuList family, the Select family, the Tabs
+family and the Tooltip family.
 
 ## Historical specs and replacements
 
@@ -215,13 +218,13 @@ No component visual should change. The entire Win95 look (3D borders, hatched
 backgrounds, focus outlines, scrollbar styling, hover/active/disabled states) must render
 identically to the original `react95@4` library. If a diff looks different, it's a bug.
 
-## Board snapshot (2026-12-13)
+## Board snapshot (2026-12-14)
 
 From `zinn task list R95`:
 
 - **Done (9):** R95-1, R95-2, R95-3, R95-4, R95-7, R95-8, R95-9, R95-10, R95-28.
-- **Review (7):** R95-6, R95-13, R95-15, R95-16, R95-17, R95-20 and R95-21 (the tabs port is
-  committed and awaiting lead review).
+- **Review (8):** R95-6, R95-13, R95-15, R95-16, R95-17, R95-20, R95-21 and R95-22 (the tabs
+  and tooltip ports are committed and awaiting lead review).
 - **Doing:** none.
-- **Backlog (15):** R95-5, R95-11, R95-12, R95-14, R95-18 to R95-19, R95-22 to R95-27 and R95-29,
+- **Backlog (14):** R95-5, R95-11, R95-12, R95-14, R95-18 to R95-19, R95-23 to R95-27 and R95-29,
   plus R95-30 and R95-31, which are flagged Deferred/optional.
