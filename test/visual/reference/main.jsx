@@ -6,7 +6,7 @@
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -264,6 +264,62 @@ function AppBarCase({ entry }) {
   return entry.wrapper ? <div style={entry.wrapper}>{appBar}</div> : appBar;
 }
 
+// One ScrollView case, built from the case's own fields so the other fixture renders the
+// same tree: `data-subject` goes on the outer `div` both libraries spread their remaining
+// props onto, and the cell screenshots the whole scroll region.
+function ScrollViewCase({ entry }) {
+  return (
+    <ScrollView {...entry.props} {...markSubject(entry, 'scrollview')}>
+      {Array.from({ length: entry.lines }, (_, index) => (
+        <p key={index} style={{ width: entry.wide ? '400px' : '100%', margin: 0 }}>
+          React95 scrolls
+        </p>
+      ))}
+    </ScrollView>
+  );
+}
+
+// One Table-stage tree, built from the case's own fields so the other fixture renders the
+// same one: `data-subject` goes on the `table` (Table spreads its remaining props there),
+// the first body `tr` (TableRow spreads there), or the `th` at `subjectIndex`
+// (TableHeadCell spreads there). A clickable header gets a no-op onClick only when the
+// case sets `interactive`, so the fork's keyboard-operable header path is exercised.
+function TableCase({ entry }) {
+  return (
+    <Table {...markSubject(entry, 'table')}>
+      <TableHead>
+        <TableRow>
+          {entry.head.map((cell, index) => (
+            <TableHeadCell
+              key={index}
+              sort={cell.sort}
+              disabled={cell.disabled}
+              onClick={cell.interactive ? () => {} : undefined}
+              {...(entry.subject === 'headcell' && index === entry.subjectIndex
+                ? { 'data-subject': '' }
+                : {})}
+            >
+              {cell.text}
+            </TableHeadCell>
+          ))}
+        </TableRow>
+      </TableHead>
+      <TableBody>
+        {entry.rows.map((row, rowIndex) => (
+          <TableRow
+            key={rowIndex}
+            {...(entry.subject === 'row' && rowIndex === 0 ? { 'data-subject': '' } : {})}
+          >
+            {row.map((text, cellIndex) => (
+              <TableDataCell key={cellIndex}>{text}</TableDataCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -305,6 +361,13 @@ function Case({ entry, index }) {
   } else if (entry.stage === 'toolbar') {
     subject =
       entry.component === 'appbar' ? <AppBarCase entry={entry} /> : <ToolbarCase entry={entry} />;
+  } else if (entry.stage === 'table') {
+    subject =
+      entry.component === 'scrollview' ? (
+        <ScrollViewCase entry={entry} />
+      ) : (
+        <TableCase entry={entry} />
+      );
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

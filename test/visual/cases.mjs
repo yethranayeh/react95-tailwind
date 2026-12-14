@@ -7,8 +7,9 @@
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
 // `slider`), TreeView (stage `tree`, whose `tree` field is the node data), Anchor,
-// Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`), or Toolbar and
-// AppBar (stage `toolbar`).
+// Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`), Toolbar and
+// AppBar (stage `toolbar`), or ScrollView or the Table family (stage `table`, whose
+// `head` and `rows` fields are the table data).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -34,7 +35,9 @@
 // `ul`, the first `summary` of a branch, or the first leaf `li > button`, because
 // react95@4.0.0 spreads none of its remaining props and a case marks the element through
 // the forwarded ref instead; for the Primitives stage all six components spread their
-// remaining props onto the measured element, so `data-subject` lands there directly.
+// remaining props onto the measured element, so `data-subject` lands there directly, and
+// for the Table stage it is the ScrollView outer `div`, the
+// `table` element, the first body `tr`, or the `th` at `subjectIndex`.
 // For every earlier stage, never the wrapper: neither library forwards props to it, so
 // nothing could mark it.
 //
@@ -335,6 +338,45 @@ const appbarCase = (id, { props = {}, wrapper = null } = {}) => ({
   subject: 'appbar',
   props,
   wrapper,
+});
+
+// The default table every table case renders: head `{ text, sort, disabled,
+// interactive }` cells and body rows of cell strings. Shared because both fixtures build
+// the markup from the case data.
+const TABLE_HEAD = [{ text: 'Type' }, { text: 'Name' }, { text: 'Level', disabled: true }];
+const TABLE_ROWS = [
+  ['Grass', 'Bulbasaur', '64'],
+  ['Fire', 'Charizard', '209'],
+];
+
+// One ScrollView case for the Table stage. `props` go straight to ScrollView and `lines`
+// is the number of overflowing paragraphs inside it.
+const scrollViewCase = (id, { props = {}, lines = 8, wide = true }) => ({
+  id,
+  stage: 'table',
+  owner: 'R95-14',
+  component: 'scrollview',
+  subject: 'scrollview',
+  props,
+  lines,
+  wide,
+});
+
+// One Table case for the Table stage. `subject` names the measured element (`table`,
+// `row` for the first body row, or `headcell` for the `th` at `subjectIndex`), and
+// `head`/`rows` are the table data both fixtures render.
+const tableCase = (
+  id,
+  { subject = 'table', subjectIndex = 0, head = TABLE_HEAD, rows = TABLE_ROWS }
+) => ({
+  id,
+  stage: 'table',
+  owner: 'R95-14',
+  component: 'table',
+  subject,
+  subjectIndex,
+  head,
+  rows,
 });
 
 export const CASES = [
@@ -794,9 +836,47 @@ export const CASES = [
   appbarCase('appbar-sticky', {
     props: { position: 'sticky' },
   }),
+  scrollViewCase('scroll-view', {
+    props: { style: { width: '168px', height: '88px' } },
+    lines: 8,
+  }),
+  scrollViewCase('scroll-view-no-shadow', {
+    props: { shadow: false, style: { width: '168px', height: '88px' } },
+    lines: 8,
+  }),
+  scrollViewCase('scroll-view-fit', {
+    props: { style: { width: '168px' } },
+    lines: 1,
+    wide: false,
+  }),
+  tableCase('table-default', { subject: 'table' }),
+  tableCase('table-row', { subject: 'row' }),
+  tableCase('table-head-cell', {
+    subject: 'headcell',
+    subjectIndex: 0,
+    head: [{ text: 'Type', sort: 'asc' }, { text: 'Name' }, { text: 'Level', disabled: true }],
+  }),
+  tableCase('table-head-cell-desc', {
+    subject: 'headcell',
+    subjectIndex: 0,
+    head: [{ text: 'Type', sort: 'desc' }, { text: 'Name' }, { text: 'Level', disabled: true }],
+  }),
+  tableCase('table-head-cell-disabled', {
+    subject: 'headcell',
+    subjectIndex: 2,
+  }),
+  tableCase('table-head-cell-clickable', {
+    subject: 'headcell',
+    subjectIndex: 0,
+    head: [
+      { text: 'Type', sort: 'asc', interactive: true },
+      { text: 'Name' },
+      { text: 'Level', disabled: true },
+    ],
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

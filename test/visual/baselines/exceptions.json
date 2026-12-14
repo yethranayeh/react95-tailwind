@@ -612,6 +612,36 @@
       ],
       "a11y": true,
       "maxDiffRatio": 0
+    },
+    "scroll-view": {
+      "owner": "R95-14",
+      "justification": "DOM only (1 path): the fork puts a tabindex on the scroll region itself (the inner `.custom-scrollbar` div) when its content overflows, so the element that actually scrolls is keyboard reachable, as R95-14 requires; react95@4.0.0 leaves that inner region unfocusable and sets no tabindex on it. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "scroll-view-no-shadow": {
+      "owner": "R95-14",
+      "justification": "DOM only (1 path): the fork puts a tabindex on the scroll region itself (the inner `.custom-scrollbar` div) when its content overflows, so the element that actually scrolls is keyboard reachable, as R95-14 requires; react95@4.0.0 leaves that inner region unfocusable and sets no tabindex on it. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "table-head-cell-clickable": {
+      "owner": "R95-14",
+      "justification": "DOM only (1 path): the fork gives a clickable sort header a tabindex of 0 so it is keyboard operable, as R95-14 requires; react95@4.0.0 attaches onClick to the th but sets no tabindex. The sort semantics (`aria-sort`) are identical. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
     }
   }
 }
