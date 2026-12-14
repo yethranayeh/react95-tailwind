@@ -15,6 +15,7 @@
 /images
 /fonts
 /dist
+/storybook-static
 
 # storybook
 /storybook

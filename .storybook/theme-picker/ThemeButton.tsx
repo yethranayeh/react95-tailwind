@@ -1,7 +1,4 @@
-import React, { useCallback } from 'react';
-import { ThemeProvider } from 'styled-components';
-import { Button } from '../../src/Button/Button';
-import { Theme } from '../../src/types';
+import type { Theme } from '../../src/types';
 
 export function ThemeButton({
   active,
@@ -12,15 +9,23 @@ export function ThemeButton({
   onChoose: (themeName: string) => void;
   theme: Theme;
 }) {
-  const handleClick = useCallback(() => {
-    onChoose(theme.name);
-  }, []);
-
   return (
-    <ThemeProvider theme={theme}>
-      <Button active={active} onClick={handleClick}>
-        {theme.name}
-      </Button>
-    </ThemeProvider>
+    <button
+      type='button'
+      aria-pressed={active}
+      onClick={() => onChoose(theme.name)}
+      style={{
+        fontFamily: 'inherit',
+        backgroundColor: active ? theme.materialText : theme.material,
+        color: active ? theme.material : theme.materialText,
+        borderTop: `2px solid ${active ? theme.borderDarkest : theme.borderLightest}`,
+        borderLeft: `2px solid ${active ? theme.borderDarkest : theme.borderLightest}`,
+        borderRight: `2px solid ${active ? theme.borderLightest : theme.borderDarkest}`,
+        borderBottom: `2px solid ${active ? theme.borderLightest : theme.borderDarkest}`,
+        outline: active ? `2px solid ${theme.focusSecondary}` : 'none'
+      }}
+    >
+      {theme.name}
+    </button>
   );
 }

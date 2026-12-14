@@ -1,17 +1,18 @@
-import { useAddonState } from '@storybook/client-api';
-import { DecoratorFn } from '@storybook/react';
-import React from 'react';
-import { ThemeProvider } from 'styled-components';
+import type { Decorator } from '@storybook/react-vite';
+import { useGlobals } from 'storybook/preview-api';
 
-import themes from '../../src/common/themes/index';
-import { THEMES_ID } from './constants';
+import { ThemeProvider as React95ThemeProvider } from '../../src/TailwindTheme/ThemeProvider';
+import { themes } from '../../src/TailwindTheme/themes';
 
-export const withThemesProvider: DecoratorFn = story => {
-  const [themeName] = useAddonState(THEMES_ID, 'original');
+export const withThemesProvider: Decorator = Story => {
+  const [globals] = useGlobals();
+  const requested = globals.theme;
+  const theme =
+    typeof requested === 'string' && requested in themes ? requested : 'original';
 
   return (
-    <ThemeProvider theme={themes[themeName] ?? themes.original}>
-      {story()}
-    </ThemeProvider>
+    <React95ThemeProvider theme={theme}>
+      <Story />
+    </React95ThemeProvider>
   );
 };
