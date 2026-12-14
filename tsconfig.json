@@ -33,7 +33,6 @@
     "src/DatePicker",
     "src/Handle",
     "src/Hourglass",
-    "src/MenuList",
     "src/Monitor",
     "src/NumberInput",
     "src/ProgressBar",

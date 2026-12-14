@@ -198,7 +198,7 @@ function compareWithinReferenceBound(left, right, bound) {
 }
 
 // A3: the reference is the oracle, so its cells are compared pixel by pixel against the
-// documented reference bound. 4 pixel themes x 5 stages x cases.
+// documented reference bound. 4 pixel themes x 6 stages x cases.
 async function compareReferenceCells(first, second) {
   let compared = 0;
   let worst = { count: 0, cell: null, box: null };

@@ -568,6 +568,65 @@ checkmark's `::after` by 65 pixels, the fork's focus rule carried an `outline-of
 reference's `focusOutline` never sets (4 pixels inside), and the hidden input inherited the label's
 `font` and `color` through preflight where the reference's input keeps the UA control values.
 
+## Addendum (2026-12-13): the Menu stage
+
+Everything above, including all three addenda, is left as written; each records the totals it was
+measured at. This addendum records the sixth stage, added by R95-13 (`00dd565`).
+
+**A sixth stage.** `STAGES` is now `frame`, `button`, `window`, `form`, `switch`, `menu`, and
+`cases.mjs` carries eleven menu cases. A menu case renders one tree: `listProps` go to the
+`MenuList`, `items` is a list of `{ text, props, switch }` (a `switch` item renders
+`<Checkbox label='Extra' />` as the item's content, which is where the label-in-menu reset R95-16
+deferred is proven), `subject` is `'menu'` for the `ul` or `'menuitem'` for the `li` at
+`subjectIndex`, and `focus` means the case is captured with that subject focused. `data-subject`
+goes on the list or on that one item, and both fixtures build the identical tree from the same
+data. `layout.mjs` is untouched, so every committed baseline still applies and each menu cell takes
+a slot in the same 4x5 grid.
+
+| Case | Subject | Tree |
+| --- | --- | --- |
+| `menu-list` | the `ul` | two `sm` items (`Open`, `Close`) |
+| `menu-list-inline` | the `ul` | `inline`, three `sm` items |
+| `menu-list-fullwidth` | the `ul` | `fullWidth`, two `sm` items |
+| `menu-item-primary` | the first `li` | `Open` (`sm`, `primary`), then `Close` |
+| `menu-item-disabled` | the second `li` | `Open`, then `Close` (`sm`, `disabled`) |
+| `menu-item-square` | the `li` | one `square` item at the default `lg` size |
+| `menu-item-size-sm`, `menu-item-size-md`, `menu-item-size-lg` | the `li` | one `sm`, `md` and `lg` item |
+| `menu-list-focus` | the first `li` | two `sm` items, the first with `tabIndex: 0`, focused |
+| `menu-item-switch` | the `li` | one item whose content is `Checkbox label='Extra'` |
+
+Total: **78 cases** — 14 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, **11 Menu** — and
+**24** committed reference stage images (4 pixel themes x 6 stages), with **312** cell images per
+determinism session (78 cases x 4 pixel themes) instead of 268. The run recorded here reports 0
+differing computed keys, 13 DOM paths across 9 cases, 1 accessibility case and 2 pixel cases:
+`unexpected: 0`, `resolved: 0`, `known differences: 12 cases recorded (R95-13: 9, R95-16: 3)`.
+
+**Nine recorded differences, all owned by R95-13 and all DOM-only.** The port implements the
+keyboard model the task asks for — a roving `tabindex`, `0` on the active item and `-1` on every
+other enabled one — and `react95@4.0.0` sets no `tabindex` at all, because its own keyboard code is
+commented out. So the DOM surface reports `attrs.tabindex` on nine cases: `menu-list` and
+`menu-list-fullwidth` (two paths each), `menu-list-inline` (three), and one `root.attrs.tabindex`
+on each of `menu-item-primary`, `menu-item-square`, `menu-item-size-sm`, `menu-item-size-md`,
+`menu-item-size-lg` and `menu-item-switch`. Every one carries `maxDiffRatio: 0`, `computed: []` and
+`a11y: false`: nothing paints differently, and the pixels, computed styles and accessibility tree
+agree on all eleven cases. Two menu cases record nothing because they are at parity:
+`menu-item-disabled`, where a disabled item has no `tabindex` on either side, and
+`menu-list-focus`, which passes a consumer `tabIndex: 0` on the item it focuses because the
+reference's item has none of its own — without it the reference side could not be focused the way
+the case means.
+
+**No new normalisation.** The eight of section 7 plus the Window addendum's zero-width bevel rule
+are the whole set; nothing was added or widened for this stage. The self-test is still **16**
+assertions (A1–A6, B1–B4, C1–C2, D1–D4) — its only change is the comment above A3 reading six
+stages — and it reports `SELF-TEST: 16 PASS, 0 FAIL`, A3's 312 reference cell PNGs and A5's 24
+stage images byte-identical across two fresh sessions, A1/A2's 4602 probe records over 59 themes,
+and A6 at 0.00% for every committed image, the four new ones included.
+
+**What the stage found.** No reset difference and no fork defect. It is the first stage whose
+recorded differences come from implementing behaviour the reference lacks rather than from
+divergence, and the first whose exception entries are all DOM-only; the reason each one is
+accepted, and why the hover state is not captured at all, is in
+`tasks/decisions/R95-13-menulist.md`.
 
 
 ## Addendum (2026-12-13): the reference determinism bound
