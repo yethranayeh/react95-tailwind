@@ -437,6 +437,45 @@
     clip-path: polygon(100% 0px, 0px 100%, 100% 100%);
     cursor: nwse-resize;
   }
+
+  /*
+   * TableHeadCell's `::before` bevel and pressed state (the reference's
+   * `StyledHeadCell:before` and `&:active`). The cell's own declarations are
+   * utilities in TableHeadCell.tsx; `.table-head-cell` and
+   * `.table-head-cell-disabled` are identity hooks that paint nothing themselves.
+   */
+  .table-head-cell::before {
+    box-sizing: border-box;
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    border-width: 2px;
+    border-style: solid;
+    border-color: var(--t-border-lightest) var(--t-border-darkest)
+      var(--t-border-darkest) var(--t-border-lightest);
+    border-left: none;
+    border-top: none;
+    box-shadow: inset 1px 1px 0 1px var(--t-border-light),
+      inset -1px -1px 0 1px var(--t-border-dark);
+  }
+
+  .table-head-cell:not(.table-head-cell-disabled):active::before {
+    border-color: var(--t-border-darkest) var(--t-border-light)
+      var(--t-border-light) var(--t-border-darkest);
+    border-left: none;
+    border-top: none;
+    padding-top: 2px;
+    box-shadow: inset 1px 1px 0 1px var(--t-border-dark),
+      inset -1px -1px 0 1px var(--t-border-lightest);
+  }
+
+  .table-head-cell:not(.table-head-cell-disabled):active > div {
+    position: relative;
+    top: 2px;
+  }
 }
 
 /*

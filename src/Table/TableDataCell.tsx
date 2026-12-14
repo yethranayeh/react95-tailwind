@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TableDataCellProps = {
@@ -7,16 +7,12 @@ type TableDataCellProps = {
 } & React.HTMLAttributes<HTMLTableCellElement> &
   CommonStyledProps;
 
-const StyledTd = styled.td`
-  padding: 0 8px;
-`;
-
 const TableDataCell = forwardRef<HTMLTableCellElement, TableDataCellProps>(
-  function TableDataCell({ children, ...otherProps }, ref) {
+  function TableDataCell({ children, className, ...otherProps }, ref) {
     return (
-      <StyledTd ref={ref} {...otherProps}>
+      <td ref={ref} className={cn('px-[8px]', className)} {...otherProps}>
         {children}
-      </StyledTd>
+      </td>
     );
   }
 );

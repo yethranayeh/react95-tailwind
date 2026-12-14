@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
-import { insetShadow } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TableBodyProps = {
@@ -8,19 +7,19 @@ type TableBodyProps = {
 } & React.HTMLAttributes<HTMLTableSectionElement> &
   CommonStyledProps;
 
-const StyledTableBody = styled.tbody`
-  background: ${({ theme }) => theme.canvas};
-  display: table-row-group;
-  box-shadow: ${insetShadow};
-  overflow-y: auto;
-`;
-
 const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
-  function TableBody({ children, ...otherProps }, ref) {
+  function TableBody({ children, className, ...otherProps }, ref) {
     return (
-      <StyledTableBody ref={ref} {...otherProps}>
+      <tbody
+        ref={ref}
+        className={cn(
+          'bg-canvas table-row-group overflow-y-auto [box-shadow:var(--shadow-inset-surface)]',
+          className
+        )}
+        {...otherProps}
+      >
         {children}
-      </StyledTableBody>
+      </tbody>
     );
   }
 );
