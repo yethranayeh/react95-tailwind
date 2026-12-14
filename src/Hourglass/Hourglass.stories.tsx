@@ -1,18 +1,22 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Hourglass } from 'react95';
-import styled from 'styled-components';
+import { Hourglass } from './Hourglass';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Other/Hourglass',
   component: Hourglass,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Hourglass>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return <Hourglass size={32} style={{ margin: 20 }} />;

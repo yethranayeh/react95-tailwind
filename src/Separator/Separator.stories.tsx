@@ -1,19 +1,23 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import styled from 'styled-components';
+import { MenuList, MenuListItem } from '../MenuList';
+import { Separator } from './Separator';
 
-import { MenuList, MenuListItem, Separator } from 'react95';
-
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Layout/Separator',
   component: Separator,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Separator>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (

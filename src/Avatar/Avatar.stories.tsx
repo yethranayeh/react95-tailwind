@@ -1,25 +1,31 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Avatar } from 'react95';
-import styled from 'styled-components';
+import { Avatar } from './Avatar';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.material};
-  & > div > * {
-    margin-right: 1rem;
-  }
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-material)'
+    }}
+  >
+    <style>{`
+      #default-avatars > * {
+        margin-right: 1rem;
+      }
+    `}</style>
+    {children}
+  </div>
+);
 
 export default {
   title: 'Other/Avatar',
   component: Avatar,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Avatar>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
-    <div style={{ display: 'inline-flex' }}>
+    <div id='default-avatars' style={{ display: 'inline-flex' }}>
       <Avatar size={50} src='https://placekitten.com/100/100' />
       <Avatar noBorder size={50} src='https://placedog.net/100/100' />
       <Avatar size={50} style={{ background: 'palevioletred' }}>

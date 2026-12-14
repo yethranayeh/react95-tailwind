@@ -1,18 +1,22 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Monitor } from 'react95';
-import styled from 'styled-components';
+import { Monitor } from './Monitor';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Other/Monitor',
   component: Monitor,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Monitor>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return <Monitor backgroundStyles={{ background: 'blue' }} />;
