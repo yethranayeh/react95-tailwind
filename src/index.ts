@@ -16,5 +16,6 @@ export * from './Select';
 export * from './Slider';
 export * from './Tabs';
 export * from './Tooltip';
+export * from './TreeView';
 
 // We'll export more as we build components

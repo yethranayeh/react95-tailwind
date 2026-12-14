@@ -43,7 +43,7 @@ type StyledLabelProps = React.ComponentPropsWithoutRef<'label'> & {
  * utilities below. `switch-label` and `switch-label-disabled` are its hooks and
  * paint nothing themselves.
  */
-const labelClasses = ($disabled: boolean) =>
+export const switchLabelClasses = ($disabled: boolean) =>
   cn(
     'inline-flex items-center relative my-[8px] select-none text-[1rem]',
     $disabled
@@ -57,7 +57,7 @@ const StyledLabel = forwardRef<HTMLLabelElement, StyledLabelProps>(
   ({ $disabled = false, className, ...otherProps }, ref) => (
     <label
       ref={ref}
-      className={cn(labelClasses($disabled), className)}
+      className={cn(switchLabelClasses($disabled), className)}
       {...otherProps}
     />
   )

@@ -39,7 +39,6 @@
     "src/ScrollView",
     "src/Separator",
     "src/Table",
-    "src/Toolbar",
-    "src/TreeView"
+    "src/Toolbar"
   ]
 }
