@@ -353,6 +353,59 @@
   }
 
   /*
+   * Slider's wrapper `::before` geometry (the reference's `Wrapper:before`):
+   * the focus ring and hit area around the track. Horizontal is the base,
+   * the vertical class overrides left/top/height/width, and marks switch the
+   * cross-axis size from 39px to 41px in either orientation.
+   */
+  .slider-wrapper::before {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    top: -2px;
+    left: -15px;
+    width: calc(100% + 30px);
+    height: 39px;
+  }
+
+  .slider-wrapper-marks::before {
+    height: 41px;
+  }
+
+  .slider-wrapper-vertical::before {
+    left: -6px;
+    top: -15px;
+    height: calc(100% + 30px);
+    width: 39px;
+  }
+
+  .slider-wrapper-vertical.slider-wrapper-marks::before {
+    height: calc(100% + 30px);
+    width: 41px;
+  }
+
+  /* Wrapper:before focus ring, `outline: 2px dotted ${theme.materialText}`. */
+  .slider-wrapper.slider-focused::before {
+    outline: 2px dotted var(--t-material-text);
+  }
+
+  /* The reference's `StyledFlatGroove` border overrides. */
+  .slider-groove-flat {
+    border-left-color: var(--t-flat-light);
+    border-top-color: var(--t-flat-light);
+    border-right-color: var(--t-canvas);
+    border-bottom-color: var(--t-canvas);
+  }
+
+  /* The reference's `StyledFlatGroove:before` border overrides. */
+  .slider-groove-flat::before {
+    border-left-color: var(--t-flat-dark);
+    border-top-color: var(--t-flat-dark);
+    border-right-color: var(--t-flat-light);
+    border-bottom-color: var(--t-flat-light);
+  }
+
+  /*
    * Window's `resizable` grip: react95's six-stop diagonal gradient sampled at
    * 8.49px and clipped to a corner triangle. As an arbitrary utility it would
    * be one `bg-[linear-gradient(...)]` string twice the length of the rest of
