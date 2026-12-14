@@ -17,6 +17,100 @@
       "a11y": true,
       "maxDiffRatio": 0
     },
+    "menu-item-primary": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-item-size-lg": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-item-size-md": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-item-size-sm": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-item-square": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-item-switch": {
+      "owner": "R95-13",
+      "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot. The Checkbox inside the item is at parity on every surface, which is what proves R95-16's deferred label-in-menu reset (margin 0, height 100%) leaves the rest state unchanged.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-list": {
+      "owner": "R95-13",
+      "justification": "DOM only (2 paths): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the list, so the difference shows on its 2 child items - the same attribute, on elements the case renders only to give the list its content. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].attrs.tabindex",
+        "root.children[1].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-list-fullwidth": {
+      "owner": "R95-13",
+      "justification": "DOM only (2 paths): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the list, so the difference shows on its 2 child items - the same attribute, on elements the case renders only to give the list its content. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].attrs.tabindex",
+        "root.children[1].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "menu-list-inline": {
+      "owner": "R95-13",
+      "justification": "DOM only (3 paths): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the list, so the difference shows on its 3 child items - the same attribute, on elements the case renders only to give the list its content. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.children[0].attrs.tabindex",
+        "root.children[1].attrs.tabindex",
+        "root.children[2].attrs.tabindex"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
     "radio-focus": {
       "owner": "R95-16",
       "justification": "Pixel only (136 px, the painted ring): the reference's focus ring on the label text keeps the colour of the last theme whose rule was first generated rather than the current one. Its rule is emitted with component-id selectors (`.sc-input:focus ~ .sc-label`), so every theme's copy matches and styled-components' text dedupe leaves the last newly added one (violetDark, rgb(197, 126, 206)) winning after the 59-theme sweep; react95@4.0.0 therefore paints the wrong ring colour after any runtime theme switch. The fork paints the current theme's materialText. Ring style, width, offset and geometry are identical in all 59 themes.",

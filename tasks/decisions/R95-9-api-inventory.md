@@ -142,6 +142,12 @@ tables above keep their historical counts.
 `Supported: 14 values, 21 types` and `Pending: 86 names (43 values, 43 types)`. The tables above
 keep their historical counts.
 
+**Update (R95-13, 2026-12-13).** R95-13 moved its four names — `MenuList`, `MenuListItem`,
+`MenuListProps`, `MenuListItemProps` — from pending to supported in `b855cc1`, so
+`npm run check:api` now reports `Supported: 16 values, 23 types` and
+`Pending: 82 names (41 values, 41 types)`. `StyledMenuListItem` stays an absent replacement with
+`MenuListItem` as its 1.0 replacement (section 4), and the historical tables keep their counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

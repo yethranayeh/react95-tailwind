@@ -38,15 +38,19 @@ type StyledLabelProps = React.ComponentPropsWithoutRef<'label'> & {
 
 /*
  * The reference also resets the label inside a `StyledMenuListItem` (`margin: 0;
- * height: 100%`, and the inverted colour on hover). There is no MenuListItem
- * class hook yet (R95-13 owns it), so that rule is deliberately absent.
+ * height: 100%`, and the inverted colour on hover). That is the unlayered rule in
+ * components.css, scoped by `.menu-list-item`, because it has to beat the
+ * utilities below. `switch-label` and `switch-label-disabled` are its hooks and
+ * paint nothing themselves.
  */
 const labelClasses = ($disabled: boolean) =>
   cn(
     'inline-flex items-center relative my-[8px] select-none text-[1rem]',
     $disabled
       ? cn('cursor-auto', createDisabledTextStyles())
-      : 'cursor-pointer text-material-text'
+      : 'cursor-pointer text-material-text',
+    'switch-label',
+    $disabled && 'switch-label-disabled'
   );
 
 const StyledLabel = forwardRef<HTMLLabelElement, StyledLabelProps>(

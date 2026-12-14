@@ -1,39 +1,54 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Handle, MenuList, MenuListItem, Separator } from 'react95';
-import styled from 'styled-components';
+import { MenuList, MenuListItem } from './MenuList';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-  display: flex;
-  align-items: center;
-  & > * {
-    margin-right: 1rem;
-  }
-`;
+// The old decorator's wrapper, kept as inline style props instead of a styled
+// wrapper; its `& > * { margin-right: 1rem }` rule is the `gap` below
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '1rem'
+    }}
+  >
+    {children}
+  </div>
+);
+
+// Handle is not ported yet, so this stands in for its vertical drag bar
+const handleStyle: React.CSSProperties = {
+  display: 'inline-block',
+  flexShrink: 0,
+  width: 4,
+  height: 38,
+  background: 'var(--t-border-dark)'
+};
+
+// Separator is not ported yet, so this stands in for its horizontal rule
+const separatorStyle: React.CSSProperties = {
+  height: 1,
+  margin: '2px 0',
+  background: 'var(--t-border-dark)'
+};
 
 export default {
   title: 'Controls/MenuList',
   component: MenuList,
   subcomponents: { MenuListItem },
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof MenuList>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
     <>
       <MenuList>
         <MenuListItem primary>Photos</MenuListItem>
-        <MenuListItem
-          as='a'
-          // TODO: Come up with a more elegant way to allow props when `as` is used
-          // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-          // @ts-ignore
-          href='https://expensive.toys'
-          target='_blank'
-        >
-          Link
+        <MenuListItem>
+          <a href='https://expensive.toys' target='_blank' rel='noreferrer'>
+            Link
+          </a>
         </MenuListItem>
         <MenuListItem disabled>Other</MenuListItem>
       </MenuList>
@@ -43,7 +58,7 @@ export function Default() {
             🌿
           </span>
         </MenuListItem>
-        <Handle size={38} />
+        <span style={handleStyle} />
         <MenuListItem>Tackle</MenuListItem>
         <MenuListItem>Growl</MenuListItem>
         <MenuListItem disabled>Razor Leaf</MenuListItem>
@@ -52,11 +67,11 @@ export function Default() {
         <MenuListItem primary size='sm'>
           View
         </MenuListItem>
-        <Separator />
+        <div style={separatorStyle} />
         <MenuListItem size='sm'>Paste</MenuListItem>
         <MenuListItem size='sm'>Paste Shortcut</MenuListItem>
         <MenuListItem size='sm'>Undo Copy</MenuListItem>
-        <Separator />
+        <div style={separatorStyle} />
         <MenuListItem size='sm'>Properties</MenuListItem>
       </MenuList>
       <MenuList>

@@ -1,9 +1,11 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useContext, useRef } from 'react';
 
-import styled from 'styled-components';
 import { createDisabledTextStyles } from '../common';
-import { blockSizes } from '../common/utils';
+import useForkRef from '../common/hooks/useForkRef';
+import { cn } from '../common/utils';
 import { CommonStyledProps, Sizes } from '../types';
+
+import MenuListContext from './MenuListContext';
 
 type MenuListItemProps = {
   disabled?: boolean;
@@ -13,80 +15,108 @@ type MenuListItemProps = {
 } & React.HTMLAttributes<HTMLLIElement> &
   CommonStyledProps;
 
-export const StyledMenuListItem = styled.li<{
-  $disabled?: boolean;
-  square?: boolean;
-  primary?: boolean;
+/*
+ * The reference's `blockSizes[size]` for height, line-height and (square only)
+ * width. Spelled out because Tailwind only sees static class strings, so the map
+ * cannot be built from `blockSizes`; sm, md and lg are its 28px, 36px and 44px.
+ */
+const sizeClasses: Record<Sizes, { box: string; square: string }> = {
+  sm: { box: 'h-[28px] leading-[28px]', square: 'w-[28px]' },
+  md: { box: 'h-[36px] leading-[36px]', square: 'w-[36px]' },
+  lg: { box: 'h-[44px] leading-[44px]', square: 'w-[44px]' }
+};
+
+/*
+ * The disabled colour is `.text-disabled` (the reference's
+ * `createDisabledTextStyles()`), which lives in `@layer components`: adding
+ * `text-material-text` in that state would beat it, so the enabled and disabled
+ * states share no colour or hover class.
+ */
+const itemClasses = ({
+  disabled,
+  primary,
+  size,
+  square
+}: {
+  disabled: boolean;
+  primary: boolean;
   size: Sizes;
-}>`
-  box-sizing: border-box;
+  square: boolean;
+}) =>
+  cn(
+    'menu-list-item box-border flex items-center relative',
+    'px-2 text-[1rem] text-center whitespace-nowrap',
+    sizeClasses[size].box,
+    square
+      ? cn(sizeClasses[size].square, 'justify-around')
+      : 'w-auto justify-between',
+    primary ? 'font-bold' : 'font-normal',
+    disabled
+      ? cn('pointer-events-none', createDisabledTextStyles())
+      : cn(
+          'pointer-events-auto text-material-text',
+          'hover:text-material-text-invert hover:bg-hover-background',
+          'hover:cursor-default'
+        )
+  );
 
-  display: flex;
-  align-items: center;
-  position: relative;
-  height: ${props => blockSizes[props.size]};
-  width: ${props => (props.square ? blockSizes[props.size] : 'auto')};
-  padding: 0 8px;
-  font-size: 1rem;
-  white-space: nowrap;
-  justify-content: ${props =>
-    props.square ? 'space-around' : 'space-between'};
-  text-align: center;
-  line-height: ${props => blockSizes[props.size]};
-  color: ${({ theme }) => theme.materialText};
-  pointer-events: ${({ $disabled }) => ($disabled ? 'none' : 'auto')};
-  font-weight: ${({ primary }) => (primary ? 'bold' : 'normal')};
-  &:hover {
-    ${({ theme, $disabled }) =>
-      !$disabled &&
-      `
-        color: ${theme.materialTextInvert};
-        background: ${theme.hoverBackground};
-      `}
-
-    cursor: default;
-  }
-  ${props => props.$disabled && createDisabledTextStyles()}
-`;
-
+/*
+ * The reference is `styled.li`; `as` is not supported because the port pins
+ * `li[role="menuitem"]`, the element the list's keyboard model looks for.
+ *
+ * The roving tabindex replaces the reference's commented-out attempt: the active
+ * item of the surrounding MenuList is `tabIndex` 0, every other enabled item is
+ * -1, and a disabled item has no `tabIndex` at all. Outside a MenuList an enabled
+ * item is -1, which is what that commented-out code chose.
+ */
 const MenuListItem = forwardRef<HTMLLIElement, MenuListItemProps>(
   (
     {
-      size = 'lg',
-      disabled,
-      // tabIndex: tabIndexProp,
-      square,
       children,
+      className,
+      disabled,
       onClick,
-      primary,
+      primary = false,
+      size = 'lg',
+      square = false,
       ...otherProps
     },
     ref
   ) => {
-    // let tabIndex;
-    // if (!disabled) {
-    //   tabIndex = tabIndexProp !== undefined ? tabIndexProp : -1;
-    // }
+    const context = useContext(MenuListContext);
+    const itemRef = useRef<HTMLLIElement>(null);
+    const handleRef = useForkRef(ref, itemRef);
+
+    let tabIndex: number | undefined;
+    if (!disabled) {
+      tabIndex =
+        context !== null &&
+        context.activeItem !== null &&
+        context.activeItem === itemRef.current
+          ? 0
+          : -1;
+    }
 
     return (
-      <StyledMenuListItem
-        $disabled={disabled}
-        size={size}
-        square={square}
-        onClick={disabled ? undefined : onClick}
-        primary={primary}
-        // tabIndex={tabIndex}
+      <li
+        ref={handleRef}
         role='menuitem'
-        ref={ref}
         aria-disabled={disabled}
+        tabIndex={tabIndex}
+        onClick={disabled ? undefined : onClick}
+        className={cn(
+          itemClasses({ disabled: Boolean(disabled), primary, size, square }),
+          className
+        )}
         {...otherProps}
       >
         {children}
-      </StyledMenuListItem>
+      </li>
     );
   }
 );
 
 MenuListItem.displayName = 'MenuListItem';
 
-export { MenuListItem, MenuListItemProps };
+export { MenuListItem };
+export type { MenuListItemProps };

@@ -24,6 +24,8 @@ const SUPPORTED_VALUES = [
   'Checkbox',
   'Frame',
   'GroupBox',
+  'MenuList',
+  'MenuListItem',
   'Radio',
   'StyledButton',
   'TextInput',
@@ -232,6 +234,43 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Radio and Checkbox');
+
+  const { MenuList, MenuListItem } = lib;
+
+  for (const [name, component] of [
+    ['MenuList', MenuList],
+    ['MenuListItem', MenuListItem]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const menuHtml = renderToString(
+    React.createElement(
+      MenuList,
+      null,
+      React.createElement(MenuListItem, { primary: true }, 'Photos'),
+      React.createElement(MenuListItem, { disabled: true }, 'Other')
+    )
+  );
+
+  for (const needle of [
+    'role="menu"',
+    'role="menuitem"',
+    'border-window',
+    'menu-list-item',
+    'aria-disabled="true"',
+    'tabindex="-1"'
+  ]) {
+    assert(
+      menuHtml.includes(needle),
+      entry + ': rendered MenuList HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered MenuList and MenuListItem');
 }
 
 const cjs = require('react95-tailwind');

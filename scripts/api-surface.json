@@ -126,6 +126,8 @@
       "Checkbox",
       "Frame",
       "GroupBox",
+      "MenuList",
+      "MenuListItem",
       "Radio",
       "StyledButton",
       "TextInput",
@@ -149,6 +151,8 @@
       "FrameProps",
       "GroupBoxProps",
       "HTMLDataAttributes",
+      "MenuListItemProps",
+      "MenuListProps",
       "Orientation",
       "RadioProps",
       "Sizes",
@@ -200,10 +204,6 @@
     "R95-12": {
       "values": ["AppBar", "Toolbar"],
       "types": ["AppBarProps"]
-    },
-    "R95-13": {
-      "values": ["MenuList", "MenuListItem"],
-      "types": ["MenuListItemProps", "MenuListProps"]
     },
     "R95-14": {
       "values": [
