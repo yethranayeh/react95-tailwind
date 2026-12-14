@@ -38,7 +38,6 @@
     "src/ProgressBar",
     "src/ScrollView",
     "src/Separator",
-    "src/Slider",
     "src/Table",
     "src/Toolbar",
     "src/TreeView"

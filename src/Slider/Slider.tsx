@@ -7,7 +7,6 @@ import React, {
   useRef,
   useState
 } from 'react';
-import styled, { css } from 'styled-components';
 
 import {
   createBorderStyles,
@@ -20,8 +19,7 @@ import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontro
 import useEventCallback from '../common/hooks/useEventCallback';
 import useForkRef from '../common/hooks/useForkRef';
 import { useIsFocusVisible } from '../common/hooks/useIsFocusVisible';
-import { clamp, getSize, roundValueToStep } from '../common/utils';
-import { StyledScrollView } from '../ScrollView/ScrollView';
+import { clamp, cn, getSize, roundValueToStep } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 export type SliderOnChangeHandler = (value: number) => void;
@@ -79,7 +77,7 @@ function trackFinger(
   return false;
 }
 
-function ownerDocument(node?: Element) {
+function ownerDocument(node?: Element | null) {
   return (node && node.ownerDocument) || document;
 }
 
@@ -108,184 +106,103 @@ function findClosest(values: number[], currentValue: number) {
   return closestIndex ?? -1;
 }
 
-type StyledSliderProps = Pick<
-  SliderProps,
-  'orientation' | 'size' | 'variant'
-> & {
-  $disabled?: boolean;
-  hasMarks?: boolean;
-  isFocused?: boolean;
-};
+const wrapperClasses = ({
+  disabled,
+  focused,
+  hasMarks,
+  orientation
+}: {
+  disabled: boolean;
+  focused: boolean;
+  hasMarks: boolean;
+  orientation: 'horizontal' | 'vertical';
+}) =>
+  cn(
+    // The reference wrapper computes content-box; preflight would make it border-box.
+    'box-content relative inline-block touch-none',
+    orientation === 'vertical' ? 'mr-[1.5rem]' : 'mb-[1.5rem]',
+    disabled ? 'pointer-events-none' : 'pointer-events-auto',
+    'slider-wrapper',
+    orientation === 'vertical' && 'slider-wrapper-vertical',
+    hasMarks && 'slider-wrapper-marks',
+    focused && 'slider-focused'
+  );
 
-const Wrapper = styled.div<StyledSliderProps>`
-  display: inline-block;
-  position: relative;
-  touch-action: none;
-  &:before {
-    content: '';
-    display: inline-block;
-    position: absolute;
-    top: -2px;
-    left: -15px;
-    width: calc(100% + 30px);
-    height: ${({ hasMarks }) => (hasMarks ? '41px' : '39px')};
-    ${({ isFocused, theme }) =>
-      isFocused &&
-      `
-        outline: 2px dotted ${theme.materialText};
-        `}
-  }
-
-  ${({ orientation, size }) =>
+const grooveClasses = ({
+  orientation,
+  variant
+}: {
+  orientation: 'horizontal' | 'vertical';
+  variant: 'default' | 'flat';
+}) =>
+  cn(
+    'inset-surface absolute',
     orientation === 'vertical'
-      ? css<StyledSliderProps>`
-          height: ${size};
-          margin-right: 1.5rem;
-          &:before {
-            left: -6px;
-            top: -15px;
-            height: calc(100% + 30px);
-            width: ${({ hasMarks }) => (hasMarks ? '41px' : '39px')};
-          }
-        `
-      : css<StyledSliderProps>`
-          width: ${size};
-          margin-bottom: 1.5rem;
-          &:before {
-            top: -2px;
-            left: -15px;
-            width: calc(100% + 30px);
-            height: ${({ hasMarks }) => (hasMarks ? '41px' : '39px')};
-          }
-        `}
+      ? 'bottom-0 left-1/2 h-full w-[8px] [transform:translateX(-50%)]'
+      : 'left-0 top-1/2 h-[8px] w-full [transform:translateY(-50%)]',
+    variant === 'flat' && 'slider-groove-flat'
+  );
 
-  pointer-events: ${({ $disabled }) => ($disabled ? 'none' : 'auto')};
-`;
-const sharedGrooveStyles = () => css<StyledSliderProps>`
-  position: absolute;
-  ${({ orientation }) =>
+const thumbClasses = ({
+  disabled,
+  orientation,
+  variant
+}: {
+  disabled: boolean;
+  orientation: 'horizontal' | 'vertical';
+  variant: 'default' | 'flat';
+}) =>
+  cn(
+    'relative',
     orientation === 'vertical'
-      ? css`
-          bottom: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          height: 100%;
-          width: 8px;
-        `
-      : css`
-          left: 0;
-          top: 50%;
-          transform: translateY(-50%);
-          height: 8px;
-          width: 100%;
-        `}
-`;
-const StyledGroove = styled(StyledScrollView)<StyledSliderProps>`
-  ${sharedGrooveStyles()}
-`;
-const StyledFlatGroove = styled(StyledScrollView)<StyledSliderProps>`
-  ${sharedGrooveStyles()}
-
-  border-left-color: ${({ theme }) => theme.flatLight};
-  border-top-color: ${({ theme }) => theme.flatLight};
-  border-right-color: ${({ theme }) => theme.canvas};
-  border-bottom-color: ${({ theme }) => theme.canvas};
-  &:before {
-    border-left-color: ${({ theme }) => theme.flatDark};
-    border-top-color: ${({ theme }) => theme.flatDark};
-    border-right-color: ${({ theme }) => theme.flatLight};
-    border-bottom-color: ${({ theme }) => theme.flatLight};
-  }
-`;
-const Thumb = styled.span<StyledSliderProps>`
-  position: relative;
-  ${({ orientation }) =>
-    orientation === 'vertical'
-      ? css`
-          width: 32px;
-          height: 18px;
-          right: 2px;
-          transform: translateY(-50%);
-        `
-      : css`
-          height: 32px;
-          width: 18px;
-          top: 2px;
-          transform: translateX(-50%);
-        `}
-  ${({ variant }) =>
+      ? 'right-[2px] h-[18px] w-[32px] [transform:translateY(-50%)]'
+      : 'top-[2px] h-[32px] w-[18px] [transform:translateX(-50%)]',
     variant === 'flat'
-      ? css`
-          ${createFlatBoxStyles()}
-          outline: 2px solid ${({ theme }) => theme.flatDark};
-          background: ${({ theme }) => theme.flatLight};
-        `
-      : css`
-          ${createBoxStyles()}
-          ${createBorderStyles()}
-          &:focus {
-            outline: none;
-          }
-        `}
-    ${({ $disabled, theme }) =>
-    $disabled &&
-    createHatchedBackground({
-      mainColor: theme.material,
-      secondaryColor: theme.borderLightest
-    })}
-`;
+      ? cn(createFlatBoxStyles(), 'bg-flat-light')
+      : cn(createBoxStyles(), createBorderStyles(), 'focus:outline-none'),
+    disabled &&
+      createHatchedBackground({
+        // The helper ignores its arguments; the texture colours come from the
+        // theme variables in `.bg-hatched`.
+        mainColor: 'var(--t-material)',
+        secondaryColor: 'var(--t-border-lightest)'
+      })
+  );
 
-const tickHeight = 6;
-const Tick = styled.span<StyledSliderProps>`
-  display: inline-block;
-  position: absolute;
-
-  ${({ orientation }) =>
+const tickClasses = ({
+  disabled,
+  orientation
+}: {
+  disabled: boolean;
+  orientation: 'horizontal' | 'vertical';
+}) =>
+  cn(
+    'absolute inline-block',
     orientation === 'vertical'
-      ? css`
-          right: ${-tickHeight - 2}px;
-          bottom: 0px;
-          transform: translateY(1px);
-          width: ${tickHeight}px;
-          border-bottom: 2px solid ${({ theme }) => theme.materialText};
-        `
-      : css`
-          bottom: ${-tickHeight}px;
-          height: ${tickHeight}px;
-          transform: translateX(-1px);
-          border-left: 1px solid ${({ theme }) => theme.materialText};
-          border-right: 1px solid ${({ theme }) => theme.materialText};
-        `}
+      ? 'bottom-0 right-[-8px] w-[6px] border-b-2 [transform:translateY(1px)]'
+      : 'bottom-[-6px] h-[6px] border-l border-r [transform:translateX(-1px)]',
+    disabled
+      ? cn(
+          createDisabledTextStyles(),
+          '[box-shadow:1px_1px_0px_var(--t-material-text-disabled-shadow)]',
+          'border-material-text-disabled'
+        )
+      : 'border-material-text text-material-text'
+  );
 
-  color:  ${({ theme }) => theme.materialText};
-  ${({ $disabled, theme }) =>
-    $disabled &&
-    css`
-      ${createDisabledTextStyles()}
-      box-shadow: 1px 1px 0px ${theme.materialTextDisabledShadow};
-      border-color: ${theme.materialTextDisabled};
-    `}
-`;
-const Mark = styled.div<StyledSliderProps>`
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  line-height: 1;
-  font-size: 0.875rem;
-
-  ${({ orientation }) =>
+const markClasses = (orientation: 'horizontal' | 'vertical') =>
+  cn(
+    'absolute bottom-0 left-0 text-[0.875rem] leading-none',
     orientation === 'vertical'
-      ? css`
-          transform: translate(${tickHeight + 2}px, ${tickHeight + 1}px);
-        `
-      : css`
-          transform: translate(-0.5ch, calc(100% + 2px));
-        `}
-`;
+      ? '[transform:translate(8px,7px)]'
+      : '[transform:translate(-0.5ch,calc(100%_+_2px))]'
+  );
 
 const Slider = forwardRef<HTMLDivElement, SliderProps>(
   (
     {
+      'aria-valuetext': ariaValueText,
+      className,
       defaultValue,
       disabled = false,
       marks: marksProp = false,
@@ -298,13 +215,13 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
       orientation = 'horizontal',
       size = '100%',
       step = 1,
+      style,
       value,
       variant = 'default',
       ...otherProps
     },
     ref
   ) => {
-    const Groove = variant === 'flat' ? StyledFlatGroove : StyledGroove;
     const vertical = orientation === 'vertical';
     const [valueDerived = min, setValueState] = useControlledOrUncontrolled({
       defaultValue,
@@ -318,7 +235,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
       ref: focusVisibleRef
     } = useIsFocusVisible<HTMLDivElement>();
     const [focusVisible, setFocusVisible] = useState(false);
-    const sliderRef = useRef<HTMLDivElement>();
+    const sliderRef = useRef<HTMLDivElement | null>(null);
     const thumbRef = useRef<HTMLSpanElement | null>(null);
     const handleFocusRef = useForkRef(focusVisibleRef, sliderRef);
     const handleRef = useForkRef(ref, handleFocusRef);
@@ -338,7 +255,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
       }
     });
 
-    const touchId = useRef<number>();
+    const touchId = useRef<number | undefined>(undefined);
 
     const marks = useMemo(
       () =>
@@ -354,6 +271,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
           : [],
       [marksProp, max, min, step]
     );
+
+    const markLabel = marks.find(mark => mark.value === valueDerived)?.label;
+    const valueText = ariaValueText ?? (markLabel || undefined);
 
     const handleKeyDown = useEventCallback(
       (event: React.KeyboardEvent<HTMLSpanElement>) => {
@@ -546,14 +466,22 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
     }, [handleTouchEnd, handleTouchMove, handleTouchStart]);
 
     return (
-      <Wrapper
-        $disabled={disabled}
-        hasMarks={Boolean(marks.length)}
-        isFocused={focusVisible}
+      <div
+        className={cn(
+          wrapperClasses({
+            disabled,
+            focused: focusVisible,
+            hasMarks: Boolean(marks.length),
+            orientation
+          }),
+          className
+        )}
         onMouseDown={handleMouseDown}
-        orientation={orientation}
         ref={handleRef}
-        size={getSize(size)}
+        style={{
+          [vertical ? 'height' : 'width']: getSize(size),
+          ...style
+        }}
         {...otherProps}
       >
         {/* should we keep the hidden input ? */}
@@ -565,11 +493,10 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
         />
         {marks &&
           marks.map(m => (
-            <Tick
-              $disabled={disabled}
+            <span
+              className={tickClasses({ disabled, orientation })}
               data-testid='tick'
               key={(m.value / (max - min)) * 100}
-              orientation={orientation}
               style={{
                 [vertical ? 'bottom' : 'left']: `${
                   ((m.value - min) / (max - min)) * 100
@@ -577,24 +504,28 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
               }}
             >
               {m.label && (
-                <Mark aria-hidden data-testid='mark' orientation={orientation}>
+                <div
+                  aria-hidden
+                  className={markClasses(orientation)}
+                  data-testid='mark'
+                >
                   {m.label}
-                </Mark>
+                </div>
               )}
-            </Tick>
+            </span>
           ))}
-        <Groove orientation={orientation} variant={variant} />
-        <Thumb
-          $disabled={disabled}
+        <div className={grooveClasses({ orientation, variant })} />
+        <span
           aria-disabled={disabled ? true : undefined}
           aria-orientation={orientation}
           aria-valuemax={max}
           aria-valuemin={min}
           aria-valuenow={valueDerived}
+          aria-valuetext={valueText}
+          className={thumbClasses({ disabled, orientation, variant })}
           onBlur={handleBlur}
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
-          orientation={orientation}
           ref={thumbRef}
           role='slider'
           style={{
@@ -603,9 +534,8 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(
             }%`
           }}
           tabIndex={disabled ? undefined : 0}
-          variant={variant}
         />
-      </Wrapper>
+      </div>
     );
   }
 );

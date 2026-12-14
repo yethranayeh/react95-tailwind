@@ -29,6 +29,7 @@ const SUPPORTED_VALUES = [
   'Radio',
   'Select',
   'SelectNative',
+  'Slider',
   'StyledButton',
   'Tab',
   'TabBody',
@@ -438,6 +439,42 @@ function renderEntry(entry, lib) {
   );
 
   console.log('PASS ' + entry + ' rendered Tooltip');
+
+  const { Slider } = lib;
+
+  assert(
+    Slider && (typeof Slider === 'function' || typeof Slider === 'object'),
+    entry + ': Slider export is missing'
+  );
+
+  const sliderHtml = renderToString(
+    React.createElement(Slider, {
+      defaultValue: 30,
+      marks: [
+        { value: 0, label: '0°C' },
+        { value: 100, label: '100°C' },
+        { value: 30, label: '30°C' }
+      ],
+      name: 'heat'
+    })
+  );
+
+  for (const needle of [
+    'role="slider"',
+    'aria-valuenow="30"',
+    'aria-valuemin="0"',
+    'aria-valuemax="100"',
+    'aria-valuetext="30°C"',
+    'type="hidden"',
+    'name="heat"'
+  ]) {
+    assert(
+      sliderHtml.includes(needle),
+      entry + ': rendered Slider HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Slider');
 }
 
 const cjs = require('react95-tailwind');

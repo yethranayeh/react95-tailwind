@@ -1,44 +1,34 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { ScrollView, Slider, SliderOnChangeHandler } from 'react95';
-import styled from 'styled-components';
+import { Slider, SliderOnChangeHandler } from './index';
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
+const rowStyle: React.CSSProperties = {
+  display: 'flex'
+};
 
-  .col {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-  }
-  .row {
-    display: flex;
-    & > *:first-child {
-      margin-right: 5rem;
-    }
-  }
-  #cutout {
-    width: 400px;
-  }
-  #cutout > div {
-    background: ${({ theme }) => theme.canvas};
-    padding: 1rem;
+const colStyle: React.CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'space-around'
+};
 
-    & > * {
-      margin-bottom: 2rem;
-    }
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-`;
+// The old decorator's wrapper, kept as inline style props instead of a styled
+// wrapper
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-material)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Controls/Slider',
   component: Slider,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Slider>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [state, setState] = React.useState(0);
@@ -46,8 +36,8 @@ export function Default() {
   const onChange: SliderOnChangeHandler = newValue => setState(newValue);
 
   return (
-    <div className='row'>
-      <div className='col'>
+    <div style={rowStyle}>
+      <div style={{ ...colStyle, marginRight: '5rem' }}>
         <Slider size='300px' defaultValue={30} />
         <br />
         <Slider
@@ -93,7 +83,7 @@ export function Default() {
         />
         <br />
       </div>
-      <div className='col'>
+      <div style={colStyle}>
         <div>
           <Slider
             size='300px'
@@ -121,37 +111,49 @@ Default.story = {
 
 export function Flat() {
   return (
-    <ScrollView id='cutout'>
-      <p>
-        When you want to add input field on a light background (like scrollable
-        content), just use the flat variant:
-      </p>
-      <Slider
-        variant='flat'
-        size='300px'
-        min={0}
-        max={6}
-        step={1}
-        defaultValue={0}
-        marks={[
-          { value: 0, label: '0°C' },
-          { value: 6, label: '6°C' }
-        ]}
-      />
-      <Slider
-        disabled
-        variant='flat'
-        size='300px'
-        min={0}
-        max={6}
-        step={1}
-        defaultValue={0}
-        marks={[
-          { value: 0, label: '0°C' },
-          { value: 6, label: '6°C' }
-        ]}
-      />
-    </ScrollView>
+    <div id='cutout' style={{ width: 400 }}>
+      <div
+        style={{
+          background: 'var(--t-canvas)',
+          padding: '1rem',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center'
+        }}
+      >
+        <p style={{ marginBottom: '2rem' }}>
+          When you want to add input field on a light background (like
+          scrollable content), just use the flat variant:
+        </p>
+        <Slider
+          variant='flat'
+          size='300px'
+          min={0}
+          max={6}
+          step={1}
+          defaultValue={0}
+          marks={[
+            { value: 0, label: '0°C' },
+            { value: 6, label: '6°C' }
+          ]}
+          style={{ marginBottom: '2rem' }}
+        />
+        <Slider
+          disabled
+          variant='flat'
+          size='300px'
+          min={0}
+          max={6}
+          step={1}
+          defaultValue={0}
+          marks={[
+            { value: 0, label: '0°C' },
+            { value: 6, label: '6°C' }
+          ]}
+          style={{ marginBottom: '2rem' }}
+        />
+      </div>
+    </div>
   );
 }
 

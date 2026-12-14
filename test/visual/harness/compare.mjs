@@ -142,6 +142,18 @@ export async function writeExceptions(file, exceptions) {
 // the drift was largest and the most where it was smallest, which is the wrong shape.
 export const PIXEL_PLATFORM_TOLERANCE = 0.01;
 
+// The floor for a case with no recorded pixel maximum: 24 px of a 24,000 px cell (0.10%).
+// PR #28's `check:visual` failed once with `UNEXPECTED frame-field: pixels 0.04% > 0.00%`
+// and passed on a rerun of the same commit; computed, DOM and a11y were 0, and the change
+// only added scoped `.slider-*` classes while `frame-field` renders `Aa 123`. That is the
+// text-antialias wobble the determinism checks already bound (reference 16 px, fork 24 px),
+// not a component difference. This is the gate's own guard band, not a component
+// tolerance: an unrecorded case may differ by at most this ratio before it fails.
+//
+// Computed as a division so it is the same double as `differingPixels / totalPixels` for
+// 24 px of 24,000: the boundary comparison (`ratio > allowedRatio`) passes at exactly 24 px.
+export const PIXEL_FLOOR_RATIO = 24 / 24000;
+
 // `observations` is `{ [caseId]: observation }`, where an observation carries only the
 // differences found for that case:
 //   computed: { [key]: { reference, fork, themes } }
@@ -149,13 +161,16 @@ export const PIXEL_PLATFORM_TOLERANCE = 0.01;
 //   a11y:     { different, reference, fork, theme, themes }
 //   pixels:   { ratio, differingPixels, totalPixels, byTheme } | null
 //
-// Returns `{ unexpected, resolved }`. Unexpected names the observed item, not just the
-// case, so a report row can be acted on. Resolved names each recorded item that no
-// longer differs; resolved items never fail the run.
+// Returns `{ unexpected, resolved, withinFloor }`. Unexpected names the observed item, not
+// just the case, so a report row can be acted on. Resolved names each recorded item that no
+// longer differs; resolved items never fail the run. WithinFloor names each case with no
+// recorded pixel maximum whose pixels differ within PIXEL_FLOOR_RATIO, so a creeping change
+// stays visible even while it passes.
 export function applyExceptions(observations, exceptions) {
   const recorded = exceptions.cases ?? {};
   const unexpected = {};
   const resolved = {};
+  const withinFloor = {};
 
   for (const id of Object.keys(observations).sort()) {
     const observation = observations[id];
@@ -168,12 +183,13 @@ export function applyExceptions(observations, exceptions) {
     const allowedA11y = exception?.a11y === true;
     // The pixel bound has two parts. A case with a recorded maximum may exceed it by the
     // platform budget, because the maximum was measured where the baselines were recorded
-    // and CI rasterises the same browser on another OS. A recorded maximum of 0 gets no
-    // budget: that case's pixels were never accepted as differing (`--record` writes an
-    // entry for a computed or DOM difference with no pixel difference), so the gate must
-    // still hold it to pixel-identical, exactly as a case with no entry at all.
+    // and CI rasterises the same browser on another OS. A case with no recorded maximum --
+    // no entry at all, or an entry that records other surfaces with maxDiffRatio 0 -- gets
+    // the unrecorded floor (PIXEL_FLOOR_RATIO, 24 px of a 24,000 px cell), never the
+    // platform budget. The floor is the gate's own guard band against text-antialias
+    // wobble, not a component tolerance.
     const recordedRatio = exception?.maxDiffRatio ?? 0;
-    const allowedRatio = recordedRatio > 0 ? recordedRatio + PIXEL_PLATFORM_TOLERANCE : 0;
+    const allowedRatio = recordedRatio > 0 ? recordedRatio + PIXEL_PLATFORM_TOLERANCE : PIXEL_FLOOR_RATIO;
 
     const observedComputed = Object.keys(observation.computed).sort();
     const observedDom = Object.keys(observation.dom).sort();
@@ -184,8 +200,8 @@ export function applyExceptions(observations, exceptions) {
     const domUnexpected = observedDom.filter((entry) => !allowedDom.has(entry));
     const a11yUnexpected = observation.a11y.different && !allowedA11y;
     // Exactly "above": a ratio equal to the effective bound passes, and so does a lower
-    // one. The bound is the recorded maximum plus the platform budget, or 0 when the case
-    // has no record to offset.
+    // one. The bound is the recorded maximum plus the platform budget, or the floor when
+    // the case has no recorded pixel maximum.
     const pixelsUnexpected = ratio > allowedRatio;
 
     if (computedUnexpected.length > 0 || domUnexpected.length > 0 || a11yUnexpected || pixelsUnexpected) {
@@ -197,6 +213,15 @@ export function applyExceptions(observations, exceptions) {
         pixels: pixelsUnexpected
           ? { ...observation.pixels, maxDiffRatio: recordedRatio, allowedRatio }
           : null,
+      };
+    }
+    if (ratio > 0 && ratio <= allowedRatio && recordedRatio === 0) {
+      // Unrecorded pixels inside the floor: they pass, but the report must make them
+      // visible so a creeping difference is seen before it crosses the bound. Cases with a
+      // recorded maximum are already known differences and are not repeated here.
+      withinFloor[id] = {
+        stage: observation.stage,
+        pixels: { ...observation.pixels, maxDiffRatio: recordedRatio, allowedRatio },
       };
     }
 
@@ -228,5 +253,5 @@ export function applyExceptions(observations, exceptions) {
     };
   }
 
-  return { unexpected, resolved };
+  return { unexpected, resolved, withinFloor };
 }

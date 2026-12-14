@@ -27,13 +27,15 @@
 //      different document roots, each with one #root, and only the fork carries the
 //      data-theme contract.
 //   D. The pixel budget. The gate's pixel bound is the recorded maximum plus
-//      PIXEL_PLATFORM_TOLERANCE, and only for a case that has a recorded maximum.
-//      Pure assertions on applyExceptions, without a browser or a baseline: the
-//      measured CI overshoot passes, the boundary passes, one tenth of a point above
-//      it fails, and a case with no recorded maximum still tolerates zero pixels.
-//      A fourth, in the same pure style, proves the zero-width bevel normalisation on
-//      the probe's own `normalise`: two unpainted bevels collapse to one record, while a
-//      border that paints still differs on its width and style.
+//      PIXEL_PLATFORM_TOLERANCE for a case with a recorded maximum, and PIXEL_FLOOR_RATIO
+//      (24 px of a 24,000 px cell) for a case with no recorded maximum. Pure assertions on
+//      applyExceptions, without a browser or a baseline: the measured CI overshoot passes,
+//      the boundary passes, one tenth of a point above it fails, and a case with no
+//      recorded maximum passes up to the floor and fails above it, proven on a real fork
+//      cell from the first session altered by 24 px, 25 px and a 10x10 block. A fourth,
+//      in the same pure style, proves the zero-width bevel normalisation on the probe's
+//      own `normalise`: two unpainted bevels collapse to one record, while a border that
+//      paints still differs on its width and style.
 //
 // Nothing here retries: a determinism failure is reported as a failure.
 //
@@ -55,6 +57,7 @@ import {
   comparePixels,
   compareProbes,
   loadExceptions,
+  PIXEL_FLOOR_RATIO,
   PIXEL_PLATFORM_TOLERANCE,
   REFERENCE_DRIFT_TOLERANCE,
 } from './compare.mjs';
@@ -208,7 +211,7 @@ function compareWithinForkBound(left, right, bound) {
 }
 
 // A3: the reference is the oracle, so its cells are compared pixel by pixel against the
-// documented reference bound. 4 pixel themes x 9 stages x cases.
+// documented reference bound. 4 pixel themes x 10 stages x cases.
 async function compareReferenceCells(first, second) {
   let compared = 0;
   let worst = { count: 0, cell: null, box: null };
@@ -698,10 +701,11 @@ async function proveIsolationStructure({ sides }) {
 // ---------------------------------------------------------------------------
 // D. The pixel budget
 
-// The gate's pixel bound has two parts: the maximum recorded in the exception file and
-// PIXEL_PLATFORM_TOLERANCE, added only when there is a recorded maximum to add it to.
-// These are assertions on the gate's own function, with no browser, no capture and no
-// baseline: one synthetic observation per case, against an exception object.
+// The gate's pixel bound has two parts: a case with a recorded maximum gets that maximum
+// plus PIXEL_PLATFORM_TOLERANCE, and a case with no recorded maximum gets PIXEL_FLOOR_RATIO
+// (24 px of a 24,000 px cell). These are assertions on the gate's own function, with no
+// browser, no capture and no baseline: one synthetic observation per case, against an
+// exception object (D3's pixels come from a real fork cell altered on disk).
 //
 // D runs in two modes. When the exception file records a pixel maximum, D uses that case
 // and its recorded maximum, exactly as the gate would. When the file records none -- the
@@ -733,18 +737,17 @@ const differingRecordKeys = (left, right) =>
     .filter((key) => JSON.stringify(left[key]) !== JSON.stringify(right[key]))
     .sort();
 
-function pixelObservation(stage, ratio) {
-  const totalPixels = 24000;
+function pixelObservation(stage, ratio, { differingPixels = Math.round(ratio * 24000), totalPixels = 24000 } = {}) {
   return {
     stage,
     computed: {},
     dom: {},
     a11y: { different: false, reference: null, fork: null, theme: null, themes: [], firstDifference: null },
-    pixels: { ratio, differingPixels: Math.round(ratio * totalPixels), totalPixels, byTheme: {} },
+    pixels: { ratio, differingPixels, totalPixels, byTheme: {} },
   };
 }
 
-async function provePixelBudget(exceptions) {
+async function provePixelBudget(exceptions, cells) {
   const recordedCase = Object.keys(exceptions.cases)
     .sort()
     .find((id) => (exceptions.cases[id].maxDiffRatio ?? 0) > 0);
@@ -801,24 +804,88 @@ async function provePixelBudget(exceptions) {
     }
   );
 
-  // The same file with this case's entry removed: the budget must not be a global
-  // allowance, so a case the file says nothing about still tolerates zero pixels.
+  // The same file with this case's entry removed: a case with no recorded pixel maximum gets
+  // the 24 px floor, so a real difference of exactly 24 px passes (and must be reported in
+  // withinFloor), 25 px fails, and a 10x10 block (100 px, 0.42%) fails. The mutations run
+  // through comparePixels with the gate's default options and are fed to applyExceptions.
   const withoutEntry = { cases: { ...file.cases } };
   delete withoutEntry.cases[caseId];
 
-  await check('D3', `${caseId} without an exception entry still fails any pixel difference`, () => {
-    const ratio = 0.001;
-    const over = observe(ratio, withoutEntry).unexpected[caseId];
-    if (!over?.pixels) {
-      throw new Error(`${(ratio * 100).toFixed(2)}% was not reported as an unexpected pixel difference`);
-    }
-    if (over.pixels.maxDiffRatio !== 0 || over.pixels.allowedRatio !== 0) {
-      throw new Error(
-        `the unexpected entry carries recorded ${over.pixels.maxDiffRatio} and allowed ${over.pixels.allowedRatio}, expected 0 and 0`
+  await check(
+    'D3',
+    `${caseId} without an exception entry passes up to the ${(PIXEL_FLOOR_RATIO * 100).toFixed(2)}% floor and fails above it`,
+    () => {
+      const floorPixels = Math.round(PIXEL_FLOOR_RATIO * 24000);
+      const theme = PIXEL_THEMES[0];
+      const cell = cells?.fork?.[theme]?.[stage]?.[caseId];
+      if (!cell) {
+        throw new SetupFailure(`no first-session fork cell at ${theme}/${stage}/${caseId} for D3 to mutate`);
+      }
+      const mutations = Object.fromEntries(
+        mutationCases(cell, floorPixels, A7_BLOCK_PIXELS).map((item) => [item.name, item])
       );
+      const floorImage = mutations[`${floorPixels} altered px`].image;
+      const overImage = mutations[`${floorPixels + 1} altered px`].image;
+      const blockImage = mutations[`${A7_BLOCK_PIXELS} px block`].image;
+      const apply = (comparison) =>
+        applyExceptions({ [caseId]: pixelObservation(stage, comparison.ratio, comparison) }, withoutEntry);
+
+      const floorComparison = comparePixels(cell, floorImage);
+      if (floorComparison.differingPixels !== floorPixels) {
+        throw new Error(`${floorPixels} altered px: comparator counted ${floorComparison.differingPixels} px`);
+      }
+      const floorResult = apply(floorComparison);
+      if (floorResult.unexpected[caseId]) {
+        throw new Error(
+          `${floorPixels} altered px was reported unexpected against allowed ${floorResult.unexpected[caseId].pixels?.allowedRatio}`
+        );
+      }
+      const reportedFloor = floorResult.withinFloor[caseId];
+      if (!reportedFloor) {
+        throw new Error(`${floorPixels} altered px passed but was not reported in withinFloor`);
+      }
+      if (reportedFloor.pixels.differingPixels !== floorPixels) {
+        throw new Error(
+          `withinFloor carries ${reportedFloor.pixels.differingPixels} differing px, expected ${floorPixels}`
+        );
+      }
+      if (reportedFloor.pixels.maxDiffRatio !== 0 || reportedFloor.pixels.allowedRatio !== PIXEL_FLOOR_RATIO) {
+        throw new Error(
+          `withinFloor carries recorded ${reportedFloor.pixels.maxDiffRatio} and allowed ${reportedFloor.pixels.allowedRatio}, expected 0 and ${PIXEL_FLOOR_RATIO}`
+        );
+      }
+
+      const overComparison = comparePixels(cell, overImage);
+      if (overComparison.differingPixels !== floorPixels + 1) {
+        throw new Error(
+          `${floorPixels + 1} altered px: comparator counted ${overComparison.differingPixels} px`
+        );
+      }
+      const over = apply(overComparison).unexpected[caseId]?.pixels;
+      if (!over) {
+        throw new Error(`${floorPixels + 1} altered px was not reported as an unexpected pixel difference`);
+      }
+      if (over.maxDiffRatio !== 0 || over.allowedRatio !== PIXEL_FLOOR_RATIO) {
+        throw new Error(
+          `${floorPixels + 1} altered px carries recorded ${over.maxDiffRatio} and allowed ${over.allowedRatio}, expected 0 and ${PIXEL_FLOOR_RATIO}`
+        );
+      }
+
+      const blockComparison = comparePixels(cell, blockImage);
+      if (blockComparison.differingPixels !== A7_BLOCK_PIXELS) {
+        throw new Error(
+          `${A7_BLOCK_PIXELS} px block: comparator counted ${blockComparison.differingPixels} px`
+        );
+      }
+      const blockOver = apply(blockComparison).unexpected[caseId]?.pixels;
+      if (!blockOver) {
+        throw new Error(
+          `${A7_BLOCK_PIXELS} px block was not reported as an unexpected pixel difference`
+        );
+      }
+      return `${floorPixels} altered px passes within floor (24 px in withinFloor = ${(floorComparison.ratio * 100).toFixed(2)}%), ${floorPixels + 1} fails (maxDiffRatio 0, allowed ${(PIXEL_FLOOR_RATIO * 100).toFixed(2)}%), ${A7_BLOCK_PIXELS} px block fails (${(blockComparison.ratio * 100).toFixed(2)}%)`;
     }
-    return `${(ratio * 100).toFixed(2)}% fails at an allowed 0.00%`;
-  });
+  );
 
   // The normalisation D4 proves is the probe's own, not a copy of it: the two records
   // below differ exactly where the fork's preflight (`border: 0 solid`) and the
@@ -950,7 +1017,7 @@ async function main() {
     await proveIsolationStructure(session);
   }, { build });
 
-  await provePixelBudget(exceptions);
+  await provePixelBudget(exceptions, first.cells);
 
   return { passed: results.filter((result) => result.ok).length, failed: results.filter((result) => !result.ok).length };
 }

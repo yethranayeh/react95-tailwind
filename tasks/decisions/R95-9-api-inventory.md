@@ -158,6 +158,11 @@ tables above keep their historical counts.
 `npm run check:api` now reports `Supported: 21 values, 28 types` and
 `Pending: 72 names (36 values, 36 types)`. The tables above keep their historical counts.
 
+**Update (R95-18, 2026-12-14).** R95-18 moved its three names — `Slider`,
+`SliderOnChangeHandler` and `SliderProps` — from pending to supported in `a39c0bc`, so
+`npm run check:api` now reports `Supported: 23 values, 31 types` and
+`Pending: 67 names (34 values, 33 types)`. The tables above keep their historical counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

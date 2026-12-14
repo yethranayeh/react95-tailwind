@@ -13,6 +13,7 @@ export * from './Radio';
 export * from './Checkbox';
 export * from './MenuList';
 export * from './Select';
+export * from './Slider';
 export * from './Tabs';
 export * from './Tooltip';
 
