@@ -64,9 +64,11 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   excluded before collection so a broken import cannot abort the run.
   `test/suite-inventory.spec.ts` fails when the lists and the spec files on disk
   drift apart; porting a suite means making it pass, moving its entry into `portedSuites`
-  and deleting the pending entry. Storybook stays absent: `src` still holds 28 story files
-  (20 mention `styled-components`), `.storybook/` is the old webpack-era config, and there
-  is no `storybook` script. `test/utils.tsx` now uses the local `ThemeProvider` instead of
+  and deleting the pending entry. Storybook 10.6 now runs on the Vite builder: `src` holds 29
+  story files (14 mention `styled-components`), `npm run storybook` starts it and
+  `npm run build-storybook` makes the static build. Only Frame and Button are discovered;
+  `Button.unported.stories.tsx`, the docs MDX and the other stories stay out of discovery until
+  their tasks restore them. `test/utils.tsx` now uses the local `ThemeProvider` instead of
   `styled-components`.
 - **Type check scope:** `npm run typescript` covers 39 production `src` files only;
   pending families, `src/legacy`, stories and specs are outside the program. The build
@@ -92,6 +94,10 @@ The tree has **28 component families** (directories under `src`, excluding `asse
 
 ## Next work
 
+- **R95-5** (Review): Storybook 10.6 runs on the Vite builder with Frame and Button discovered,
+  the preview loads the library CSS, the Themes panel drives the provider's `data-theme`, and the
+  static build runs in CI; committed and awaiting lead review;
+  `tasks/decisions/R95-5-storybook.md` is the record.
 - **R95-4** (Done): the shared Win95 styles and the inset surface are implemented; the helpers
   return class names rather than `''`, so nothing waits on them any more.
 - **R95-7** (Done): the interaction layer is chosen and popup positioning is proven.
@@ -166,6 +172,8 @@ npm run test:watch
 npm run lint
 npm run typescript
 npm run build
+npm run storybook
+npm run build-storybook
 npm run check:api
 npm run check:package
 npm run check:consumer

@@ -114,9 +114,9 @@ families, `src/legacy`, stories and specs are outside the program.
 
 ### CI
 
-`.github/workflows/ci.yml` runs, in order: install (`npm ci`), lint, type check, build,
-check the public API surface, verify package artifacts, consumer smoke test, check
-migration status.
+`.github/workflows/ci.yml` runs, in order: install (`npm ci`), lint, type check, test, build
+library, build Storybook, check the public API surface, verify package artifacts, consumer smoke
+test, check migration status.
 
 A second job, `visual`, runs `npm run check:visual` and `npm run check:visual:self-test` in the
 pinned Playwright container, after `npm ci` and `npm ci --prefix test/visual/reference`. It
@@ -125,16 +125,19 @@ browser comes from the container image.
 
 ### Tests and stories
 
-Specs run through `npm test`; stories still run nothing. `src` holds **27** `*.stories.tsx`
-files plus `Select.stories.data.ts` (**28** story files, **15** mention
+Specs run through `npm test`; stories still run nothing. `src` holds **28** `*.stories.tsx`
+files plus `Select.stories.data.ts` (**29** story files, **14** mention
 styled-components) and **39** `*.spec.*` files. `npm test` (Vitest) runs **21 files and 420
 tests**: the twenty ported suites — Frame, Button, `ThemeProvider`, the three Window suites
 (`Window`, `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`,
 `MenuList`, `MenuListItem`, `Select`, `SelectNative`, `Tabs`, `Tab`, `TabBody`, `Tooltip`,
 `Slider` and `TreeView` — plus `test/suite-inventory.spec.ts`. The other 19 spec files are
 listed as pending in `test/suites.ts`.
-There is no Storybook dependency and no `storybook` script. `.storybook/` is the old webpack-era
-config, and `test/utils.tsx` uses the local `ThemeProvider`.
+Storybook 10.6 runs on `@storybook/react-vite`; `npm run storybook` and `npm run build-storybook`
+are the scripts. Discovery is only Frame and Button. The preview loads the library CSS and the
+Themes panel drives the provider's `data-theme`. `Button.unported.stories.tsx`, the docs MDX and
+the other stories stay out until their tasks restore them; `tasks/decisions/R95-5-storybook.md`
+is the record. `test/utils.tsx` uses the local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders the ported
 families against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels,
