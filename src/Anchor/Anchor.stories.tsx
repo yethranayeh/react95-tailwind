@@ -1,18 +1,22 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { Anchor } from 'react95';
-import styled from 'styled-components';
+import { Anchor } from './Anchor';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.material};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-material)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Typography/Anchor',
   component: Anchor,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Anchor>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (

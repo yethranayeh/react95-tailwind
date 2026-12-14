@@ -17,6 +17,16 @@
       "a11y": true,
       "maxDiffRatio": 0
     },
+    "handle-default": {
+      "owner": "R95-11",
+      "justification": "DOM only (1 path): the fork's Handle carries `aria-hidden=\"true\"` because the handle is a purely decorative drag affordance, while react95@4.0.0's handle has no `aria-hidden`. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key across all 59 themes and no differing accessibility snapshot.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-hidden"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
     "menu-item-primary": {
       "owner": "R95-13",
       "justification": "DOM only (1 path): the fork adds the roving tabindex the task's keyboard model requires (0 on the active item, -1 on the others), while react95@4.0.0 leaves tabindex off every menu item (its keyboard code is commented out). This case measures the item itself, which is the list's first enabled item and therefore the one carrying 0. Nothing paints differently: 0 differing pixels on all four pixel themes, no differing computed key and no differing accessibility snapshot.",
@@ -183,9 +193,31 @@
       "a11y": false,
       "maxDiffRatio": 0
     },
+    "separator-horizontal": {
+      "owner": "R95-11",
+      "justification": "DOM and accessibility (2 paths): the fork's Separator carries `role=\"separator\"` and `aria-orientation=\"horizontal\"` so the separator is identifiable to assistive technology, while react95@4.0.0's div has neither attribute. The role reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-orientation",
+        "root.attrs.role"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "separator-vertical": {
+      "owner": "R95-11",
+      "justification": "DOM and accessibility (2 paths): the fork's Separator carries `role=\"separator\"` and `aria-orientation=\"vertical\"` so the separator is identifiable to assistive technology, while react95@4.0.0's div has neither attribute. The role reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-orientation",
+        "root.attrs.role"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
     "slider-flat": {
       "owner": "R95-18",
-      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2°C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2\u00b0C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
       "computed": [],
       "dom": [
         "root.children[6].attrs.aria-valuetext"
@@ -195,7 +227,7 @@
     },
     "slider-labels": {
       "owner": "R95-18",
-      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2°C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2\u00b0C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
       "computed": [],
       "dom": [
         "root.children[6].attrs.aria-valuetext"

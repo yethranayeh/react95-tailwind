@@ -17,5 +17,11 @@ export * from './Slider';
 export * from './Tabs';
 export * from './Tooltip';
 export * from './TreeView';
+export * from './Monitor';
+export * from './Hourglass';
+export * from './Anchor';
+export * from './Separator';
+export * from './Handle';
+export * from './Avatar';
 
 // We'll export more as we build components

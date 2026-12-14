@@ -2,11 +2,12 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Eleven stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Twelve stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
-// `slider`), or TreeView (stage `tree`, whose `tree` field is the node data).
+// `slider`), TreeView (stage `tree`, whose `tree` field is the node data), or
+// Anchor, Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -31,7 +32,8 @@
 // and the cell still screenshots the whole track; for the TreeView stage it is the root
 // `ul`, the first `summary` of a branch, or the first leaf `li > button`, because
 // react95@4.0.0 spreads none of its remaining props and a case marks the element through
-// the forwarded ref instead.
+// the forwarded ref instead; for the Primitives stage all six components spread their
+// remaining props onto the measured element, so `data-subject` lands there directly.
 // For every earlier stage, never the wrapper: neither library forwards props to it, so
 // nothing could mark it.
 //
@@ -270,6 +272,25 @@ const treeCase = (id, { props = {}, tree, subject = 'tree', focus = false }) => 
   subject,
   focus,
 });
+
+// One Primitives-stage entry. The eleven cases share this shape: `component` selects
+// which of the six primitives the fixtures render (`anchor`, `separator`, `handle`,
+// `avatar`, `monitor` or `hourglass`), `props` go straight to it, and `children` is
+// its optional content. All six libraries spread their remaining props onto the
+// measured element, so `data-subject` lands there directly.
+const primitivesCase = (id, { component, props = {}, children = undefined }) => ({
+  id,
+  stage: 'primitives',
+  owner: 'R95-11',
+  component,
+  props,
+  children,
+});
+
+// A compact deterministic SVG data URI for the Avatar image case, so both sides load
+// the same pixels without a network request.
+const AVATAR_SVG =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Crect width='50' height='50' fill='%23008080'/%3E%3Ccircle cx='25' cy='20' r='10' fill='%23ffffff'/%3E%3Crect x='12' y='32' width='26' height='14' fill='%23ffffff'/%3E%3C/svg%3E";
 
 export const CASES = [
   { id: 'frame-window', stage: 'frame', subject: 'frame', props: { variant: 'window', shadow: false }, text: 'Aa 123' },
@@ -649,9 +670,50 @@ export const CASES = [
     subject: 'summary',
     focus: true,
   }),
+
+  primitivesCase('anchor-default', {
+    component: 'anchor',
+    props: { href: 'https://example.com', target: '_blank' },
+    children: 'Everybody likes this',
+  }),
+  primitivesCase('anchor-plain', {
+    component: 'anchor',
+    props: { href: 'https://example.com', target: '_blank', underline: false },
+    children: 'Everybody likes this',
+  }),
+  primitivesCase('separator-horizontal', { component: 'separator', props: {} }),
+  primitivesCase('separator-vertical', {
+    component: 'separator',
+    props: { orientation: 'vertical', size: 43 },
+  }),
+  primitivesCase('handle-default', { component: 'handle', props: { size: 35 } }),
+  primitivesCase('avatar-image', {
+    component: 'avatar',
+    props: { src: AVATAR_SVG, alt: 'Avatar', size: 50 },
+  }),
+  primitivesCase('avatar-children', {
+    component: 'avatar',
+    props: { size: 50 },
+    children: 'AK',
+  }),
+  primitivesCase('avatar-square', {
+    component: 'avatar',
+    props: { size: 50, square: true, noBorder: true },
+    children: 'AK',
+  }),
+  primitivesCase('monitor-default', {
+    component: 'monitor',
+    props: { backgroundStyles: { background: 'blue' } },
+  }),
+  primitivesCase('monitor-children', {
+    component: 'monitor',
+    props: { backgroundStyles: { background: 'blue' } },
+    children: 'Hi!',
+  }),
+  primitivesCase('hourglass-default', { component: 'hourglass', props: { size: 32 } }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

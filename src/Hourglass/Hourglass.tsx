@@ -1,38 +1,40 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
-import { getSize } from '../common/utils';
+
+import { cn, getSize } from '../common/utils';
 import { CommonStyledProps } from '../types';
+
 import base64hourglass from './base64hourglass';
+import base64hourglassStill from './base64hourglassStill';
 
 type HourglassProps = {
   size?: string | number;
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-const StyledContainer = styled.div<Required<Pick<HourglassProps, 'size'>>>`
-  display: inline-block;
-  height: ${({ size }) => getSize(size)};
-  width: ${({ size }) => getSize(size)};
-`;
-
-const StyledHourglass = styled.span`
-  display: block;
-  background: ${base64hourglass};
-  background-size: cover;
-  width: 100%;
-  height: 100%;
-`;
+const stillStyles = {
+  '--hourglass-animated': base64hourglass,
+  '--hourglass-still': base64hourglassStill
+} as React.CSSProperties;
 
 const Hourglass = forwardRef<HTMLSpanElement, HourglassProps>(
-  ({ size = 30, ...otherProps }, ref) => {
+  ({ size = 30, className, style, ...otherProps }, ref) => {
     return (
-      <StyledContainer size={size} ref={ref} {...otherProps}>
-        <StyledHourglass />
-      </StyledContainer>
+      <div
+        ref={ref as unknown as React.Ref<HTMLDivElement>}
+        className={cn('inline-block box-content', className)}
+        style={{ width: getSize(size), height: getSize(size), ...style }}
+        {...otherProps}
+      >
+        <span
+          className='hourglass-image box-content block h-full w-full'
+          style={stillStyles}
+        />
+      </div>
     );
   }
 );
 
 Hourglass.displayName = 'Hourglass';
 
-export { Hourglass, HourglassProps };
+export { Hourglass };
+export type { HourglassProps };

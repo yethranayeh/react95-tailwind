@@ -582,3 +582,85 @@
   color: var(--t-material-text-invert);
   outline: 2px dotted var(--t-focus-secondary);
 }
+
+@layer components {
+  /*
+   * Monitor's pseudo-elements: the reference paints the body's dotted inset ring
+   * and green indicator, and the stand's two platforms, on ::before/::after.
+   * `box-sizing: content-box` restores the reference's box model that preflight
+   * makes border-box (the same fix as `.inset-surface::before`) and `border: 0
+   * none` keeps unpainted sides `none` as the reference's reset leaves them.
+   */
+  .monitor-body::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    box-sizing: content-box;
+    width: 100%;
+    height: 100%;
+    outline: 1px dotted var(--t-material);
+  }
+
+  .monitor-body::after {
+    content: '';
+    display: inline-block;
+    position: absolute;
+    bottom: 4px;
+    right: 12px;
+    box-sizing: content-box;
+    width: 10px;
+    border: 0 none;
+    border-top: 2px solid #4d9046;
+    border-bottom: 2px solid #07ff00;
+  }
+
+  .monitor-stand::before {
+    content: '';
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: content-box;
+    width: 80%;
+    height: 8px;
+    background: var(--t-material);
+    border: 0 none;
+    border-left: 2px solid var(--t-border-lightest);
+    border-right: 2px solid var(--t-border-darkest);
+    box-shadow: inset 0 0 0 2px var(--t-border-dark);
+  }
+
+  .monitor-stand::after {
+    content: '';
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    box-sizing: content-box;
+    width: 150%;
+    height: 4px;
+    background: var(--t-material);
+    border: 2px solid var(--t-border-dark);
+    border-bottom: none;
+    box-shadow:
+      inset 1px 1px 0 1px var(--t-border-lightest),
+      1px 1px 0 1px var(--t-border-darkest);
+  }
+
+  /*
+   * Hourglass: the animated GIF normally, the first frame under reduced motion.
+   * The two custom properties are set inline by Hourglass.tsx on `.hourglass-image`.
+   */
+  .hourglass-image {
+    background: var(--hourglass-animated);
+    background-size: cover;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hourglass-image {
+      background: var(--hourglass-still);
+      background-size: cover;
+    }
+  }
+}

@@ -44,7 +44,10 @@ async function openFrames(page) {
 export async function withSession(run, { build = undefined } = {}) {
   const built = build ?? buildAll();
   const server = await startServer({ forkCss: built.forkCss });
-  const browser = await chromium.launch();
+  // Freeze animated images to their first frame on both sides. The reference Hourglass
+  // renders an animated GIF even under prefers-reduced-motion, so without this it is not
+  // a deterministic pixel oracle.
+  const browser = await chromium.launch({ args: ['--blink-settings=imageAnimationPolicy=2'] });
   try {
     const context = await browser.newContext({
       viewport: VIEWPORT,
