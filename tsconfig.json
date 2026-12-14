@@ -41,7 +41,6 @@
     "src/Slider",
     "src/Table",
     "src/Toolbar",
-    "src/Tooltip",
     "src/TreeView"
   ]
 }

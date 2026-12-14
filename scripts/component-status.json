@@ -1,6 +1,6 @@
 {
-  "migrated": ["Button", "Checkbox", "Frame", "GroupBox", "MenuList", "Radio", "Select", "Tabs", "TextInput", "Window"],
-  "pending": ["Anchor", "AppBar", "Avatar", "ColorInput", "Counter", "DatePicker", "Handle", "Hourglass", "Monitor", "NumberInput", "ProgressBar", "ScrollView", "Separator", "Slider", "Table", "Toolbar", "Tooltip", "TreeView"],
+  "migrated": ["Button", "Checkbox", "Frame", "GroupBox", "MenuList", "Radio", "Select", "Tabs", "TextInput", "Tooltip", "Window"],
+  "pending": ["Anchor", "AppBar", "Avatar", "ColorInput", "Counter", "DatePicker", "Handle", "Hourglass", "Monitor", "NumberInput", "ProgressBar", "ScrollView", "Separator", "Slider", "Table", "Toolbar", "TreeView"],
   "shared": ["assets", "common", "TailwindTheme"],
   "legacy": ["legacy"]
 }
