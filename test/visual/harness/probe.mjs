@@ -343,6 +343,26 @@ const FOCUS_KEYS = ['focus.outlineStyle', 'focus.outlineWidth', 'focus.outlineCo
 // is one of the four keys, so the two sides only collapse when both paint nothing.
 const OUTLINE_NONE = 'none';
 
+// The same argument for the bevel's four sides: a border with `0px` width paints
+// nothing, so its style and colour are computed values with no paint behind them. When
+// all four `bevel.border*Width` values are `0px`, the four styles normalise to `none`
+// and the four colours to `rgba(0, 0, 0, 0)`. The widths stay compared, so a border that
+// starts painting still fails on `bevel.border*Width`, and a painted border still fails on
+// its style and colour, because then not every width is `0px` and this rule does not run.
+//
+// What it exists for: the fork ships Tailwind's preflight, `border: 0 solid` on every
+// element and pseudo-element, while the reference's own reset lists elements only. A
+// subject with no bevel of its own is read on `::before`, which is `border-style: none` in
+// the reference (the initial value) and `solid` in the fork -- a difference between the two
+// resets, not between the two components, and unpaintable either way.
+const BEVEL_SIDES = ['Top', 'Right', 'Bottom', 'Left'];
+const BEVEL_WIDTH_KEYS = BEVEL_SIDES.map((side) => `bevel.border${side}Width`);
+const BEVEL_STYLE_KEYS = BEVEL_SIDES.map((side) => `bevel.border${side}Style`);
+const BEVEL_COLOUR_KEYS = BEVEL_SIDES.map((side) => `bevel.border${side}Color`);
+const ZERO_WIDTH = '0px';
+const NO_PAINT_STYLE = 'none';
+const NO_PAINT_COLOUR = 'rgba(0, 0, 0, 0)';
+
 export function normalise(record) {
   const normalised = {};
   for (const key of Object.keys(record).sort()) {
@@ -354,6 +374,17 @@ export function normalise(record) {
   if (normalised['focus.outlineStyle'] === OUTLINE_NONE) {
     for (const key of FOCUS_KEYS) {
       normalised[key] = OUTLINE_NONE;
+    }
+  }
+
+  // Applied to the flattened, already chosen bevel layer, and only when all four widths
+  // are zero: one painted side keeps the whole border compared.
+  if (BEVEL_WIDTH_KEYS.every((key) => normalised[key] === ZERO_WIDTH)) {
+    for (const key of BEVEL_STYLE_KEYS) {
+      normalised[key] = NO_PAINT_STYLE;
+    }
+    for (const key of BEVEL_COLOUR_KEYS) {
+      normalised[key] = NO_PAINT_COLOUR;
     }
   }
 

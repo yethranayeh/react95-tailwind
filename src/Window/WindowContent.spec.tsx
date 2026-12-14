@@ -1,24 +1,59 @@
-import React from 'react';
-
-import { renderWithTheme } from '../../test/utils';
+import { render } from '@testing-library/react';
+import React, { createRef } from 'react';
 
 import { WindowContent } from './WindowContent';
 
 describe('<WindowContent />', () => {
-  it('renders WindowContent', () => {
-    const { container } = renderWithTheme(<WindowContent />);
-    const windowContent = container.firstChild;
+  it('should render a div by default', () => {
+    const { container } = render(<WindowContent />);
+    const content = container.firstElementChild;
 
-    expect(windowContent).toBeInTheDocument();
+    expect(content).toBeInTheDocument();
+    expect(content?.tagName).toBe('DIV');
   });
 
-  it('renders children', () => {
-    const textContent = 'Hi there!';
-    const { getByText } = renderWithTheme(
+  it('should render children', () => {
+    const { getByText } = render(
       <WindowContent>
-        <span>{textContent}</span>
+        <span>Hi there!</span>
       </WindowContent>
     );
-    expect(getByText(textContent)).toBeInTheDocument();
+
+    expect(getByText('Hi there!')).toBeInTheDocument();
+  });
+
+  it('should render the padding and content-box classes', () => {
+    const { container } = render(<WindowContent />);
+    const content = container.firstElementChild;
+
+    expect(content).toHaveClass('p-[16px]');
+    expect(content).toHaveClass('box-content');
+  });
+
+  it('should keep a custom className alongside the base classes', () => {
+    const { container } = render(<WindowContent className='my-content' />);
+    const content = container.firstElementChild;
+
+    expect(content).toHaveClass('my-content');
+    expect(content).toHaveClass('p-[16px]');
+    expect(content).toHaveClass('box-content');
+  });
+
+  it('should render a custom element', () => {
+    const { container } = render(<WindowContent as='section' />);
+    const content = container.firstElementChild;
+
+    expect(content?.tagName).toBe('SECTION');
+  });
+
+  it('should hand the ref the element on mount and null after unmount', () => {
+    const contentRef = createRef<HTMLDivElement>();
+    const { container, unmount } = render(<WindowContent ref={contentRef} />);
+
+    expect(contentRef.current).toBe(container.firstElementChild);
+
+    unmount();
+
+    expect(contentRef.current).toBeNull();
   });
 });

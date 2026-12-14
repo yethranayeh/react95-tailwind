@@ -123,9 +123,16 @@
   "supported": {
     "values": [
       "Button",
+      "Checkbox",
       "Frame",
+      "GroupBox",
+      "Radio",
       "StyledButton",
+      "TextInput",
       "ThemeProvider",
+      "Window",
+      "WindowContent",
+      "WindowHeader",
       "frameVariants",
       "styleReset",
       "useTheme"
@@ -133,17 +140,24 @@
     "types": [
       "BorderStyles",
       "ButtonProps",
+      "CheckboxProps",
       "Color",
       "CommonStyledProps",
       "CommonThemeProps",
       "DimensionValue",
       "Direction",
       "FrameProps",
+      "GroupBoxProps",
       "HTMLDataAttributes",
       "Orientation",
+      "RadioProps",
       "Sizes",
+      "TextInputProps",
       "Theme",
       "ThemeName",
+      "WindowContentProps",
+      "WindowHeaderProps",
+      "WindowProps",
       "WindowsTheme"
     ]
   },
@@ -211,14 +225,6 @@
         "TableRowProps"
       ]
     },
-    "R95-15": {
-      "values": ["GroupBox", "TextInput"],
-      "types": ["GroupBoxProps", "TextInputProps"]
-    },
-    "R95-16": {
-      "values": ["Checkbox", "Radio"],
-      "types": ["CheckboxProps", "RadioProps"]
-    },
     "R95-17": {
       "values": ["Select", "SelectNative"],
       "types": ["SelectNativeProps", "SelectProps"]
@@ -230,10 +236,6 @@
     "R95-19": {
       "values": ["ColorInput", "NumberInput"],
       "types": ["ColorInputProps", "NumberInputProps"]
-    },
-    "R95-20": {
-      "values": ["Window", "WindowContent", "WindowHeader"],
-      "types": ["WindowContentProps", "WindowHeaderProps", "WindowProps"]
     },
     "R95-21": {
       "values": ["Tab", "TabBody", "Tabs"],

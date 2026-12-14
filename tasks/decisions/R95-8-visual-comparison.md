@@ -393,3 +393,224 @@ cases, 0 accessibility cases, 32 pixel cases, 32 exception entries, and 8 refere
   is outside it until its port lands and adds cases.
 - The comparison says nothing about behaviour, theme token correctness or the shipped artifacts,
   and the fixtures are dev-only.
+
+## Addendum (2026-12-13): the Window stage
+
+Everything above is the record as measured for Frame and Button; it is left as written. This
+addendum records the third stage, added by R95-20 (`3be2d1a`), and supersedes the two lines
+that said the comparison covered only the two families.
+
+**A third stage.** `STAGES` is now `frame`, `button`, `window`, and `cases.mjs` carries seven
+window cases. `layout.mjs` is untouched, so every committed Frame and Button baseline still
+applies and each window cell sits in the same 4x5 grid.
+
+| Case | Subject (the element all four surfaces read) | Tree |
+| --- | --- | --- |
+| `window` | the `Window` | header `Window`, content |
+| `window-no-shadow` | the `Window` | `shadow: false` |
+| `window-resizable` | the `Window` | `resizable` |
+| `window-header` | the `WindowHeader` | active |
+| `window-header-inactive` | the `WindowHeader` | `active: false` |
+| `window-header-button` | the `Button` inside the header | header with a close button |
+| `window-content` | the `WindowContent` | content with text |
+
+A window case is a composed tree, not one element with props, so each case names its `subject`
+and both fixtures build the tree from the same data (`props` for the Window, `header` for the
+header and its button, `content` for the content). Total: **39 cases** — 14 Frame, 18 Button,
+7 Window — and **12** committed reference stage images (4 pixel themes x 3 stages), with **156**
+cell images per determinism session (39 cases x 4 pixel themes) instead of 128. The run recorded
+here reports 0 differing computed keys across 0 cases, 0 DOM paths, 0 accessibility snapshots and
+0 pixel cases.
+
+**Exception owner is per case.** A case entry may carry `owner`; the seven window cases carry
+`R95-20`. Everything else falls back to `DEFAULT_OWNER = 'R95-6'`, the task that owned the
+comparison when those entries were recorded, and `--record` stamps the owner it actually used
+into each entry and prints the set. Section 8's entry schema is unchanged; only the value of
+`owner` is now derived from the case.
+
+**`--record` works at parity.** The old guard refused a run in which nothing differed, because
+agreement on every surface was the signature of a fixture rendering one bundle on both sides.
+At parity that is the normal state, so the guard asserts the cause instead:
+`assertDistinctBundles` requires the reference document to carry at least one styled-components
+`style[data-styled]` tag and the fork document none, before a single image or entry is written.
+One bundle pointed at both sides either loses those tags on the reference or gains them on the
+fork, so the failure it used to catch still fails — read from where the isolation actually lives,
+the same property C1 and C2 prove from the other side. `exceptions.json` is still empty.
+
+**Zero-width bevel normalisation.** An eighth normalisation (section 7 lists seven) runs after
+the layer flattening, and only when all four `bevel.border*Width` values are `0px`: the four
+styles normalise to `none` and the four colours to `rgba(0, 0, 0, 0)`. It exists because the fork
+ships Tailwind's preflight — `border: 0 solid` on every element and pseudo-element — while the
+reference's reset lists elements only, so a subject with no bevel of its own reads `solid` on the
+fork's `::before` and `none` on the reference's. That is a difference between two resets, not
+between two components. What it could hide: a border that one side disables while the other
+paints it. It cannot: the widths stay compared, and the rule only runs when every width is `0px`,
+so a painted border still fails on width, style and colour. `D4` in the self-test proves exactly
+that pair (0 differing keys on two unpainted bevels, 9 on the painted one) and runs on the probe's
+own `normalise`, not a copy. The self-test is now **16** assertions: A1–A6, B1–B4, C1–C2, D1–D4.
+
+**What the stage found.** Two defects, neither in Window, both fixed where they live and recorded
+in `tasks/decisions/R95-20-window-family.md`: the header painted nothing on the 32 themes whose
+`headerBackground` is a gradient, and a Button inside a bold header inherited the bold weight
+because preflight sets `font: inherit` where the reference keeps the UA's `font: 400`.
+
+## Addendum (2026-12-13): the Form stage
+
+Everything above, including the Window addendum, is left as written; each records the totals it was
+measured at. This addendum records the fourth stage, added by R95-15 (`be2bd07`), which brings the
+comparison to every family the tree has ported so far.
+
+**A fourth stage.** `STAGES` is now `frame`, `button`, `window`, `form`, and `cases.mjs` carries
+thirteen form cases. A form case names the `component` to render (`textinput` or `groupbox`), the
+`subject` the four surfaces read — the native field for a TextInput, because the component's wrapper
+is a div — and its `props`, with optional `label` and `content` for the GroupBox legend and
+children. Both fixtures build the identical tree from that data. `layout.mjs` is untouched, so every
+committed Frame, Button and Window baseline still applies and each form cell takes a slot in the
+same 4x5 grid.
+
+| Case | Subject (the element all four surfaces read) | Tree |
+| --- | --- | --- |
+| `textinput-default` | the native `input` | `fullWidth`, `defaultValue: 'Aa 123'` |
+| `textinput-auto` | the native `input` | `defaultValue` only, wrapper at content width |
+| `textinput-flat` | the native `input` | `variant: 'flat'`, `fullWidth`, value |
+| `textinput-multiline` | the native `textarea` | `multiline`, `rows: 3`, `fullWidth`, value |
+| `textinput-placeholder` | the native `input` | `fullWidth`, `placeholder: 'Type here...'` |
+| `textinput-disabled` | the native `input` | `fullWidth`, `disabled`, value |
+| `textinput-disabled-flat` | the native `input` | `variant: 'flat'`, `fullWidth`, `disabled`, value |
+| `textinput-disabled-multiline` | the native `textarea` | `multiline`, `rows: 2`, `fullWidth`, `disabled`, value |
+| `textinput-no-shadow` | the native `input` | `shadow: false`, `fullWidth`, value |
+| `groupbox-default` | the fieldset | label `Label here`, content `Some content here` |
+| `groupbox-flat` | the fieldset | the same, `variant: 'flat'` |
+| `groupbox-disabled` | the fieldset | label `Disabled`, `disabled`, content |
+| `groupbox-no-label` | the fieldset | content only, no legend |
+
+There is no focus case: a focused text field shows a blinking caret, which makes the pixel surface
+nondeterministic. Focus behaviour is the specs'.
+
+Total: **52 cases** — 14 Frame, 18 Button, 7 Window, **13 Form** — and **16** committed reference
+stage images (4 pixel themes x 4 stages), with **208** cell images per determinism session (52 cases
+x 4 pixel themes) instead of 156. The run recorded here reports 0 differing computed keys across 0
+cases, 0 DOM paths, 0 accessibility snapshots and 0 pixel cases, and `exceptions.json` is still
+empty.
+
+**Exception owner is per case.** The thirteen form cases carry `owner: 'R95-15'`. Everything else
+keeps its owner or falls back to `DEFAULT_OWNER = 'R95-6'`, and `--record` stamps the owner it used
+into each entry. Section 8's entry schema is unchanged.
+
+**No new normalisation.** The eight of section 7 plus the Window addendum's zero-width bevel rule
+are the whole set; nothing was added or widened for this stage. The self-test is unchanged at
+**16** assertions (A1–A6, B1–B4, C1–C2, D1–D4) and reports `SELF-TEST: 16 PASS, 0 FAIL`, A5's
+16 stage images, and A6 at 0.00% for every committed image.
+
+**What the stage found.** Four differences, all reset differences rather than component decisions,
+each one line here and recorded with its cause and fix in
+`tasks/decisions/R95-15-textinput-groupbox.md`:
+
+- The field's `line-height` was the document's 1.5 where the reference computes `normal` — preflight's
+  `font: inherit` on form controls — which moved every field's text and made a `rows: 3` textarea
+  88px against 70px. Fixed with `leading-[normal]`.
+- The GroupBox fieldset's computed box was `168x60` against `132x24`: preflight's universal
+  `border-box` where the reference's fieldset computes `content-box`. Fixed with `box-content`; the
+  painted rect never moved.
+- `.inset-surface::before` painted its 2px bevel 4px inside: the base-layer `* { box-sizing }` rule
+  this record's Window addendum describes made the pseudo-element `border-box`, where the
+  reference's `StyledScrollView:before` computes `content-box`. Fixed on the shared class, which is
+  R95-4's.
+- The placeholder colour was preflight's translucent `color-mix` (`oklab(… / 0.5)`) instead of the
+  UA's `rgb(117, 117, 117)` — 485 differing pixels — because the reference has no placeholder rule.
+  Fixed with an unlayered `color: revert` on the field's identity class.
+
+## Addendum (2026-12-13): the Switch stage
+
+Everything above, including both addenda, is left as written; each records the totals it was
+measured at. This addendum records the fifth stage, added by R95-16 (`3403fe5`).
+
+**A fifth stage.** `STAGES` is now `frame`, `button`, `window`, `form`, `switch`, and `cases.mjs`
+carries fifteen switch cases. A switch case names the `component` (`radio` or `checkbox`) and its
+`props`; its subject is the native `input` on both sides, which is where both libraries spread
+their remaining props and where the fixtures put `data-subject`. The label text is the control's own
+`label` prop, not children. `layout.mjs` is untouched, so every committed baseline still applies and
+each switch cell takes a slot in the same 4x5 grid.
+
+| Case | Subject | Props |
+| --- | --- | --- |
+| `radio-unchecked`, `radio-checked`, `radio-disabled`, `radio-checked-disabled`, `radio-flat`, `radio-flat-checked` | the native `input` | the state in the name; no `variant` means the default box |
+| `radio-focus` | the native `input` | no props, focused |
+| `checkbox-unchecked`, `checkbox-disabled`, `checkbox-flat` | the native `input` | the state in the name |
+| `checkbox-checked`, `checkbox-checked-disabled`, `checkbox-flat-checked` | the native `input` | `checked: true` and `readOnly: true` |
+| `checkbox-indeterminate` | the native `input` | `indeterminate: true`, which sets the native DOM property |
+| `checkbox-focus` | the native `input` | no props, focused |
+
+Total: **67 cases** — 14 Frame, 18 Button, 7 Window, 13 Form, **15 Switch** — and **20** committed
+reference stage images (4 pixel themes x 5 stages), with **268** cell images per determinism session
+(67 cases x 4 pixel themes) instead of 208. The run recorded here reports 0 differing computed keys,
+0 DOM paths, 1 accessibility case and 2 pixel cases, all three recorded: `unexpected: 0`,
+`known differences: 3 cases recorded (R95-16: 3)`.
+
+**Three recorded differences, all owned by R95-16.** `radio-focus` and `checkbox-focus` differ in
+pixels only (136 and 200 pixels, the painted ring): the reference's switch focus rule is emitted
+with component-id selectors, so every theme's copy matches after a runtime theme sweep and
+styled-components' rule-text dedupe leaves the last one added (violetDark, `rgb(197, 126, 206)`)
+painting instead of the current theme's `materialText`. Style, width, offset and geometry match in
+all 59 themes, and the fork paints the current theme. `checkbox-indeterminate` differs in
+accessibility only: the fork sets the native `indeterminate` property — the port's requirement, and
+asserted by its spec — so Chromium reports `checked=mixed`, while the reference passes only
+`data-indeterminate` and stays unchecked. Nothing paints differently. This is the first stage whose
+run ends with a non-empty exception file, and each entry says why in one line.
+
+**No new normalisation.** The self-test is unchanged at **16** assertions (A1–A6, B1–B4, C1–C2,
+D1–D4) and reports `SELF-TEST: 16 PASS, 0 FAIL`, A3's 268 reference cell PNGs and A5's 20 stage
+images byte-identical across two fresh sessions, and A6 at 0.00% for every committed image.
+
+**What the stage found.** Three reset differences, all fixed in `3666893` and recorded with their
+cause and fix in `tasks/decisions/R95-16-radio-checkbox.md`: preflight's `border-box` shrank the
+checkmark's `::after` by 65 pixels, the fork's focus rule carried an `outline-offset: -4px` the
+reference's `focusOutline` never sets (4 pixels inside), and the hidden input inherited the label's
+`font` and `color` through preflight where the reference's input keeps the UA control values.
+
+
+
+## Addendum (2026-12-13): the reference determinism bound
+
+Everything above, including all addenda, is left as written; each records the totals it was
+measured at.
+
+**What failed.** A3 and A5 held the reference to byte-equality across two fresh sessions. That
+holds on macOS — this tree reports `SELF-TEST: 16 PASS, 0 FAIL` — and not in the pinned Linux CI
+container. PR #22 reported:
+
+```
+FAIL A3 ... 1 of 268 PNGs differ (6 px in x=117..117, y=32..40): original/button/button-square-md
+```
+
+and PR #23 reported:
+
+```
+FAIL A3 ... 5 of 312 PNGs differ (original/frame/frame-inside-shadow, original/button/button-square-md, blackAndWhite/frame/..., blue/frame/..., candy/frame/...)
+FAIL A5 ... 5 of 24 stage images differ
+```
+
+`check:visual` passed in both runs, and A1, A2, A4 (within the fork's 8 px), A6 and B–D passed.
+The differing pixels are glyph edges: the probe tables are deep-equal (A1, A2), and the stage
+failures are exactly the themes whose cells failed. The same tree is 16 PASS on macOS, so this is
+the container's rasterisation, not a port difference.
+
+**The bounds.** A3 now allows 16 px per cell and A5 allows 320 px per stage image
+(`REFERENCE_CELL_PIXEL_BOUND`, `REFERENCE_STAGE_PIXEL_BOUND`, the latter 16 x 20). The worst CI
+observation was 6 px in one 24,000 px cell, so 16 is more than 2.5x headroom and still below the
+gate's own 24 px (0.1%) guard band: the bound tolerates nothing the gate calls painted. It is wider
+than the fork's 8 px because the measurement is larger — the reference's React 18/styled-components
+stack — and macOS cannot reproduce the container's rasterisation, so it cannot be tightened here. A
+stage image is exactly the 4x5 grid (20 cells of 200x120 in 800x600), so 320 px is one rule, not
+two numbers, and 0.067% of its 480,000 pixels.
+
+**A7 keeps it a gate.** The new assertion takes a real reference cell from the first session,
+re-encodes it unmutated and then mutated on the red byte of a prefix of its pixels, and compares
+through the same function A3 and A5 use: 0 px passes, exactly 16 altered px passes, 17 fails, and a
+10x10 block (100 px, 0.42% of the cell) fails. Widening the bound without making A7's expectations
+agree therefore fails A7, which a constant compared against itself could not prove. The self-test
+reports 17 PASS on this change.
+
+**Not yet validated in CI.** macOS cannot reproduce the container's rasterisation, so the next CI
+run is the real validation. The self-test reports 17 PASS on macOS; there is no CI result for this
+change yet.

@@ -1,27 +1,36 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useState } from 'react';
-import { GroupBox, Radio, ScrollView, Window, WindowContent } from 'react95';
-import styled from 'styled-components';
+import { GroupBox } from '../GroupBox';
+import { Window, WindowContent } from '../Window';
+import { Radio } from './Radio';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-  #cutout {
-    background: ${({ theme }) => theme.canvas};
-    color: ${({ theme }) => theme.materialText};
-    padding: 1rem;
-    width: 300px;
-    & p {
-      margin-bottom: 2rem;
-    }
-  }
-`;
+// The old decorator's wrapper and its `#cutout` rule, kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
+
+const cutoutStyle: React.CSSProperties = {
+  padding: '1rem',
+  width: 300,
+  background: 'var(--t-canvas)',
+  color: 'var(--t-material-text)'
+};
+
+const cutoutParagraphStyle: React.CSSProperties = {
+  marginBottom: '2rem'
+};
 
 export default {
   title: 'Controls/Radio',
   component: Radio,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Radio>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [state, setState] = useState('Pear');
@@ -82,8 +91,8 @@ export function Flat() {
   return (
     <Window>
       <WindowContent>
-        <ScrollView id='cutout'>
-          <p>
+        <div id='cutout' style={cutoutStyle}>
+          <p style={cutoutParagraphStyle}>
             When you want to use radio buttons on a light background (like
             scrollable content), just use the flat variant:
           </p>
@@ -126,7 +135,7 @@ export function Flat() {
               disabled
             />
           </GroupBox>
-        </ScrollView>
+        </div>
       </WindowContent>
     </Window>
   );

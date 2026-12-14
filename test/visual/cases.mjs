@@ -2,9 +2,67 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Props are passed verbatim to Frame (stage `frame`) or Button (stage `button`).
+// Five stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
+//
+// `subject` names the element inside the cell that carries `data-subject`, which is
+// the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
+// the Frame and Button stages it is the stage's own component; for the Form stage it is
+// the native field for TextInput (the component renders a wrapper div and the
+// input/textarea inside it) or the fieldset for GroupBox; for the Window stage it is one
+// part of the composed Window, because the case renders a tree and the surface under
+// test can be the window, its header, a button inside the header, or its content; for
+// the Switch stage it is the hidden native input, which both libraries spread their
+// remaining props onto, so the whole control is one leaf read there.
+//
+// A window case's tree is described by the same data on both sides: `props` are the
+// Window's own props, `header` (optional) is `{ text, active, button }` for the
+// WindowHeader and a Button inside it, and `content` (optional) is `{ text, span }` for
+// the WindowContent. Neither fixture adds a node the other does not render.
+
+// One Window-stage entry. The seven window cases are composed trees rather than a single
+// element with props, so the shape they share is built here once: `subject` says which
+// element is measured, and `owner` says which task owns any difference the case finds.
+const windowCase = (id, subject, { props = {}, header = null, content = null }) => ({
+  id,
+  stage: 'window',
+  subject,
+  owner: 'R95-20',
+  props,
+  header,
+  content,
+});
+
+// One Form-stage entry. The nine textinput and four groupbox cases share this shape:
+// `component` selects which element the fixtures render, `subject` names the one the
+// four surfaces read, `label` is the GroupBox legend and `content` its children.
+const formCase = (id, { component, subject, props = {}, label = null, content = null }) => ({
+  id,
+  stage: 'form',
+  owner: 'R95-15',
+  component,
+  subject,
+  props,
+  label,
+  content,
+});
+
+// One Switch-stage entry. The fifteen radio and checkbox cases share this shape:
+// `component` selects which control the fixtures render, `subject` is the hidden native
+// input both libraries spread their remaining props onto, and `label` is the control's
+// own label text (rendered as the `label` prop, not as children).
+const switchCase = (id, { component, props = {}, focus = false }) => ({
+  id,
+  stage: 'switch',
+  owner: 'R95-16',
+  component,
+  subject: 'input',
+  props,
+  label: component === 'radio' ? 'Radio' : 'Checkbox',
+  focus,
+});
 
 export const CASES = [
   { id: 'frame-window', stage: 'frame', subject: 'frame', props: { variant: 'window', shadow: false }, text: 'Aa 123' },
@@ -40,9 +98,133 @@ export const CASES = [
   { id: 'button-focus', stage: 'button', subject: 'button', props: { variant: 'default' }, text: 'OK', focus: true },
   { id: 'button-flat-focus', stage: 'button', subject: 'button', props: { variant: 'flat' }, text: 'OK', focus: true },
   { id: 'button-in-form', stage: 'button', subject: 'button', props: { variant: 'default' }, text: 'OK', form: true },
+
+  windowCase('window', 'window', {
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-no-shadow', 'window', {
+    props: { shadow: false },
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-resizable', 'window', {
+    props: { resizable: true },
+    header: { text: 'Window' },
+    content: { span: true },
+  }),
+  windowCase('window-header', 'window-header', {
+    header: { text: 'Window' },
+  }),
+  windowCase('window-header-inactive', 'window-header', {
+    header: { text: 'Window', active: false },
+  }),
+  windowCase('window-header-button', 'button', {
+    header: { text: 'Window', button: 'X' },
+  }),
+  windowCase('window-content', 'window-content', {
+    content: { text: 'Aa 123' },
+  }),
+
+  formCase('textinput-default', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-auto', {
+    component: 'textinput',
+    subject: 'input',
+    props: { defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-flat', {
+    component: 'textinput',
+    subject: 'input',
+    props: { variant: 'flat', fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-multiline', {
+    component: 'textinput',
+    subject: 'input',
+    props: { multiline: true, rows: 3, fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-placeholder', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, placeholder: 'Type here...' },
+  }),
+  formCase('textinput-disabled', {
+    component: 'textinput',
+    subject: 'input',
+    props: { fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-disabled-flat', {
+    component: 'textinput',
+    subject: 'input',
+    props: { variant: 'flat', fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-disabled-multiline', {
+    component: 'textinput',
+    subject: 'input',
+    props: { multiline: true, rows: 2, fullWidth: true, disabled: true, defaultValue: 'Aa 123' },
+  }),
+  formCase('textinput-no-shadow', {
+    component: 'textinput',
+    subject: 'input',
+    props: { shadow: false, fullWidth: true, defaultValue: 'Aa 123' },
+  }),
+
+  formCase('groupbox-default', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: {},
+    label: 'Label here',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-flat', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: { variant: 'flat' },
+    label: 'Label here',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-disabled', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: { disabled: true },
+    label: 'Disabled',
+    content: 'Some content here',
+  }),
+  formCase('groupbox-no-label', {
+    component: 'groupbox',
+    subject: 'groupbox',
+    props: {},
+    content: 'Some content here',
+  }),
+
+  switchCase('radio-unchecked', { component: 'radio', props: {} }),
+  switchCase('radio-checked', { component: 'radio', props: { checked: true } }),
+  switchCase('radio-disabled', { component: 'radio', props: { disabled: true } }),
+  switchCase('radio-checked-disabled', { component: 'radio', props: { checked: true, disabled: true } }),
+  switchCase('radio-flat', { component: 'radio', props: { variant: 'flat' } }),
+  switchCase('radio-flat-checked', { component: 'radio', props: { variant: 'flat', checked: true } }),
+  switchCase('radio-focus', { component: 'radio', props: {}, focus: true }),
+
+  switchCase('checkbox-unchecked', { component: 'checkbox', props: {} }),
+  switchCase('checkbox-checked', { component: 'checkbox', props: { checked: true, readOnly: true } }),
+  switchCase('checkbox-indeterminate', { component: 'checkbox', props: { indeterminate: true } }),
+  switchCase('checkbox-disabled', { component: 'checkbox', props: { disabled: true } }),
+  switchCase('checkbox-checked-disabled', {
+    component: 'checkbox',
+    props: { checked: true, readOnly: true, disabled: true },
+  }),
+  switchCase('checkbox-flat', { component: 'checkbox', props: { variant: 'flat' } }),
+  switchCase('checkbox-flat-checked', {
+    component: 'checkbox',
+    props: { variant: 'flat', checked: true, readOnly: true },
+  }),
+  switchCase('checkbox-focus', { component: 'checkbox', props: {}, focus: true }),
 ];
 
-export const STAGES = ['frame', 'button'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

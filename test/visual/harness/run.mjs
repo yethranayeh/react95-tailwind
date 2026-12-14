@@ -17,7 +17,11 @@
 //
 // Usage: node test/visual/harness/run.mjs [--record]
 //   --record writes the reference images (reference side only) and the exception file
-//   from the observed differences, then continues as a normal check.
+//   from the observed differences, then continues as a normal check. It records at
+//   parity too -- an empty exception file -- after asserting the reference document
+//   carries styled-components' injected style tags and the fork document none, so a
+//   fixture rendering one bundle on both sides still fails instead of recording nothing
+//   as "no differences" (assertDistinctBundles).
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -50,7 +54,12 @@ import { flattenProbes, readProbes } from './probe.mjs';
 import { buildReport, printSummary, writeReport } from './report.mjs';
 
 const SIDES = ['reference', 'fork'];
-const OWNER = 'R95-6';
+// The owner of an exception entry is the task that owns the port the case measures. Each
+// case may carry its own `owner` (cases.mjs); the Frame and Button cases predate that
+// field, so they fall back to the task that owned the comparison when they were recorded.
+const DEFAULT_OWNER = 'R95-6';
+const CASE_OWNER = new Map(CASES.filter((entry) => entry.owner).map((entry) => [entry.id, entry.owner]));
+const ownerOf = (id) => CASE_OWNER.get(id) ?? DEFAULT_OWNER;
 const baselinesRoot = path.join(visualRoot, 'baselines');
 const exceptionsFile = path.join(baselinesRoot, 'exceptions.json');
 const referenceImageRoot = path.join(baselinesRoot, 'reference');
@@ -67,8 +76,9 @@ class SetupFailure extends Error {
 const caseSelector = (id) => `[data-case="${id}"]`;
 
 // Ratios are recorded with a 0.1% guard band (ceil to three decimals). The reference is
-// byte-identical across launches, but the fork's frame-window and frame-field cells can move
-// by 4 pixels of 24,000 (0.017%) on the outermost antialias column of the text between
+// bounded at 16 px of 24,000 (0.067%) between fresh sessions -- 6 px was the worst Linux
+// CI observation, on glyph edges -- and the fork's frame-window and frame-field cells can
+// move by 4 pixels (0.017%) on the outermost antialias column of the text between
 // Chromium launches; without the band a recorded maximum equal to the observed ratio would
 // fail on that wobble alone. 0.1% is 24 pixels of the cell, so a real painted difference --
 // the kind this surface exists to catch -- still fails.
@@ -391,8 +401,8 @@ export async function collectSession({ page, sides }, { record = false } = {}) {
 // ---------------------------------------------------------------------------
 // Recording
 
-// Every observation that differs on any surface becomes one exception entry: the
-// current fork's differences, owned by R95-6, whose theme selector causes them.
+// Every observation that differs on any surface becomes one exception entry: the current
+// fork's differences, each owned by the task that owns its case's port.
 function buildExceptionFile(observations) {
   const cases = {};
   for (const id of Object.keys(observations).sort()) {
@@ -404,10 +414,10 @@ function buildExceptionFile(observations) {
     if (computed.length === 0 && dom.length === 0 && !a11y && maxDiffRatio === 0) {
       continue;
     }
+    const owner = ownerOf(id);
     cases[id] = {
-      owner: OWNER,
-      justification:
-        'Recorded from the current fork render: the Frame and Button port matches the reference, and these colour keys follow the theme selector R95-6 owns.',
+      owner,
+      justification: `Recorded from the current fork render; ${owner} owns these differences.`,
       computed,
       dom,
       a11y,
@@ -417,14 +427,37 @@ function buildExceptionFile(observations) {
   return { $comment: EXCEPTIONS_COMMENT, cases };
 }
 
-function anyDifference(observations) {
-  return Object.values(observations).some(
-    (observation) =>
-      Object.keys(observation.computed).length > 0 ||
-      Object.keys(observation.dom).length > 0 ||
-      observation.a11y.different ||
-      (observation.pixels?.ratio ?? 0) > 0
-  );
+// The guard `--record` runs before it writes anything. It used to refuse a run in which
+// nothing differed, because agreement on every surface was the signature of a fixture
+// rendering the same bundle twice. At parity that signature is the normal state, so the
+// guard asserts the cause instead of the symptom: styled-components injects its rules as
+// `<style data-styled>` tags into the document that renders `react95@4.0.0`, and the fork
+// uses none. The reference document must carry at least one and the fork document none.
+// That can only hold while each iframe loads its own bundle -- one bundle pointed at both
+// sides either loses the tags on the reference (no styled-components) or gains them on the
+// fork. Same protection, read from where the isolation actually lives (see the self-test's
+// C1 and C2, which prove the same two documents from the other side).
+async function assertDistinctBundles(sides) {
+  await Promise.all(SIDES.map((sideName) => waitForReady(sides[sideName])));
+  const counts = {};
+  for (const sideName of SIDES) {
+    counts[sideName] = await sides[sideName].frame.evaluate(
+      () => document.querySelectorAll('style[data-styled]').length
+    );
+  }
+  if (counts.reference < 1) {
+    throw new SetupFailure(
+      'the reference document carries no styled-components <style data-styled> tag',
+      'the reference fixture is not rendering react95@4.0.0: check test/visual/reference/main.jsx and that the fixture is installed (npm ci --prefix test/visual/reference)'
+    );
+  }
+  if (counts.fork !== 0) {
+    throw new SetupFailure(
+      `the fork document carries ${counts.fork} styled-components <style data-styled> tag(s)`,
+      'the two documents are not isolated: the fork is rendering the reference bundle'
+    );
+  }
+  return `${counts.reference} styled-components <style data-styled> tag(s) on the reference side, 0 on the fork side`;
 }
 
 // ---------------------------------------------------------------------------
@@ -441,22 +474,27 @@ async function main() {
     );
   }
 
-  const collected = await withSession((session) => collectSession(session, options));
+  const collected = await withSession(async (session) => {
+    // Before a single baseline image or exception entry is written: prove the two
+    // documents render different bundles. See assertDistinctBundles.
+    if (options.record) {
+      console.log(`GUARD ${await assertDistinctBundles(session.sides)}`);
+    }
+    return collectSession(session, options);
+  });
   const observations = collected.observations;
 
   if (options.record) {
-    if (!anyDifference(observations)) {
-      throw new SetupFailure(
-        'the two sides are identical on every surface; the fixture is probably rendering the same bundle twice'
-      );
-    }
     const exceptions = buildExceptionFile(observations);
     await writeExceptions(exceptionsFile, exceptions);
+    const owners = [...new Set(Object.values(exceptions.cases).map((entry) => entry.owner))];
     console.log(
-      `RECORDED ${includedInReport(exceptionsFile)}: ${Object.keys(exceptions.cases).length} cases from the current fork.`
+      `RECORDED ${includedInReport(exceptionsFile)}: ${Object.keys(exceptions.cases).length} cases from the current fork${
+        owners.length > 0 ? ` (owners: ${owners.join(', ')})` : ' (no case differs, so the file records none)'
+      }.`
     );
     console.log(
-      'These exceptions describe the current fork, are owned by R95-6, and must shrink: remove each item once the theme selector no longer resolves the original palette.'
+      'These exceptions describe the current fork and must shrink: remove each item once the task that owns its case has closed that difference.'
     );
     console.log(
       `RECORDED ${collected.writtenBaselines} reference images under test/visual/baselines/reference (reference side only).`
@@ -506,7 +544,7 @@ async function main() {
   const unexpectedCount = Object.keys(unexpected).length;
   if (unexpectedCount > 0) {
     console.error(
-      `visual comparison failed: ${unexpectedCount} case(s) differ from the reference outside the recorded exceptions — see ${includedInReport(written.markdownFile)}; a component fix belongs to R95-10, a theme-selector fix to R95-6, a new known difference needs --record and a justification`
+      `visual comparison failed: ${unexpectedCount} case(s) differ from the reference outside the recorded exceptions — see ${includedInReport(written.markdownFile)}; a component fix belongs to the task that owns the case (R95-10 for Frame and Button, R95-20 for the Window family), a theme-selector fix to R95-6, a new known difference needs --record and a justification`
     );
   }
   if (driftFailures.length > 0) {

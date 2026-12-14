@@ -1,28 +1,33 @@
 import React, { useState } from 'react';
-import styled from 'styled-components';
+import { GroupBox } from '../GroupBox';
+import { Checkbox } from './Checkbox';
 
-import { ComponentMeta } from '@storybook/react';
-import { Checkbox, GroupBox, ScrollView } from 'react95';
+// The old decorator's wrapper and its `#cutout` rule, kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-material)'
+    }}
+  >
+    {children}
+  </div>
+);
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-
-  #cutout {
-    background: ${({ theme }) => theme.canvas};
-    padding: 1rem;
-    width: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-  }
-`;
+const cutoutStyle: React.CSSProperties = {
+  padding: '1rem',
+  width: 250,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-around',
+  background: 'var(--t-canvas)'
+};
 
 export default {
   title: 'Controls/Checkbox',
   component: Checkbox,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Checkbox>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [state, setState] = useState({
@@ -170,7 +175,7 @@ export function Flat() {
   };
 
   return (
-    <ScrollView id='cutout'>
+    <div id='cutout' style={cutoutStyle}>
       <div style={{ maxWidth: '250px' }}>
         <GroupBox variant='flat' label='Pizza toppings'>
           <Checkbox
@@ -223,7 +228,7 @@ export function Flat() {
           style={{ marginTop: '1rem' }}
         />
       </div>
-    </ScrollView>
+    </div>
   );
 }
 

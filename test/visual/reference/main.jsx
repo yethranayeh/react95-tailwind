@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -51,14 +51,66 @@ const GlobalStyle = createGlobalStyle`
   }
 `;
 
-function Case({ entry, index }) {
-  const subjectProps = { ...entry.props, 'data-subject': '' };
+// `data-subject` goes on the one element the case names (see cases.mjs): the whole cell
+// is screenshotted, but the probe, the DOM tree and the aria snapshot read that element.
+const markSubject = (entry, part) => (entry.subject === part ? { 'data-subject': '' } : {});
 
+// One composed Window, built from the case's own fields so the fork fixture renders the
+// same tree with the same props.
+function WindowCase({ entry }) {
+  const header = entry.header ? (
+    <WindowHeader active={entry.header.active ?? true} {...markSubject(entry, 'window-header')}>
+      {entry.header.text}
+      {entry.header.button ? (
+        <Button {...markSubject(entry, 'button')}>{entry.header.button}</Button>
+      ) : null}
+    </WindowHeader>
+  ) : null;
+
+  const content = entry.content ? (
+    <WindowContent {...markSubject(entry, 'window-content')}>
+      {entry.content.span ? <span /> : entry.content.text}
+    </WindowContent>
+  ) : null;
+
+  return (
+    <Window {...entry.props} {...markSubject(entry, 'window')}>
+      {header}
+      {content}
+    </Window>
+  );
+}
+
+function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
-    subject = <Frame {...subjectProps}>{entry.text}</Frame>;
+    subject = (
+      <Frame {...entry.props} {...markSubject(entry, 'frame')}>
+        {entry.text}
+      </Frame>
+    );
+  } else if (entry.stage === 'window') {
+    subject = <WindowCase entry={entry} />;
+  } else if (entry.stage === 'form') {
+    subject =
+      entry.component === 'textinput' ? (
+        <TextInput {...entry.props} {...markSubject(entry, 'input')} />
+      ) : (
+        <GroupBox {...entry.props} label={entry.label} {...markSubject(entry, 'groupbox')}>
+          {entry.content}
+        </GroupBox>
+      );
+  } else if (entry.stage === 'switch') {
+    // Both libraries spread their remaining props onto the hidden native input, so
+    // `data-subject` lands on the control's real <input> element.
+    const Control = entry.component === 'radio' ? Radio : Checkbox;
+    subject = <Control {...entry.props} label={entry.label} {...markSubject(entry, 'input')} />;
   } else {
-    const button = <Button {...subjectProps}>{entry.text}</Button>;
+    const button = (
+      <Button {...entry.props} {...markSubject(entry, 'button')}>
+        {entry.text}
+      </Button>
+    );
     subject = entry.form ? (
       <form onSubmit={(event) => event.preventDefault()}>{button}</form>
     ) : (

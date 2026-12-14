@@ -126,6 +126,22 @@ Pending types (50):
 R95-26 carries the compatibility and alias work: it owns 25 of the 100 pending names (13 values,
 12 types) plus the replacement decisions.
 
+**Update (R95-20, 2026-12-13).** The tables above are the inventory as first recorded. R95-20
+moved its six names — `Window`, `WindowHeader`, `WindowContent`, `WindowProps`,
+`WindowHeaderProps`, `WindowContentProps` — from pending to supported in `056c170`, so
+`npm run check:api` now reports `Supported: 10 values, 17 types` and `Pending: 94 names
+(47 values, 47 types)`. The two pending tables keep their historical counts.
+
+**Update (R95-15, 2026-12-13).** R95-15 moved its four names — `GroupBox`, `TextInput`,
+`GroupBoxProps`, `TextInputProps` — from pending to supported in `433b597`, so `npm run check:api`
+now reports `Supported: 12 values, 19 types` and `Pending: 90 names (45 values, 45 types)`. The
+tables above keep their historical counts.
+
+**Update (R95-16, 2026-12-13).** R95-16 moved its four names — `Radio`, `Checkbox`, `RadioProps`,
+`CheckboxProps` — from pending to supported in `d68fd85`, so `npm run check:api` now reports
+`Supported: 14 values, 21 types` and `Pending: 86 names (43 values, 43 types)`. The tables above
+keep their historical counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

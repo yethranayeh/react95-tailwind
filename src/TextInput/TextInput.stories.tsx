@@ -1,28 +1,35 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useState } from 'react';
-import { Button, ScrollView, TextInput } from 'react95';
-import styled from 'styled-components';
+import { Button } from '../Button';
+import { TextInput } from './TextInput';
 
 const loremIpsum = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas sollicitudin, ante vel porttitor posuere, tellus nisi interdum ipsum, non bibendum ante risus ut purus. Curabitur vel posuere odio. Vivamus rutrum, nunc et ullamcorper sagittis, tellus ligula maximus quam, id dapibus sapien metus lobortis diam. Proin luctus, dolor in finibus feugiat, lacus enim gravida sem, quis aliquet tellus leo nec enim. Morbi varius bibendum augue quis venenatis. Curabitur ut elit augue. Pellentesque posuere enim a mattis interdum. Donec sodales convallis turpis, a vulputate elit. Suspendisse potenti.`;
 const onChange = (
   e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
 ) => console.log(e.target.value);
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-  #cutout {
-    padding: 1rem;
-    width: 400px;
-    background: ${({ theme }) => theme.canvas};
-  }
-`;
+// The old decorator's wrapper and its `#cutout` rule, kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      background: 'var(--t-material)',
+      padding: '5rem'
+    }}
+  >
+    {children}
+  </div>
+);
+
+const cutoutStyle: React.CSSProperties = {
+  padding: '1rem',
+  width: 400,
+  background: 'var(--t-canvas)'
+};
 
 export default {
   title: 'Controls/TextInput',
   component: TextInput,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof TextInput>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [state, setState] = useState({
@@ -68,7 +75,7 @@ Default.story = {
 
 export function Flat() {
   return (
-    <ScrollView id='cutout'>
+    <div id='cutout' style={cutoutStyle}>
       <p>
         When you want to add input field on a light background (like scrollable
         content), just use the flat variant:
@@ -110,7 +117,7 @@ export function Flat() {
         onChange={onChange}
         fullWidth
       />
-    </ScrollView>
+    </div>
   );
 }
 

@@ -9,7 +9,14 @@ export type PendingSuite = {
 export const portedSuites: string[] = [
   'src/Frame/Frame.spec.tsx',
   'src/Button/Button.spec.tsx',
-  'src/TailwindTheme/ThemeProvider.spec.tsx'
+  'src/TailwindTheme/ThemeProvider.spec.tsx',
+  'src/Window/Window.spec.tsx',
+  'src/Window/WindowContent.spec.tsx',
+  'src/Window/WindowHeader.spec.tsx',
+  'src/GroupBox/GroupBox.spec.tsx',
+  'src/TextInput/TextInput.spec.tsx',
+  'src/Radio/Radio.spec.tsx',
+  'src/Checkbox/Checkbox.spec.tsx'
 ];
 
 /**
@@ -24,10 +31,8 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Anchor/Anchor.spec.tsx', owner: 'R95-11' },
   { path: 'src/AppBar/AppBar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Avatar/Avatar.spec.tsx', owner: 'R95-11' },
-  { path: 'src/Checkbox/Checkbox.spec.tsx', owner: 'R95-16' },
   { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
-  { path: 'src/GroupBox/GroupBox.spec.tsx', owner: 'R95-15' },
   { path: 'src/Handle/Handle.spec.tsx', owner: 'R95-11' },
   { path: 'src/Hourglass/Hourglass.spec.tsx', owner: 'R95-11' },
   { path: 'src/MenuList/MenuList.spec.tsx', owner: 'R95-13' },
@@ -35,7 +40,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Monitor/Monitor.spec.tsx', owner: 'R95-11' },
   { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
-  { path: 'src/Radio/Radio.spec.tsx', owner: 'R95-16' },
   { path: 'src/ScrollView/ScrollView.spec.tsx', owner: 'R95-14' },
   { path: 'src/Select/Select.spec.tsx', owner: 'R95-17' },
   { path: 'src/Select/SelectNative.spec.tsx', owner: 'R95-17' },
@@ -50,11 +54,7 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Tabs/Tab.spec.tsx', owner: 'R95-21' },
   { path: 'src/Tabs/TabBody.spec.tsx', owner: 'R95-21' },
   { path: 'src/Tabs/Tabs.spec.tsx', owner: 'R95-21' },
-  { path: 'src/TextInput/TextInput.spec.tsx', owner: 'R95-15' },
   { path: 'src/Toolbar/Toolbar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Tooltip/Tooltip.spec.tsx', owner: 'R95-22' },
-  { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' },
-  { path: 'src/Window/Window.spec.tsx', owner: 'R95-20' },
-  { path: 'src/Window/WindowContent.spec.tsx', owner: 'R95-20' },
-  { path: 'src/Window/WindowHeader.spec.tsx', owner: 'R95-20' }
+  { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' }
 ];

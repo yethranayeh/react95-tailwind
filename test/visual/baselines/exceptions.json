@@ -1,4 +1,29 @@
 {
   "$comment": "Known differences between the fork and the react95@4.0.0 reference. A property listed here is expected to differ; remove it when the port reaches parity. Regenerate with: node test/visual/harness/run.mjs --record",
-  "cases": {}
+  "cases": {
+    "checkbox-focus": {
+      "owner": "R95-16",
+      "justification": "Pixel only (200 px, the painted ring): the reference's focus ring on the label text keeps the colour of the last theme whose rule was first generated rather than the current one. Its rule is emitted with component-id selectors (`.sc-input:focus ~ .sc-label`), so every theme's copy matches and styled-components' text dedupe leaves the last newly added one (violetDark, rgb(197, 126, 206)) winning after the 59-theme sweep; react95@4.0.0 therefore paints the wrong ring colour after any runtime theme switch. The fork paints the current theme's materialText. Ring style, width, offset and geometry are identical in all 59 themes.",
+      "computed": [],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.009
+    },
+    "checkbox-indeterminate": {
+      "owner": "R95-16",
+      "justification": "Accessibility only: the fork sets the native `indeterminate` DOM property (asserted by src/Checkbox/Checkbox.spec.tsx, which the reference fails to do), so Chromium's accessibility tree reports the checkbox as `checked=mixed`; react95@4.0.0 passes only `data-indeterminate`, so its input stays unchecked while its icon shows the mixed state. Nothing is painted differently.",
+      "computed": [],
+      "dom": [],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "radio-focus": {
+      "owner": "R95-16",
+      "justification": "Pixel only (136 px, the painted ring): the reference's focus ring on the label text keeps the colour of the last theme whose rule was first generated rather than the current one. Its rule is emitted with component-id selectors (`.sc-input:focus ~ .sc-label`), so every theme's copy matches and styled-components' text dedupe leaves the last newly added one (violetDark, rgb(197, 126, 206)) winning after the 59-theme sweep; react95@4.0.0 therefore paints the wrong ring colour after any runtime theme switch. The fork paints the current theme's materialText. Ring style, width, offset and geometry are identical in all 59 themes.",
+      "computed": [],
+      "dom": [],
+      "a11y": false,
+      "maxDiffRatio": 0.006
+    }
+  }
 }

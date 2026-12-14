@@ -21,9 +21,16 @@ const EMBEDDED_RUNTIME_MARKERS = [
 
 const SUPPORTED_VALUES = [
   'Button',
+  'Checkbox',
   'Frame',
+  'GroupBox',
+  'Radio',
   'StyledButton',
+  'TextInput',
   'ThemeProvider',
+  'Window',
+  'WindowContent',
+  'WindowHeader',
   'useTheme',
   'frameVariants',
   'styleReset'
@@ -90,6 +97,141 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Frame and Button');
+
+  const { Window, WindowHeader, WindowContent } = lib;
+
+  for (const [name, component] of [
+    ['Window', Window],
+    ['WindowHeader', WindowHeader],
+    ['WindowContent', WindowContent]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const windowHtml = renderToString(
+    React.createElement(
+      Window,
+      null,
+      React.createElement(WindowHeader, null, 'store.exe'),
+      React.createElement(WindowContent, null, 'Content')
+    )
+  );
+
+  for (const needle of ['store.exe', 'border-window', 'p-[16px]']) {
+    assert(
+      windowHtml.includes(needle),
+      entry + ': rendered Window HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Window, WindowHeader and WindowContent');
+
+  const { GroupBox, TextInput } = lib;
+
+  for (const [name, component] of [
+    ['GroupBox', GroupBox],
+    ['TextInput', TextInput]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const textInputHtml = renderToString(
+    React.createElement(TextInput, { defaultValue: 'form family', placeholder: 'type' })
+  );
+
+  for (const needle of [
+    'data-testid="variant-default"',
+    'inset-surface',
+    'form family'
+  ]) {
+    assert(
+      textInputHtml.includes(needle),
+      entry + ': rendered TextInput HTML is missing ' + needle
+    );
+  }
+
+  const groupBoxHtml = renderToString(
+    React.createElement(GroupBox, { label: 'Sound' }, 'Body')
+  );
+
+  for (const needle of [
+    '<legend',
+    'Sound',
+    'border-border-lightest',
+    'aria-disabled="false"'
+  ]) {
+    assert(
+      groupBoxHtml.includes(needle),
+      entry + ': rendered GroupBox HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered GroupBox and TextInput');
+
+  const { Checkbox, Radio } = lib;
+
+  for (const [name, component] of [
+    ['Checkbox', Checkbox],
+    ['Radio', Radio]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const radioHtml = renderToString(
+    React.createElement(Radio, {
+      checked: true,
+      label: 'Pear',
+      name: 'fruits',
+      onChange: () => {},
+      value: 'Pear'
+    })
+  );
+
+  for (const needle of [
+    'role="presentation"',
+    'type="radio"',
+    'data-testid="checkmarkIcon"',
+    'switch-input',
+    'inset-surface'
+  ]) {
+    assert(
+      radioHtml.includes(needle),
+      entry + ': rendered Radio HTML is missing ' + needle
+    );
+  }
+
+  const checkboxHtml = renderToString(
+    React.createElement(Checkbox, {
+      checked: true,
+      label: 'Extra cheese',
+      onChange: () => {},
+      value: 'cheese'
+    })
+  );
+
+  for (const needle of [
+    'role="presentation"',
+    'type="checkbox"',
+    'data-testid="checkmarkIcon"',
+    'switch-input',
+    'inset-surface'
+  ]) {
+    assert(
+      checkboxHtml.includes(needle),
+      entry + ': rendered Checkbox HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Radio and Checkbox');
 }
 
 const cjs = require('react95-tailwind');
