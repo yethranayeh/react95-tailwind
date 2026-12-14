@@ -11,7 +11,9 @@ const config: StorybookConfig = {
     '../src/Monitor/Monitor.stories.tsx',
     '../src/Hourglass/Hourglass.stories.tsx',
     '../src/Toolbar/Toolbar.stories.tsx',
-    '../src/AppBar/AppBar.stories.tsx'
+    '../src/AppBar/AppBar.stories.tsx',
+    '../src/ScrollView/ScrollView.stories.tsx',
+    '../src/Table/Table.stories.tsx'
   ],
   framework: { name: '@storybook/react-vite', options: {} }
 };

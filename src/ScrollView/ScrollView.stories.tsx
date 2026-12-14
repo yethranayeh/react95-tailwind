@@ -1,18 +1,23 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { ScrollView, Window, WindowContent } from 'react95';
-import styled from 'styled-components';
+import { Window, WindowContent } from '../Window';
+import { ScrollView } from './ScrollView';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'Layout/ScrollView',
   component: ScrollView,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof ScrollView>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
