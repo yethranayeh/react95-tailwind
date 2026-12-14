@@ -1,4 +1,4 @@
-// Ported from the inherited jest/styled-components suite: plain `render`, no
+// Ported from the inherited jest/CSS-in-JS suite: plain `render`, no
 // ThemeProvider and no style rules.
 import { act, fireEvent, render } from '@testing-library/react';
 import React, { createRef } from 'react';
