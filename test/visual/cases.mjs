@@ -2,11 +2,11 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Ten stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Eleven stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
-// Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), or Slider (stage
-// `slider`).
+// Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
+// `slider`), or TreeView (stage `tree`, whose `tree` field is the node data).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -28,7 +28,10 @@
 // Tooltip stage it is the tip span (both libraries spread their remaining props onto it),
 // or the Button child the case renders; for the Slider stage it is the wrapper `div`,
 // which both libraries spread their remaining props onto, so `data-subject` lands there
-// and the cell still screenshots the whole track.
+// and the cell still screenshots the whole track; for the TreeView stage it is the root
+// `ul`, the first `summary` of a branch, or the first leaf `li > button`, because
+// react95@4.0.0 spreads none of its remaining props and a case marks the element through
+// the forwarded ref instead.
 // For every earlier stage, never the wrapper: neither library forwards props to it, so
 // nothing could mark it.
 //
@@ -187,6 +190,85 @@ const sliderCase = (id, { props = {} } = {}) => ({
   owner: 'R95-18',
   subject: 'slider',
   props,
+});
+
+// The plain trees every tree case renders. Both fixtures build the same nodes from this
+// data, and `icon` is a string (both libraries render whatever node they are given).
+// `TREE_BASIC`: a root branch `beverages` with two leaves, then a root leaf.
+const TREE_BASIC = [
+  {
+    id: 'beverages',
+    label: 'beverages',
+    items: [
+      { id: 'juice', label: 'juice' },
+      { id: 'coffee', label: 'coffee' },
+    ],
+  },
+  { id: 'readme', label: 'readme' },
+];
+
+// `TREE_NESTED`: three levels, so a branch inside a branch is rendered too.
+const TREE_NESTED = [
+  {
+    id: 'beverages',
+    label: 'beverages',
+    items: [
+      {
+        id: 'juices',
+        label: 'juices',
+        items: [
+          { id: 'apple', label: 'apple' },
+          { id: 'orange', label: 'orange' },
+        ],
+      },
+      { id: 'coffee', label: 'coffee' },
+    ],
+  },
+];
+
+// `TREE_ICONS`: `TREE_BASIC` with a folder icon on every branch and a cup on every leaf.
+const TREE_ICONS = [
+  {
+    id: 'beverages',
+    label: 'beverages',
+    icon: '📁',
+    items: [
+      { id: 'juice', label: 'juice', icon: '🥤' },
+      { id: 'coffee', label: 'coffee', icon: '🥤' },
+    ],
+  },
+  { id: 'readme', label: 'readme', icon: '🥤' },
+];
+
+// `TREE_BASIC` with the first root node disabled: the tree's own `disabled` prop disables
+// every node, a node's `disabled` disables that subtree.
+const TREE_DISABLED_ITEM = [
+  {
+    id: 'beverages',
+    label: 'beverages',
+    disabled: true,
+    items: [
+      { id: 'juice', label: 'juice' },
+      { id: 'coffee', label: 'coffee' },
+    ],
+  },
+  { id: 'readme', label: 'readme' },
+];
+
+// One TreeView-stage entry. `tree` is the node data above and `props` go straight to
+// TreeView (`defaultExpanded`, `defaultSelected`, `disabled`). `subject` names the
+// element the four surfaces read: the root `ul`, a branch's `summary`, or a leaf's
+// `li > button`; both fixtures mark it through the forwarded ref, since
+// react95@4.0.0 does not spread remaining props onto any of them. `focus` means the case
+// is captured with that subject focused.
+const treeCase = (id, { props = {}, tree, subject = 'tree', focus = false }) => ({
+  id,
+  stage: 'tree',
+  owner: 'R95-24',
+  props,
+  tree,
+  subject,
+  focus,
 });
 
 export const CASES = [
@@ -531,9 +613,45 @@ export const CASES = [
   sliderCase('slider-bounds', {
     props: { min: 6, max: 108, step: 10, defaultValue: 96 },
   }),
+
+  treeCase('tree-default', { tree: TREE_BASIC }),
+  treeCase('tree-expanded', {
+    tree: TREE_BASIC,
+    props: { defaultExpanded: ['beverages'] },
+  }),
+  treeCase('tree-nested', {
+    tree: TREE_NESTED,
+    props: { defaultExpanded: ['beverages', 'juices'] },
+  }),
+  treeCase('tree-selected', {
+    tree: TREE_NESTED,
+    props: { defaultExpanded: ['beverages', 'juices'], defaultSelected: 'orange' },
+  }),
+  treeCase('tree-icons', {
+    tree: TREE_ICONS,
+    props: { defaultExpanded: ['beverages'] },
+  }),
+  treeCase('tree-disabled', {
+    tree: TREE_BASIC,
+    props: { disabled: true },
+  }),
+  treeCase('tree-disabled-item', {
+    tree: TREE_DISABLED_ITEM,
+    props: { defaultExpanded: ['beverages'] },
+  }),
+  treeCase('tree-focus', {
+    tree: TREE_BASIC,
+    subject: 'control',
+    focus: true,
+  }),
+  treeCase('tree-focus-branch', {
+    tree: TREE_BASIC,
+    subject: 'summary',
+    focus: true,
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

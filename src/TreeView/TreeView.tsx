@@ -230,6 +230,15 @@ const titleClasses = cn(
   'pt-[8px] pb-[8px] m-0'
 );
 
+/*
+ * The reference renders a leaf as a `button`, so its box keeps the UA declaration the
+ * reference never overrides (`padding: 1px 6px`, `line-height: normal`); the port's
+ * preflight zeroes a button's padding and inherits the cell's line-height. Both are
+ * restored here: the top and bottom padding come from the shared `titleClasses`, and
+ * the branch label, which the reference renders as a `label`, keeps neither.
+ */
+const leafTitleClasses = cn(titleClasses, 'px-[6px] [line-height:normal]');
+
 function TreeBranch<T>({
   activePath,
   basePath,
@@ -307,7 +316,7 @@ function TreeBranch<T>({
                 className={cn(
                   switchLabelClasses(isNodeDisabled),
                   isNodeDisabled ? 'cursor-default' : 'cursor-pointer',
-                  titleClasses,
+                  leafTitleClasses,
                   'focus:outline-none tree-label',
                   !isNodeDisabled && 'tree-focusable'
                 )}
@@ -317,11 +326,18 @@ function TreeBranch<T>({
               </button>
             ) : (
               <details open={isMenuShown} className='relative z-[2]'>
+                {/*
+                 * `box-content`: the reference's reset never sets
+                 * `box-sizing: border-box` on a `summary`, so its declared
+                 * `padding-left: 18px` adds to the computed width instead of
+                 * being taken out of it. Preflight makes every element
+                 * border-box, which would shrink the measured width.
+                 */}
                 <summary
                   tabIndex={tabIndex}
                   onClick={onClickSummary}
                   className={cn(
-                    'relative z-[1] inline-flex items-center',
+                    'relative z-[1] inline-flex items-center box-content',
                     'text-material-text select-none pl-[18px] focus:outline-none',
                     isNodeDisabled ? 'cursor-default' : 'cursor-pointer',
                     !isNodeDisabled && 'tree-focusable'

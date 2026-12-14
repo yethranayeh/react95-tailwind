@@ -3,9 +3,9 @@
 // The fork has no createGlobalStyle, so styleReset is applied as a document-level
 // <style> before the app renders. Theme handling uses the consumer contract, the
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -154,6 +154,29 @@ function SliderCase({ entry }) {
   return <Slider {...entry.props} {...markSubject(entry, 'slider')} />;
 }
 
+// One TreeView-stage tree, built from the case's own fields so the reference fixture
+// renders the same one. Neither library spreads its remaining props, so `data-subject` is
+// marked through the forwarded ref -- on the root `ul`, on its first branch `summary`, or
+// on its first leaf `li > button` -- and never through a wrapper the library does not
+// render.
+function TreeCase({ entry }) {
+  const mark = useCallback(
+    (element) => {
+      if (!element) return;
+      const target =
+        entry.subject === 'summary'
+          ? element.querySelector('summary')
+          : entry.subject === 'control'
+          ? element.querySelector('li > button')
+          : element;
+      if (target) target.setAttribute('data-subject', '');
+    },
+    [entry.subject]
+  );
+
+  return <TreeView ref={mark} {...entry.props} tree={entry.tree} />;
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -188,6 +211,8 @@ function Case({ entry, index }) {
     subject = <TooltipCase entry={entry} />;
   } else if (entry.stage === 'slider') {
     subject = <SliderCase entry={entry} />;
+  } else if (entry.stage === 'tree') {
+    subject = <TreeCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
