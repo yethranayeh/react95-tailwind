@@ -1,27 +1,34 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useState } from 'react';
-import {
-  AppBar,
-  Button,
-  MenuList,
-  MenuListItem,
-  Separator,
-  TextInput,
-  Toolbar
-} from 'react95';
-import styled from 'styled-components';
 import logoIMG from '../assets/images/logo.png';
+import { AppBar } from '../AppBar';
+import { Button } from '../Button';
+import { MenuList, MenuListItem } from '../MenuList';
+import { TextInput } from '../TextInput';
+import { Toolbar } from '../Toolbar';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
+
+// Separator is not ported yet (R95-11), so this stands in for its horizontal rule
+const separatorStyle: React.CSSProperties = {
+  height: 1,
+  margin: '2px 0',
+  background: 'var(--t-border-dark)'
+};
 
 export default {
   title: 'Environment/AppBar',
   component: AppBar,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof AppBar>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   const [open, setOpen] = useState(false);
@@ -63,7 +70,7 @@ export function Default() {
                 </span>
                 My account
               </MenuListItem>
-              <Separator />
+              <div style={separatorStyle} />
               <MenuListItem disabled>
                 <span role='img' aria-label='🔙'>
                   🔙
