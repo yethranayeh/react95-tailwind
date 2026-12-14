@@ -30,6 +30,9 @@ const SUPPORTED_VALUES = [
   'Select',
   'SelectNative',
   'StyledButton',
+  'Tab',
+  'TabBody',
+  'Tabs',
   'TextInput',
   'ThemeProvider',
   'Window',
@@ -331,6 +334,68 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Select and SelectNative');
+
+  const { Tab, TabBody, Tabs } = lib;
+
+  for (const [name, component] of [
+    ['Tab', Tab],
+    ['TabBody', TabBody],
+    ['Tabs', Tabs]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const tabsHtml = renderToString(
+    React.createElement(
+      Tabs,
+      { id: 'store', value: 'one' },
+      React.createElement(Tab, { value: 'one' }, 'One'),
+      React.createElement(Tab, { value: 'two' }, 'Two')
+    )
+  );
+
+  // SSR has no roving tab stop yet: both tabs render tabindex="-1", exactly as
+  // MenuList's SSR check pins its own disabled-free -1.
+  for (const needle of [
+    'role="tablist"',
+    'role="tab"',
+    'aria-selected="true"',
+    'id="store-tab-0"',
+    'id="store-tab-1"',
+    'aria-controls="store-panel-0"',
+    'aria-controls="store-panel-1"',
+    'tabindex="-1"'
+  ]) {
+    assert(
+      tabsHtml.includes(needle),
+      entry + ': rendered Tabs HTML is missing ' + needle
+    );
+  }
+
+  const tabBodyHtml = renderToString(
+    React.createElement(
+      TabBody,
+      { 'aria-labelledby': 'store-tab-0', id: 'store-panel-0' },
+      'Order details'
+    )
+  );
+
+  for (const needle of [
+    'role="tabpanel"',
+    'id="store-panel-0"',
+    'aria-labelledby="store-tab-0"',
+    'Order details'
+  ]) {
+    assert(
+      tabBodyHtml.includes(needle),
+      entry + ': rendered TabBody HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Tabs, Tab and TabBody');
 }
 
 const cjs = require('react95-tailwind');

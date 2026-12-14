@@ -153,6 +153,11 @@ keep their historical counts.
 now reports `Supported: 18 values, 25 types` and `Pending: 78 names (39 values, 39 types)`. The
 tables above keep their historical counts.
 
+**Update (R95-21, 2026-12-13).** R95-21 moved its six names — `Tabs`, `Tab`, `TabBody`,
+`TabsProps`, `TabProps`, `TabBodyProps` — from pending to supported in `f40ae53`, so
+`npm run check:api` now reports `Supported: 21 values, 28 types` and
+`Pending: 72 names (36 values, 36 types)`. The tables above keep their historical counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

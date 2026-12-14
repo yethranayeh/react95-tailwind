@@ -40,7 +40,6 @@
     "src/Separator",
     "src/Slider",
     "src/Table",
-    "src/Tabs",
     "src/Toolbar",
     "src/Tooltip",
     "src/TreeView"

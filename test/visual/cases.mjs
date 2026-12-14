@@ -2,9 +2,10 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Seven stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Eight stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
-// MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`).
+// MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`), or
+// Tabs, Tab or TabBody (stage `tabs`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -20,7 +21,9 @@
 // it is either the list itself (the `ul`) or one item of it (the `li` at
 // `subjectIndex`), because the item's own roving tabindex is what the case measures; for
 // the Select stage it is the custom control's trigger (`role="button"`, the element both
-// libraries spread their remaining props onto) or the native control's `select`.
+// libraries spread their remaining props onto) or the native control's `select`; for the
+// Tabs stage it is the list root (`role="tablist"`), one tab inside that list (the one at
+// `subjectIndex`), or the standalone Tab or TabBody the case renders on its own.
 // Never the wrapper: neither library forwards props to it, so nothing could mark it.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
@@ -114,6 +117,37 @@ const selectCase = (id, { component = 'select', props = {} }) => ({
   subject: component === 'native' ? 'select' : 'trigger',
   options: SELECT_OPTIONS,
   props: { defaultValue: 'twenty', ...props },
+});
+
+// One Tabs-stage entry. `component` selects what the fixtures render: the whole list
+// (`'tabs'`, a Tabs of Tabs), a standalone Tab (`'tab'`) or a standalone TabBody
+// (`'tabbody'`). For the list, `tabs` is `[{ text, value, props }]` in render order and a
+// missing `value` means the entry's index, which is what both fixtures pass to `Tab`;
+// `subject` is then `'tablist'` (the root `div`, never the row wrapper) or `'tab'` (the
+// tab at `subjectIndex`). For the two standalone components `text` is the children and
+// `subject` names the component itself.
+const tabsCase = (
+  id,
+  {
+    component = 'tabs',
+    props = {},
+    tabs = [],
+    subject = 'tab',
+    subjectIndex = 0,
+    focus = false,
+    text = '',
+  }
+) => ({
+  id,
+  stage: 'tabs',
+  owner: 'R95-21',
+  component,
+  props,
+  tabs,
+  subject,
+  subjectIndex,
+  focus,
+  text,
 });
 
 export const CASES = [
@@ -357,9 +391,78 @@ export const CASES = [
   selectCase('select-native', { component: 'native' }),
   selectCase('select-native-flat', { component: 'native', props: { variant: 'flat' } }),
   selectCase('select-native-disabled', { component: 'native', props: { disabled: true } }),
+
+  tabsCase('tabs-default', {
+    props: { value: 0 },
+    tabs: [{ text: 'One' }, { text: 'Two' }, { text: 'Three' }],
+    subject: 'tab',
+    subjectIndex: 0,
+  }),
+  tabsCase('tabs-tablist', {
+    props: { value: 0 },
+    tabs: [{ text: 'One' }, { text: 'Two' }, { text: 'Three' }],
+    subject: 'tablist',
+  }),
+  tabsCase('tabs-selected', {
+    props: { value: 1 },
+    tabs: [{ text: 'One' }, { text: 'Two' }, { text: 'Three' }],
+    subject: 'tab',
+    subjectIndex: 1,
+  }),
+  tabsCase('tabs-multirow', {
+    props: { value: 0, rows: 2 },
+    tabs: [
+      { text: 'One' },
+      { text: 'Two' },
+      { text: 'Three' },
+      { text: 'Four' },
+      { text: 'Five' },
+      { text: 'Six' },
+    ],
+    subject: 'tab',
+    subjectIndex: 0,
+  }),
+  tabsCase('tabs-multirow-reorder', {
+    props: { value: 4, rows: 3 },
+    tabs: [
+      { text: 'One' },
+      { text: 'Two' },
+      { text: 'Three' },
+      { text: 'Four' },
+      { text: 'Five' },
+      { text: 'Six' },
+      { text: 'Seven' },
+      { text: 'Eight' },
+      { text: 'Nine' },
+    ],
+    subject: 'tab',
+    subjectIndex: 4,
+  }),
+  tabsCase('tabs-tab', {
+    component: 'tab',
+    props: { selected: true },
+    text: 'Shoes',
+    subject: 'tab',
+  }),
+  tabsCase('tabs-tab-plain', {
+    component: 'tab',
+    text: 'Shoes',
+    subject: 'tab',
+  }),
+  tabsCase('tabs-tab-disabled', {
+    component: 'tab',
+    props: { disabled: true },
+    text: 'Shoes',
+    subject: 'tab',
+  }),
+  tabsCase('tabs-body', {
+    component: 'tabbody',
+    text: 'Order details',
+    subject: 'tabbody',
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

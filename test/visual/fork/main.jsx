@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -93,6 +93,43 @@ function SelectCase({ entry }) {
   return <Control {...entry.props} options={entry.options} {...markSubject(entry, entry.subject)} />;
 }
 
+// One Tabs-stage tree, built from the case's own fields so the reference fixture renders
+// the same one: the list root, a tab inside it, or a standalone Tab or TabBody.
+function TabsCase({ entry }) {
+  if (entry.component === 'tab') {
+    return (
+      <Tab {...entry.props} {...markSubject(entry, 'tab')}>
+        {entry.text}
+      </Tab>
+    );
+  }
+
+  if (entry.component === 'tabbody') {
+    return (
+      <TabBody {...entry.props} {...markSubject(entry, 'tabbody')}>
+        {entry.text}
+      </TabBody>
+    );
+  }
+
+  return (
+    <Tabs {...entry.props} {...markSubject(entry, 'tablist')}>
+      {entry.tabs.map((tab, index) => (
+        <Tab
+          key={index}
+          value={tab.value ?? index}
+          {...tab.props}
+          {...(entry.subject === 'tab' && index === entry.subjectIndex
+            ? { 'data-subject': '' }
+            : {})}
+        >
+          {tab.text}
+        </Tab>
+      ))}
+    </Tabs>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -121,6 +158,8 @@ function Case({ entry, index }) {
     subject = <MenuCase entry={entry} />;
   } else if (entry.stage === 'select') {
     subject = <SelectCase entry={entry} />;
+  } else if (entry.stage === 'tabs') {
+    subject = <TabsCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

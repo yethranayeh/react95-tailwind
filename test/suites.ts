@@ -20,7 +20,10 @@ export const portedSuites: string[] = [
   'src/MenuList/MenuList.spec.tsx',
   'src/MenuList/MenuListItem.spec.tsx',
   'src/Select/Select.spec.tsx',
-  'src/Select/SelectNative.spec.tsx'
+  'src/Select/SelectNative.spec.tsx',
+  'src/Tabs/Tabs.spec.tsx',
+  'src/Tabs/Tab.spec.tsx',
+  'src/Tabs/TabBody.spec.tsx'
 ];
 
 /**
@@ -51,9 +54,6 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Table/TableHead.spec.tsx', owner: 'R95-14' },
   { path: 'src/Table/TableHeadCell.spec.tsx', owner: 'R95-14' },
   { path: 'src/Table/TableRow.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Tabs/Tab.spec.tsx', owner: 'R95-21' },
-  { path: 'src/Tabs/TabBody.spec.tsx', owner: 'R95-21' },
-  { path: 'src/Tabs/Tabs.spec.tsx', owner: 'R95-21' },
   { path: 'src/Toolbar/Toolbar.spec.tsx', owner: 'R95-12' },
   { path: 'src/Tooltip/Tooltip.spec.tsx', owner: 'R95-22' },
   { path: 'src/TreeView/TreeView.spec.tsx', owner: 'R95-24' }
