@@ -18,32 +18,33 @@
 
 ## Verified state
 
-> Measured at commit `72538ca` on 2026-12-14. Every figure below comes from the commands
+> Measured at commit `2a249e1` on 2026-12-14. Every figure below comes from the commands
 > listed in this file's companion notes, not from the old plan.
 
 ### Conversion
 
 - **28 component families** are directories under `src` (excluding `assets`, `common`,
   `legacy`, `TailwindTheme`).
-- **19 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
+- **21 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
   `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`, the
   `MenuList` family (`MenuList`, `MenuListItem`), the `Select` family (`Select`,
   `SelectNative`), the `Tabs` family (`Tabs`, `Tab`, `TabBody`), the `Tooltip` family
-  (`Tooltip`), the `Slider` family (`Slider`), the `TreeView` family (`TreeView`), and the
+  (`Tooltip`), the `Slider` family (`Slider`), the `TreeView` family (`TreeView`), the
+  `Toolbar` family (`Toolbar`), the `AppBar` family (`AppBar`), and the
   primitives `Anchor`, `Separator`, `Handle`, `Avatar`, `Monitor` and `Hourglass`. Their
   Tailwind source exists and rendering parity is measured; R95-10, R95-20, R95-15, R95-16,
-  R95-13, R95-17, R95-21, R95-22, R95-18, R95-24 and R95-11 own the records.
-- **9 families are pending.** **15** implementation `.ts`/`.tsx` files still import
+  R95-13, R95-17, R95-21, R95-22, R95-18, R95-24, R95-11 and R95-12 own the records.
+- **7 families are pending.** **13** implementation `.ts`/`.tsx` files still import
   `styled-components` (stories and specs excluded).
-- `npm run check:migration` reports `Progress: 19/28 families migrated`,
-  `Stories (reported separately): 29 files, 8 mention styled-components`,
+- `npm run check:migration` reports `Progress: 21/28 families migrated`,
+  `Stories (reported separately): 30 files, 7 mention styled-components`,
   `Specs (reported separately): 39 files, 0 mention styled-components`,
-  `Compiler scope: in sync (72 src files covered)`.
+  `Compiler scope: in sync (76 src files covered)`.
 - **The package root exports little.** `src/index.ts` exports `styleReset`, `ThemeProvider` and
   `useTheme`, `ThemeName`, the shared types, and the `Frame`, `Button`, `GroupBox`, `TextInput`,
   `Radio`, `Checkbox`, `Window`, `MenuList`, `Select`, `Tabs`, `Tooltip`, `Slider`, `TreeView`,
-  `Monitor`, `Hourglass`, `Anchor`, `Separator`, `Handle` and `Avatar` families; the other 9
-  families have source on disk but are not reachable from the package root. R95-26 owns
+  `Monitor`, `Hourglass`, `Anchor`, `Separator`, `Handle`, `Avatar`, `Toolbar` and `AppBar`
+  families; the other 7 families have source on disk but are not reachable from the package root. R95-26 owns
   completing the barrel.
 
 ### Runtime
@@ -96,7 +97,7 @@ from their own family modules.
 
 `scripts/api-surface.json` pins the 110 published names of `react95@4.0.0` and classifies every
 one as supported, pending under its owning task, or an absent replacement. `npm run check:api`
-reports **`Supported: 30 values, 39 types`** and **`Pending: 52 names (27 values, 25 types)`**,
+reports **`Supported: 32 values, 41 types`** and **`Pending: 49 names (25 values, 24 types)`**,
 and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 owns the inventory;
 `tasks/decisions/R95-9-api-inventory.md` says what moved and when.
 
@@ -107,11 +108,11 @@ and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 o
 
 ### Build
 
-`npm run build` emits `dist/index.mjs` (262.72 kB, gzip 57.84), `dist/index.cjs` (163.85 kB,
-gzip 46.44), `dist/index.css` (122.72 kB, gzip 31.22) and `dist/index.d.ts`, plus
-`dist/global.css.d.ts` — **71** `.d.ts` files in total under `dist`.
+`npm run build` emits `dist/index.mjs` (201.12 kB, gzip 50.83), `dist/index.cjs` (164.55 kB,
+gzip 46.40), `dist/index.css` (122.35 kB, gzip 31.13) and `dist/index.d.ts`, plus
+`dist/global.css.d.ts` — **75** `.d.ts` files in total under `dist`.
 
-`npm run typescript` type-checks **72 `src` files**: production source only. Pending
+`npm run typescript` type-checks **76 `src` files**: production source only. Pending
 families, `src/legacy`, stories and specs are outside the program.
 
 ### CI
@@ -127,19 +128,22 @@ browser comes from the container image.
 
 ### Tests and stories
 
-Specs run through `npm test`; stories still run nothing. `src` holds **28** `*.stories.tsx`
-files plus `Select.stories.data.ts` (**29** story files, **8** mention styled-components) and
-**39** `*.spec.*` files. `npm test` (Vitest) runs **27 files and 473 tests**: the twenty-six
+Specs run through `npm test`; stories still run nothing. `src` holds **29** `*.stories.tsx`
+files plus `Select.stories.data.ts` (**30** story files, **7** mention styled-components) and
+**39** `*.spec.*` files. `npm test` (Vitest) runs **29 files and 511 tests**: the twenty-eight
 ported suites — Frame, Button, `ThemeProvider`, the three Window suites (`Window`,
 `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`, `MenuList`,
 `MenuListItem`, `Select`, `SelectNative`, `Tabs`, `Tab`, `TabBody`, `Tooltip`, `Slider`,
-`TreeView`, `Anchor`, `Separator`, `Handle`, `Avatar`, `Monitor` and `Hourglass` — plus
-`test/suite-inventory.spec.ts`. The other 13 spec files are listed as pending in
+`TreeView`, `Anchor`, `Separator`, `Handle`, `Avatar`, `Monitor`, `Hourglass`, `AppBar` and
+`Toolbar` — plus
+`test/suite-inventory.spec.ts`. The other 11 spec files are listed as pending in
 `test/suites.ts`.
 Storybook 10.6 runs on `@storybook/react-vite`; `npm run storybook` and `npm run build-storybook`
-are the scripts. Discovery is nine story ids: the three existing Frame and Button stories plus
-`typography-anchor--default`, `layout-separator--default`, `controls-handle--default`,
-`other-avatar--default`, `other-monitor--default` and `other-hourglass--default`. The preview
+are the scripts. Discovery is twelve story ids: `controls-button--default`, `controls-button--raised`,
+`controls-handle--default`, `environment-appbar--default`, `layout-frame--default`,
+`layout-separator--default`, `layout-toolbar--default`, `layout-toolbar--no-padding`,
+`typography-anchor--default`, `other-avatar--default`, `other-monitor--default` and
+`other-hourglass--default`. The preview
 loads the library CSS and the Themes panel drives the provider's `data-theme`.
 `Button.unported.stories.tsx`, the docs MDX and the other stories stay out until their tasks
 restore them — Flat still needs `Toolbar` (R95-12) and `ScrollView` (R95-14), and Thin needs
@@ -148,11 +152,12 @@ uses the local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders the ported
 families against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels,
-DOM and an accessibility snapshot for each case. It reports **130 cases in 12 stages** (14 Frame,
+DOM and an accessibility snapshot for each case. It reports **139 cases in 13 stages** (14 Frame,
 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider,
-9 TreeView, 11 Primitives), 0 unexpected differences with **43 recorded** exceptions (R95-11: 3,
-R95-13: 9, R95-16: 3, R95-17: 6, R95-18: 2, R95-21: 6, R95-22: 5, R95-24: 9), and commits
-**48** reference stage images; see
+9 TreeView, 11 Primitives and 9 Toolbar and AppBar), 0 unexpected differences with **47 recorded**
+exceptions (R95-11: 3, R95-12: 4, R95-13: 9, R95-16: 3, R95-17: 6, R95-18: 2, R95-21: 6,
+R95-22: 5, R95-24: 9), and commits
+**52** reference stage images; see
 `tasks/decisions/R95-8-visual-comparison.md` for the
 method, `tasks/decisions/R95-20-window-family.md` for the Window stage,
 `tasks/decisions/R95-15-textinput-groupbox.md` for the Form stage,
@@ -163,8 +168,9 @@ method, `tasks/decisions/R95-20-window-family.md` for the Window stage,
 `tasks/decisions/R95-22-tooltip.md` for the Tooltip stage,
 `tasks/decisions/R95-18-slider.md` for the Slider stage,
 `tasks/decisions/R95-24-treeview.md` for the TreeView stage and
-`tasks/decisions/R95-11-primitives.md` for the Primitives stage. It measures rendering parity
-for the nineteen ported families — it does not verify behaviour or theme-token correctness.
+`tasks/decisions/R95-11-primitives.md` for the Primitives stage and
+`tasks/decisions/R95-12-toolbar.md` for the Toolbar stage. It measures rendering parity
+for the twenty-one ported families — it does not verify behaviour or theme-token correctness.
 
 ## Status vocabulary
 
@@ -174,17 +180,18 @@ for the nineteen ported families — it does not verify behaviour or theme-token
   R95-15 for TextInput and GroupBox, R95-16 for Radio and Checkbox, R95-13 for the MenuList
   family, R95-17 for Select and SelectNative, R95-21 for the Tabs family, R95-22 for Tooltip,
   R95-18 for Slider, R95-24 for TreeView, R95-11 for Anchor, Separator, Handle, Avatar,
-  Monitor and Hourglass).
+  Monitor and Hourglass, R95-12 for Toolbar and AppBar).
 - **Complete** — Done on the Zinn board.
 
 The old "Complete" in the phase docs only ever meant "the source work described in that
 file was done"; it never meant verified parity or test coverage. Tasks 03-05 now read
 `Reopened` to retract those claims: when they were retracted 03's helpers were stubs and 04-05
 had source conversions only. R95-4 has since implemented the helpers (table above) and R95-10,
-R95-20, R95-15, R95-16, R95-13, R95-17, R95-21, R95-22, R95-18, R95-24 and R95-11 have verified
-Frame, Button, the Window family, TextInput, GroupBox, Radio, Checkbox, the MenuList family,
-the Select family, the Tabs family, the Tooltip family, the Slider family, the TreeView family
-and the primitives Anchor, Separator, Handle, Avatar, Monitor and Hourglass.
+R95-20, R95-15, R95-16, R95-13, R95-17, R95-21, R95-22, R95-18, R95-24, R95-11 and R95-12 have
+verified Frame, Button, the Window family, TextInput, GroupBox, Radio, Checkbox, the MenuList
+family, the Select family, the Tabs family, the Tooltip family, the Slider family, the TreeView
+family, the primitives Anchor, Separator, Handle, Avatar, Monitor and Hourglass, and the
+Toolbar and AppBar families.
 
 ## Historical specs and replacements
 

@@ -13,8 +13,8 @@ The design record — what is compared, which probe, which normalisations, which
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
 **Status.** Implemented and passing, with forty-seven recorded differences. `npm run check:visual`
-passes over 139 cases in thirteen stages: 0 differing computed keys across 0 cases, COUNT_PLACEHOLDER DOM paths
-across COUNT_PLACEHOLDER cases, COUNT_PLACEHOLDER recorded accessibility cases and COUNT_PLACEHOLDER of 139 pixel cases, and
+passes over 139 cases in thirteen stages: 0 differing computed keys across 0 cases, 192 DOM paths
+across 44 cases, 17 recorded accessibility cases and 2 of 139 pixel cases, and
 `known differences: 47 cases recorded (R95-11: 3, R95-12: 4, R95-13: 9, R95-16: 3, R95-17: 6, R95-18: 2, R95-21: 6, R95-22: 5, R95-24: 9)`.
 R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
 the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. R95-20 extended the harness
@@ -34,11 +34,11 @@ design record and its addenda say what the comparison found.
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
 | `cases.mjs`  | The shared case list both entries consume: 14 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider, 9 TreeView, 11 Primitives and 9 Toolbar and AppBar cases; none exists on one side |
 | `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
-| `layout.mjs` | Twelve stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                  |
+| `layout.mjs` | Thirteen stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                  |
 | `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |
 | `fork/`      | The fork-side entry, which imports the repository's `src/index.ts`                                                    |
 | `harness/`   | `build`, `server`, `capture`, `probe`, `dom`, `a11y`, `compare`, `report`, `run`, `self-test`                         |
-| `baselines/` | The 48 committed reference images (4 themes x 12 stages) and `exceptions.json`                                        |
+| `baselines/` | The 52 committed reference images (4 themes x 13 stages) and `exceptions.json`                                        |
 | `.out/`      | Generated screenshots, probe tables and reports; not committed                                                        |
 
 ## Install
@@ -59,7 +59,7 @@ container already ships the browser.
 | Command                            | What it does                                                                                                                                                                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error                           |
-| `npm run check:visual -- --record` | Re-records the 48 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
+| `npm run check:visual -- --record` | Re-records the 52 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
 | `npm run check:visual:self-test`   | The harness proof: 18 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Determinism is bounded, not exact: the reference at 16 px per cell and 320 px per stage image, the fork at 24 px per cell, and A7 and A8 prove both bounds still fail a real change. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
 
 ## How it compares
@@ -270,7 +270,7 @@ and never as a fork render in a baseline.
 
 `--record` no longer refuses a run in which nothing differs. That refusal existed because
 agreement on every surface was the signature of a fixture rendering the same bundle twice, and
-now that the fork is at parity it is the normal state: a run records the 48 reference
+now that the fork is at parity it is the normal state: a run records the 52 reference
 images and rewrites `exceptions.json` from what actually differs (today the three R95-11
 primitive entries, the four R95-12 toolbar ones, the nine R95-13 DOM-only entries, the three R95-16 ones, the six R95-17 ones,
 the two R95-18 ones, the six R95-21 ones, the five R95-22 ones and the nine R95-24 tree ones
