@@ -10,7 +10,7 @@ type TableDataCellProps = {
 const TableDataCell = forwardRef<HTMLTableCellElement, TableDataCellProps>(
   function TableDataCell({ children, className, ...otherProps }, ref) {
     return (
-      <td ref={ref} className={cn('px-[8px]', className)} {...otherProps}>
+      <td ref={ref} className={cn('box-content px-[8px]', className)} {...otherProps}>
         {children}
       </td>
     );

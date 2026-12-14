@@ -13,7 +13,7 @@ const TableBody = forwardRef<HTMLTableSectionElement, TableBodyProps>(
       <tbody
         ref={ref}
         className={cn(
-          'bg-canvas table-row-group overflow-y-auto [box-shadow:var(--shadow-inset-surface)]',
+          'box-content bg-canvas table-row-group overflow-y-auto [box-shadow:var(--shadow-inset-surface)]',
           className
         )}
         {...otherProps}

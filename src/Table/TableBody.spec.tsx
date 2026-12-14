@@ -18,6 +18,7 @@ describe('<TableBody />', () => {
 
     expect(tbody).toBeInTheDocument();
     expect(tbody?.tagName).toBe('TBODY');
+    expect(tbody).toHaveClass('box-content');
   });
 
   it('renders children', () => {

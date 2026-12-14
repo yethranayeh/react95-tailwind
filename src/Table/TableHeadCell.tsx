@@ -47,7 +47,7 @@ const TableHeadCell = forwardRef<HTMLTableCellElement, TableHeadCellProps>(
         ref={ref}
         tabIndex={tabIndex ?? (interactive ? 0 : undefined)}
         className={cn(
-          'relative table-cell px-[8px] [vertical-align:inherit] bg-material cursor-default select-none text-material-text table-head-cell',
+          'relative box-content table-cell px-[8px] [vertical-align:inherit] bg-material cursor-default select-none text-material-text table-head-cell',
           disabled && 'text-disabled table-head-cell-disabled',
           className
         )}

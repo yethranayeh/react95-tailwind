@@ -18,6 +18,7 @@ describe('<TableHead />', () => {
 
     expect(tbody).toBeInTheDocument();
     expect(tbody?.tagName).toBe('THEAD');
+    expect(tbody).toHaveClass('box-content');
   });
 
   it('renders children', () => {

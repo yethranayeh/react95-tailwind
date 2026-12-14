@@ -23,6 +23,7 @@ describe('<TableHeadCell />', () => {
   it('renders TableHeadCell', () => {
     const { th } = mountInTable(<TableHeadCell />);
     expect(th?.tagName).toBe('TH');
+    expect(th).toHaveClass('box-content');
   });
 
   it('renders children', () => {

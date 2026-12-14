@@ -19,6 +19,7 @@ describe('<TableRow />', () => {
   it('renders TableRow', () => {
     const { tr } = mountInTable(<TableRow />);
     expect(tr?.tagName).toBe('TR');
+    expect(tr).toHaveClass('box-content');
   });
 
   it('renders children', () => {

@@ -22,6 +22,7 @@ describe('<TableDataCell />', () => {
   it('renders TableDataCell', () => {
     const { td } = mountInTable(<TableDataCell />);
     expect(td?.tagName).toBe('TD');
+    expect(td).toHaveClass('box-content');
   });
 
   it('renders children', () => {

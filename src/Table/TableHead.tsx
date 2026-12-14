@@ -12,7 +12,7 @@ const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
     return (
       <thead
         ref={ref}
-        className={cn('table-header-group', className)}
+        className={cn('box-content table-header-group', className)}
         {...otherProps}
       >
         {children}
