@@ -13,16 +13,16 @@ export default defineConfig({
   base: './',
   publicDir: false,
   plugins: [tailwindcss()],
-  // JSX goes through Vite's esbuild with the automatic runtime; the repository's
+  // JSX goes through Vite's Oxc with the automatic runtime; the repository's
   // tsconfig covers src/ only, so this fixture sets it here.
-  esbuild: {
-    jsx: 'automatic',
+  oxc: {
+    jsx: { runtime: 'automatic' },
   },
   build: {
     cssCodeSplit: false,
     emptyOutDir: true,
     outDir: 'test/theme/.out',
-    rollupOptions: {
+    rolldownOptions: {
       input: entry,
       output: {
         entryFileNames: 'main.js',
