@@ -1,13 +1,14 @@
+// Ported from the inherited suite: plain `render`, no ThemeProvider and no
+// style rules. The Tailwind classes live on the header; position is inline.
+
 import { render } from '@testing-library/react';
-import React from 'react';
+import React, { createRef } from 'react';
 
 import { AppBar } from './AppBar';
 
-const defaultProps = { children: '' };
-
 describe('<AppBar />', () => {
-  it('should render header', () => {
-    const { container } = render(<AppBar {...defaultProps} />);
+  it('should render a header', () => {
+    const { container } = render(<AppBar>{''}</AppBar>);
     const headerEl = container.firstElementChild;
 
     expect(headerEl && headerEl.tagName).toBe('HEADER');
@@ -20,40 +21,93 @@ describe('<AppBar />', () => {
     expect(headerEl).toHaveTextContent('A nice app bar');
   });
 
-  it('should render fixed prop properly', () => {
-    const { container, rerender } = render(<AppBar {...defaultProps} fixed />);
-    const headerEl = container.firstElementChild;
+  it('should forward the ref to the header', () => {
+    const headerRef = createRef<HTMLElement>();
+    const { container } = render(<AppBar ref={headerRef}>{''}</AppBar>);
 
-    expect(headerEl).toHaveStyleRule('position', 'fixed');
-
-    rerender(<AppBar {...defaultProps} fixed={false} />);
-
-    expect(headerEl).toHaveStyleRule('position', 'absolute');
+    expect(headerRef.current).toBe(container.firstElementChild);
   });
 
-  it('should render position prop properly', () => {
+  it('should merge a custom className with its own classes', () => {
     const { container } = render(
-      <AppBar {...defaultProps} position='sticky' />
+      <AppBar className='custom-app-bar'>{''}</AppBar>
     );
     const headerEl = container.firstElementChild;
 
-    expect(headerEl).toHaveStyleRule('position', 'sticky');
+    expect(headerEl).toHaveClass('flex', 'custom-app-bar');
+    expect(headerEl?.className.endsWith('custom-app-bar')).toBe(true);
   });
 
-  it('should custom style', () => {
+  it('should pass style through', () => {
     const { container } = render(
-      <AppBar {...defaultProps} style={{ backgroundColor: 'papayawhip' }} />
+      <AppBar style={{ backgroundColor: 'papayawhip' }}>{''}</AppBar>
     );
-    const headerEl = container.firstElementChild;
+    const headerEl = container.firstElementChild as HTMLElement;
 
-    expect(headerEl).toHaveAttribute('style', 'background-color: papayawhip;');
+    expect(headerEl.style.backgroundColor).toBe('papayawhip');
+    expect(headerEl).toHaveStyle({ position: 'fixed' });
   });
 
-  it('should render custom props', () => {
+  it('should render arbitrary HTML props', () => {
     const customProps = { title: 'cool-header' };
-    const { container } = render(<AppBar {...defaultProps} {...customProps} />);
+    const { container } = render(<AppBar {...customProps}>{''}</AppBar>);
     const headerEl = container.firstElementChild;
 
     expect(headerEl).toHaveAttribute('title', 'cool-header');
+  });
+
+  describe('position', () => {
+    it('should be fixed by default', () => {
+      const { container } = render(<AppBar>{''}</AppBar>);
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveStyle({ position: 'fixed' });
+    });
+
+    it('should be absolute when fixed is false', () => {
+      const { container } = render(<AppBar fixed={false}>{''}</AppBar>);
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveStyle({ position: 'absolute' });
+    });
+
+    it('should be sticky when position is sticky and fixed is default or true', () => {
+      const { container, rerender } = render(
+        <AppBar position='sticky'>{''}</AppBar>
+      );
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveStyle({ position: 'sticky' });
+
+      rerender(
+        <AppBar fixed position='sticky'>
+          {''}
+        </AppBar>
+      );
+
+      expect(headerEl).toHaveStyle({ position: 'sticky' });
+    });
+
+    it('should resolve fixed={false} with position=sticky to absolute', () => {
+      const { container } = render(
+        <AppBar fixed={false} position='sticky'>
+          {''}
+        </AppBar>
+      );
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveStyle({ position: 'absolute' });
+    });
+
+    it('should keep the deprecated fixed prop working', () => {
+      const { container, rerender } = render(<AppBar fixed>{''}</AppBar>);
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveStyle({ position: 'fixed' });
+
+      rerender(<AppBar fixed={false}>{''}</AppBar>);
+
+      expect(headerEl).toHaveStyle({ position: 'absolute' });
+    });
   });
 });

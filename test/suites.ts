@@ -28,11 +28,13 @@ export const portedSuites: string[] = [
   'src/Tooltip/Tooltip.spec.tsx',
   'src/TreeView/TreeView.spec.tsx',
   'src/Anchor/Anchor.spec.tsx',
+  'src/AppBar/AppBar.spec.tsx',
   'src/Avatar/Avatar.spec.tsx',
   'src/Handle/Handle.spec.tsx',
   'src/Hourglass/Hourglass.spec.tsx',
   'src/Monitor/Monitor.spec.tsx',
-  'src/Separator/Separator.spec.tsx'
+  'src/Separator/Separator.spec.tsx',
+  'src/Toolbar/Toolbar.spec.tsx'
 ];
 
 /**
@@ -44,7 +46,6 @@ export const portedSuites: string[] = [
  * the spec files on disk drift apart.
  */
 export const pendingSuites: PendingSuite[] = [
-  { path: 'src/AppBar/AppBar.spec.tsx', owner: 'R95-12' },
   { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
   { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
@@ -55,6 +56,5 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Table/TableDataCell.spec.tsx', owner: 'R95-14' },
   { path: 'src/Table/TableHead.spec.tsx', owner: 'R95-14' },
   { path: 'src/Table/TableHeadCell.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableRow.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Toolbar/Toolbar.spec.tsx', owner: 'R95-12' }
+  { path: 'src/Table/TableRow.spec.tsx', owner: 'R95-14' }
 ];
