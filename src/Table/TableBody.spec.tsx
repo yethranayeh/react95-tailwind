@@ -25,4 +25,10 @@ describe('<TableBody />', () => {
     const { getByTestId } = mountInTable(<TableBody>{children}</TableBody>);
     expect(getByTestId('tr')).toBeInTheDocument();
   });
+
+  it('has the bg-canvas class', () => {
+    const { tbody } = mountInTable(<TableBody />);
+
+    expect(tbody).toHaveClass('bg-canvas');
+  });
 });

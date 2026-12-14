@@ -28,4 +28,10 @@ describe('<TableDataCell />', () => {
     const { getByText } = mountInTable(<TableDataCell>children</TableDataCell>);
     expect(getByText('children')).toBeInTheDocument();
   });
+
+  it('gives the cell px-[8px]', () => {
+    const { td } = mountInTable(<TableDataCell />);
+
+    expect(td).toHaveClass('px-[8px]');
+  });
 });

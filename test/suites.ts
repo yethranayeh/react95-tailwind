@@ -33,7 +33,14 @@ export const portedSuites: string[] = [
   'src/Handle/Handle.spec.tsx',
   'src/Hourglass/Hourglass.spec.tsx',
   'src/Monitor/Monitor.spec.tsx',
+  'src/ScrollView/ScrollView.spec.tsx',
   'src/Separator/Separator.spec.tsx',
+  'src/Table/Table.spec.tsx',
+  'src/Table/TableBody.spec.tsx',
+  'src/Table/TableDataCell.spec.tsx',
+  'src/Table/TableHead.spec.tsx',
+  'src/Table/TableHeadCell.spec.tsx',
+  'src/Table/TableRow.spec.tsx',
   'src/Toolbar/Toolbar.spec.tsx'
 ];
 
@@ -50,11 +57,4 @@ export const pendingSuites: PendingSuite[] = [
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
   { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
-  { path: 'src/ScrollView/ScrollView.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/Table.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableBody.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableDataCell.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableHead.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableHeadCell.spec.tsx', owner: 'R95-14' },
-  { path: 'src/Table/TableRow.spec.tsx', owner: 'R95-14' }
 ];

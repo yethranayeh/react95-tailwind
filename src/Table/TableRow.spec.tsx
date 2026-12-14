@@ -26,4 +26,11 @@ describe('<TableRow />', () => {
     const { getByTestId } = mountInTable(<TableRow>{children}</TableRow>);
     expect(getByTestId('td')).toBeInTheDocument();
   });
+
+  it('has the hover tokens', () => {
+    const { tr } = mountInTable(<TableRow />);
+
+    expect(tr).toHaveClass('hover:bg-hover-background');
+    expect(tr).toHaveClass('hover:text-canvas-text-invert');
+  });
 });
