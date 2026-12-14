@@ -37,6 +37,7 @@ const SUPPORTED_VALUES = [
   'TextInput',
   'ThemeProvider',
   'Tooltip',
+  'TreeView',
   'Window',
   'WindowContent',
   'WindowHeader',
@@ -475,6 +476,47 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Slider');
+
+  const { TreeView } = lib;
+
+  assert(
+    TreeView && (typeof TreeView === 'function' || typeof TreeView === 'object'),
+    entry + ': TreeView export is missing'
+  );
+
+  const treeViewHtml = renderToString(
+    React.createElement(TreeView, {
+      defaultExpanded: ['beverages'],
+      defaultSelected: 'juice',
+      tree: [
+        {
+          id: 'beverages',
+          label: 'Beverages',
+          items: [{ id: 'juice', label: 'Juice' }]
+        },
+        { id: 'dairy', label: 'Dairy' }
+      ]
+    })
+  );
+
+  for (const needle of [
+    'role="tree"',
+    'role="group"',
+    'role="treeitem"',
+    'aria-level="1"',
+    'aria-level="2"',
+    'aria-posinset="1"',
+    'aria-setsize="2"',
+    'aria-selected="true"',
+    'aria-expanded="true"'
+  ]) {
+    assert(
+      treeViewHtml.includes(needle),
+      entry + ': rendered TreeView HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered TreeView');
 }
 
 const cjs = require('react95-tailwind');

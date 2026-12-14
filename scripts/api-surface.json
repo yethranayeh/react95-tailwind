@@ -139,6 +139,7 @@
       "TextInput",
       "ThemeProvider",
       "Tooltip",
+      "TreeView",
       "Window",
       "WindowContent",
       "WindowHeader",
@@ -174,6 +175,8 @@
       "Theme",
       "ThemeName",
       "TooltipProps",
+      "TreeLeaf",
+      "TreeViewProps",
       "WindowContentProps",
       "WindowHeaderProps",
       "WindowProps",
@@ -247,10 +250,6 @@
     "R95-23": {
       "values": ["Counter", "ProgressBar"],
       "types": ["CounterProps", "ProgressBarProps"]
-    },
-    "R95-24": {
-      "values": ["TreeView"],
-      "types": ["TreeLeaf", "TreeViewProps"]
     },
     "R95-25": {
       "values": ["DatePicker__UNSTABLE"],

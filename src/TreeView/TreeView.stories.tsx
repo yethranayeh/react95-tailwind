@@ -1,32 +1,32 @@
-import { ComponentMeta } from '@storybook/react';
 import React, { useCallback, useState } from 'react';
-import { GroupBox, TreeLeaf, TreeView } from 'react95';
-import styled from 'styled-components';
 import { Button } from '../Button/Button';
+import { GroupBox } from '../GroupBox';
+import { TreeView } from './index';
+import type { TreeLeaf } from './TreeView';
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
+// The old decorator's wrapper, kept as inline style props instead of a styled
+// wrapper
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-material)'
+    }}
+  >
+    {children}
+  </div>
+);
 
-  #cutout {
-    background: ${({ theme }) => theme.canvas};
-    padding: 1rem;
-    width: 250px;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-  }
-`;
-
-const Panel = styled.div`
-  padding: 2rem;
-`;
+// The old story panel, kept as inline style props instead of a styled wrapper
+const Panel = ({ children }: { children: React.ReactNode }) => (
+  <div style={{ padding: '2rem' }}>{children}</div>
+);
 
 export default {
   title: 'Controls/TreeView',
   component: TreeView,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof TreeView>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 const categories = [
   {
