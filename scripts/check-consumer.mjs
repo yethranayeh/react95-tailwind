@@ -20,15 +20,21 @@ const EMBEDDED_RUNTIME_MARKERS = [
 ];
 
 const SUPPORTED_VALUES = [
+  'Anchor',
+  'Avatar',
   'Button',
   'Checkbox',
   'Frame',
   'GroupBox',
+  'Handle',
+  'Hourglass',
   'MenuList',
   'MenuListItem',
+  'Monitor',
   'Radio',
   'Select',
   'SelectNative',
+  'Separator',
   'Slider',
   'StyledButton',
   'Tab',
@@ -517,6 +523,131 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered TreeView');
+
+  const { Anchor, Separator, Handle, Avatar, Monitor, Hourglass } = lib;
+
+  for (const [name, component] of [
+    ['Anchor', Anchor],
+    ['Separator', Separator],
+    ['Handle', Handle],
+    ['Avatar', Avatar],
+    ['Monitor', Monitor],
+    ['Hourglass', Hourglass]
+  ]) {
+    assert(
+      component && (typeof component === 'function' || typeof component === 'object'),
+      entry + ': ' + name + ' export is missing'
+    );
+  }
+
+  const anchorHtml = renderToString(
+    React.createElement(Anchor, { href: 'https://example.com/docs' }, 'Rex docs')
+  );
+
+  for (const needle of ['<a ', 'href="https://example.com/docs"', 'Rex docs']) {
+    assert(
+      anchorHtml.includes(needle),
+      entry + ': rendered Anchor HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Anchor');
+
+  const separatorHtml = renderToString(React.createElement(Separator, null));
+  const verticalSeparatorHtml = renderToString(
+    React.createElement(Separator, { orientation: 'vertical' })
+  );
+
+  for (const needle of ['role="separator"', 'aria-orientation="horizontal"']) {
+    assert(
+      separatorHtml.includes(needle),
+      entry + ': rendered Separator HTML is missing ' + needle
+    );
+  }
+
+  for (const needle of ['role="separator"', 'aria-orientation="vertical"']) {
+    assert(
+      verticalSeparatorHtml.includes(needle),
+      entry + ': rendered vertical Separator HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Separator');
+
+  const handleHtml = renderToString(
+    React.createElement(Handle, { title: 'Drag window' })
+  );
+
+  for (const needle of ['aria-hidden="true"', 'title="Drag window"']) {
+    assert(
+      handleHtml.includes(needle),
+      entry + ': rendered Handle HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Handle');
+
+  const avatarHtml = renderToString(
+    React.createElement(Avatar, {
+      alt: 'User avatar',
+      src: 'https://example.com/avatar.png'
+    })
+  );
+  const fallbackAvatarHtml = renderToString(
+    React.createElement(Avatar, null, 'RX')
+  );
+
+  for (const needle of [
+    '<img',
+    'alt="User avatar"',
+    'src="https://example.com/avatar.png"'
+  ]) {
+    assert(
+      avatarHtml.includes(needle),
+      entry + ': rendered Avatar HTML is missing ' + needle
+    );
+  }
+
+  assert(
+    fallbackAvatarHtml.includes('RX'),
+    entry + ': rendered Avatar fallback is missing its child text'
+  );
+
+  console.log('PASS ' + entry + ' rendered Avatar');
+
+  const monitorHtml = renderToString(
+    React.createElement(Monitor, null, 'System ready')
+  );
+
+  for (const needle of [
+    'data-testid="background"',
+    'inset-surface',
+    'System ready'
+  ]) {
+    assert(
+      monitorHtml.includes(needle),
+      entry + ': rendered Monitor HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Monitor');
+
+  const hourglassHtml = renderToString(
+    React.createElement(Hourglass, null)
+  );
+
+  for (const needle of [
+    'hourglass-image',
+    'data:image/gif',
+    'data:image/png'
+  ]) {
+    assert(
+      hourglassHtml.includes(needle),
+      entry + ': rendered Hourglass HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Hourglass');
 }
 
 const cjs = require('react95-tailwind');

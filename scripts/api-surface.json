@@ -122,15 +122,21 @@
   },
   "supported": {
     "values": [
+      "Anchor",
+      "Avatar",
       "Button",
       "Checkbox",
       "Frame",
       "GroupBox",
+      "Handle",
+      "Hourglass",
       "MenuList",
       "MenuListItem",
+      "Monitor",
       "Radio",
       "Select",
       "SelectNative",
+      "Separator",
       "Slider",
       "StyledButton",
       "Tab",
@@ -148,6 +154,8 @@
       "useTheme"
     ],
     "types": [
+      "AnchorProps",
+      "AvatarProps",
       "BorderStyles",
       "ButtonProps",
       "CheckboxProps",
@@ -159,12 +167,16 @@
       "FrameProps",
       "GroupBoxProps",
       "HTMLDataAttributes",
+      "HandleProps",
+      "HourglassProps",
       "MenuListItemProps",
       "MenuListProps",
+      "MonitorProps",
       "Orientation",
       "RadioProps",
       "SelectNativeProps",
       "SelectProps",
+      "SeparatorProps",
       "Sizes",
       "SliderOnChangeHandler",
       "SliderProps",
@@ -208,17 +220,6 @@
     }
   ],
   "pending": {
-    "R95-11": {
-      "values": ["Anchor", "Avatar", "Handle", "Hourglass", "Monitor", "Separator"],
-      "types": [
-        "AnchorProps",
-        "AvatarProps",
-        "HandleProps",
-        "HourglassProps",
-        "MonitorProps",
-        "SeparatorProps"
-      ]
-    },
     "R95-12": {
       "values": ["AppBar", "Toolbar"],
       "types": ["AppBarProps"]
