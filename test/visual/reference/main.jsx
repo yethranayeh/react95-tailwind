@@ -6,7 +6,7 @@
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -195,6 +195,28 @@ function TreeCase({ entry }) {
   return <TreeView ref={mark} {...entry.props} tree={entry.tree} />;
 }
 
+// The six primitives of the Primitives stage, selected by the case's `component`.
+const PRIMITIVES = {
+  anchor: Anchor,
+  separator: Separator,
+  handle: Handle,
+  avatar: Avatar,
+  monitor: Monitor,
+  hourglass: Hourglass,
+};
+
+// One Primitives-stage tree, built from the case's own fields so the fork fixture
+// renders the same one. All six components spread their remaining props onto the
+// measured element, so `data-subject` lands there directly and never on a wrapper.
+function PrimitivesCase({ entry }) {
+  const Component = PRIMITIVES[entry.component];
+  return (
+    <Component {...entry.props} data-subject=''>
+      {entry.children}
+    </Component>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -231,6 +253,8 @@ function Case({ entry, index }) {
     subject = <SliderCase entry={entry} />;
   } else if (entry.stage === 'tree') {
     subject = <TreeCase entry={entry} />;
+  } else if (entry.stage === 'primitives') {
+    subject = <PrimitivesCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
