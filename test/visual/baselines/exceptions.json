@@ -183,6 +183,26 @@
       "a11y": false,
       "maxDiffRatio": 0
     },
+    "slider-flat": {
+      "owner": "R95-18",
+      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2°C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[6].attrs.aria-valuetext"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "slider-labels": {
+      "owner": "R95-18",
+      "justification": "DOM only (1 path): the fork's thumb (`role=\"slider\"`) carries `aria-valuetext` from a labelled mark when the value equals one (2, the `2°C` mark), as R95-18 requires, while react95@4.0.0 sets no `aria-valuetext`. The accessibility snapshot does not differ (measured a11y: false), and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[6].attrs.aria-valuetext"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
     "tabs-body": {
       "owner": "R95-21",
       "justification": "DOM and accessibility (1 path): the fork defaults a `TabBody` to `role=\"tabpanel\"`, so a panel can be linked to the generated tab ids (`id` and `aria-labelledby` pass through untouched), while the reference renders a plain div with no role. The role reaches the accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key.",

@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -165,6 +165,13 @@ function TooltipCase({ entry }) {
   );
 }
 
+// One Slider-stage tree, built from the case's own fields so the reference fixture
+// renders the same one: `data-subject` goes on the wrapper `div` (both libraries spread
+// their remaining props onto it), and the cell still screenshots the whole track.
+function SliderCase({ entry }) {
+  return <Slider {...entry.props} {...markSubject(entry, 'slider')} />;
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -197,6 +204,8 @@ function Case({ entry, index }) {
     subject = <TabsCase entry={entry} />;
   } else if (entry.stage === 'tooltip') {
     subject = <TooltipCase entry={entry} />;
+  } else if (entry.stage === 'slider') {
+    subject = <SliderCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

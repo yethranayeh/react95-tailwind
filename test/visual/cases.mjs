@@ -2,10 +2,11 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Nine stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Ten stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
-// Tabs, Tab or TabBody (stage `tabs`), or Tooltip (stage `tooltip`).
+// Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), or Slider (stage
+// `slider`).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -25,8 +26,11 @@
 // Tabs stage it is the list root (`role="tablist"`), one tab inside that list (the one at
 // `subjectIndex`), or the standalone Tab or TabBody the case renders on its own; for the
 // Tooltip stage it is the tip span (both libraries spread their remaining props onto it),
-// or the Button child the case renders.
-// Never the wrapper: neither library forwards props to it, so nothing could mark it.
+// or the Button child the case renders; for the Slider stage it is the wrapper `div`,
+// which both libraries spread their remaining props onto, so `data-subject` lands there
+// and the cell still screenshots the whole track.
+// For every earlier stage, never the wrapper: neither library forwards props to it, so
+// nothing could mark it.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
 // Window's own props, `header` (optional) is `{ text, active, button }` for the
@@ -163,6 +167,26 @@ const tooltipCase = (id, { position = 'top', subject = 'tip' } = {}) => ({
   owner: 'R95-22',
   position,
   subject,
+});
+
+// One Slider-stage entry. The nine slider cases share this shape: `props` go straight to
+// Slider, and both libraries spread their remaining props onto the wrapper `div`, so
+// `subject` is always `'slider'` (the wrapper) -- the cell still screenshots the whole
+// track. Every case is uncontrolled with `defaultValue` so neither side needs a handler.
+// The four labelled marks are shared by `slider-labels` and `slider-flat`.
+const SLIDER_LABELLED_MARKS = [
+  { value: 0, label: '0°C' },
+  { value: 2, label: '2°C' },
+  { value: 4, label: '4°C' },
+  { value: 6, label: '6°C' },
+];
+
+const sliderCase = (id, { props = {} } = {}) => ({
+  id,
+  stage: 'slider',
+  owner: 'R95-18',
+  subject: 'slider',
+  props,
 });
 
 export const CASES = [
@@ -481,9 +505,35 @@ export const CASES = [
   tooltipCase('tooltip-left', { position: 'left' }),
   tooltipCase('tooltip-right', { position: 'right' }),
   tooltipCase('tooltip-trigger', { subject: 'button' }),
+
+  sliderCase('slider-default', { props: { defaultValue: 30 } }),
+  sliderCase('slider-marks', {
+    props: { marks: true, min: 0, max: 6, step: 1, defaultValue: 3 },
+  }),
+  sliderCase('slider-labels', {
+    props: { marks: SLIDER_LABELLED_MARKS, min: 0, max: 6, step: 1, defaultValue: 2 },
+  }),
+  sliderCase('slider-step-null', {
+    props: { step: null, marks: [{ value: 0 }, { value: 20 }, { value: 30 }], defaultValue: 20 },
+  }),
+  sliderCase('slider-flat', {
+    props: { variant: 'flat', marks: SLIDER_LABELLED_MARKS, min: 0, max: 6, step: 1, defaultValue: 2 },
+  }),
+  sliderCase('slider-disabled', {
+    props: { disabled: true, marks: true, min: 0, max: 6, step: 1, defaultValue: 2 },
+  }),
+  sliderCase('slider-flat-disabled', {
+    props: { variant: 'flat', disabled: true, marks: true, defaultValue: 2 },
+  }),
+  sliderCase('slider-vertical', {
+    props: { orientation: 'vertical', size: '80px', marks: true, min: 0, max: 6, step: 1, defaultValue: 2 },
+  }),
+  sliderCase('slider-bounds', {
+    props: { min: 6, max: 108, step: 10, defaultValue: 96 },
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
