@@ -2,11 +2,11 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Six stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Seven stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
-// MenuList or MenuListItem (stage `menu`). `text` is the cell's label. `focus` means the
-// case is captured with the subject focused. `form` means the button is rendered inside
-// a <form>.
+// MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`).
+// `text` is the cell's label. `focus` means the case is captured with the subject
+// focused. `form` means the button is rendered inside a <form>.
 //
 // `subject` names the element inside the cell that carries `data-subject`, which is
 // the element all four surfaces read (probe, DOM tree, aria snapshot, pixel cell). For
@@ -18,7 +18,10 @@
 // the Switch stage it is the hidden native input, which both libraries spread their
 // remaining props onto, so the whole control is one leaf read there; for the Menu stage
 // it is either the list itself (the `ul`) or one item of it (the `li` at
-// `subjectIndex`), because the item's own roving tabindex is what the case measures.
+// `subjectIndex`), because the item's own roving tabindex is what the case measures; for
+// the Select stage it is the custom control's trigger (`role="button"`, the element both
+// libraries spread their remaining props onto) or the native control's `select`.
+// Never the wrapper: neither library forwards props to it, so nothing could mark it.
 //
 // A window case's tree is described by the same data on both sides: `props` are the
 // Window's own props, `header` (optional) is `{ text, active, button }` for the
@@ -85,6 +88,32 @@ const menuCase = (
   subject,
   subjectIndex,
   focus,
+});
+
+// The three options every select case renders. Shared because both fixtures build the
+// list from the case data, and the selected one is always 'twenty', so the display
+// label is the same string on both sides.
+const SELECT_OPTIONS = [
+  { label: 'Ten', value: 'ten' },
+  { label: 'Twenty', value: 'twenty' },
+  { label: 'Thirty', value: 'thirty' },
+];
+
+// One Select-stage entry. The nine select cases share this shape: `component` selects
+// the custom control (`'select'`) or its native sibling (`'native'`), `options` is the
+// list both sides render, and `props` go to that component. `subject` follows from the
+// component: the custom control's trigger (`role="button"`, where both libraries spread
+// `data-subject`) or the native `select` (where they spread it instead). The wrapper is
+// never the subject -- neither library forwards props to it. The value is uncontrolled
+// with `defaultValue` so neither side needs an onChange to stay on 'twenty'.
+const selectCase = (id, { component = 'select', props = {} }) => ({
+  id,
+  stage: 'select',
+  owner: 'R95-17',
+  component,
+  subject: component === 'native' ? 'select' : 'trigger',
+  options: SELECT_OPTIONS,
+  props: { defaultValue: 'twenty', ...props },
 });
 
 export const CASES = [
@@ -317,9 +346,20 @@ export const CASES = [
     subject: 'menuitem',
     subjectIndex: 0,
   }),
+
+  selectCase('select-default', {}),
+  selectCase('select-flat', { props: { variant: 'flat' } }),
+  selectCase('select-width', { props: { width: '160px' } }),
+  selectCase('select-no-shadow', { props: { shadow: false } }),
+  selectCase('select-disabled', { props: { disabled: true } }),
+  selectCase('select-disabled-flat', { props: { variant: 'flat', disabled: true } }),
+
+  selectCase('select-native', { component: 'native' }),
+  selectCase('select-native-flat', { component: 'native', props: { variant: 'flat' } }),
+  selectCase('select-native-disabled', { component: 'native', props: { disabled: true } }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

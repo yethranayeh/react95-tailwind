@@ -1,15 +1,56 @@
-import React, { useMemo } from 'react';
+import React, { forwardRef, useMemo } from 'react';
+
+import { Button } from '../Button/Button';
+import { cn } from '../common/utils';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
+
 import {
-  StyledDropdownButton,
-  StyledDropdownIcon,
-  StyledFlatSelectWrapper,
-  StyledSelectWrapper
+  defaultSelectWrapperClasses,
+  dropdownButtonClasses,
+  dropdownIconClasses,
+  flatSelectWrapperClasses
 } from './Select.styles';
 
 import { SelectCommonProps, SelectOption } from './Select.types';
 
 const emptyArray: [] = [];
+
+type SelectWrapperProps = React.HTMLAttributes<HTMLDivElement> & {
+  /** The reference's transient `$disabled`: it paints, and never reaches the DOM. */
+  disabled?: boolean;
+  shadow?: boolean;
+};
+
+const DefaultSelectWrapper = forwardRef<HTMLDivElement, SelectWrapperProps>(
+  ({ children, className, disabled, shadow, ...otherProps }, ref) => (
+    <div
+      className={cn(
+        defaultSelectWrapperClasses({ disabled, shadow }),
+        className
+      )}
+      ref={ref}
+      {...otherProps}
+    >
+      {children}
+    </div>
+  )
+);
+
+DefaultSelectWrapper.displayName = 'SelectWrapper';
+
+const FlatSelectWrapper = forwardRef<HTMLDivElement, SelectWrapperProps>(
+  ({ children, className, disabled, ...otherProps }, ref) => (
+    <div
+      className={cn(flatSelectWrapperClasses({ disabled }), className)}
+      ref={ref}
+      {...otherProps}
+    >
+      {children}
+    </div>
+  )
+);
+
+FlatSelectWrapper.displayName = 'FlatSelectWrapper';
 
 export const useSelectCommon = <T,>({
   className,
@@ -48,22 +89,26 @@ export const useSelectCommon = <T,>({
 
   const DropdownButton = useMemo(
     () => (
-      <StyledDropdownButton
+      <Button
+        aria-hidden='true'
         as='div'
+        className={dropdownButtonClasses({ disabled, native, variant })}
         data-testid='select-button'
-        $disabled={disabled}
-        native={native}
         tabIndex={-1}
+        type='button'
         variant={variant === 'flat' ? 'flat' : 'raised'}
       >
-        <StyledDropdownIcon data-testid='select-icon' $disabled={disabled} />
-      </StyledDropdownButton>
+        <span
+          className={dropdownIconClasses({ disabled })}
+          data-testid='select-icon'
+        />
+      </Button>
     ),
     [disabled, native, variant]
   );
 
   const Wrapper = useMemo(
-    () => (variant === 'flat' ? StyledFlatSelectWrapper : StyledSelectWrapper),
+    () => (variant === 'flat' ? FlatSelectWrapper : DefaultSelectWrapper),
     [variant]
   );
 

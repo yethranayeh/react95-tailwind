@@ -1,16 +1,9 @@
 /* eslint-disable no-console */
 
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import {
-  GroupBox,
-  ScrollView,
-  Select,
-  SelectNative,
-  Window,
-  WindowContent
-} from 'react95';
-import styled from 'styled-components';
+import { GroupBox } from '../GroupBox';
+import { Window, WindowContent } from '../Window';
+import { Select, SelectNative } from './Select';
 import { PokemonOptions } from './Select.stories.data';
 import { SelectOption } from './Select.types';
 
@@ -21,28 +14,32 @@ const nativeOptions = options.map(option => ({
   value: String(option.value)
 }));
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-  fieldset,
-  fieldset {
-    margin-bottom: 2rem;
-  }
-  legend + * {
-    margin-bottom: 1rem;
-  }
-  #default-selects {
-    width: 200px;
-  }
-  #cutout > div {
-    width: 250px;
-    padding: 1rem;
-    background: ${({ theme }) => theme.canvas};
-    & > p {
-      margin-bottom: 2rem;
-    }
-  }
-`;
+// The old decorator's wrapper and its `#default-selects` and `#cutout` rules,
+// kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      background: 'var(--t-material)',
+      padding: '5rem'
+    }}
+  >
+    {children}
+  </div>
+);
+
+const defaultSelectsStyle: React.CSSProperties = {
+  width: '200px'
+};
+
+const cutoutStyle: React.CSSProperties = {
+  width: 250,
+  padding: '1rem',
+  background: 'var(--t-canvas)'
+};
+
+const cutoutParagraphStyle: React.CSSProperties = {
+  marginBottom: '2rem'
+};
 
 const onChange = <T,>(
   selectedOption: SelectOption<T>,
@@ -52,12 +49,12 @@ const onChange = <T,>(
 export default {
   title: 'Controls/Select',
   component: Select,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof Select>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
-    <div id='default-selects'>
+    <div id='default-selects' style={defaultSelectsStyle}>
       <GroupBox label='default'>
         <Select
           defaultValue={2}
@@ -108,8 +105,8 @@ export function Flat() {
   return (
     <Window>
       <WindowContent>
-        <ScrollView id='cutout'>
-          <p>
+        <div id='cutout' style={cutoutStyle}>
+          <p style={cutoutParagraphStyle}>
             When you want to use Select on a light background (like scrollable
             content), just use the flat variant:
           </p>
@@ -144,7 +141,7 @@ export function Flat() {
               options={nativeOptions}
             />
           </GroupBox>
-        </ScrollView>
+        </div>
       </WindowContent>
     </Window>
   );

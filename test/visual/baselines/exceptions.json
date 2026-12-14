@@ -118,6 +118,70 @@
       "dom": [],
       "a11y": false,
       "maxDiffRatio": 0.006
+    },
+    "select-default": {
+      "owner": "R95-17",
+      "justification": "DOM only (2 paths): the fork removes the reference's positive trigger `tabIndex=1` as the task's deliberate interaction change -- a positive tabindex takes focus before every `0` in the document, so the trigger jumped the queue; it is still a tab stop, at `0`. The second path is the decoration: both libraries render it through `Button` as a div, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex",
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "select-flat": {
+      "owner": "R95-17",
+      "justification": "DOM only (2 paths): the fork removes the reference's positive trigger `tabIndex=1` as the task's deliberate interaction change -- a positive tabindex takes focus before every `0` in the document, so the trigger jumped the queue; it is still a tab stop, at `0`. The second path is the decoration: both libraries render it through `Button` as a div, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex",
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "select-width": {
+      "owner": "R95-17",
+      "justification": "DOM only (2 paths): the fork removes the reference's positive trigger `tabIndex=1` as the task's deliberate interaction change -- a positive tabindex takes focus before every `0` in the document, so the trigger jumped the queue; it is still a tab stop, at `0`. The second path is the decoration: both libraries render it through `Button` as a div, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex",
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "select-no-shadow": {
+      "owner": "R95-17",
+      "justification": "DOM only (2 paths): the fork removes the reference's positive trigger `tabIndex=1` as the task's deliberate interaction change -- a positive tabindex takes focus before every `0` in the document, so the trigger jumped the queue; it is still a tab stop, at `0`. The second path is the decoration: both libraries render it through `Button` as a div, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.tabindex",
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "select-disabled": {
+      "owner": "R95-17",
+      "justification": "DOM only (1 path): the decoration is rendered through `Button` as a div by both libraries, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. A disabled trigger carries no tabindex on either side, so the task's deliberate removal of the reference's positive `tabIndex=1` records nothing here. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "select-disabled-flat": {
+      "owner": "R95-17",
+      "justification": "DOM only (1 path): the decoration is rendered through `Button` as a div by both libraries, and the fork's Button writes its own `type=\"button\"` default to that div while styled-components drops `type` as invalid for a div. A disabled trigger carries no tabindex on either side, so the task's deliberate removal of the reference's positive `tabIndex=1` records nothing here. Nothing paints differently: no differing computed key, and 0 differing pixels on all four pixel themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].attrs.type"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
     }
   }
 }

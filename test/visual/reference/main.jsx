@@ -6,7 +6,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ThemeProvider, createGlobalStyle } from 'styled-components';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, styleReset } from 'react95';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, styleReset } from 'react95';
 import rawThemes from 'react95/dist/themes';
 import msSansSerifUrl from 'react95/dist/fonts/ms_sans_serif.woff2?url';
 import msSansSerifBoldUrl from 'react95/dist/fonts/ms_sans_serif_bold.woff2?url';
@@ -102,6 +102,15 @@ function MenuCase({ entry }) {
   );
 }
 
+// One Select control, built from the case's own fields so the fork fixture renders the
+// same tree with the same props. Both libraries spread the props they do not consume
+// onto the measured element -- the custom control's trigger or the native `select` -- so
+// `data-subject` lands there and never on the wrapper.
+function SelectCase({ entry }) {
+  const Control = entry.component === 'native' ? SelectNative : Select;
+  return <Control {...entry.props} options={entry.options} {...markSubject(entry, entry.subject)} />;
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -128,6 +137,8 @@ function Case({ entry, index }) {
     subject = <Control {...entry.props} label={entry.label} {...markSubject(entry, 'input')} />;
   } else if (entry.stage === 'menu') {
     subject = <MenuCase entry={entry} />;
+  } else if (entry.stage === 'select') {
+    subject = <SelectCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
