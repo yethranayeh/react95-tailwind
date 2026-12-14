@@ -12,7 +12,7 @@ export default defineConfig({
       formats: ["es", "cjs"],
       fileName: (format) => `index.${format === "es" ? "mjs" : "cjs"}`,
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: [/^react($|\/)/, /^react-dom($|\/)/],
       output: {
         globals: {
@@ -23,8 +23,9 @@ export default defineConfig({
           "react-dom/client": "ReactDOM",
         },
         assetFileNames: (assetInfo) => {
-          if (assetInfo.name === 'style.css') return 'index.css';
-          return assetInfo.name;
+          const originalName = assetInfo.originalFileName ?? assetInfo.name;
+          if (originalName === 'style.css') return 'index.css';
+          return originalName;
         },
       },
     },
