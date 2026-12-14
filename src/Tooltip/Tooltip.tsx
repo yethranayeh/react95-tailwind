@@ -261,7 +261,7 @@ const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(
       >
         <span
           className={cn(
-            'absolute z-[1] p-1 border-2 border-border-darkest bg-tooltip text-center text-[1rem] [box-shadow:var(--shadow-tooltip)]',
+            'absolute z-[1] box-content p-1 border-2 border-border-darkest bg-tooltip text-center text-[1rem] [box-shadow:var(--shadow-tooltip)]',
             show ? 'block' : 'hidden',
             placementClasses[position],
             className
