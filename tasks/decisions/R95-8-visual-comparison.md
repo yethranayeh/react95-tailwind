@@ -713,3 +713,47 @@ A7, re-encodes it unmutated and then mutated on the red byte of a prefix of its 
 **Not yet validated in CI.** macOS cannot reproduce the container's rasterisation, so the next CI
 run is the real validation. The self-test reports 18 PASS on macOS; there is no CI result for this
 change yet.
+
+## Addendum (2026-12-14): the unrecorded pixel floor
+
+Everything above, including all addenda, is left as written; each records the totals it was
+measured at.
+
+**What failed.** PR #28's `check:visual` failed once with:
+
+```
+UNEXPECTED frame-field: pixels 0.04% > 0.00%
+```
+
+Computed styles, DOM and a11y were 0, and the same commit passed on a rerun. `frame-field`
+renders `Aa 123`, and the change only added scoped `.slider-*` classes, so nothing in the
+component could have caused the 0.04%: it is the text-antialias wobble the determinism checks
+already bound at 16 px on the reference and 24 px on the fork between fresh Chromium sessions
+(14 px was the observed fork fringe, 0.058% of a 24,000 px cell). The fork-vs-reference
+comparison had no recorded pixel maximum for that case, so it still held the case to byte
+identity (`0.00%`) and failed on the wobble.
+
+**The rule.** `PIXEL_FLOOR_RATIO` is `24 / 24000` (0.10%, 24 px of a 24,000 px cell), the
+gate's own guard band, not a component tolerance. In `applyExceptions` the effective pixel
+bound is `recordedRatio > 0 ? recordedRatio + PIXEL_PLATFORM_TOLERANCE : PIXEL_FLOOR_RATIO`.
+A case with no exception entry, and a case whose entry records other surfaces with
+`maxDiffRatio: 0`, both have no recorded pixel maximum and get the floor. Exactly 24 px passes
+(`>` stays the failure test); anything above 0.10% still fails. Recorded maxima keep their
+existing maximum plus 1.00 pp (`PIXEL_PLATFORM_TOLERANCE`, 240 px of the cell) cross-platform
+budget. The computed, DOM and a11y rules and the comparison normalisations are unchanged.
+
+**Visibility.** `applyExceptions` returns a third map, `withinFloor`, for every case with no
+recorded pixel maximum whose ratio is above 0 but within the floor: `{ stage, pixels }` with
+`maxDiffRatio: 0` and `allowedRatio: PIXEL_FLOOR_RATIO`. The report carries it in `summary`
+and in a "Within the pixel floor" table (`case | stage | differing | ratio | allowed`), and
+`printSummary` prints each case as `WITHIN FLOOR <case>: <differing>/<total> px (<ratio>, floor
+0.10%)` plus `within floor: N cases`, so a creeping change is visible while it passes. Cases
+with a recorded maximum are already known differences and are not repeated there.
+
+**D3 proves the floor.** With the case's exception entry removed, D3 mutates a real fork cell
+from the first session through `comparePixels` at the gate's default options and feeds the
+resulting numbers to `applyExceptions`: 24 altered px (0.10%) passes and is reported in
+`withinFloor` with 24 differing pixels, 25 altered px (0.104%) fails as a pixel difference
+carrying `maxDiffRatio: 0` and `allowedRatio === PIXEL_FLOOR_RATIO`, and a 10x10 block
+(100 px, 0.42%) fails. The self-test still reports 18 assertions (A1–A8, B1–B4, C1–C2,
+D1–D4); D1 and D2 are unchanged.

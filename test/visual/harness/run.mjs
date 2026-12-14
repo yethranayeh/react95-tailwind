@@ -508,7 +508,7 @@ async function main() {
     );
   }
   const exceptions = await loadExceptions(exceptionsFile);
-  const { unexpected, resolved } = applyExceptions(observations, exceptions);
+  const { unexpected, resolved, withinFloor } = applyExceptions(observations, exceptions);
 
   const parameters = {
     themes: [...COMPARISON_THEMES],
@@ -528,6 +528,7 @@ async function main() {
     exceptions,
     unexpected,
     resolved,
+    withinFloor,
     drift: collected.drift,
   });
 

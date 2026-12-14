@@ -3,7 +3,7 @@
 // to decide whether a difference is a port bug or an accepted gap.
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { PIXEL_PLATFORM_TOLERANCE } from './compare.mjs';
+import { PIXEL_FLOOR_RATIO, PIXEL_PLATFORM_TOLERANCE } from './compare.mjs';
 
 const pct = (value) => `${((value ?? 0) * 100).toFixed(2)}%`;
 
@@ -15,9 +15,13 @@ const pixelAllowed = (pixels) => pixels.allowedRatio ?? pixels.maxDiffRatio ?? 0
 const pixelBoundParts = (pixels) => {
   const recorded = pixels.maxDiffRatio ?? 0;
   const allowed = pixelAllowed(pixels);
-  return allowed > recorded
-    ? `${pct(allowed)} (recorded ${pct(recorded)} + ${pct(PIXEL_PLATFORM_TOLERANCE)} platform budget)`
-    : pct(allowed);
+  if (recorded > 0 && allowed > recorded) {
+    return `${pct(allowed)} (recorded ${pct(recorded)} + ${pct(PIXEL_PLATFORM_TOLERANCE)} platform budget)`;
+  }
+  if (recorded === 0 && allowed > 0) {
+    return `${pct(allowed)} (floor, no recorded maximum)`;
+  }
+  return pct(allowed);
 };
 
 const pixelBoundDetail = (pixels) => `at most ${pixelBoundParts(pixels)}`;
@@ -110,6 +114,7 @@ export function buildReport({
   exceptions,
   unexpected,
   resolved,
+  withinFloor = {},
   drift,
 }) {
   const caseIds = Object.keys(observations).sort();
@@ -166,6 +171,17 @@ export function buildReport({
       dom: Object.values(resolved).reduce((sum, entry) => sum + entry.dom.length, 0),
       a11y: Object.values(resolved).filter((entry) => entry.a11y).length,
     },
+    withinFloor: {
+      cases: Object.keys(withinFloor).length,
+      totalDifferingPixels: Object.values(withinFloor).reduce(
+        (sum, entry) => sum + (entry.pixels?.differingPixels ?? 0),
+        0
+      ),
+      worstRatio: Object.values(withinFloor).reduce(
+        (worst, entry) => Math.max(worst, entry.pixels?.ratio ?? 0),
+        0
+      ),
+    },
     recorded: {
       cases: Object.keys(exceptions?.cases ?? {}).length,
       owners: known.owners,
@@ -182,6 +198,7 @@ export function buildReport({
     cases,
     unexpected,
     resolved,
+    withinFloor,
     knownDifferences: known,
     drift,
   };
@@ -316,6 +333,32 @@ function markdown(report) {
   }
   lines.push('');
 
+  lines.push('## Within the pixel floor');
+  lines.push('');
+  lines.push(
+    `Unrecorded pixel differences within the ${pct(PIXEL_FLOOR_RATIO)} (24 px) floor. They pass, but are listed so a creeping change stays visible.`
+  );
+  lines.push('');
+  const floorRows = Object.keys(report.withinFloor ?? {})
+    .sort()
+    .map((id) => {
+      const entry = report.withinFloor[id];
+      const pixels = entry.pixels;
+      return [
+        id,
+        entry.stage,
+        `${pixels.differingPixels}/${pixels.totalPixels} px`,
+        pct(pixels.ratio),
+        pct(pixels.allowedRatio),
+      ];
+    });
+  if (floorRows.length === 0) {
+    lines.push('None.');
+  } else {
+    lines.push(...table(['case', 'stage', 'differing', 'ratio', 'allowed'], floorRows));
+  }
+  lines.push('');
+
   lines.push('## Resolved exceptions to remove');
   lines.push('');
   const removed = resolvedRows(report);
@@ -402,7 +445,11 @@ function markdown(report) {
   );
   lines.push('');
   lines.push(
-    `- A case with a recorded pixel maximum is allowed that maximum plus a ${pct(PIXEL_PLATFORM_TOLERANCE)} cross-platform budget (240 px of a 24,000 px cell). The maxima are recorded on macOS and CI runs the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 32 recorded maxima in one direction, worst +0.35 pp (\`button-raised-active\` 4.65% against 4.30%, \`frame-inside-shadow\` 11.21% against 11.00%, \`button-fullwidth\` 23.16% against 23.10%). The budget is absolute rather than proportional because the overshoots do not scale with the case's ratio: the worst was on a 4.30% case and the 23.10% case overshot 0.06 pp, so a proportional band would allow the most where the drift is smallest. It applies only to cases with a recorded maximum; a case with no exception still tolerates zero differing pixels.`
+    `- A case with a recorded pixel maximum is allowed that maximum plus a ${pct(PIXEL_PLATFORM_TOLERANCE)} cross-platform budget (240 px of a 24,000 px cell). The maxima are recorded on macOS and CI runs the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 32 recorded maxima in one direction, worst +0.35 pp (\`button-raised-active\` 4.65% against 4.30%, \`frame-inside-shadow\` 11.21% against 11.00%, \`button-fullwidth\` 23.16% against 23.10%). The budget is absolute rather than proportional because the overshoots do not scale with the case's ratio: the worst was on a 4.30% case and the 23.10% case overshot 0.06 pp, so a proportional band would allow the most where the drift is smallest. It applies only to a case with a recorded maximum, and a difference above the budget still fails.`
+  );
+  lines.push('');
+  lines.push(
+    `- A case with no recorded pixel maximum -- no exception entry, or an entry that records other surfaces with \`maxDiffRatio: 0\` -- is allowed at most the ${pct(PIXEL_FLOOR_RATIO)} floor, 24 px of a 24,000 px cell. That is the gate's own guard band, not a component tolerance: PR #28's \`check:visual\` failed once with \`UNEXPECTED frame-field: pixels 0.04% > 0.00%\` and passed on a rerun of the same commit, the text-antialias wobble \`frame-field\` (\`Aa 123\`) shows between launches and that the determinism checks bound at 16 px on the reference and 24 px on the fork. A difference above the floor still fails. A case with no recorded maximum whose pixels differ within the floor is listed under "Within the pixel floor" with its differing pixels and ratio, so a creeping change stays visible even while it passes.`
   );
   lines.push('');
   lines.push(
@@ -446,6 +493,13 @@ export function printSummary(report) {
   console.log(
     `pixel platform budget: ${pct(PIXEL_PLATFORM_TOLERANCE)} on cases with a recorded maximum`
   );
+  for (const id of Object.keys(report.withinFloor ?? {}).sort()) {
+    const pixels = report.withinFloor[id].pixels;
+    console.log(
+      `WITHIN FLOOR ${id}: ${pixels.differingPixels}/${pixels.totalPixels} px (${pct(pixels.ratio)}, floor ${pct(pixels.allowedRatio)})`
+    );
+  }
+  console.log(`within floor: ${summary.withinFloor?.cases ?? 0} cases`);
   for (const id of Object.keys(report.unexpected).sort()) {
     const entry = report.unexpected[id];
     const parts = [];

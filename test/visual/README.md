@@ -132,8 +132,11 @@ falls back to `DEFAULT_OWNER` — `R95-6`, the task that owned the comparison wh
 Button cases were recorded. A recorded difference therefore carries the task whose port owns it.
 
 - A differing key or path that is not recorded fails the run.
-- A pixel ratio above the recorded maximum fails the run. A case with no exception tolerates
-  no pixel difference at all.
+- A pixel ratio above its bound fails the run: a recorded maximum plus the 1.00%
+  cross-platform budget, or the 0.10% (24 px) floor when no pixel maximum is recorded.
+- A case with no recorded pixel maximum that differs within the 24 px floor passes and is
+  listed under "Within the pixel floor" in the report (and printed as `WITHIN FLOOR <case>`
+  plus `within floor: N cases`), so a creeping change stays visible before it fails.
 - A recorded difference that has disappeared is listed under "Resolved exceptions to remove",
   with the file to edit. It does not fail the run.
 - A missing exception file is a setup error: there is nothing to compare against.
@@ -150,9 +153,19 @@ the same pinned Chromium build on Linux: the first Linux run exceeded 19 of the 
 maxima in one direction, worst +0.35 points (`button-raised-active` 4.65% against 4.30%).
 The budget is absolute because the overshoots do not scale with the case's ratio — the 23.10%
 case overshot 0.06 points — so a proportional band would allow the most where the drift is
-smallest. It applies only to cases with a recorded maximum: a new case, or a case whose pixels
-were never recorded, still tolerates zero differing pixels, and a drift above the budget still
-fails.
+smallest. A recorded maximum keeps its maximum plus the 1.00% budget, and a drift above the
+budget still fails.
+
+A case with no recorded pixel maximum — no exception entry, or an entry that records other
+surfaces with `maxDiffRatio: 0` — is allowed at most the 0.10% floor, 24 pixels of a 24,000 px
+cell. That is the gate's own guard band, not a component tolerance: PR #28's `check:visual`
+failed once with `UNEXPECTED frame-field: pixels 0.04% > 0.00%` and passed on a rerun of the
+same commit; computed styles, DOM and a11y were 0, and the change only added scoped `.slider-*`
+classes while `frame-field` renders `Aa 123`, the same text-antialias wobble the determinism
+checks bound at 16 px on the reference and 24 px on the fork. A difference above the floor
+still fails. Every unrecorded case inside the floor is listed under "Within the pixel floor"
+in the report with its differing pixels and ratio, so a creeping change is visible even while
+it passes.
 
 Pixels are compared on four themes (`original`, `blackAndWhite`, `blue`, `candy`); computed
 styles cover all 59 reference themes.
@@ -205,8 +218,12 @@ every image that is over it.
 
 D proves the pixel budget rather than the baseline it was measured from: it uses the exception
 file's recorded maximum when there is one, and a representative synthetic maximum on a real case
-when there is none, so the bound stays proven for a case that records nothing.
-D's last assertion proves the zero-width bevel normalisation on the probe's own `normalise`: two
+when there is none, so the bound stays proven for a case that records nothing. D3 removes the
+case's exception entry and mutates a real fork cell from the first session through
+`comparePixels` at the gate's default options: exactly 24 altered px passes and is reported in
+`withinFloor` with 24 differing pixels, 25 altered px fails as a pixel difference with
+`maxDiffRatio: 0` and `allowedRatio === PIXEL_FLOOR_RATIO`, and a 10x10 block (100 px, 0.42%)
+fails. D's last assertion proves the zero-width bevel normalisation on the probe's own `normalise`: two
 bevels that paint nothing collapse to one record, while a border that paints still differs on its
 width and style.
 
