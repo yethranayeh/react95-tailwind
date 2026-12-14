@@ -131,6 +131,7 @@
       "Radio",
       "Select",
       "SelectNative",
+      "Slider",
       "StyledButton",
       "Tab",
       "TabBody",
@@ -164,6 +165,8 @@
       "SelectNativeProps",
       "SelectProps",
       "Sizes",
+      "SliderOnChangeHandler",
+      "SliderProps",
       "TabBodyProps",
       "TabProps",
       "TabsProps",
@@ -236,10 +239,6 @@
         "TableProps",
         "TableRowProps"
       ]
-    },
-    "R95-18": {
-      "values": ["Slider"],
-      "types": ["SliderOnChangeHandler", "SliderProps"]
     },
     "R95-19": {
       "values": ["ColorInput", "NumberInput"],
