@@ -1,3 +1,4 @@
+import React from 'react';
 import { useGlobals } from 'storybook/manager-api';
 
 import { themes } from '../../src/TailwindTheme/themes';

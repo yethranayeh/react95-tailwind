@@ -1,3 +1,4 @@
+import React from 'react';
 import type { Theme } from '../../src/types';
 
 export function ThemeButton({
