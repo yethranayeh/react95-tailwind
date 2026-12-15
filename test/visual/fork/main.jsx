@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell, NumberInput, ColorInput } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -349,6 +349,15 @@ function Case({ entry, index }) {
         <ScrollViewCase entry={entry} />
       ) : (
         <TableCase entry={entry} />
+      );
+  } else if (entry.stage === 'inputs') {
+    // Both libraries spread their remaining props onto the measured element: NumberInput's
+    // wrapper `div`, ColorInput's native `input[type=color]`.
+    subject =
+      entry.component === 'numberinput' ? (
+        <NumberInput {...entry.props} {...markSubject(entry, 'wrapper')} />
+      ) : (
+        <ColorInput {...entry.props} {...markSubject(entry, 'input')} />
       );
   } else {
     const button = (

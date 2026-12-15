@@ -642,6 +642,151 @@
       ],
       "a11y": false,
       "maxDiffRatio": 0
+    },
+    "color-input-default": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-disabled": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-disabled-flat": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-flat": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-focus": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-labelled": {
+      "owner": "R95-19",
+      "justification": "Accessibility only: the task requires a labelled keyboard path to the picker, and this case passes the caller's `aria-label=\"Accent color\"`, which both libraries spread onto the native `input[type=color]`, so no DOM path differs; the name reaches Chromium's accessibility snapshot, which differs as measured because react95@4.0.0 leaves the control's accessible name unset. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "color-input-value": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label=\"Color\"` (recorded path `root.attrs.aria-label`); react95@4.0.0 sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "number-input-auto-width": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "number-input-default": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "number-input-disabled": {
+      "owner": "R95-19",
+      "justification": "DOM, accessibility and pixels: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. No computed key differs across all 59 themes; the recorded pixel difference is the reference-fixture artifact described next. The recorded pixel difference is a reference-fixture cascade artifact, exactly like `checkbox-focus` under R95-16: styled-components' generated disabled-arrow rules are not theme-scoped, so after the 59-theme sweep the last generated copy wins (`rgb(145,148,75)` border, `rgb(224,225,198)` shadow) instead of the current theme's (`rgb(132,133,132)` / `rgb(254,254,254)`); the fork paints the current theme. In a fresh single-theme session fork and reference are byte-identical (0 px, verified by the stage's committed fix evidence), and the recorded maximum is 0.2% while the record run observed 33/24/27/36 px (0.14%/0.10%/0.11%/0.15%) across original, blackAndWhite, blue and candy.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0.002
+    },
+    "number-input-disabled-flat": {
+      "owner": "R95-19",
+      "justification": "DOM, accessibility and pixels: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. No computed key differs across all 59 themes; the recorded pixel difference is the reference-fixture artifact described next. The recorded pixel difference is a reference-fixture cascade artifact, exactly like `checkbox-focus` under R95-16: styled-components' generated disabled-arrow rules are not theme-scoped, so after the 59-theme sweep the last generated copy wins (`rgb(145,148,75)` border, `rgb(224,225,198)` shadow) instead of the current theme's (`rgb(132,133,132)` / `rgb(254,254,254)`); the fork paints the current theme. In a fresh single-theme session fork and reference are byte-identical (0 px, verified by the stage's committed fix evidence), and the recorded maximum is 0.2% while the record run observed 33/33/27/36 px (0.14%/0.14%/0.11%/0.15%) across original, blackAndWhite, blue and candy.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0.002
+    },
+    "number-input-flat": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "number-input-readonly": {
+      "owner": "R95-19",
+      "justification": "DOM, accessibility and pixels: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. No computed key differs across all 59 themes; the recorded pixel difference is the reference-fixture artifact described next. The recorded pixel difference is a reference-fixture cascade artifact, exactly like `checkbox-focus` under R95-16: styled-components' generated disabled-arrow rules are not theme-scoped, so after the 59-theme sweep the last generated copy wins (`rgb(145,148,75)` border, `rgb(224,225,198)` shadow) instead of the current theme's (`rgb(132,133,132)` / `rgb(254,254,254)`); the fork paints the current theme. In a fresh single-theme session fork and reference are byte-identical (0 px, verified by the stage's committed fix evidence), and the recorded maximum is 0.2% while the record run observed 33/24/27/36 px (0.14%/0.10%/0.11%/0.15%) across original, blackAndWhite, blue and candy.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0.002
+    },
+    "number-input-step": {
+      "owner": "R95-19",
+      "justification": "DOM and accessibility only: the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label=\"Increment value\"` and `aria-label=\"Decrement value\"` (recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); react95@4.0.0 leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.children[1].children[0].attrs.aria-label",
+        "root.children[1].children[1].attrs.aria-label"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
     }
   }
 }

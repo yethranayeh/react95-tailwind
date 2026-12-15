@@ -12,10 +12,10 @@ for consumers.
 The design record — what is compared, which probe, which normalisations, which exceptions —
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
-**Status.** Implemented and passing, with fifty recorded differences. `npm run check:visual`
-passes over 148 cases in fourteen stages: 0 differing computed keys across 0 cases, 195 DOM paths
-across 47 cases, 17 recorded accessibility cases and 2 of 148 pixel cases, and
-`known differences: 50 cases recorded (R95-11: 3, R95-12: 4, R95-13: 9, R95-14: 3, R95-16: 3, R95-17: 6, R95-18: 2, R95-21: 6, R95-22: 5, R95-24: 9)`.
+**Status.** Implemented and passing, with sixty-four recorded differences. `npm run check:visual`
+passes over 162 cases in fifteen stages: 0 differing computed keys across 0 cases, 215 DOM paths
+across 60 cases, 31 recorded accessibility cases and 5 of 162 pixel cases, and
+`known differences: 64 cases recorded (R95-11: 3, R95-12: 4, R95-13: 9, R95-14: 3, R95-16: 3, R95-17: 6, R95-18: 2, R95-19: 14, R95-21: 6, R95-22: 5, R95-24: 9)`.
 R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
 the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. R95-20 extended the harness
 with a third stage, the Window stage, in `tasks/decisions/R95-20-window-family.md`, R95-15
@@ -24,7 +24,8 @@ fifth, the Switch stage, in `tasks/decisions/R95-16-radio-checkbox.md`, R95-13 a
 Menu stage, in `tasks/decisions/R95-13-menulist.md`, R95-17 a seventh, the Select stage,
 R95-21 an eighth, the Tabs stage, R95-22 a ninth, the Tooltip stage, R95-18 a tenth, the
 Slider stage, R95-24 an eleventh, the TreeView stage, R95-11 a twelfth, the Primitives stage,
-and R95-12 a thirteenth, the Toolbar stage, and R95-14 a fourteenth, the Table stage.
+R95-12 a thirteenth, the Toolbar stage, R95-14 a fourteenth, the Table stage, and R95-19 a
+fifteenth, the Inputs stage, in `tasks/decisions/R95-19-number-color-input.md`.
 Section 11 of the
 design record and its addenda say what the comparison found.
 
@@ -32,13 +33,13 @@ design record and its addenda say what the comparison found.
 
 | Path         | Contents                                                                                                              |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `cases.mjs`  | The shared case list both entries consume: 14 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider, 9 TreeView, 11 Primitives, 9 Toolbar and AppBar and 9 Table and ScrollView cases; none exists on one side |
+| `cases.mjs`  | The shared case list both entries consume: 162 cases — 14 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider, 9 TreeView, 11 Primitives, 9 Toolbar and AppBar, 9 Table and ScrollView and 14 Inputs; none exists on one side |
 | `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
-| `layout.mjs` | Fourteen stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                  |
+| `layout.mjs` | Fifteen stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document                  |
 | `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |
 | `fork/`      | The fork-side entry, which imports the repository's `src/index.ts`                                                    |
 | `harness/`   | `build`, `server`, `capture`, `probe`, `dom`, `a11y`, `compare`, `report`, `run`, `self-test`                         |
-| `baselines/` | The 56 committed reference images (4 themes x 14 stages) and `exceptions.json`                                        |
+| `baselines/` | The 60 committed reference images (4 themes x 15 stages) and `exceptions.json`                                        |
 | `.out/`      | Generated screenshots, probe tables and reports; not committed                                                        |
 
 ## Install
@@ -59,7 +60,7 @@ container already ships the browser.
 | Command                            | What it does                                                                                                                                                                                                                          |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run check:visual`             | Builds both sides, captures them in one Chromium, compares all four surfaces and applies `baselines/exceptions.json`. Exits 0 on pass, 1 on an unexpected difference or reference drift, 2 on a setup error                           |
-| `npm run check:visual -- --record` | Re-records the 56 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
+| `npm run check:visual -- --record` | Re-records the 60 reference images (reference side only) and `exceptions.json` from the current fork — at parity the exception file comes out empty — then runs the whole check and exits on its result                               |
 | `npm run check:visual:self-test`   | The harness proof: 18 assertions over determinism, mutation with isolation, the structure of the two documents, the pixel budget and the zero-width bevel normalisation. Determinism is bounded, not exact: the reference at 16 px per cell and 320 px per stage image, the fork at 24 px per cell, and A7 and A8 prove both bounds still fail a real change. Exits 0 on pass, 1 on a failed assertion, 2 on a setup error |
 
 ## How it compares
@@ -90,8 +91,8 @@ in the report legend.
 
 ## Exceptions
 
-A known difference is recorded per case in `baselines/exceptions.json`. The file holds **fifty**
-entries today — three owned by `R95-11`, four by `R95-12`, nine by `R95-13`, three by `R95-14`, three by `R95-16`, six by `R95-17`, two by `R95-18`, six by
+A known difference is recorded per case in `baselines/exceptions.json`. The file holds **sixty-four**
+entries today — three owned by `R95-11`, four by `R95-12`, nine by `R95-13`, three by `R95-14`, three by `R95-16`, six by `R95-17`, two by `R95-18`, fourteen by `R95-19`, six by
 `R95-21`, five by `R95-22` and nine by `R95-24`:
 
 | Case | Surface | Why it is accepted |
@@ -118,6 +119,10 @@ entries today — three owned by `R95-11`, four by `R95-12`, nine by `R95-13`, t
 | `toolbar-named` (5 paths) | DOM and accessibility | the fork's named toolbar is a `role="toolbar"` composite widget with `aria-orientation="horizontal"` and a roving `tabindex` on its three Buttons (`0` on the active first Button, `-1` on the other two), as R95-12's keyboard model requires; `react95@4.0.0` renders a plain div with neither attribute and sets no tabindex on its children. The role and orientation reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes |
 | `toolbar-input`, `toolbar-popup` (4 paths each) | DOM and accessibility | the same `role`, `aria-orientation` and roving `tabindex` on the toolbar's two Buttons (`0` on the active first, `-1` on the second). In `toolbar-input` the TextInput between the buttons is not a toolbar candidate, so its input keeps its own tab stop with no tabindex change and records no path; in `toolbar-popup` the `<Button aria-haspopup="listbox">` trigger is excluded from the roving set, so it carries no tabindex on either side and records no path. The role and orientation reach the accessibility snapshot. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes |
 | `toolbar-focus` (1 path) | DOM and accessibility | the case measures the focused first Button, so only its own roving `tabindex` (`0`, because it is the active item) is recorded against the reference's none; the toolbar's `role="toolbar"` still reaches the accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes with both sides matching `:focus-visible`, no differing computed key across all 59 themes |
+| `number-input-default`, `number-input-step`, `number-input-flat`, `number-input-auto-width` (2 paths each) | DOM and accessibility | the task requires one set of steppers with accessible names, so the fork's two stepper buttons carry `aria-label="Increment value"` and `aria-label="Decrement value"` (the recorded paths `root.children[1].children[0].attrs.aria-label` and `root.children[1].children[1].attrs.aria-label`); `react95@4.0.0` leaves both unlabelled, and the names reach Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes |
+| `number-input-disabled`, `number-input-disabled-flat`, `number-input-readonly` (2 paths each) | DOM, accessibility and pixels | the same two `aria-label` paths and accessibility difference as the other number-input cases. The recorded pixel difference is a reference-fixture cascade artifact, exactly like `checkbox-focus` under R95-16: styled-components' generated disabled-arrow rules are not theme-scoped, so after the 59-theme sweep the last generated copy wins (`rgb(145,148,75)` border, `rgb(224,225,198)` shadow) instead of the current theme's (`rgb(132,133,132)` / `rgb(254,254,254)`); the fork paints the current theme. In a fresh single-theme session fork and reference are byte-identical (0 px), and the recorded maximum is 0.2% while the record run observed 33/24/27/36 px (0.14%/0.10%/0.11%/0.15%) for `number-input-disabled`, 33/33/27/36 px (0.14%/0.14%/0.11%/0.15%) for `number-input-disabled-flat` and 33/24/27/36 px (0.14%/0.10%/0.11%/0.15%) for `number-input-readonly` across original, blackAndWhite, blue and candy |
+| `color-input-default`, `color-input-value`, `color-input-flat`, `color-input-disabled`, `color-input-disabled-flat`, `color-input-focus` (1 path each) | DOM and accessibility | the task requires a single labelled keyboard path to the picker, so the fork defaults the native `input[type=color]` to `aria-label="Color"` (the recorded path `root.attrs.aria-label`); `react95@4.0.0` sets no label, and the name reaches Chromium's accessibility snapshot, which differs as measured. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes |
+| `color-input-labelled` (0 paths) | Accessibility only | the task requires a labelled keyboard path to the picker, and this case passes the caller's `aria-label="Accent color"`, which both libraries spread onto the native `input[type=color]`, so no DOM path differs; the name reaches Chromium's accessibility snapshot, which differs as measured because `react95@4.0.0` leaves the control's accessible name unset. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes |
 
 Two menu cases record nothing and are at parity: `menu-item-disabled`, because a disabled item has
 no `tabindex` on either side, and `menu-list-focus`, because the case hands both sides a consumer
@@ -154,7 +159,7 @@ its owner (`owner: 'R95-20'` on the seven window cases, `R95-20` being the task 
 the Window port, `owner: 'R95-15'` on the thirteen form cases, `owner: 'R95-16'` on the
 fifteen switch cases, `owner: 'R95-13'` on the eleven menu cases, `owner: 'R95-17'` on the
 nine select cases, `owner: 'R95-21'` on the nine tabs cases, `owner: 'R95-22'` on the five tooltip
-cases, `owner: 'R95-18'` on the nine slider cases, `owner: 'R95-24'` on the nine tree cases, `owner: 'R95-11'` on the eleven primitives cases and `owner: 'R95-12'` on the nine toolbar and AppBar cases), and a case that names none
+cases, `owner: 'R95-18'` on the nine slider cases, `owner: 'R95-19'` on the fourteen inputs cases, `owner: 'R95-24'` on the nine tree cases, `owner: 'R95-11'` on the eleven primitives cases and `owner: 'R95-12'` on the nine toolbar and AppBar cases), and a case that names none
 falls back to `DEFAULT_OWNER` — `R95-6`, the task that owned the comparison when the Frame and
 Button cases were recorded. A recorded difference therefore carries the task whose port owns it.
 
@@ -203,7 +208,7 @@ The self-test runs the check's own collection path in two independent sessions �
 browser, context and page — and compares them.
 
 - The reference side is bounded, not byte-identical: at most 16 pixels per cell (of 24,000,
-  0.067%) and 320 pixels per stage image, across 56 stage images and 592 cell images. Byte
+  0.067%) and 320 pixels per stage image, across 60 stage images and 648 cell images. Byte
   equality holds on macOS but not in the pinned Linux container, where glyph-edge rasterisation
   moves a few pixels between launches: PR #22 saw 1 of 268 cells over at 6 px (`original/button/button-square-md`,
   x=117..117, y=32..40) and PR #23 saw 5 of 312 cells and 5 of 24 stage images over. 16 is more
@@ -272,10 +277,10 @@ and never as a fork render in a baseline.
 
 `--record` no longer refuses a run in which nothing differs. That refusal existed because
 agreement on every surface was the signature of a fixture rendering the same bundle twice, and
-now that the fork is at parity it is the normal state: a run records the 56 reference
+now that the fork is at parity it is the normal state: a run records the 60 reference
 images and rewrites `exceptions.json` from what actually differs (today the three R95-11
 primitive entries, the four R95-12 toolbar ones, the nine R95-13 DOM-only entries, the three R95-16 ones, the six R95-17 ones,
-the two R95-18 ones, the six R95-21 ones, the five R95-22 ones and the nine R95-24 tree ones
+the two R95-18 ones, the fourteen R95-19 inputs ones, the six R95-21 ones, the five R95-22 ones and the nine R95-24 tree ones
 described above). The protection is kept structurally instead —
 before anything is written, the browser is asked whether the reference document carries
 styled-components' injected `style[data-styled]` tags and the fork document carries none. One

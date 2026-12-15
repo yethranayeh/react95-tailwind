@@ -2,14 +2,16 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Twelve stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Fifteen stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
 // `slider`), TreeView (stage `tree`, whose `tree` field is the node data), Anchor,
 // Separator, Handle, Avatar, Monitor or Hourglass (stage `primitives`), Toolbar and
-// AppBar (stage `toolbar`), or ScrollView or the Table family (stage `table`, whose
-// `head` and `rows` fields are the table data).
+// AppBar (stage `toolbar`), ScrollView or the Table family (stage `table`, whose
+// `head` and `rows` fields are the table data), or NumberInput or ColorInput (stage
+// `inputs`, whose `subject` is the wrapper `div` for NumberInput and the native
+// `input[type=color]` for ColorInput).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -377,6 +379,22 @@ const tableCase = (
   subjectIndex,
   head,
   rows,
+});
+
+// One Inputs-stage entry. The fourteen numberinput and colorinput cases share this
+// shape: `component` selects which control the fixtures render, `subject` names the
+// element both libraries spread their remaining props onto (`wrapper` for NumberInput's
+// wrapper div, `input` for ColorInput's native `input[type=color]`), and `props` go
+// straight to that component. `focus` means the case is captured with that subject
+// focused.
+const inputsCase = (id, { component, subject, props = {}, focus = false }) => ({
+  id,
+  stage: 'inputs',
+  owner: 'R95-19',
+  component,
+  subject,
+  props,
+  focus,
 });
 
 export const CASES = [
@@ -874,9 +892,82 @@ export const CASES = [
       { text: 'Level', disabled: true },
     ],
   }),
+
+  inputsCase('number-input-default', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { defaultValue: 3, width: 130 },
+  }),
+  inputsCase('number-input-step', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { defaultValue: 1.5, step: 1.5, min: 1.5, max: 9, width: 130 },
+  }),
+  inputsCase('number-input-flat', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { variant: 'flat', defaultValue: 1995, width: 130 },
+  }),
+  inputsCase('number-input-disabled', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { disabled: true, defaultValue: 2020, width: 130 },
+  }),
+  inputsCase('number-input-disabled-flat', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { variant: 'flat', disabled: true, defaultValue: 2020, width: 130 },
+  }),
+  inputsCase('number-input-readonly', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { readOnly: true, value: 42, width: 130 },
+  }),
+  inputsCase('number-input-auto-width', {
+    component: 'numberinput',
+    subject: 'wrapper',
+    props: { defaultValue: 10 },
+  }),
+
+  inputsCase('color-input-default', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { defaultValue: '#00f' },
+  }),
+  inputsCase('color-input-value', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { defaultValue: '#f0f0dd' },
+  }),
+  inputsCase('color-input-flat', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { variant: 'flat', defaultValue: '#00f' },
+  }),
+  inputsCase('color-input-disabled', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { disabled: true, defaultValue: '#00f' },
+  }),
+  inputsCase('color-input-disabled-flat', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { variant: 'flat', disabled: true, defaultValue: '#00f' },
+  }),
+  inputsCase('color-input-focus', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { defaultValue: '#00f' },
+    focus: true,
+  }),
+  inputsCase('color-input-labelled', {
+    component: 'colorinput',
+    subject: 'input',
+    props: { 'aria-label': 'Accent color', defaultValue: '#008080' },
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table', 'inputs'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
