@@ -121,7 +121,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     }, [handleClick, step]);
 
     const buttonVariant = variant === 'flat' ? 'flat' : 'raised';
-    const stepperDisabled = disabled || readOnly;
+    const stepperDisabled = disabled || Boolean(readOnly);
 
     return (
       <div
