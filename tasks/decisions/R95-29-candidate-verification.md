@@ -15,8 +15,10 @@ Commits on top of `8726d9f`:
 | `415757f` | test(consumer): verify the documented theming and CSS surface |
 | `d2dcba4` | docs(readme): state the measured tarball size |
 
-This record commit follows them. All measurements were taken on the final tree with
-Node 26.13.0 and npm 11.20.0 on local macOS; CI uses Ubuntu with Node 26.
+This record commit follows them. The owner-approved release-hygiene follow-up is
+`8a70452` (section 5), and the record-update commit follows it. All measurements were
+taken on the final tree with Node 26.13.0 and npm 11.20.0 on local macOS; CI uses
+Ubuntu with Node 26.
 
 ## 1. Candidate state
 
@@ -34,7 +36,7 @@ Node 26.13.0 and npm 11.20.0 on local macOS; CI uses Ubuntu with Node 26.
 
 ## 2. Verification run
 
-Every command below exited 0 on the final tree. The captures were session-local; every figure is reproducible with the command in the table.
+Every command below exited 0 on the final tree. The captures were taken during the session; every figure is reproducible with the command in the table.
 
 | Command | Result |
 | --- | --- |
@@ -54,7 +56,7 @@ Every command below exited 0 on the final tree. The captures were session-local;
 
 ## 3. Packed artifact
 
-The captures for the final-tree run were session-local; every figure is reproducible with the command in the table.
+The captures for the final-tree run were taken during the session; every figure is reproducible with the command in the table.
 
 | Command / measure | Result |
 | --- | --- |
@@ -73,9 +75,9 @@ No token was used for the dry-runs and nothing was published.
 `[data-theme=` selectors. The tarball ships no font files and no `license.txt` or
 `readme.txt`; the README in the tarball carries the FontStruct attribution and the
 CC BY-SA 3.0 link. The original `.ttf` files and their `license.txt`/`readme.txt` stay in
-the repo under `src/assets/fonts/src/`. Whether README attribution is sufficient for the
-published tarball is an open licence question (item 3 below); no package contents were
-changed.
+the repo under `src/assets/fonts/src/`. The owner confirmed on 2026-12-15 that the
+reference ships the font embedded the same way and that there is no font licence file to
+add; package contents stay unchanged.
 
 **`package.json` shape.** The package has `main`, `module` and `types`, `files: ["/dist"]`,
 dependencies and peer dependencies, and **no `exports` map and no `sideEffects`**. The
@@ -104,7 +106,7 @@ packed tarball. All are true unless stated.
 | `useTheme` outside a provider is safe with a no-op setter | True — returns `original` and a callable no-op `setTheme` |
 | SSR markup carries the scope and its `data-theme` | True — asserted through `renderToString`; **no client mount/hydration test was run** |
 | `styleReset` is a plain string containing `@layer base` | True — asserted in the consumer check |
-| Font claims | True as recorded in section 3; licence scope remains open |
+| Font claims | True as recorded in section 3; the owner confirmed on 2026-12-15 that there is no font licence file to add |
 | Ten legacy aliases are the same values as their targets | True — asserted in ESM and CJS |
 | `NumberField`/`Progress` shims and `StyledScrollView`, `StyledColorInput`, `StyledMenuListItem`, `StyledListItem` absent | True — not exported; `StyledButton` is the supported plain alias of `Button` |
 | README "656 kB unpacked" | **False** — 656 kB was stale; the measured unpacked size is 660.6 kB, corrected in `d2dcba4` |
@@ -117,40 +119,34 @@ unknown-name fallback, outside-provider `useTheme`, and the `@layer base` assert
 accepts the emitted declarations (`PASS fixture declarations type-check against the
 installed package`).
 
-## 5. Release workflow
+## 5. Release workflow (updated in `8a70452`)
 
-`.github/workflows/release.yml` is reported, not changed. It triggers on push to `master`,
-`next`, `beta`, `alpha` and `*.x` and runs for repository
-`yethranayeh/react95-tailwind`: checkout (default shallow, no `fetch-depth: 0`), setup
-Node 26, `npm ci`, `npm run build`, then `npx semantic-release` only when
-`secrets.NPM_TOKEN != ''`.
+`.github/workflows/release.yml` is now build-only. Commit `8a70452` (owner-approved
+release-hygiene follow-up, 2026-12-15) removes the `Deploy library` step, which ran
+`npx semantic-release` when `secrets.NPM_TOKEN != ''`, and removes the `HAS_NPM_TOKEN`
+and `NPM_TOKEN` env wiring. Publication is the owner's manual action.
 
-Findings:
+The workflow still triggers on push to `master`, `next`, `beta`, `alpha` and `*.x`, and
+keeps the repository guard (`yethranayeh/react95-tailwind`), checkout, setup Node 26,
+`npm ci` and `npm run build`. No `permissions:` block or tag handling is needed now.
 
-- **semantic-release is not a dependency** (0 entries in `package-lock.json`), and there
-  is no `.releaserc` or `release.config.*`, so `npx` fetches an unpinned version at
-  release time.
-- **The job has no `permissions:` block** (semantic-release needs contents/issues/PR
-  write) and **no lint, test or check step**, so only a build failure prevents a release.
-- **No concurrency guard.**
-- If `NPM_TOKEN` is set, a master push auto-publishes and creates the tag, GitHub release
-  and changelog, colliding with the owner's manual `.npmrc` publish plan. If it is unset,
-  the Deploy step is skipped silently. **The secret's presence cannot be read from the
-  tree.** The workflow is unchanged pending the owner.
+The earlier findings — the unpinned `npx semantic-release`, the shallow checkout and the
+missing CI gate — described the removed step and no longer apply.
 
-**`.npmrc` is not in `.gitignore`.** `git check-ignore .npmrc` exits 1, although the plan
-calls it gitignored, so a token file would be committed by `git add .`. The one-line
-ignore is recommended (open item 4); no `.gitignore` change was made here.
+**`.npmrc` and `.npmrc.local` are ignored** (`.gitignore`, `8a70452`), so a local token
+file cannot be committed.
 
 ## 6. Open items and owner decisions
 
-1. **Release workflow:** disable the auto-publish step for the manual plan, or pin
-   semantic-release with a config, `permissions:` and a CI gate.
+1. **Release workflow — closed (2026-12-15).** The owner approved removing the
+   auto-publish step; `8a70452` makes the workflow build-only (section 5).
 2. **Manual publish tag:** use `--tag next` (or publish a stable version); bare
    `npm publish` fails on `0.0.0-development`.
-3. **Font licence:** is the README attribution in the tarball enough, or must
-   `src/assets/fonts/src/*/license.txt` be shipped? No package contents changed.
-4. **`.npmrc` gitignore:** add the one-line entry.
+3. **Font licence — closed (2026-12-15).** The owner confirmed the reference ships the
+   font embedded the same way and there is no font licence file to add; package contents
+   stay unchanged.
+4. **`.npmrc` gitignore — closed (2026-12-15).** Commit `8a70452` ignores `.npmrc` and
+   `.npmrc.local`.
 5. **1.0 blockers:** the five pending families and 14 pending names (R95-19, R95-23,
    R95-25) remain open; R95-30 and R95-31 stay deferred.
 6. **No `exports` map yet:** the deep CSS path depends on its absence; R95-30 must
@@ -159,6 +155,8 @@ ignore is recommended (open item 4); no `.gitignore` change was made here.
 ## 7. Checks on this record
 
 - `git diff --check` exits 0.
+- `ruby -ryaml -e 'YAML.load_file(".github/workflows/release.yml")'` exits 0.
+- `git check-ignore -v .npmrc .npmrc.local` exits 0.
 - Every commit hash cited here exists (`git cat-file -e`).
 - Both dry-run publish commands were rerun on the final tree and the figures above match
   their output.
