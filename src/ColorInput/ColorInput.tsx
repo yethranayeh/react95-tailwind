@@ -88,7 +88,10 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
         as='div'
         variant={variant}
         size='md'
-        className='pl-[8px]'
+        // The reference's Trigger is styled(StyledButton), which never receives
+        // Button's `$disabled`, so its flat box keeps the canvas background even
+        // when disabled instead of taking flatLight.
+        className={cn('pl-[8px]', variant === 'flat' && 'bg-canvas')}
       >
         <input
           onChange={handleChange}

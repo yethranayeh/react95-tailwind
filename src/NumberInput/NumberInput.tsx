@@ -125,7 +125,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
 
     return (
       <div
-        className={cn('inline-flex items-center', className)}
+        className={cn('inline-flex items-center box-content', className)}
         style={{
           ...style,
           width: width !== undefined ? getSize(width) : 'auto'

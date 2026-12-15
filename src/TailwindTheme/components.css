@@ -512,6 +512,23 @@
 }
 
 /*
+ * ColorInput's native `input[type=color]` is the reference's subject, and the
+ * reference never resets it: Chromium's UA styling survives (the grey field
+ * background, 1px solid border, fieldtext colour, 1px 2px padding and the UA
+ * Arial 13.3333px font). Preflight resets all of them, so `revert` rolls the
+ * author origin back to the UA value exactly as the reference leaves it, in
+ * every state including :disabled. Unlayered for the same reason as the
+ * placeholder rule above: the input's utilities live in the `utilities` layer.
+ */
+.colorinput-field {
+  font: revert;
+  color: revert;
+  background-color: revert;
+  border: revert;
+  padding: revert;
+}
+
+/*
  * ColorInput's preview focus ring: the reference's
  * `StyledColorInput:focus:not(:active) + &:after` with `focusOutline` and an
  * -8px offset. It is a sibling relation to a pseudo-element, which Tailwind
