@@ -10,10 +10,21 @@ const config: StorybookConfig = {
     '../src/Avatar/Avatar.stories.tsx',
     '../src/Monitor/Monitor.stories.tsx',
     '../src/Hourglass/Hourglass.stories.tsx',
+    '../src/Checkbox/Checkbox.stories.tsx',
+    '../src/GroupBox/GroupBox.stories.tsx',
+    '../src/MenuList/MenuList.stories.tsx',
+    '../src/Radio/Radio.stories.tsx',
+    '../src/Select/Select.stories.tsx',
+    '../src/Slider/Slider.stories.tsx',
+    '../src/Tabs/Tabs.stories.tsx',
+    '../src/TextInput/TextInput.stories.tsx',
+    '../src/Tooltip/Tooltip.stories.tsx',
+    '../src/TreeView/TreeView.stories.tsx',
     '../src/Toolbar/Toolbar.stories.tsx',
     '../src/AppBar/AppBar.stories.tsx',
     '../src/ScrollView/ScrollView.stories.tsx',
-    '../src/Table/Table.stories.tsx'
+    '../src/Table/Table.stories.tsx',
+    '../src/Window/Window.stories.tsx'
   ],
   framework: { name: '@storybook/react-vite', options: {} }
 };
