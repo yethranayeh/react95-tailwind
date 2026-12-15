@@ -45,17 +45,14 @@ export const createBorderStyles = ({
 }: { invert?: boolean; style?: BorderStyles } = {}) =>
   cn('border-w95', invert ? invertedBorderStyleMap[style] : borderStyleMap[style]);
 
-/** @deprecated Use `createBorderStyles` instead */
-export const createWellBorderStyles = (invert = false) =>
-  createBorderStyles({ invert: !invert, style: 'status' });
-
 export const focusOutline = () => 'focus-outline';
 
 /**
  * Win95 scrollbar skin. Put it on the element that scrolls (`overflow-auto`);
  * it only styles that element's own scrollbars, and adds no overflow itself.
+ * Any `variant` other than `'flat'` is the default, matching `react95@4.0.0`.
  */
-export const createScrollbars = (variant: 'default' | 'flat' = 'default') =>
+export const createScrollbars = (variant: string = 'default') =>
   cn('custom-scrollbar', variant === 'flat' && 'custom-scrollbar-flat');
 
 /**

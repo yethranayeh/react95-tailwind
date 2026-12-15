@@ -18,8 +18,9 @@
 
 ## Verified state
 
-> Measured at commit `e0e0c26` on 2026-12-14. Every figure below comes from the commands
-> listed in this file's companion notes, not from the old plan.
+> Measured at commit `6cf3934` on 2026-12-15, on branch `r95-26-api-surface`, with five
+> families still pending. Every figure below comes from the commands listed in this file's
+> companion notes, not from the old plan.
 
 ### Conversion
 
@@ -39,15 +40,21 @@
 - **5 families are pending.** **6** implementation `.ts`/`.tsx` files still import
   `styled-components` (stories and specs excluded).
 - `npm run check:migration` reports `Progress: 23/28 families migrated`,
-  `Stories (reported separately): 30 files, 5 mention styled-components`,
+  `Stories (reported separately): 29 files, 5 mention styled-components`,
   `Specs (reported separately): 39 files, 0 mention styled-components`,
-  `Compiler scope: in sync (85 src files covered)`.
-- **The package root exports little.** `src/index.ts` exports `styleReset`, `ThemeProvider` and
-  `useTheme`, `ThemeName`, the shared types, and the `Frame`, `Button`, `GroupBox`, `TextInput`,
-  `Radio`, `Checkbox`, `Window`, `MenuList`, `Select`, `Tabs`, `Tooltip`, `Slider`, `TreeView`,
-  `Monitor`, `Hourglass`, `Anchor`, `Separator`, `Handle`, `Avatar`, `Toolbar`, `AppBar`,
-  `ScrollView` and the `Table` family; the other 5 families have source on disk but are not reachable from the package root. R95-26 owns
-  completing the barrel.
+  `Compiler scope: in sync (96 src files covered)`.
+- **The package root exports every ported family and the ported legacy shims.** `src/index.ts`
+  exports `styleReset`, `createScrollbars` and `createInsetSurface`, `ThemeProvider` and
+  `useTheme`, `ThemeName`, the shared types, the 23 ported family barrels (`Frame`, `Button`,
+  `GroupBox`, `TextInput`, `Radio`, `Checkbox`, `Window`, `MenuList`, `Select`, `Tabs`,
+  `Tooltip`, `Slider`, `TreeView`, `Monitor`, `Hourglass`, `Anchor`, `Separator`, `Handle`,
+  `Avatar`, `Toolbar`, `AppBar`, `ScrollView` and the `Table` family), and `src/legacy/index.ts`,
+  which root-exports the ten deprecated aliases whose targets are ported (`Bar`, `Cutout`,
+  `Desktop`, `Divider`, `Fieldset`, `List`, `ListItem`, `Panel`, `TextField`, `Tree`) with their
+  props types. `NumberField`/`NumberFieldProps` and `Progress`/`ProgressProps` stay out of the
+  barrel and the compiler until R95-19 and R95-23 port their targets; `StyledListItem` is absent.
+  The barrel is complete for the 23 ported families; the five pending families have source on
+  disk but are not reachable from the package root. R95-26 owns the barrel.
 
 ### Runtime
 
@@ -67,7 +74,6 @@
 | `createHatchedBackground()` | `bg-hatched`; the texture's colours and pixel size are the `--w95-hatch-*` variables, and the old parameters are accepted and ignored until their call sites move (R95-18, R95-23) |
 | `createFlatBoxStyles()` | the flat box: `relative box-border inline-block bg-canvas text-material-text border-2 border-canvas outline-2 outline-flat-dark outline-offset-[-4px]` |
 | `createBorderStyles({ style, invert })` | `border-w95` plus the bevel from `borderStyleMap` / `invertedBorderStyleMap` in `src/common/styleEngine.ts` |
-| `createWellBorderStyles(invert)` | `createBorderStyles` with `style: 'status'`, inverted, and deprecated in its favour |
 | `focusOutline()` | `focus-outline` |
 | `createScrollbars(variant)` | `custom-scrollbar`, plus `custom-scrollbar-flat` for `'flat'` |
 | `createInsetSurface({ shadow })` | `inset-surface`, plus `inset-surface-shadow`; its `::before` bevel is `content-box`, as the reference's `StyledScrollView:before` computes (R95-15) |
@@ -91,31 +97,38 @@
 
 Ten subcomponents belong to the intended public surface: `WindowHeader`,
 `WindowContent`, `Tab`, `TabBody`, `MenuListItem`, `TableBody`, `TableDataCell`,
-`TableHead`, `TableHeadCell`, `TableRow`. `WindowHeader`, `WindowContent`, `Tab`, `TabBody` and
-`MenuListItem` are now root-reachable through their family barrels; the other five are exported only
-from their own family modules.
+`TableHead`, `TableHeadCell`, `TableRow`. All ten are now root-reachable through their family
+barrels.
 
 ### Public API
 
 `scripts/api-surface.json` pins the 110 published names of `react95@4.0.0` and classifies every
-one as supported, pending under its owning task, or an absent replacement. `npm run check:api`
-reports **`Supported: 39 values, 48 types`** and **`Pending: 35 names (18 values, 17 types)`**,
-and fails when the built ESM, CJS or declaration surface drifts from it. R95-9 owns the inventory;
-`tasks/decisions/R95-9-api-inventory.md` says what moved and when.
+one as supported, pending under its owning task, or an absent replacement; all 110 reference
+names remain fully classified. `npm run check:api` reports **`Supported: 51 values, 58 types`**,
+**`Additions: 17 names (4 values, 13 types)`**, **`Replacements: 4 absent`** and
+**`Pending: 14 names (7 values, 7 types)`**, and fails when the built ESM, CJS or declaration
+surface drifts from it. The barrel is complete for the 23 ported families, ten legacy shims are
+root-reachable, the `createScrollbars` and `createInsetSurface` helpers are exported, and
+`StyledListItem` is absent. R95-9 owns the inventory; `tasks/decisions/R95-9-api-inventory.md`
+says what moved and when, and `tasks/decisions/R95-26-api-surface.md` records this task.
 
 ### Legacy aliases
 
-**12 files** in `src/legacy` export **13 names** — `ListItem.tsx` also exports
-`StyledListItem`. See the mapping table below.
+**12 legacy shim files** in `src/legacy` (`index.ts` is the barrel that re-exports them) export
+**12 names** and their 12 props types. Ten of the twelve — `Bar`, `Cutout`, `Desktop`, `Divider`,
+`Fieldset`, `List`, `ListItem`, `Panel`, `TextField` and `Tree` — are root-reachable;
+`NumberField` and `Progress` wait on R95-19 and R95-23. `StyledListItem` is removed and absent by
+contract. See the mapping table below.
 
 ### Build
 
-`npm run build` emits `dist/index.mjs` (204.60 kB, gzip 51.62), `dist/index.cjs` (167.40 kB,
-gzip 47.09), `dist/index.css` (123.96 kB, gzip 31.36) and `dist/index.d.ts`, plus
-`dist/global.css.d.ts` — **84** `.d.ts` files in total under `dist`.
+`npm run build` emits `dist/index.mjs` (204.95 kB, gzip 52.04), `dist/index.cjs` (167.70 kB,
+gzip 47.56), `dist/index.css` (123.96 kB, gzip 31.36) and `dist/index.d.ts`, plus
+`dist/global.css.d.ts` — **95** `.d.ts` files in total under `dist` (84 before R95-26).
 
-`npm run typescript` type-checks **85 `src` files**: production source only. Pending
-families, `src/legacy`, stories and specs are outside the program.
+`npm run typescript` type-checks **96 `src` files**: production source only. Pending
+families, the two blocked legacy shims (`NumberField.tsx`, `Progress.tsx`), stories and specs
+are outside the program; `src/legacy` is otherwise inside it.
 
 ### CI
 
@@ -130,8 +143,8 @@ browser comes from the container image.
 
 ### Tests and stories
 
-Specs run through `npm test`; stories still run nothing. `src` holds **29** `*.stories.tsx`
-files plus `Select.stories.data.ts` (**30** story files, **5** mention styled-components) and
+Specs run through `npm test`; stories still run nothing. `src` holds **28** `*.stories.tsx`
+files plus `Select.stories.data.ts` (**29** story files, **5** mention styled-components) and
 **39** `*.spec.*` files. `npm test` (Vitest) runs **36 files and 555 tests**: the thirty-five
 ported suites — Frame, Button, `ThemeProvider`, the three Window suites (`Window`,
 `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `Radio`, `Checkbox`, `MenuList`,
@@ -142,16 +155,28 @@ and `TableRow` — plus
 `test/suite-inventory.spec.ts`. The other 4 spec files are listed as pending in
 `test/suites.ts`.
 Storybook 10.6 runs on `@storybook/react-vite`; `npm run storybook` and `npm run build-storybook`
-are the scripts. Discovery is fourteen story ids: `controls-button--default`, `controls-button--raised`,
-`controls-handle--default`, `controls-table--default`, `environment-appbar--default`,
-`layout-frame--default`, `layout-scrollview--default`, `layout-separator--default`,
-`layout-toolbar--default`, `layout-toolbar--no-padding`, `typography-anchor--default`,
-`other-avatar--default`, `other-monitor--default` and `other-hourglass--default`. The preview
-loads the library CSS and the Themes panel drives the provider's `data-theme`.
-`Button.unported.stories.tsx`, the docs MDX and the other stories stay out until their tasks
-restore them — Flat still needs `Toolbar` (R95-12) and `ScrollView` (R95-14), and Thin needs
-those plus `Separator`; `tasks/decisions/R95-5-storybook.md` is the record. `test/utils.tsx`
-uses the local `ThemeProvider`.
+are the scripts. All 23 ported story files are discovered, producing **39 story ids**:
+`controls-button--default`, `controls-button--flat`, `controls-button--raised`,
+`controls-button--thin`, `controls-checkbox--default`, `controls-checkbox--flat`,
+`controls-groupbox--default`, `controls-groupbox--flat`, `controls-groupbox--toggle-example`,
+`controls-handle--default`, `controls-menulist--default`, `controls-radio--default`,
+`controls-radio--flat`, `controls-select--custom-display-formatting`, `controls-select--default`,
+`controls-select--flat`, `controls-slider--default`, `controls-slider--flat`,
+`controls-table--default`, `controls-tabs--default`, `controls-tabs--multi-row`,
+`controls-textinput--default`, `controls-textinput--flat`, `controls-tooltip--default`,
+`controls-treeview--basic`, `controls-treeview--controlled`, `controls-treeview--disabled`,
+`controls-treeview--disabled-tree-items`, `environment-appbar--default`,
+`environment-window--default`, `layout-frame--default`, `layout-scrollview--default`,
+`layout-separator--default`, `layout-toolbar--default`, `layout-toolbar--no-padding`,
+`other-avatar--default`, `other-hourglass--default`, `other-monitor--default` and
+`typography-anchor--default`. The preview loads the library CSS and the Themes panel drives the
+provider's `data-theme`. `Button`'s Flat and Thin stories are restored in
+`Button.stories.tsx` (the old `Button.unported.stories.tsx` is deleted). The five pending-family
+stories (`ColorInput`, `Counter`, `DatePicker`, `NumberInput`, `ProgressBar`) and the docs MDX
+stay out, and `Select.stories.data.ts` is data, not a discovery entry;
+`tasks/decisions/R95-5-storybook.md` is the record and
+`tasks/decisions/R95-26-api-surface.md` covers the discovery change. `test/utils.tsx` uses the
+local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders the ported
 families against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels,
@@ -228,16 +253,21 @@ Taken from `src/legacy`, which is authoritative (task 11's table is not):
 | `Divider.tsx` | `Divider`, `DividerProps` | `Separator`, `SeparatorProps` |
 | `Fieldset.tsx` | `Fieldset`, `FieldsetProps` | `GroupBox`, `GroupBoxProps` |
 | `List.tsx` | `List`, `ListProps` | `MenuList`, `MenuListProps` |
-| `ListItem.tsx` | `ListItem`, `ListItemProps`, `StyledListItem` | `MenuListItem`, `MenuListItemProps`, `StyledMenuListItem` |
+| `ListItem.tsx` | `ListItem`, `ListItemProps` | `MenuListItem`, `MenuListItemProps` |
 | `NumberField.tsx` | `NumberField`, `NumberFieldProps` | `NumberInput`, `NumberInputProps` |
 | `Panel.tsx` | `Panel`, `PanelProps` | `Frame`, `FrameProps` |
 | `Progress.tsx` | `Progress`, `ProgressProps` | `ProgressBar`, `ProgressBarProps` |
 | `TextField.tsx` | `TextField`, `TextFieldProps` | `TextInput`, `TextInputProps` |
 | `Tree.tsx` | `Tree`, `TreeProps<T>` | `TreeView`, `TreeViewProps<T>` |
 
-`ListItem.tsx` is the reason 12 files hold 13 exported names: `StyledListItem` re-exports
-`StyledMenuListItem`. Task 11's mapping (`Bar` → `AppBar`, `Cutout` → `Frame`,
-`Desktop` → a bare `div`) does not match the code. R95-26 owns the API and aliases.
+Ten of the twelve legacy shims are root-reachable (`Bar`, `Cutout`, `Desktop`, `Divider`,
+`Fieldset`, `List`, `ListItem`, `Panel`, `TextField`, `Tree`); `NumberField` and `Progress`
+stay out of the barrel and compiler until R95-19 and R95-23 land. `StyledListItem` was removed
+from `ListItem.tsx` in R95-26: it re-exported a `StyledMenuListItem` that `MenuList` never
+exported, so the file did not compile, and R95-9 section 4 records the name as absent with no
+1.0 replacement. Task 11's mapping (`Bar` → `AppBar`, `Cutout` → `Frame`,
+`Desktop` → a bare `div`) does not match the code and is deliberately left untouched as a
+historical phase body. R95-26 owns the API and aliases.
 
 ## Structure note
 
@@ -250,14 +280,14 @@ No component visual should change. The entire Win95 look (3D borders, hatched
 backgrounds, focus outlines, scrollbar styling, hover/active/disabled states) must render
 identically to the original `react95@4` library. If a diff looks different, it's a bug.
 
-## Board snapshot (2026-12-14)
+## Board snapshot (2026-12-15)
 
 From `zinn task list R95`:
 
-- **Done (19):** R95-1, R95-2, R95-3, R95-4, R95-6, R95-7, R95-8, R95-9, R95-10, R95-13, R95-15,
-  R95-16, R95-17, R95-18, R95-20, R95-21, R95-22, R95-24 and R95-28.
-- **Review (2):** R95-5 and R95-11 (the Storybook and Primitives ports are committed and
-  awaiting lead review).
-- **Doing:** none.
-- **Backlog (10):** R95-12, R95-14, R95-19, R95-23, R95-25 to R95-27 and R95-29, plus R95-30
-  and R95-31, which are flagged Deferred/optional.
+- **Done (24):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
+  R95-11, R95-12, R95-13, R95-14, R95-15, R95-16, R95-17, R95-18, R95-20, R95-21, R95-22,
+  R95-24, R95-28 and R95-32.
+- **Doing (1):** R95-26.
+- **Review:** none.
+- **Backlog (7):** R95-19, R95-23, R95-25, R95-27, R95-29, plus R95-30 and R95-31, which are
+  flagged Deferred/optional.

@@ -33,8 +33,7 @@ The tree has **28 component families** (directories under `src`, excluding `asse
   `createHatchedBackground()` → `bg-hatched` (its old colour and pixel-size parameters are
   accepted and ignored until R95-18/R95-23 move their call sites); `createFlatBoxStyles()`
   → the flat box classes; `createBorderStyles()` → `border-w95` plus the bevel from
-  `borderStyleMap`/`invertedBorderStyleMap`; `createWellBorderStyles()` → the same through
-  `style: 'status'`, inverted (deprecated); `focusOutline()` → `focus-outline`;
+  `borderStyleMap`/`invertedBorderStyleMap`; `focusOutline()` → `focus-outline`;
   `createScrollbars()` → `custom-scrollbar`/`custom-scrollbar-flat`; `createInsetSurface()` →
   `inset-surface`/`inset-surface-shadow`. `shadow` and `insetShadow` are the real shadow strings.
   Two corrections came with R95-15: `.inset-surface::before` is `content-box` (the reference's

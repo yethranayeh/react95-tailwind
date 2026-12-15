@@ -1,5 +1,6 @@
 import './global.css';
 export { default as styleReset } from './common/styleReset';
+export { createInsetSurface, createScrollbars } from './common';
 export * from './TailwindTheme/ThemeProvider';
 export type { ThemeName } from './TailwindTheme/themes';
 export * from './types';
@@ -27,5 +28,4 @@ export * from './Handle';
 export * from './Avatar';
 export * from './ScrollView';
 export * from './Table';
-
-// We'll export more as we build components
+export * from './legacy';

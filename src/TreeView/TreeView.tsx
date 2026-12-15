@@ -32,6 +32,11 @@ type TreeViewProps<T> = {
   disabled?: boolean;
   expanded?: T[];
   onNodeSelect?: (event: React.MouseEvent<HTMLElement>, id: T) => void;
+  /**
+   * ArrowRight/ArrowLeft expand and collapse without a click and pass a
+   * keyboard event; Enter/Space activate through the item's own click and pass
+   * a mouse event, which is why `onNodeSelect` stays a mouse event.
+   */
   onNodeToggle?: (
     event: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>,
     expandedIds: T[]

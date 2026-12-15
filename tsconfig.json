@@ -24,15 +24,12 @@
     "test",
     "src/**/*.stories.*",
     "src/**/*.spec.*",
-    "src/legacy",
-    "src/Anchor",
-    "src/AppBar",
-    "src/Avatar",
+    "src/legacy/NumberField.tsx",
+    "src/legacy/Progress.tsx",
     "src/ColorInput",
     "src/Counter",
     "src/DatePicker",
     "src/NumberInput",
-    "src/ProgressBar",
-    "src/Toolbar"
+    "src/ProgressBar"
   ]
 }

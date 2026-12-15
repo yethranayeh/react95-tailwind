@@ -4,4 +4,4 @@ import { TreeView, TreeViewProps } from '../TreeView/TreeView';
 export type TreeProps<T> = TreeViewProps<T>;
 
 /** @deprecated Use `TreeView` */
-export const Tree = TreeView;
+export const Tree: typeof TreeView = TreeView;
