@@ -1,37 +1,45 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import styled from 'styled-components';
+import { ScrollView } from '../ScrollView';
+import { ColorInput } from './ColorInput';
 
-import { ColorInput, ScrollView } from 'react95';
+// The old decorator's wrapper and its `#cutout` rule, kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    className='color-input-wrapper'
+    style={{
+      background: 'var(--t-material)',
+      padding: '5rem'
+    }}
+  >
+    <style>{`
+      .color-input-wrapper > span {
+        margin-left: 1rem;
+        margin-right: 0.5rem;
+      }
+      .content {
+        padding: 1rem;
+      }
+      .content > div {
+        margin: 1rem 0;
+      }
+      .content > div > span {
+        margin-right: 0.5rem;
+      }
+    `}</style>
+    {children}
+  </div>
+);
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-  & > span {
-    margin-left: 1rem;
-    margin-right: 0.5rem;
-  }
-  #cutout {
-    background: ${({ theme }) => theme.canvas};
-    display: inline-block;
-  }
-  .content {
-    padding: 1rem;
-    & > div {
-      margin: 1rem 0;
-    }
-
-    & > div > span {
-      margin-right: 0.5rem;
-    }
-  }
-`;
+const cutoutStyle: React.CSSProperties = {
+  background: 'var(--t-canvas)',
+  display: 'inline-block'
+};
 
 export default {
   title: 'Controls/ColorInput',
   component: ColorInput,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof ColorInput>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
@@ -50,7 +58,7 @@ Default.story = {
 
 export function Flat() {
   return (
-    <ScrollView id='cutout'>
+    <ScrollView id='cutout' style={cutoutStyle}>
       <div className='content'>
         <div>
           <span>enabled: </span>
