@@ -1,5 +1,6 @@
 import './global.css';
 export { default as styleReset } from './common/styleReset';
+export { createInsetSurface, createScrollbars } from './common';
 export * from './TailwindTheme/ThemeProvider';
 export type { ThemeName } from './TailwindTheme/themes';
 export * from './types';

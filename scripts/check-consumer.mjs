@@ -66,9 +66,11 @@ const SUPPORTED_VALUES = [
   'Window',
   'WindowContent',
   'WindowHeader',
-  'useTheme',
+  'createInsetSurface',
+  'createScrollbars',
   'frameVariants',
-  'styleReset'
+  'styleReset',
+  'useTheme'
 ];
 
 const CSS_NEEDLES = [
@@ -897,7 +899,43 @@ assert(
   frameClasses.includes('border-window'),
   'frameVariants output is missing border-window'
 );
-console.log('PASS helpers styleReset and frameVariants');
+
+for (const [entry, lib] of entries) {
+  assert(
+    typeof lib.createScrollbars === 'function',
+    entry + ': createScrollbars is not a function'
+  );
+  assert(
+    lib.createScrollbars() === 'custom-scrollbar',
+    entry + ': createScrollbars() is ' + lib.createScrollbars()
+  );
+  assert(
+    lib.createScrollbars('flat').includes('custom-scrollbar-flat'),
+    entry + ': createScrollbars("flat") is ' + lib.createScrollbars('flat')
+  );
+  assert(
+    lib.createScrollbars('fancy') === 'custom-scrollbar',
+    entry + ': createScrollbars("fancy") is ' + lib.createScrollbars('fancy')
+  );
+  assert(
+    typeof lib.createInsetSurface === 'function',
+    entry + ': createInsetSurface is not a function'
+  );
+  const inset = lib.createInsetSurface();
+  assert(
+    inset.includes('inset-surface') && inset.includes('inset-surface-shadow'),
+    entry + ': createInsetSurface() is ' + inset
+  );
+  const insetFlat = lib.createInsetSurface({ shadow: false });
+  assert(
+    insetFlat.includes('inset-surface') &&
+      !insetFlat.includes('inset-surface-shadow'),
+    entry + ': createInsetSurface({ shadow: false }) is ' + insetFlat
+  );
+}
+console.log(
+  'PASS helpers styleReset, frameVariants, createScrollbars and createInsetSurface'
+);
 `;
 
 const TYPES_SCRIPT = `import * as lib from 'react95-tailwind';

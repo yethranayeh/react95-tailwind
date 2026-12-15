@@ -168,6 +168,8 @@
       "Window",
       "WindowContent",
       "WindowHeader",
+      "createInsetSurface",
+      "createScrollbars",
       "frameVariants",
       "styleReset",
       "useTheme"
@@ -234,7 +236,7 @@
     ]
   },
   "additions": {
-    "values": ["ThemeProvider", "frameVariants", "useTheme"],
+    "values": ["ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
@@ -272,7 +274,7 @@
       "types": ["DatePickerProps"]
     },
     "R95-26": {
-      "values": ["NumberField", "Progress", "createScrollbars"],
+      "values": ["NumberField", "Progress"],
       "types": ["NumberFieldProps", "ProgressProps"]
     }
   },

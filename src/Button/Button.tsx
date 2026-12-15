@@ -124,6 +124,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 Button.displayName = 'Button';
 
+/**
+ * @deprecated Plain alias of `Button` kept for 1.0. It is not a
+ * styled-component, so `.extend`, `.attrs` and `.withComponent` do not exist;
+ * compose through `className` instead.
+ */
 const StyledButton = Button;
 
 export { Button, StyledButton };
