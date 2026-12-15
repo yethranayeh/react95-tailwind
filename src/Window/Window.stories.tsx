@@ -1,6 +1,7 @@
 import React from 'react';
 import { Button } from '../Button';
 import { Frame } from '../Frame';
+import { Toolbar } from '../Toolbar';
 import { Window } from './Window';
 import { WindowContent } from './WindowContent';
 import { WindowHeader } from './WindowHeader';
@@ -48,14 +49,6 @@ const footerStyle: React.CSSProperties = {
   paddingLeft: '0.25rem'
 };
 
-// The Toolbar that used to hold this strip is not ported yet (R95-12 owns it),
-// so the menu row is a `button` frame reproducing the old flex/padding.
-const menuStripStyle: React.CSSProperties = {
-  display: 'flex',
-  alignItems: 'center',
-  padding: 4
-};
-
 export default {
   title: 'Environment/Window',
   component: Window,
@@ -93,7 +86,7 @@ export function Default() {
             </span>
           </Button>
         </WindowHeader>
-        <Frame variant='button' style={menuStripStyle}>
+        <Toolbar>
           <Button variant='menu' size='sm'>
             File
           </Button>
@@ -103,7 +96,7 @@ export function Default() {
           <Button variant='menu' size='sm' disabled>
             Save
           </Button>
-        </Frame>
+        </Toolbar>
         <WindowContent>
           <p>
             When you set &quot;resizable&quot; prop, there will be drag handle

@@ -5,6 +5,7 @@ export type { ThemeName } from './TailwindTheme/themes';
 export * from './types';
 
 export * from './Frame';
+export * from './AppBar';
 export * from './Button';
 export * from './GroupBox';
 export * from './TextInput';
@@ -16,6 +17,7 @@ export * from './Select';
 export * from './Slider';
 export * from './Tabs';
 export * from './Tooltip';
+export * from './Toolbar';
 export * from './TreeView';
 export * from './Monitor';
 export * from './Hourglass';

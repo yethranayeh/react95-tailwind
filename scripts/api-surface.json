@@ -123,6 +123,7 @@
   "supported": {
     "values": [
       "Anchor",
+      "AppBar",
       "Avatar",
       "Button",
       "Checkbox",
@@ -144,6 +145,7 @@
       "Tabs",
       "TextInput",
       "ThemeProvider",
+      "Toolbar",
       "Tooltip",
       "TreeView",
       "Window",
@@ -155,6 +157,7 @@
     ],
     "types": [
       "AnchorProps",
+      "AppBarProps",
       "AvatarProps",
       "BorderStyles",
       "ButtonProps",
@@ -186,6 +189,7 @@
       "TextInputProps",
       "Theme",
       "ThemeName",
+      "ToolbarProps",
       "TooltipProps",
       "TreeLeaf",
       "TreeViewProps",
@@ -209,6 +213,7 @@
       "Sizes",
       "Theme",
       "ThemeName",
+      "ToolbarProps",
       "WindowsTheme"
     ]
   },
@@ -220,10 +225,6 @@
     }
   ],
   "pending": {
-    "R95-12": {
-      "values": ["AppBar", "Toolbar"],
-      "types": ["AppBarProps"]
-    },
     "R95-14": {
       "values": [
         "ScrollView",

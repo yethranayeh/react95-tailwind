@@ -21,6 +21,7 @@ const EMBEDDED_RUNTIME_MARKERS = [
 
 const SUPPORTED_VALUES = [
   'Anchor',
+  'AppBar',
   'Avatar',
   'Button',
   'Checkbox',
@@ -42,6 +43,7 @@ const SUPPORTED_VALUES = [
   'Tabs',
   'TextInput',
   'ThemeProvider',
+  'Toolbar',
   'Tooltip',
   'TreeView',
   'Window',
@@ -524,15 +526,17 @@ function renderEntry(entry, lib) {
 
   console.log('PASS ' + entry + ' rendered TreeView');
 
-  const { Anchor, Separator, Handle, Avatar, Monitor, Hourglass } = lib;
+  const { Anchor, AppBar, Avatar, Handle, Hourglass, Monitor, Separator, Toolbar } = lib;
 
   for (const [name, component] of [
     ['Anchor', Anchor],
-    ['Separator', Separator],
-    ['Handle', Handle],
+    ['AppBar', AppBar],
     ['Avatar', Avatar],
+    ['Handle', Handle],
+    ['Hourglass', Hourglass],
     ['Monitor', Monitor],
-    ['Hourglass', Hourglass]
+    ['Separator', Separator],
+    ['Toolbar', Toolbar]
   ]) {
     assert(
       component && (typeof component === 'function' || typeof component === 'object'),
@@ -648,6 +652,38 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Hourglass');
+
+  const appBarHtml = renderToString(
+    React.createElement(
+      AppBar,
+      { position: 'absolute' },
+      React.createElement(
+        Toolbar,
+        { 'aria-label': 'Tools', noPadding: true },
+        React.createElement('button', null, 'Bold'),
+        React.createElement('button', null, 'Italic')
+      )
+    )
+  );
+
+  for (const needle of [
+    '<header',
+    'border-raised',
+    'bg-material',
+    'style="position:absolute"',
+    'role="toolbar"',
+    'aria-orientation="horizontal"',
+    'aria-label="Tools"',
+    'p-0',
+    'box-content'
+  ]) {
+    assert(
+      appBarHtml.includes(needle),
+      entry + ': rendered AppBar HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered AppBar and Toolbar');
 }
 
 const cjs = require('react95-tailwind');
@@ -758,6 +794,7 @@ console.log('PASS helpers styleReset and frameVariants');
 
 const TYPES_SCRIPT = `import * as lib from 'react95-tailwind';
 import type {
+  AppBarProps,
   BorderStyles,
   ButtonProps,
   Color,
@@ -771,6 +808,7 @@ import type {
   Sizes,
   Theme,
   ThemeName,
+  ToolbarProps,
   WindowsTheme
 } from 'react95-tailwind';
 
@@ -786,6 +824,8 @@ export const dataAttributes: HTMLDataAttributes = { 'data-probe': 'theme' };
 export const themeProps: CommonThemeProps = { shadow: true, $disabled: false };
 export const buttonProps: ButtonProps = { children: 'OK', size: 'sm' };
 export const frameProps: FrameProps = { variant: 'window', shadow: true };
+export const appBarProps: AppBarProps = { children: 'x', fixed: false, position: 'absolute' };
+export const toolbarProps: ToolbarProps = { children: 'x', noPadding: true, 'aria-label': 'Tools' };
 
 declare const theme: Theme;
 export const themeNameFromTheme: string = theme.name;

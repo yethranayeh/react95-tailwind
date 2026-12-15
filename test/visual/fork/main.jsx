@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, styleReset } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -199,6 +199,53 @@ function PrimitivesCase({ entry }) {
   );
 }
 
+// One Toolbar-stage tree, built from the case's own fields so the reference fixture
+// renders the same one: `data-subject` goes on the toolbar root (both libraries spread
+// their remaining props onto it) or on the first Button (`subject: 'button'`).
+function ToolbarCase({ entry }) {
+  const content = [];
+  entry.buttons.forEach((label, index) => {
+    if (index === 1 && entry.input) {
+      content.push(<TextInput key='input' placeholder={entry.input} />);
+    }
+    content.push(
+      <Button
+        key={`button-${index}`}
+        {...(entry.subject === 'button' && index === 0 ? { 'data-subject': '' } : {})}
+      >
+        {label}
+      </Button>
+    );
+  });
+  if (entry.popup) {
+    content.push(
+      <Button key='popup' aria-haspopup='listbox'>
+        {entry.popup}
+      </Button>
+    );
+  }
+  return (
+    <Toolbar {...entry.props} {...markSubject(entry, 'toolbar')}>
+      {content}
+    </Toolbar>
+  );
+}
+
+// One AppBar-stage tree, built from the case's own fields so the reference fixture
+// renders the same one: `data-subject` goes on the AppBar root, and `wrapper` is the
+// inline style of the containing-block div when the case asks for one.
+function AppBarCase({ entry }) {
+  const appBar = (
+    <AppBar {...entry.props} {...markSubject(entry, 'appbar')}>
+      <Toolbar>
+        <Button>Bold</Button>
+        <Button>Italic</Button>
+      </Toolbar>
+    </AppBar>
+  );
+  return entry.wrapper ? <div style={entry.wrapper}>{appBar}</div> : appBar;
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -237,6 +284,9 @@ function Case({ entry, index }) {
     subject = <TreeCase entry={entry} />;
   } else if (entry.stage === 'primitives') {
     subject = <PrimitivesCase entry={entry} />;
+  } else if (entry.stage === 'toolbar') {
+    subject =
+      entry.component === 'appbar' ? <AppBarCase entry={entry} /> : <ToolbarCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

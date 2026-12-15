@@ -1,4 +1,4 @@
-// Not discovered by Storybook: Flat/Thin need Toolbar (R95-12), ScrollView (R95-14) and Separator (R95-11). Restore them to Button.stories.tsx when those land.
+// Not discovered by Storybook: Flat needs ScrollView (R95-14); Thin needs ScrollView (R95-14) and Separator (R95-11). Restore them to Button.stories.tsx when those land.
 import React, { useState } from 'react';
 import { Button } from './Button';
 import { MenuList, MenuListItem } from '../MenuList';

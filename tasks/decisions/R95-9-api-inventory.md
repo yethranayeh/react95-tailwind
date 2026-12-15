@@ -163,6 +163,12 @@ tables above keep their historical counts.
 `npm run check:api` now reports `Supported: 23 values, 31 types` and
 `Pending: 67 names (34 values, 33 types)`. The tables above keep their historical counts.
 
+**Update (R95-12, 2026-12-14).** R95-12 moved `AppBar`, `Toolbar` and `AppBarProps` from
+pending to supported in `bbed8b9` and added the fork-only `ToolbarProps` to supported and
+additions, superseding open note 10. `npm run check:api` now reports Supported 26 values/35
+types and Pending 61 names (31 values/30 types). The historical pending tables keep their
+counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves
