@@ -169,6 +169,15 @@ additions, superseding open note 10. `npm run check:api` now reports Supported 2
 types and Pending 61 names (31 values/30 types). The historical pending tables keep their
 counts.
 
+**Update (R95-14, 2026-12-14).** R95-14 moved its fourteen names — the seven values `ScrollView`,
+`Table`, `TableBody`, `TableDataCell`, `TableHead`, `TableHeadCell`, `TableRow` and the seven
+types `ScrollViewProps`, `TableProps`, `TableBodyProps`, `TableDataCellProps`, `TableHeadProps`,
+`TableHeadCellProps`, `TableRowProps` — from pending to supported in `6a827c2`, so
+`npm run check:api` now reports `Supported: 31 values, 40 types` and
+`Pending: 50 names (26 values, 24 types)`. `StyledScrollView` stays an absent replacement with
+`ScrollView` as its 1.0 replacement (section 4), and the tables above keep their historical
+counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

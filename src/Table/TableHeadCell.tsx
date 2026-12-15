@@ -1,7 +1,5 @@
 import React, { forwardRef } from 'react';
-import styled, { css } from 'styled-components';
-import { createBorderStyles, createDisabledTextStyles } from '../common';
-import { noOp } from '../common/utils';
+import { cn, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TableHeadCellProps = {
@@ -11,79 +9,52 @@ type TableHeadCellProps = {
 } & React.TdHTMLAttributes<HTMLTableCellElement> &
   CommonStyledProps;
 
-const StyledHeadCell = styled.th<{ $disabled: boolean }>`
-  position: relative;
-  padding: 0 8px;
-  display: table-cell;
-  vertical-align: inherit;
-  background: ${({ theme }) => theme.material};
-  cursor: default;
-  user-select: none;
-  &:before {
-    box-sizing: border-box;
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    ${createBorderStyles()}
-
-    border-left: none;
-    border-top: none;
-  }
-  ${({ $disabled }) =>
-    !$disabled &&
-    css`
-      &:active {
-        &:before {
-          ${createBorderStyles({ invert: true, style: 'window' })}
-          border-left: none;
-          border-top: none;
-          padding-top: 2px;
-        }
-
-        & > div {
-          position: relative;
-          top: 2px;
-        }
-      }
-    `}
-
-  color: ${({ theme }) => theme.materialText};
-  ${({ $disabled }) => $disabled && createDisabledTextStyles()}
-  &:hover {
-    color: ${({ theme }) => theme.materialText};
-    ${({ $disabled }) => $disabled && createDisabledTextStyles()}
-  }
-`;
-
 const TableHeadCell = forwardRef<HTMLTableCellElement, TableHeadCellProps>(
   function TableHeadCell(
     {
       disabled = false,
       children,
+      className,
       onClick,
+      onKeyDown,
       onTouchStart = noOp,
       sort,
+      tabIndex,
       ...otherProps
     },
     ref
   ) {
     const ariaSort =
       sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined;
+    const interactive = !disabled && onClick !== undefined;
+
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLTableCellElement>) => {
+      onKeyDown?.(event);
+      if (event.defaultPrevented) return;
+      if (!interactive) return;
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      event.currentTarget.click();
+    };
+
     return (
-      <StyledHeadCell
-        $disabled={disabled}
+      <th
         aria-disabled={disabled}
         aria-sort={ariaSort}
         onClick={disabled ? undefined : onClick}
+        onKeyDown={handleKeyDown}
         onTouchStart={disabled ? undefined : onTouchStart}
         ref={ref}
+        tabIndex={tabIndex ?? (interactive ? 0 : undefined)}
+        className={cn(
+          'relative box-content table-cell px-[8px] [vertical-align:inherit] bg-material cursor-default select-none text-material-text table-head-cell',
+          disabled && 'text-disabled table-head-cell-disabled',
+          className
+        )}
         {...otherProps}
       >
         <div>{children}</div>
-      </StyledHeadCell>
+      </th>
     );
   }
 );

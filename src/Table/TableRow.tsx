@@ -1,32 +1,23 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
-import { blockSizes } from '../common/utils';
+import { cn } from '../common/utils';
 
 type TableRowProps = {
   children?: React.ReactNode;
 } & React.HTMLAttributes<HTMLTableRowElement>;
 
-const StyledTr = styled.tr`
-  color: inherit;
-  display: table-row;
-  height: calc(${blockSizes.md} - 2px);
-  line-height: calc(${blockSizes.md} - 2px);
-  vertical-align: middle;
-  outline: none;
-
-  color: ${({ theme }) => theme.canvasText};
-  &:hover {
-    background: ${({ theme }) => theme.hoverBackground};
-    color: ${({ theme }) => theme.canvasTextInvert};
-  }
-`;
-
 const TableRow = forwardRef<HTMLTableRowElement, TableRowProps>(
-  function TableRow({ children, ...otherProps }, ref) {
+  function TableRow({ children, className, ...otherProps }, ref) {
     return (
-      <StyledTr ref={ref} {...otherProps}>
+      <tr
+        ref={ref}
+        className={cn(
+          'box-content table-row h-[34px] leading-[34px] align-middle outline-none text-canvas-text hover:bg-hover-background hover:text-canvas-text-invert',
+          className
+        )}
+        {...otherProps}
+      >
         {children}
-      </StyledTr>
+      </tr>
     );
   }
 );

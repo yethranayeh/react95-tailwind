@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
-import styled from 'styled-components';
-import { insetShadow, createScrollbars } from '../common';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
+import { createInsetSurface, createScrollbars } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type ScrollViewProps = {
@@ -9,53 +9,66 @@ type ScrollViewProps = {
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-export const StyledScrollView = styled.div<Pick<ScrollViewProps, 'shadow'>>`
-  position: relative;
-  box-sizing: border-box;
-  padding: 2px;
-  font-size: 1rem;
-  border-style: solid;
-  border-width: 2px;
-  border-left-color: ${({ theme }) => theme.borderDark};
-  border-top-color: ${({ theme }) => theme.borderDark};
-  border-right-color: ${({ theme }) => theme.borderLightest};
-  border-bottom-color: ${({ theme }) => theme.borderLightest};
-  line-height: 1.5;
-  &:before {
-    position: absolute;
-    left: 0;
-    top: 0;
-    content: '';
-    width: calc(100% - 4px);
-    height: calc(100% - 4px);
-
-    border-style: solid;
-    border-width: 2px;
-    border-left-color: ${({ theme }) => theme.borderDarkest};
-    border-top-color: ${({ theme }) => theme.borderDarkest};
-    border-right-color: ${({ theme }) => theme.borderLight};
-    border-bottom-color: ${({ theme }) => theme.borderLight};
-
-    pointer-events: none;
-    ${props => props.shadow && `box-shadow:${insetShadow};`}
-  }
-`;
-
-const Content = styled.div`
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: 4px;
-  overflow: auto;
-  ${createScrollbars()}
-`;
-
 const ScrollView = forwardRef<HTMLDivElement, ScrollViewProps>(
-  ({ children, shadow = true, ...otherProps }, ref) => {
+  (
+    {
+      children,
+      shadow = true,
+      className,
+      style,
+      tabIndex,
+      role,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      ...otherProps
+    },
+    ref
+  ) => {
+    const contentRef = useRef<HTMLDivElement | null>(null);
+    const [overflowing, setOverflowing] = useState(false);
+
+    useEffect(() => {
+      const element = contentRef.current;
+      if (element === null) return;
+
+      const measure = () => {
+        const overflows =
+          element.scrollHeight > element.clientHeight ||
+          element.scrollWidth > element.clientWidth;
+        setOverflowing(overflows);
+      };
+
+      measure();
+
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(measure);
+      observer.observe(element);
+      return () => observer.disconnect();
+    }, [children]);
+
     return (
-      <StyledScrollView ref={ref} shadow={shadow} {...otherProps}>
-        <Content>{children}</Content>
-      </StyledScrollView>
+      <div
+        ref={ref}
+        className={cn(createInsetSurface({ shadow }), className)}
+        style={style}
+        {...otherProps}
+      >
+        <div
+          ref={contentRef}
+          role={role}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          tabIndex={tabIndex ?? (overflowing ? 0 : undefined)}
+          className={cn(
+            'box-border h-full w-full p-[4px] overflow-auto',
+            createScrollbars()
+          )}
+        >
+          {children}
+        </div>
+      </div>
     );
   }
 );

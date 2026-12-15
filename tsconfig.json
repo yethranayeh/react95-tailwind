@@ -33,9 +33,6 @@
     "src/DatePicker",
     "src/NumberInput",
     "src/ProgressBar",
-    "src/ScrollView",
-    "src/Separator",
-    "src/Table",
     "src/Toolbar"
   ]
 }

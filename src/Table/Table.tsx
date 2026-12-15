@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
-import { StyledScrollView } from '../ScrollView/ScrollView';
+import { createInsetSurface } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TableProps = {
@@ -8,28 +8,21 @@ type TableProps = {
 } & React.TableHTMLAttributes<HTMLTableElement> &
   CommonStyledProps;
 
-const StyledTable = styled.table`
-  display: table;
-  width: 100%;
-  border-collapse: collapse;
-  border-spacing: 0;
-  font-size: 1rem;
-`;
-
-const Wrapper = styled(StyledScrollView)`
-  &:before {
-    box-shadow: none;
-  }
-`;
-
 const Table = forwardRef<HTMLTableElement, TableProps>(
-  ({ children, ...otherProps }, ref) => {
+  ({ children, className, ...otherProps }, ref) => {
     return (
-      <Wrapper>
-        <StyledTable ref={ref} {...otherProps}>
+      <div className={createInsetSurface({ shadow: false })}>
+        <table
+          ref={ref}
+          className={cn(
+            'table w-full border-collapse border-spacing-0 text-[1rem]',
+            className
+          )}
+          {...otherProps}
+        >
           {children}
-        </StyledTable>
-      </Wrapper>
+        </table>
+      </div>
     );
   }
 );

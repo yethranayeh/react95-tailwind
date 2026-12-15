@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import styled from 'styled-components';
+import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 type TableHeadProps = {
@@ -7,15 +7,16 @@ type TableHeadProps = {
 } & React.HTMLAttributes<HTMLTableSectionElement> &
   CommonStyledProps;
 
-const StyledTableHead = styled.thead`
-  display: table-header-group;
-`;
 const TableHead = forwardRef<HTMLTableSectionElement, TableHeadProps>(
-  function TableHead({ children, ...otherProps }, ref) {
+  function TableHead({ children, className, ...otherProps }, ref) {
     return (
-      <StyledTableHead ref={ref} {...otherProps}>
+      <thead
+        ref={ref}
+        className={cn('box-content table-header-group', className)}
+        {...otherProps}
+      >
         {children}
-      </StyledTableHead>
+      </thead>
     );
   }
 );

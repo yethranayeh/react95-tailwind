@@ -135,6 +135,7 @@
       "MenuListItem",
       "Monitor",
       "Radio",
+      "ScrollView",
       "Select",
       "SelectNative",
       "Separator",
@@ -142,6 +143,12 @@
       "StyledButton",
       "Tab",
       "TabBody",
+      "Table",
+      "TableBody",
+      "TableDataCell",
+      "TableHead",
+      "TableHeadCell",
+      "TableRow",
       "Tabs",
       "TextInput",
       "ThemeProvider",
@@ -177,6 +184,7 @@
       "MonitorProps",
       "Orientation",
       "RadioProps",
+      "ScrollViewProps",
       "SelectNativeProps",
       "SelectProps",
       "SeparatorProps",
@@ -185,6 +193,12 @@
       "SliderProps",
       "TabBodyProps",
       "TabProps",
+      "TableBodyProps",
+      "TableDataCellProps",
+      "TableHeadCellProps",
+      "TableHeadProps",
+      "TableProps",
+      "TableRowProps",
       "TabsProps",
       "TextInputProps",
       "Theme",
@@ -225,26 +239,6 @@
     }
   ],
   "pending": {
-    "R95-14": {
-      "values": [
-        "ScrollView",
-        "Table",
-        "TableBody",
-        "TableDataCell",
-        "TableHead",
-        "TableHeadCell",
-        "TableRow"
-      ],
-      "types": [
-        "ScrollViewProps",
-        "TableBodyProps",
-        "TableDataCellProps",
-        "TableHeadCellProps",
-        "TableHeadProps",
-        "TableProps",
-        "TableRowProps"
-      ]
-    },
     "R95-19": {
       "values": ["ColorInput", "NumberInput"],
       "types": ["ColorInputProps", "NumberInputProps"]

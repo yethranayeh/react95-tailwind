@@ -18,11 +18,18 @@ describe('<TableBody />', () => {
 
     expect(tbody).toBeInTheDocument();
     expect(tbody?.tagName).toBe('TBODY');
+    expect(tbody).toHaveClass('box-content');
   });
 
   it('renders children', () => {
     const children = <tr data-testid='tr' />;
     const { getByTestId } = mountInTable(<TableBody>{children}</TableBody>);
     expect(getByTestId('tr')).toBeInTheDocument();
+  });
+
+  it('has the bg-canvas class', () => {
+    const { tbody } = mountInTable(<TableBody />);
+
+    expect(tbody).toHaveClass('bg-canvas');
   });
 });
