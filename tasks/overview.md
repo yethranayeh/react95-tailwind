@@ -18,7 +18,7 @@
 
 ## Verified state
 
-> Measured at commit `6cf3934` on 2026-12-15, on branch `r95-26-api-surface`, with five
+> Measured at commit `8726d9f` on 2026-12-15, on `master` after R95-27, with five
 > families still pending. Every figure below comes from the commands listed in this file's
 > companion notes, not from the old plan.
 
@@ -284,10 +284,10 @@ identically to the original `react95@4` library. If a diff looks different, it's
 
 From `zinn task list R95`:
 
-- **Done (24):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
+- **Done (25):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
   R95-11, R95-12, R95-13, R95-14, R95-15, R95-16, R95-17, R95-18, R95-20, R95-21, R95-22,
-  R95-24, R95-28 and R95-32.
-- **Doing (1):** R95-26.
-- **Review:** none.
-- **Backlog (7):** R95-19, R95-23, R95-25, R95-27, R95-29, plus R95-30 and R95-31, which are
+  R95-24, R95-27, R95-28 and R95-32.
+- **Doing:** none.
+- **Review (1):** R95-29.
+- **Backlog (5):** R95-19, R95-23, R95-25, plus R95-30 and R95-31, which are
   flagged Deferred/optional.

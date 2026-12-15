@@ -87,7 +87,10 @@ const CSS_MIN_THEME_SELECTORS = 59;
 
 // Written into the temporary fixture. Kept as a string so the check owns the
 // fixture end to end and does not depend on files in the repository.
-const RENDER_SCRIPT = `import { createRequire } from 'node:module';
+const RENDER_SCRIPT = `import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 
@@ -783,6 +786,27 @@ const entries = [
 renderEntry('cjs', cjs);
 renderEntry('esm', esm);
 
+const stylesheetSpecifier = 'react95-tailwind/dist/index.css';
+const resolvedStylesheets = {
+  cjs: require.resolve(stylesheetSpecifier),
+  esm: fileURLToPath(import.meta.resolve(stylesheetSpecifier))
+};
+for (const entry of ['cjs', 'esm']) {
+  const resolved = resolvedStylesheets[entry];
+  assert(
+    typeof resolved === 'string' &&
+      resolved.endsWith(path.join('react95-tailwind', 'dist', 'index.css')),
+    entry + ': ' + stylesheetSpecifier + ' resolved to ' + resolved
+  );
+  assert(
+    fs.statSync(resolved).isFile(),
+    entry + ': resolved stylesheet does not exist: ' + resolved
+  );
+}
+console.log(
+  'PASS stylesheet react95-tailwind/dist/index.css resolves from the installed package (esm, cjs)'
+);
+
 const SUPPORTED_VALUES = ${JSON.stringify(SUPPORTED_VALUES)};
 
 for (const [entry, lib] of entries) {
@@ -875,6 +899,110 @@ for (const [entry, lib] of entries) {
 }
 console.log('PASS SSR of Frame, Button, ThemeProvider and useTheme');
 
+for (const [entry, lib] of entries) {
+  const customTheme = { name: 'sunset', material: '#f4a261' };
+  const customHtml = renderToString(
+    React.createElement(
+      lib.ThemeProvider,
+      { theme: customTheme },
+      React.createElement('span', null, 'custom')
+    )
+  );
+  for (const needle of ['data-theme="sunset"', '--t-material:#f4a261']) {
+    assert(
+      customHtml.includes(needle),
+      entry + ': custom Theme SSR did not render ' + needle + ', got ' + customHtml
+    );
+  }
+}
+console.log(
+  'PASS custom Theme object renders data-theme and inline --t-* custom property'
+);
+
+for (const [entry, lib] of entries) {
+  const nestedHtml = renderToString(
+    React.createElement(
+      lib.ThemeProvider,
+      { theme: 'original' },
+      React.createElement(
+        lib.ThemeProvider,
+        { theme: 'candy' },
+        React.createElement('span', null, 'inner')
+      )
+    )
+  );
+  assert(
+    nestedHtml.includes('data-theme="original"'),
+    entry + ': nested SSR is missing outer data-theme="original", got ' + nestedHtml
+  );
+  assert(
+    nestedHtml.includes('data-theme="candy"'),
+    entry + ': nested SSR is missing inner data-theme="candy", got ' + nestedHtml
+  );
+  assert(
+    /<div data-theme="original"[^>]*><div data-theme="candy"/.test(nestedHtml),
+    entry + ': inner provider is not nested inside the outer one, got ' + nestedHtml
+  );
+}
+console.log(
+  'PASS nested ThemeProvider themes only its own subtree with a distinct data-theme'
+);
+
+for (const [entry, lib] of entries) {
+  const fallbackHtml = renderToString(
+    React.createElement(
+      lib.ThemeProvider,
+      { theme: 'no-such-theme' },
+      React.createElement('span', null, 'fallback')
+    )
+  );
+  assert(
+    fallbackHtml.includes('data-theme="original"'),
+    entry + ': unknown theme name did not fall back to original, got ' + fallbackHtml
+  );
+}
+console.log('PASS unknown theme name falls back to original');
+
+for (const [entry, lib] of entries) {
+  let seenTheme = null;
+  let seenSetTheme = null;
+  function OutsideProbe() {
+    const scope = lib.useTheme();
+    seenTheme = scope.theme;
+    seenSetTheme = scope.setTheme;
+    return React.createElement('span', null, 'outside');
+  }
+  let outsideHtml;
+  try {
+    outsideHtml = renderToString(React.createElement(OutsideProbe));
+  } catch (error) {
+    assert(false, entry + ': useTheme outside a provider threw: ' + error.message);
+  }
+  assert(
+    outsideHtml.includes('outside'),
+    entry + ': useTheme outside a provider did not render, got ' + outsideHtml
+  );
+  assert(
+    seenTheme !== null && typeof seenTheme === 'object' && seenTheme.name === 'original',
+    entry + ': useTheme outside a provider returned ' + JSON.stringify(seenTheme)
+  );
+  assert(
+    typeof seenSetTheme === 'function',
+    entry + ': useTheme outside a provider returned a non-callable setTheme'
+  );
+  try {
+    seenSetTheme('aiee');
+  } catch (error) {
+    assert(
+      false,
+      entry + ': useTheme outside a provider setTheme threw: ' + error.message
+    );
+  }
+}
+console.log(
+  'PASS useTheme outside ThemeProvider returns original with a callable no-op setTheme'
+);
+
 const styleReset = esm.styleReset;
 assert(typeof styleReset === 'string', 'styleReset is not a string');
 assert(
@@ -884,6 +1012,10 @@ assert(
 assert(
   styleReset.includes('margin: 0'),
   'styleReset does not contain "margin: 0"'
+);
+assert(
+  styleReset.includes('@layer base'),
+  'styleReset does not contain "@layer base"'
 );
 
 assert(
