@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs';
+
+<Meta title='Docs/Migrating from react95' />
+
+# Migrating from react95@4
+
+This guide is for existing `react95@4` users who styled components with
+styled-components. In one line: the port needs **React 19**, needs **no
+styled-components**, requires one **CSS import**, and takes themes **by name** or as a `Theme` object.
+
+## Upgrade React first
+
+`react95-tailwind` declares `react` and `react-dom` peers of `>= 19.0.0` and is developed against React 19.3.1. React 16.8 through React 18 are no longer supported, so upgrade React before switching this package. No public component prop API changed in the port: props keep their names and types. `TreeView`'s `onNodeToggle` was widened to accept a keyboard or mouse event, which does not break old call sites.
+
+## Install and imports
+
+The package is `react95-tailwind` at version `0.0.0-development`. It is **not published on npm** (`npm view react95-tailwind` returns 404). Install from a local build:
+
+```sh
+git clone https://github.com/yethranayeh/react95-tailwind
+cd react95-tailwind
+npm install
+npm run build
+npm pack
+npm install /path/to/react95-tailwind-0.0.0-development.tgz
+```
+
+The JS entry imports no CSS, so the stylesheet import is required:
+
+```tsx
+import 'react95-tailwind/dist/index.css';
+import { Button, ThemeProvider, useTheme } from 'react95-tailwind';
+```
+
+The MS Sans Serif font import you used to add is no longer needed; delete it and the custom `@font-face` declarations that went with it.
+
+## Remove styled-components
+
+Nothing in the package depends on styled-components or needs it. Drop styled-components and its `ThemeProvider` import, and replace the provider with `ThemeProvider` from `react95-tailwind` (same job, but it takes a theme name or a `Theme` object rather than the styled-components theme); `useTheme` also comes from `react95-tailwind`.
+
+`styleReset` still exists and is still exported, but it is now a plain string (the reference element reset, already wrapped in `@layer base { ... }`). It is not a styled-components `createGlobalStyle` fragment; passing it to `createGlobalStyle` is gone. Inject it as CSS text (a `<style>` element or your own stylesheet) if you want the reference element reset.
+
+## Theming
+
+`ThemeProvider` accepts either a theme name or a `Theme` object. A theme is a name among the 60 shipped ones (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...) or a custom `Theme` object (`name` plus 30 colour fields). Per-theme module paths no longer exist; a theme is not imported by path.
+
+The provider renders one `display: contents` element carrying `data-theme`, themes only its own subtree, and never writes to `<html>`. For a document-wide theme, set `data-theme` on `<html>` yourself. `useTheme()` returns `{ theme, setTheme }` with literal colour values, so code that read colours from a styled-components theme should read them from `theme` instead:
+
+```tsx
+const { theme, setTheme } = useTheme();
+```
+
+## Renamed components and the legacy aliases
+
+Ten families were renamed. Each old name is exported from the package root with its props type, is the same value as its new name, and carries `@deprecated` JSDoc with no runtime console warning. Old imports keep working, but prefer the new names.
+
+| Old name    | New name       |
+| ----------- | -------------- |
+| `Bar`       | `Handle`       |
+| `Cutout`    | `ScrollView`   |
+| `Desktop`   | `Monitor`      |
+| `Divider`   | `Separator`    |
+| `Fieldset`  | `GroupBox`     |
+| `List`      | `MenuList`     |
+| `ListItem`  | `MenuListItem` |
+| `Panel`     | `Frame`        |
+| `TextField` | `TextInput`    |
+| `Tree`      | `TreeView`     |
+
+Two shims are not exported yet: `NumberField` / `NumberFieldProps` (waiting on `NumberInput`) and `Progress` / `ProgressProps` (waiting on `ProgressBar`).
+
+## Components that are not ported yet
+
+23 of 28 component families are ported. These five are not ported and not exported at all: `ColorInput`, `Counter`, `DatePicker` (`DatePicker__UNSTABLE`), `NumberInput`, and `ProgressBar`. If you depend on any of them, stay on `react95@4` for those pieces until the port lands.
+
+## The Styled* components
+
+`StyledButton` is exported as a plain alias of `Button`, not a styled-component, so `.extend`, `.attrs` and `.withComponent` do not exist; use `className` to compose styles instead. `StyledScrollView`, `StyledColorInput`, `StyledMenuListItem` and `StyledListItem` are absent. For a non-scrolling inset box use the exported `createInsetSurface({ shadow })` class helper, and `createScrollbars(variant)` for scrollbar styling. Everything else composes with `className`.
+
+## Reset and fonts
+
+`dist/index.css` carries Tailwind v4.3.5's preflight in the `base` layer, a `box-sizing: border-box` rule in `base`, the theme token blocks, component styles and utilities. Consumers do not install or configure Tailwind. Because `base` is a real CSS layer, unlayered consumer CSS wins over preflight and reset rules.
+
+The two WOFF2 MS Sans Serif faces are embedded as base64 in `dist/index.css`, family `ms_sans_serif`, weights 400 and 700, with `body { font-family: 'ms_sans_serif', sans-serif }`. Licence: FontStruct fontstruction "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746), CC BY-SA 3.0. Originals and licences stay in the repo at `src/assets/fonts/src/`.
+
+## Server rendering and DOM snapshots
+
+The focus-visible hook no longer uses `findDOMNode` (it uses the element passed to the ref), and generated ids come from `React.useId`. On React 19.3.1 those ids render as `_R_0_` on the server and `_r_0_` on the client; the React 18 `:r0:` form is gone, and an explicit `id` prop still wins. `ThemeProvider` adds one `display: contents` div to the tree, so `:first-child` and `.parent > *` selectors and snapshots see one extra node. The library externalises `react` and every subpath including `react/jsx-runtime`, so consumers get one React runtime instead of a second copy. The provider's `display: contents` element and its `data-theme` are part of the server markup, so hydration neither flashes nor mismatches, and the provider writes no DOM on mount.
