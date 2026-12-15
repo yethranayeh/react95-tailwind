@@ -21,6 +21,21 @@ type NumberInputProps = {
   width?: string | number;
 } & CommonStyledProps;
 
+/*
+ * These overrides stay inline because Tailwind emits `min-h-0` and `p-0`
+ * before Button's own `min-h-[36px]` and `px-[10px]`, so the utilities would
+ * lose the cascade. The reference styled(Button) sets them unconditionally.
+ */
+const stepperButtonStyle = (
+  variant: 'default' | 'flat'
+): React.CSSProperties => ({
+  width: '30px',
+  padding: 0,
+  minHeight: 0,
+  flexShrink: 0,
+  height: variant === 'flat' ? 'calc(50% - 1px)' : '50%'
+});
+
 const iconClasses = ({
   disabled,
   invert
@@ -144,10 +159,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             variant={buttonVariant}
             disabled={stepperDisabled}
             onClick={stepUp}
-            className={cn(
-              'w-[30px] p-0 shrink-0 min-h-0',
-              variant === 'flat' ? 'h-[calc(50%_-_1px)]' : 'h-[50%]'
-            )}
+            style={stepperButtonStyle(variant)}
           >
             <span className={iconClasses({ disabled: stepperDisabled, invert: true })} />
           </Button>
@@ -158,10 +170,7 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
             variant={buttonVariant}
             disabled={stepperDisabled}
             onClick={stepDown}
-            className={cn(
-              'w-[30px] p-0 shrink-0 min-h-0',
-              variant === 'flat' ? 'h-[calc(50%_-_1px)]' : 'h-[50%]'
-            )}
+            style={stepperButtonStyle(variant)}
           >
             <span className={iconClasses({ disabled: stepperDisabled })} />
           </Button>
