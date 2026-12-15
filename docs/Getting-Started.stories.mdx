@@ -2,75 +2,96 @@ import { Meta } from '@storybook/addon-docs';
 
 <Meta title='Docs/Getting Started' />
 
-# Installation
+# Getting Started
 
-React95 is available as an [npm package](https://www.npmjs.com/package/react95).
+## Installation
 
-## npm
-
-To install and save your `package.json` dependencies, run:
+`react95-tailwind` (`0.0.0-development`) is **not on npm yet**. Build a tarball
+from a clone of the repository and install that:
 
 ```sh
-# yarn
-yarn add react95 styled-components
-
-# npm
-npm install -S react95 styled-components
+git clone https://github.com/yethranayeh/react95-tailwind
+cd react95-tailwind && npm install && npm run build && npm pack
+npm install /path/to/react95-tailwind-0.0.0-development.tgz
 ```
 
-In order to have `react95` working properly, you'll also need
-[styled-components 💅](https://github.com/styled-components/styled-components),
-this way you can use custom themes and get the best of the library 🙂
+`react` and `react-dom` are peers at `>= 19.0.0`; React 16.8–18 is unsupported.
+
+## Stylesheet
+
+The JavaScript entry does not import CSS. Import the built stylesheet once:
+
+```js
+import 'react95-tailwind/dist/index.css';
+```
+
+It includes Tailwind v4 preflight in the `base` layer and the component styles,
+and embeds the fonts. You do not install or configure Tailwind yourself.
 
 ## Usage
 
-Apply style reset, wrap your app content with ThemeProvider with theme of your
-choice... and you are ready to go! 🚀
-
 ```jsx
-import React from 'react';
-import { MenuList, MenuListItem, Separator, styleReset } from 'react95';
-import { createGlobalStyle, ThemeProvider } from 'styled-components';
-
-/* Pick a theme of your choice */
-import original from 'react95/dist/themes/original';
-
-/* Original Windows95 font (optional) */
-import ms_sans_serif from 'react95/dist/fonts/ms_sans_serif.woff2';
-import ms_sans_serif_bold from 'react95/dist/fonts/ms_sans_serif_bold.woff2';
-
-const GlobalStyles = createGlobalStyle`
-  ${styleReset}
-  @font-face {
-    font-family: 'ms_sans_serif';
-    src: url('${ms_sans_serif}') format('woff2');
-    font-weight: 400;
-    font-style: normal
-  }
-  @font-face {
-    font-family: 'ms_sans_serif';
-    src: url('${ms_sans_serif_bold}') format('woff2');
-    font-weight: bold;
-    font-style: normal
-  }
-  body, input, select, textarea {
-    font-family: 'ms_sans_serif';
-  }
-`;
+import {
+  MenuList,
+  MenuListItem,
+  Separator,
+  ThemeProvider
+} from 'react95-tailwind';
+import 'react95-tailwind/dist/index.css';
 
 const App = () => (
-  <div>
-    <GlobalStyles />
-    <ThemeProvider theme={original}>
-      <MenuList>
-        <MenuListItem>🎤 Sing</MenuListItem>
-        <MenuListItem>💃🏻 Dance</MenuListItem>
-        <Separator />
-        <MenuListItem disabled>😴 Sleep</MenuListItem>
-      </MenuList>
-    </ThemeProvider>
-  </div>
+  <ThemeProvider theme='original'>
+    <MenuList>
+      <MenuListItem>🎤 Sing</MenuListItem>
+      <MenuListItem>💃🏻 Dance</MenuListItem>
+      <Separator />
+      <MenuListItem disabled>😴 Sleep</MenuListItem>
+    </MenuList>
+  </ThemeProvider>
 );
 
 export default App;
 ```
+
+## Theming
+
+There are 60 named themes, with `original` as the default. Pass a theme name or
+a custom `Theme` object to `ThemeProvider`'s `theme` prop. A custom object is
+compared by identity, so memoise it:
+
+```jsx
+import * as React from 'react';
+import { ThemeProvider, useTheme } from 'react95-tailwind';
+import type { Theme } from 'react95-tailwind';
+
+const ScopedTheme = () => {
+  const { theme } = useTheme();
+  const customTheme = React.useMemo<Theme>(
+    () => ({ ...theme /* override fields here */ }),
+    [theme]
+  );
+  return <ThemeProvider theme={customTheme}>{/* children */}</ThemeProvider>;
+};
+```
+
+`ThemeProvider` renders one `display: contents` element carrying `data-theme`,
+scopes nested subtrees, and never writes `<html>`. For a document-wide theme,
+set `data-theme` on `<html>` yourself. Custom objects become inline `--t-*`
+variables. `useTheme()` returns `{ theme, setTheme }`, with `theme` resolved to
+literal colours. There are no per-theme import paths; select themes by name.
+
+## Server rendering
+
+The provider's scope element and `data-theme` are in the server markup, so there
+is no hydration flash; the provider does not write the DOM on mount.
+
+## Fonts and licence
+
+MS Sans Serif is embedded in `dist/index.css` as base64 WOFF2 (`ms_sans_serif`,
+weights 400 and 700), and `body` uses it. It is the FontStruct fontstruction
+"MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746),
+licensed CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/). The
+originals and their licences are in `src/assets/fonts/src/` in the repository
+and are not in the npm tarball. Library code is MIT.
+
+The full migration guide from `react95@4` is in `docs/Migration.stories.mdx`.
