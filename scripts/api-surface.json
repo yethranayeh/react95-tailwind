@@ -128,6 +128,7 @@
       "Bar",
       "Button",
       "Checkbox",
+      "ColorInput",
       "Cutout",
       "Desktop",
       "Divider",
@@ -141,6 +142,8 @@
       "MenuList",
       "MenuListItem",
       "Monitor",
+      "NumberField",
+      "NumberInput",
       "Panel",
       "Radio",
       "ScrollView",
@@ -183,6 +186,7 @@
       "ButtonProps",
       "CheckboxProps",
       "Color",
+      "ColorInputProps",
       "CommonStyledProps",
       "CommonThemeProps",
       "CutoutProps",
@@ -201,6 +205,8 @@
       "MenuListItemProps",
       "MenuListProps",
       "MonitorProps",
+      "NumberFieldProps",
+      "NumberInputProps",
       "Orientation",
       "PanelProps",
       "RadioProps",
@@ -261,10 +267,6 @@
     }
   ],
   "pending": {
-    "R95-19": {
-      "values": ["ColorInput", "NumberInput"],
-      "types": ["ColorInputProps", "NumberInputProps"]
-    },
     "R95-23": {
       "values": ["Counter", "ProgressBar"],
       "types": ["CounterProps", "ProgressBarProps"]
@@ -274,8 +276,8 @@
       "types": ["DatePickerProps"]
     },
     "R95-26": {
-      "values": ["NumberField", "Progress"],
-      "types": ["NumberFieldProps", "ProgressProps"]
+      "values": ["Progress"],
+      "types": ["ProgressProps"]
     }
   },
   "replacements": [

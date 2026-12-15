@@ -1,6 +1,5 @@
 // Deprecated 4.0.0 aliases whose targets are already ported.
-// NumberField/NumberFieldProps and Progress/ProgressProps stay out of the root
-// barrel until R95-19 (NumberInput) and R95-23 (ProgressBar) land.
+// Progress/ProgressProps stay out of the root barrel until R95-23 (ProgressBar) lands.
 export { Bar } from './Bar';
 export type { BarProps } from './Bar';
 export { Cutout } from './Cutout';
@@ -15,6 +14,8 @@ export { List } from './List';
 export type { ListProps } from './List';
 export { ListItem } from './ListItem';
 export type { ListItemProps } from './ListItem';
+export { NumberField } from './NumberField';
+export type { NumberFieldProps } from './NumberField';
 export { Panel } from './Panel';
 export type { PanelProps } from './Panel';
 export { TextField } from './TextField';
