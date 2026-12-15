@@ -1,10 +1,8 @@
 import React, { forwardRef, useCallback } from 'react';
-import styled, { css } from 'styled-components';
 
 import { Button } from '../Button/Button';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
-import { blockSizes } from '../common/utils';
-import { clamp, getSize } from '../common/utils';
+import { clamp, cn, getSize } from '../common/utils';
 import { TextInput } from '../TextInput/TextInput';
 import { CommonStyledProps } from '../types';
 
@@ -23,73 +21,27 @@ type NumberInputProps = {
   width?: string | number;
 } & CommonStyledProps;
 
-const StyledNumberInputWrapper = styled.div`
-  display: inline-flex;
-  align-items: center;
-`;
-
-const StyledButton = styled(Button)`
-  width: 30px;
-  padding: 0;
-  flex-shrink: 0;
-
-  ${({ variant }) =>
-    variant === 'flat'
-      ? css`
-          height: calc(50% - 1px);
-        `
-      : css`
-          height: 50%;
-        `}
-`;
-
-const StyledButtonWrapper = styled.div<Pick<NumberInputProps, 'variant'>>`
-  display: flex;
-  flex-direction: column;
-  flex-wrap: nowrap;
-  justify-content: space-between;
-
-  ${({ variant }) =>
-    variant === 'flat'
-      ? css`
-          height: calc(${blockSizes.md} - 4px);
-        `
-      : css`
-          height: ${blockSizes.md};
-          margin-left: 2px;
-        `}
-`;
-
-const StyledButtonIcon = styled.span<{ invert?: boolean }>`
-  width: 0px;
-  height: 0px;
-  display: inline-block;
-  ${({ invert }) =>
+const iconClasses = ({
+  disabled,
+  invert
+}: {
+  disabled: boolean;
+  invert?: boolean;
+}) =>
+  cn(
+    'w-0 h-0 inline-block border-x-[4px] border-x-transparent',
+    invert ? 'border-b-[4px]' : 'border-t-[4px]',
     invert
-      ? css`
-          border-left: 4px solid transparent;
-          border-right: 4px solid transparent;
-          border-bottom: 4px solid ${({ theme }) => theme.materialText};
-        `
-      : css`
-          border-left: 4px solid transparent;
-          border-right: 4px solid transparent;
-          border-top: 4px solid ${({ theme }) => theme.materialText};
-        `}
-  ${StyledButton}:disabled & {
-    filter: drop-shadow(
-      1px 1px 0px ${({ theme }) => theme.materialTextDisabledShadow}
-    );
-    ${({ invert }) =>
-      invert
-        ? css`
-            border-bottom-color: ${({ theme }) => theme.materialTextDisabled};
-          `
-        : css`
-            border-top-color: ${({ theme }) => theme.materialTextDisabled};
-          `}
-  }
-`;
+      ? disabled
+        ? 'border-b-material-text-disabled'
+        : 'border-b-material-text'
+      : disabled
+        ? 'border-t-material-text-disabled'
+        : 'border-t-material-text',
+    disabled &&
+      '[filter:drop-shadow(1px_1px_0px_var(--t-material-text-disabled-shadow))]'
+  );
+
 const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
   (
     {
@@ -154,9 +106,11 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
     }, [handleClick, step]);
 
     const buttonVariant = variant === 'flat' ? 'flat' : 'raised';
+    const stepperDisabled = disabled || readOnly;
+
     return (
-      <StyledNumberInputWrapper
-        className={className}
+      <div
+        className={cn('inline-flex items-center', className)}
         style={{
           ...style,
           width: width !== undefined ? getSize(width) : 'auto'
@@ -174,25 +128,45 @@ const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(
           fullWidth
           onBlur={onBlur}
         />
-        <StyledButtonWrapper variant={variant}>
-          <StyledButton
+        <div
+          className={cn(
+            'flex flex-col flex-nowrap justify-between',
+            // blockSizes.md is 36px; Tailwind only scans literal class names.
+            variant === 'flat'
+              ? 'h-[calc(36px_-_4px)]'
+              : 'h-[36px] ml-[2px]'
+          )}
+        >
+          <Button
             data-testid='increment'
+            type='button'
+            aria-label='Increment value'
             variant={buttonVariant}
-            disabled={disabled || readOnly}
+            disabled={stepperDisabled}
             onClick={stepUp}
+            className={cn(
+              'w-[30px] p-0 shrink-0 min-h-0',
+              variant === 'flat' ? 'h-[calc(50%_-_1px)]' : 'h-[50%]'
+            )}
           >
-            <StyledButtonIcon invert />
-          </StyledButton>
-          <StyledButton
+            <span className={iconClasses({ disabled: stepperDisabled, invert: true })} />
+          </Button>
+          <Button
             data-testid='decrement'
+            type='button'
+            aria-label='Decrement value'
             variant={buttonVariant}
-            disabled={disabled || readOnly}
+            disabled={stepperDisabled}
             onClick={stepDown}
+            className={cn(
+              'w-[30px] p-0 shrink-0 min-h-0',
+              variant === 'flat' ? 'h-[calc(50%_-_1px)]' : 'h-[50%]'
+            )}
           >
-            <StyledButtonIcon />
-          </StyledButton>
-        </StyledButtonWrapper>
-      </StyledNumberInputWrapper>
+            <span className={iconClasses({ disabled: stepperDisabled })} />
+          </Button>
+        </div>
+      </div>
     );
   }
 );

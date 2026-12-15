@@ -512,6 +512,26 @@
 }
 
 /*
+ * ColorInput's preview focus ring: the reference's
+ * `StyledColorInput:focus:not(:active) + &:after` with `focusOutline` and an
+ * -8px offset. It is a sibling relation to a pseudo-element, which Tailwind
+ * variants cannot express, so it stays a class rule. `.colorinput-field` and
+ * `.colorinput-preview` are identity hooks that paint nothing themselves.
+ */
+@layer components {
+  .colorinput-field:focus:not(:active) + .colorinput-preview::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    outline: 2px dotted var(--t-material-text);
+    outline-offset: -8px;
+  }
+}
+
+/*
  * The reference's switch label reset inside a menu item: SwitchBase's
  * `${StyledMenuListItem} &` (`margin: 0; height: 100%`) and
  * `${StyledMenuListItem}:hover &` (the inverted colour, enabled labels only).
