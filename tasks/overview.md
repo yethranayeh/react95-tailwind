@@ -67,7 +67,6 @@
 | `createHatchedBackground()` | `bg-hatched`; the texture's colours and pixel size are the `--w95-hatch-*` variables, and the old parameters are accepted and ignored until their call sites move (R95-18, R95-23) |
 | `createFlatBoxStyles()` | the flat box: `relative box-border inline-block bg-canvas text-material-text border-2 border-canvas outline-2 outline-flat-dark outline-offset-[-4px]` |
 | `createBorderStyles({ style, invert })` | `border-w95` plus the bevel from `borderStyleMap` / `invertedBorderStyleMap` in `src/common/styleEngine.ts` |
-| `createWellBorderStyles(invert)` | `createBorderStyles` with `style: 'status'`, inverted, and deprecated in its favour |
 | `focusOutline()` | `focus-outline` |
 | `createScrollbars(variant)` | `custom-scrollbar`, plus `custom-scrollbar-flat` for `'flat'` |
 | `createInsetSurface({ shadow })` | `inset-surface`, plus `inset-surface-shadow`; its `::before` bevel is `content-box`, as the reference's `StyledScrollView:before` computes (R95-15) |

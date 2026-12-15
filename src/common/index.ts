@@ -45,10 +45,6 @@ export const createBorderStyles = ({
 }: { invert?: boolean; style?: BorderStyles } = {}) =>
   cn('border-w95', invert ? invertedBorderStyleMap[style] : borderStyleMap[style]);
 
-/** @deprecated Use `createBorderStyles` instead */
-export const createWellBorderStyles = (invert = false) =>
-  createBorderStyles({ invert: !invert, style: 'status' });
-
 export const focusOutline = () => 'focus-outline';
 
 /**
