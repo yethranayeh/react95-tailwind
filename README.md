@@ -15,8 +15,8 @@
 
 ## Status
 
-**23 of 28** component families are ported and verified against `react95@4.0.0`. Not ported yet:
-`ColorInput`, `Counter`, `DatePicker`, `NumberInput`, `ProgressBar`. Their source is on disk, but they
+**25 of 28** component families are ported and verified against `react95@4.0.0`. Not ported yet:
+`Counter`, `DatePicker`, `ProgressBar`. Their source is on disk, but they
 are not reachable from the package root — do not import them.
 
 ## Install
@@ -34,7 +34,7 @@ npm pack
 npm install /path/to/react95-tailwind-0.0.0-development.tgz
 ```
 
-That tarball ships 101 files, 660.6 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
+That tarball ships 106 files, 672.4 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
