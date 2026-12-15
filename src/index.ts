@@ -27,5 +27,4 @@ export * from './Handle';
 export * from './Avatar';
 export * from './ScrollView';
 export * from './Table';
-
-// We'll export more as we build components
+export * from './legacy';

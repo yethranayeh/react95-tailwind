@@ -23,15 +23,23 @@ const SUPPORTED_VALUES = [
   'Anchor',
   'AppBar',
   'Avatar',
+  'Bar',
   'Button',
   'Checkbox',
+  'Cutout',
+  'Desktop',
+  'Divider',
+  'Fieldset',
   'Frame',
   'GroupBox',
   'Handle',
   'Hourglass',
+  'List',
+  'ListItem',
   'MenuList',
   'MenuListItem',
   'Monitor',
+  'Panel',
   'Radio',
   'ScrollView',
   'Select',
@@ -48,10 +56,12 @@ const SUPPORTED_VALUES = [
   'TableHeadCell',
   'TableRow',
   'Tabs',
+  'TextField',
   'TextInput',
   'ThemeProvider',
   'Toolbar',
   'Tooltip',
+  'Tree',
   'TreeView',
   'Window',
   'WindowContent',
@@ -786,6 +796,29 @@ for (const [entry, lib] of entries) {
   );
 }
 console.log('PASS supported values in ESM and CJS');
+
+const LEGACY_ALIASES = [
+  ['Bar', 'Handle'],
+  ['Cutout', 'ScrollView'],
+  ['Desktop', 'Monitor'],
+  ['Divider', 'Separator'],
+  ['Fieldset', 'GroupBox'],
+  ['List', 'MenuList'],
+  ['ListItem', 'MenuListItem'],
+  ['Panel', 'Frame'],
+  ['TextField', 'TextInput'],
+  ['Tree', 'TreeView']
+];
+
+for (const [entry, lib] of entries) {
+  for (const [alias, target] of LEGACY_ALIASES) {
+    assert(
+      lib[alias] === lib[target],
+      entry + ': ' + alias + ' and ' + target + ' are different values'
+    );
+  }
+}
+console.log('PASS legacy aliases match their targets in ESM and CJS');
 
 function createProbe(useTheme) {
   return function ThemeProbe() {

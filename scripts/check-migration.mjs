@@ -217,9 +217,16 @@ if (tsc.error) {
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)
     .sort();
-  const pendingImpl = [...pendingList, ...legacyList]
+  const pendingImpl = pendingList
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)
+    .sort();
+  // NumberField/Progress shims wait on pending NumberInput/ProgressBar (R95-19/R95-23).
+  const BLOCKED_LEGACY = new Set(['src/legacy/NumberField.tsx', 'src/legacy/Progress.tsx']);
+  const legacyImpl = legacyList
+    .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
+    .map(toPosix)
+    .filter((file) => !BLOCKED_LEGACY.has(file))
     .sort();
 
   for (const file of migratedImpl) {
@@ -229,10 +236,17 @@ if (tsc.error) {
     }
   }
 
+  for (const file of legacyImpl) {
+    if (!listedFiles.has(file)) {
+      compilerInSync = false;
+      fail(`Compiler scope is missing legacy implementation file: ${file}`);
+    }
+  }
+
   for (const file of pendingImpl) {
     if (listedFiles.has(file)) {
       compilerInSync = false;
-      fail(`Compiler scope wrongly includes pending/legacy implementation file: ${file}`);
+      fail(`Compiler scope wrongly includes pending implementation file: ${file}`);
     }
   }
 
