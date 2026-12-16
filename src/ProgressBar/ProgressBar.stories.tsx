@@ -1,12 +1,12 @@
 import { ComponentMeta } from '@storybook/react';
 import React, { useEffect, useState } from 'react';
-import { ProgressBar } from 'react95';
-import styled from 'styled-components';
+import { ProgressBar } from './ProgressBar';
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div style={{ padding: '5rem', background: 'var(--t-material)' }}>
+    {children}
+  </div>
+);
 
 export default {
   title: 'Controls/ProgressBar',
