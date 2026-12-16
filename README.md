@@ -6,7 +6,7 @@
 </p>
 
 > [!IMPORTANT]
-> This is a React 19 / Tailwind CSS v4 port of [react95@4.0.0](https://github.com/react95-io/react95), rebuilt and verified against a pinned reference by this agent pipeline. The project started as an experiment by [Jules](https://jules.google.com/); it is now developed with OpenCode agents, tracked on a [Zinn](https://github.com/yethranayeh/zinn) board and orchestrated with [opencode-orchestrator](https://github.com/yethranayeh/opencode-orchestrator) agents.
+> This is a React 19 / Tailwind CSS v4 port of [react95@4.0.0](https://github.com/react95-io/react95), rebuilt and verified against a pinned reference by this agent pipeline. The project began as a way to test and experiment with [Jules](https://jules.google.com/); it is now developed in OpenCode with [opencode-orchestrator](https://github.com/yethranayeh/opencode-orchestrator) agents, and its planning and task tracking are done on a [Zinn](https://github.com/yethranayeh/zinn) board.
 
 <p align="center">
   <b>Refreshed</b> Windows95 UI components for your modern React apps. <br /> Rebuilt with Tailwind CSS 🚀</p>
@@ -20,7 +20,7 @@ pending; every component is reachable from the package root.
 
 ## Install
 
-`react95-tailwind` is **not published to npm** yet (version `0.0.0-development`). Install it from a
+`react95-tailwind` is **not published to npm** yet (version `1.0.0`). Install it from a
 tarball built from this repository:
 
 ```sh
@@ -30,7 +30,7 @@ npm install
 npm run build
 npm pack
 # in your app:
-npm install /path/to/react95-tailwind-0.0.0-development.tgz
+npm install /path/to/react95-tailwind-1.0.0.tgz
 ```
 
 That tarball ships 113 files, 699.6 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
