@@ -1,26 +1,35 @@
-import React from 'react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
+import React, { createRef } from 'react';
 
-import { renderWithTheme } from '../../test/utils';
 import { ProgressBar } from './ProgressBar';
 
 describe('<ProgressBar />', () => {
-  it('renders ProgressBar', () => {
-    const value = 32;
-    const { getByRole } = renderWithTheme(<ProgressBar value={value} />);
+  it('renders ProgressBar with role and aria values', () => {
+    const { getByRole } = render(<ProgressBar value={32} />);
 
     const progressBar = getByRole('progressbar');
 
     expect(progressBar).toBeInTheDocument();
-    expect(progressBar).toHaveAttribute('aria-valuenow', value.toString());
+    expect(progressBar).toHaveAttribute('aria-valuenow', '32');
+    expect(progressBar).toHaveAttribute('aria-valuemin', '0');
+    expect(progressBar).toHaveAttribute('aria-valuemax', '100');
+  });
+
+  it('omits aria-valuenow and value text when value is omitted', () => {
+    const { getByRole, queryByTestId } = render(<ProgressBar />);
+
+    const progressBar = getByRole('progressbar');
+
+    expect(progressBar).not.toHaveAttribute('aria-valuenow');
+    expect(queryByTestId('defaultProgress1')).toBeEmptyDOMElement();
+    expect(queryByTestId('defaultProgress2')).toBeEmptyDOMElement();
   });
 
   describe('prop: variant', () => {
     describe('variant: "default"', () => {
       it('displays current percentage value', () => {
         const value = 32;
-        const { queryByTestId } = renderWithTheme(
-          <ProgressBar value={value} />
-        );
+        const { queryByTestId } = render(<ProgressBar value={value} />);
 
         expect(queryByTestId('defaultProgress1')?.textContent).toBe(
           `${value}%`
@@ -29,53 +38,88 @@ describe('<ProgressBar />', () => {
           `${value}%`
         );
 
-        expect(queryByTestId('defaultProgress2')).toHaveStyleRule(
-          'clip-path',
-          `polygon( 0 0, ${value}% 0, ${value}% 100%, 0 100% )`
-        );
+        expect(queryByTestId('defaultProgress2')).toHaveStyle({
+          clipPath: 'polygon(0 0, 32% 0, 32% 100%, 0 100%)'
+        });
 
         expect(queryByTestId('indeterminateProgress')).not.toBeInTheDocument();
+      });
+
+      it('shows 0% when value is 0', () => {
+        const { queryByTestId } = render(<ProgressBar value={0} />);
+
+        expect(queryByTestId('defaultProgress1')?.textContent).toBe('0%');
+        expect(queryByTestId('defaultProgress2')?.textContent).toBe('0%');
       });
     });
 
     describe('variant: "tile"', () => {
-      it('Renders "tile" progress', () => {
-        const { queryByTestId } = renderWithTheme(
-          <ProgressBar variant='tile' />
-        );
+      it('renders "tile" progress', () => {
+        const { queryByTestId } = render(<ProgressBar variant='tile' />);
+
         expect(queryByTestId('defaultProgress1')).not.toBeInTheDocument();
         expect(queryByTestId('defaultProgress2')).not.toBeInTheDocument();
         expect(queryByTestId('tileProgress')).toBeInTheDocument();
       });
 
-      // it('Renders correct number of tiles', () => {
-      //   const value = 34;
-      //   const { queryByTestId } = renderWithTheme(
-      //     <Progress variant='tile' value={value} />
-      //   );
-      //   const tileProgress = queryByTestId('tileProgress');
-      //   const tileProgressWidth = tileProgress.getBoundingClientRect().width;
-      //   const tile = tileProgress.firstChild;
-      //   const tileWidth = tile.getBoundingClientRect().width;
+      it('renders a tile count that follows the measured width', async () => {
+        const value = 50;
+        const { queryByTestId } = render(
+          <ProgressBar variant='tile' value={value} />
+        );
+        const tileProgress = queryByTestId('tileProgress') as HTMLElement;
 
-      //   const targetTileNumber = Math.floor(
-      //     ((value / 100) * tileProgressWidth) / tileWidth
-      //   );
-      //   expect(tileProgress.childElementCount).toBe(targetTileNumber);
-      // });
+        tileProgress.getBoundingClientRect = () =>
+          ({ width: 170, height: 0, top: 0, left: 0, right: 0, bottom: 0, x: 0, y: 0, toJSON: () => ({}) }) as DOMRect;
+
+        fireEvent(window, new Event('resize'));
+
+        const expected = Math.round(((value / 100) * 170) / 17);
+        await waitFor(() => {
+          expect(tileProgress.querySelectorAll('span')).toHaveLength(expected);
+        });
+        expect(expected).toBe(5);
+      });
     });
   });
 
   describe('prop: hideValue', () => {
     it('renders progress bars, but does not show value', () => {
       const value = 32;
-      const { queryByTestId } = renderWithTheme(
+      const { queryByTestId } = render(
         <ProgressBar hideValue value={value} />
       );
+
       expect(queryByTestId('defaultProgress1')).toBeInTheDocument();
       expect(queryByTestId('defaultProgress2')).toBeInTheDocument();
       expect(queryByTestId('defaultProgress1')).toBeEmptyDOMElement();
       expect(queryByTestId('defaultProgress2')).toBeEmptyDOMElement();
     });
+  });
+
+  it('forwards ref and spreads root props without leaking component props', () => {
+    const ref = createRef<HTMLDivElement>();
+    const { getByRole } = render(
+      <ProgressBar
+        ref={ref}
+        className='custom-class'
+        style={{ backgroundColor: 'papayawhip' }}
+        title='potatoe'
+        variant='default'
+        shadow={false}
+        hideValue
+        value={32}
+      />
+    );
+    const progressBar = getByRole('progressbar');
+
+    expect(ref.current).toBe(progressBar);
+    expect(progressBar).toHaveClass('custom-class');
+    expect(progressBar.style.backgroundColor).toBe('papayawhip');
+    expect(progressBar).toHaveAttribute('title', 'potatoe');
+    expect(progressBar).not.toHaveAttribute('variant');
+    expect(progressBar).not.toHaveAttribute('shadow');
+    expect(progressBar).not.toHaveAttribute('hideValue');
+    expect(progressBar).not.toHaveAttribute('value');
   });
 });
