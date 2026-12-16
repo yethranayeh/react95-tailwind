@@ -29,6 +29,8 @@ export * from './Avatar';
 export * from './ScrollView';
 export * from './Table';
 export * from './ColorInput';
+export * from './Counter';
+export * from './ProgressBar';
 export * from './DatePicker';
 export * from './NumberInput';
 export * from './legacy';
