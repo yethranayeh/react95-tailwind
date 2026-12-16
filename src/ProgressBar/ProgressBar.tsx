@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState
 } from 'react';
-import { createInsetSurface, createScrollbars } from '../common';
+import { createInsetSurface } from '../common';
 import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
@@ -65,7 +65,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={value !== undefined ? Math.round(value) : undefined}
-        className={cn('h-[36px] w-full inline-block', className)}
+        className={cn('h-[36px] w-full inline-block box-content', className)}
         style={style}
         {...otherProps}
       >
@@ -75,45 +75,38 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
             'h-full w-full relative text-center p-0 overflow-hidden before:z-[1]'
           )}
         >
-          <div
-            className={cn(
-              'box-border h-full w-full p-[4px] overflow-auto',
-              createScrollbars()
-            )}
-          >
-            {variant === 'default' ? (
-              <>
-                <div
-                  data-testid='defaultProgress1'
-                  className='relative top-[4px] flex items-center justify-around w-[calc(100%-4px)] h-[calc(100%-4px)] ml-[2px] -mt-[2px] bg-canvas text-material-text'
-                >
-                  {displayValue}
-                </div>
-                <div
-                  data-testid='defaultProgress2'
-                  className='absolute top-[2px] left-[2px] flex items-center justify-around w-[calc(100%-4px)] h-[calc(100%-4px)] text-material-text-invert bg-progress [transition:0.4s_linear_clip-path] motion-reduce:transition-none'
-                  style={{
-                    clipPath: `polygon(0 0, ${value ?? 0}% 0, ${value ?? 0}% 100%, 0 100%)`
-                  }}
-                >
-                  {displayValue}
-                </div>
-              </>
-            ) : (
+          {variant === 'default' ? (
+            <>
               <div
-                ref={tilesWrapperRef}
-                data-testid='tileProgress'
-                className='absolute left-[3px] top-[4px] w-[calc(100%-6px)] h-[calc(100%-8px)] box-border inline-flex'
+                data-testid='defaultProgress1'
+                className='relative top-[4px] flex items-center justify-around w-[calc(100%-4px)] h-[calc(100%-4px)] ml-[2px] -mt-[2px] bg-canvas text-material-text'
               >
-                {tiles.map((_, index) => (
-                  <span
-                    key={index}
-                    className='inline-block w-[17px] box-border h-full bg-progress border-x-[1px] border-y-0 border-solid border-material'
-                  />
-                ))}
+                {displayValue}
               </div>
-            )}
-          </div>
+              <div
+                data-testid='defaultProgress2'
+                className='absolute top-[2px] left-[2px] flex items-center justify-around w-[calc(100%-4px)] h-[calc(100%-4px)] text-material-text-invert bg-progress [transition:0.4s_linear_clip-path] motion-reduce:transition-none'
+                style={{
+                  clipPath: `polygon(0 0, ${value ?? 0}% 0, ${value ?? 0}% 100%, 0 100%)`
+                }}
+              >
+                {displayValue}
+              </div>
+            </>
+          ) : (
+            <div
+              ref={tilesWrapperRef}
+              data-testid='tileProgress'
+              className='absolute left-[3px] top-[4px] w-[calc(100%-6px)] h-[calc(100%-8px)] box-border inline-flex'
+            >
+              {tiles.map((_, index) => (
+                <span
+                  key={index}
+                  className='inline-block w-[17px] box-border h-full bg-progress border-x-[1px] border-y-0 border-solid border-material'
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );
