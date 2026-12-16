@@ -221,8 +221,8 @@ if (tsc.error) {
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)
     .sort();
-  // Progress shim waits on pending ProgressBar (R95-23).
-  const BLOCKED_LEGACY = new Set(['src/legacy/Progress.tsx']);
+  // No legacy shim is blocked from the compiler program.
+  const BLOCKED_LEGACY = new Set();
   const legacyImpl = legacyList
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)

@@ -44,7 +44,9 @@ export const portedSuites: string[] = [
   'src/Table/TableHeadCell.spec.tsx',
   'src/Table/TableRow.spec.tsx',
   'src/Toolbar/Toolbar.spec.tsx',
-  'src/DatePicker/DatePicker.spec.tsx'
+  'src/DatePicker/DatePicker.spec.tsx',
+  'src/Counter/Counter.spec.tsx',
+  'src/ProgressBar/ProgressBar.spec.tsx'
 ];
 
 /**
@@ -55,7 +57,4 @@ export const portedSuites: string[] = [
  * and delete it here. `test/suite-inventory.spec.ts` fails when this list and
  * the spec files on disk drift apart.
  */
-export const pendingSuites: PendingSuite[] = [
-  { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
-  { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
-];
+export const pendingSuites: PendingSuite[] = [];

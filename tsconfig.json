@@ -23,9 +23,6 @@
   "exclude": [
     "test",
     "src/**/*.stories.*",
-    "src/**/*.spec.*",
-    "src/legacy/Progress.tsx",
-    "src/Counter",
-    "src/ProgressBar"
+    "src/**/*.spec.*"
   ]
 }

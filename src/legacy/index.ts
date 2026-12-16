@@ -1,5 +1,5 @@
 // Deprecated 4.0.0 aliases whose targets are already ported.
-// Progress/ProgressProps stay out of the root barrel until R95-23 (ProgressBar) lands.
+// Progress/ProgressProps are exported from the ProgressBar barrel.
 export { Bar } from './Bar';
 export type { BarProps } from './Bar';
 export { Cutout } from './Cutout';

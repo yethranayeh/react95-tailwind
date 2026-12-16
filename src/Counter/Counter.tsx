@@ -1,7 +1,7 @@
 import React, { forwardRef, useMemo } from 'react';
-import styled from 'styled-components';
 
 import { createBorderStyles } from '../common';
+import { cn } from '../common/utils';
 import { CommonStyledProps, Sizes } from '../types';
 import { Digit } from './Digit';
 
@@ -12,12 +12,6 @@ type CounterProps = {
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
-const CounterWrapper = styled.div`
-  ${createBorderStyles({ style: 'status' })}
-  display: inline-flex;
-  background: #000000;
-`;
-
 const pixelSizes = {
   sm: 1,
   md: 2,
@@ -26,17 +20,40 @@ const pixelSizes = {
 };
 
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
-  ({ value = 0, minLength = 3, size = 'md', ...otherProps }, ref) => {
+  (
+    {
+      value = 0,
+      minLength = 3,
+      size = 'md',
+      className,
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...otherProps
+    },
+    ref
+  ) => {
     const digits = useMemo(
       () => value.toString().padStart(minLength, '0').split(''),
       [minLength, value]
     );
+    const hasLabel = ariaLabel !== undefined || ariaLabelledBy !== undefined;
     return (
-      <CounterWrapper ref={ref} {...otherProps}>
+      <div
+        ref={ref}
+        role="img"
+        aria-label={hasLabel ? ariaLabel : String(value)}
+        aria-labelledby={ariaLabelledBy}
+        className={cn(
+          createBorderStyles({ style: 'status' }),
+          'inline-flex bg-black box-content',
+          className
+        )}
+        {...otherProps}
+      >
         {digits.map((digit, i) => (
           <Digit digit={digit} pixelSize={pixelSizes[size]} key={i} />
         ))}
-      </CounterWrapper>
+      </div>
     );
   }
 );

@@ -27,6 +27,7 @@ const SUPPORTED_VALUES = [
   'Button',
   'Checkbox',
   'ColorInput',
+  'Counter',
   'Cutout',
   'DatePicker__UNSTABLE',
   'Desktop',
@@ -43,6 +44,8 @@ const SUPPORTED_VALUES = [
   'Monitor',
   'NumberInput',
   'Panel',
+  'Progress',
+  'ProgressBar',
   'Radio',
   'ScrollView',
   'Select',
@@ -808,6 +811,59 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered DatePicker');
+
+  const { ProgressBar } = lib;
+
+  assert(
+    ProgressBar && (typeof ProgressBar === 'function' || typeof ProgressBar === 'object'),
+    entry + ': ProgressBar export is missing'
+  );
+
+  const progressBarHtml = renderToString(
+    React.createElement(ProgressBar, { value: 40 })
+  );
+
+  for (const needle of [
+    'role="progressbar"',
+    'aria-valuemin="0"',
+    'aria-valuemax="100"',
+    'aria-valuenow="40"',
+    'inset-surface',
+    '40%'
+  ]) {
+    assert(
+      progressBarHtml.includes(needle),
+      entry + ': rendered ProgressBar HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered ProgressBar');
+
+  const { Counter } = lib;
+
+  assert(
+    Counter && (typeof Counter === 'function' || typeof Counter === 'object'),
+    entry + ': Counter export is missing'
+  );
+
+  const counterHtml = renderToString(
+    React.createElement(Counter, { value: 13 })
+  );
+
+  for (const needle of [
+    'role="img"',
+    'aria-label="13"',
+    'aria-hidden="true"',
+    'digit-wrapper',
+    'bg-hatched'
+  ]) {
+    assert(
+      counterHtml.includes(needle),
+      entry + ': rendered Counter HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Counter');
 }
 
 const cjs = require('react95-tailwind');
@@ -867,6 +923,7 @@ const LEGACY_ALIASES = [
   ['ListItem', 'MenuListItem'],
   ['NumberField', 'NumberInput'],
   ['Panel', 'Frame'],
+  ['Progress', 'ProgressBar'],
   ['TextField', 'TextInput'],
   ['Tree', 'TreeView']
 ];

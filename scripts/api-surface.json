@@ -129,6 +129,7 @@
       "Button",
       "Checkbox",
       "ColorInput",
+      "Counter",
       "Cutout",
       "DatePicker__UNSTABLE",
       "Desktop",
@@ -146,6 +147,8 @@
       "NumberField",
       "NumberInput",
       "Panel",
+      "Progress",
+      "ProgressBar",
       "Radio",
       "ScrollView",
       "Select",
@@ -190,6 +193,7 @@
       "ColorInputProps",
       "CommonStyledProps",
       "CommonThemeProps",
+      "CounterProps",
       "CutoutProps",
       "DatePickerProps",
       "DesktopProps",
@@ -211,6 +215,8 @@
       "NumberInputProps",
       "Orientation",
       "PanelProps",
+      "ProgressBarProps",
+      "ProgressProps",
       "RadioProps",
       "ScrollViewProps",
       "SelectNativeProps",
@@ -268,16 +274,7 @@
       "note": "plain alias of Button; not a styled-component; className is the supported composition path"
     }
   ],
-  "pending": {
-    "R95-23": {
-      "values": ["Counter", "ProgressBar"],
-      "types": ["CounterProps", "ProgressBarProps"]
-    },
-    "R95-26": {
-      "values": ["Progress"],
-      "types": ["ProgressProps"]
-    }
-  },
+  "pending": {},
   "replacements": [
     {
       "name": "StyledColorInput",
