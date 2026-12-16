@@ -33,7 +33,7 @@ npm pack
 npm install /path/to/react95-tailwind-1.0.0.tgz
 ```
 
-That tarball ships 113 files, 699.6 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
+That tarball ships 113 files, 699.8 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
