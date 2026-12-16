@@ -8,6 +8,8 @@ export type PendingSuite = {
 /** Suites that run today. `vitest.config.ts` includes them before collection. */
 export const portedSuites: string[] = [
   'src/Frame/Frame.spec.tsx',
+  'src/ColorInput/ColorInput.spec.tsx',
+  'src/NumberInput/NumberInput.spec.tsx',
   'src/Button/Button.spec.tsx',
   'src/TailwindTheme/ThemeProvider.spec.tsx',
   'src/Window/Window.spec.tsx',
@@ -53,8 +55,6 @@ export const portedSuites: string[] = [
  * the spec files on disk drift apart.
  */
 export const pendingSuites: PendingSuite[] = [
-  { path: 'src/ColorInput/ColorInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/Counter/Counter.spec.tsx', owner: 'R95-23' },
-  { path: 'src/NumberInput/NumberInput.spec.tsx', owner: 'R95-19' },
   { path: 'src/ProgressBar/ProgressBar.spec.tsx', owner: 'R95-23' },
 ];

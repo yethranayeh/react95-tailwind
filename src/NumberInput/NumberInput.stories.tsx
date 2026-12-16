@@ -1,30 +1,39 @@
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { ScrollView, NumberInput } from 'react95';
-import styled from 'styled-components';
+import { ScrollView } from '../ScrollView';
+import { NumberInput } from './NumberInput';
 
-const Wrapper = styled.div`
-  background: ${({ theme }) => theme.material};
-  padding: 5rem;
-  & > * {
-    margin-bottom: 1rem;
-  }
+// The old decorator's wrapper and its `#cutout` rule, kept as inline style props
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    className='number-input-wrapper'
+    style={{
+      background: 'var(--t-material)',
+      padding: '5rem'
+    }}
+  >
+    <style>{`
+      .number-input-wrapper > * {
+        margin-bottom: 1rem;
+      }
+      #cutout > div > * {
+        margin-bottom: 1rem;
+      }
+    `}</style>
+    {children}
+  </div>
+);
 
-  #cutout {
-    background: ${({ theme }) => theme.canvas};
-    padding: 2rem;
-    width: 300px;
-    & > div > * {
-      margin-bottom: 1rem;
-    }
-  }
-`;
+const cutoutStyle: React.CSSProperties = {
+  padding: '2rem',
+  width: 300,
+  background: 'var(--t-canvas)'
+};
 
 export default {
   title: 'Controls/NumberInput',
   component: NumberInput,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof NumberInput>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return (
@@ -44,7 +53,7 @@ Default.story = {
 
 export function Flat() {
   return (
-    <ScrollView id='cutout'>
+    <ScrollView id='cutout' style={cutoutStyle}>
       <p>
         When you want to use NumberInput on a light background (like scrollable
         content), just use the flat variant:

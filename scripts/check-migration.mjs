@@ -221,8 +221,8 @@ if (tsc.error) {
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)
     .sort();
-  // NumberField/Progress shims wait on pending NumberInput/ProgressBar (R95-19/R95-23).
-  const BLOCKED_LEGACY = new Set(['src/legacy/NumberField.tsx', 'src/legacy/Progress.tsx']);
+  // Progress shim waits on pending ProgressBar (R95-23).
+  const BLOCKED_LEGACY = new Set(['src/legacy/Progress.tsx']);
   const legacyImpl = legacyList
     .flatMap((family) => implementationFiles(path.join(SRC_DIR, family)))
     .map(toPosix)

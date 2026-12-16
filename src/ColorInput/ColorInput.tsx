@@ -1,9 +1,7 @@
 import React, { forwardRef } from 'react';
-import styled, { css } from 'styled-components';
-import { StyledButton } from '../Button/Button';
-import { focusOutline } from '../common';
+import { Button } from '../Button/Button';
 import useControlledOrUncontrolled from '../common/hooks/useControlledOrUncontrolled';
-import { noOp } from '../common/utils';
+import { cn, noOp } from '../common/utils';
 import { Separator } from '../Separator/Separator';
 import { CommonStyledProps } from '../types';
 
@@ -19,102 +17,39 @@ type ColorInputProps = {
 > &
   CommonStyledProps;
 
-const Trigger = styled(StyledButton)`
-  padding-left: 8px;
-`;
+const colorInputClasses = cn(
+  'box-border w-full h-full absolute left-0 top-0 opacity-0 z-[1] cursor-pointer disabled:cursor-default',
+  // Identity hook for `.colorinput-field:focus:not(:active) + .colorinput-preview::after`
+  // in components.css, the reference's preview focus ring.
+  'colorinput-field'
+);
 
-const StyledSeparator = styled(Separator)`
-  height: 21px;
-  position: relative;
-  top: 0;
-`;
+const previewClasses = ({ disabled }: { disabled: boolean }) =>
+  cn(
+    'box-border h-[19px] inline-block w-[35px] mr-[5px] border-2',
+    disabled
+      ? 'border-material-text-disabled [filter:drop-shadow(1px_1px_0px_var(--t-material-text-disabled-shadow))]'
+      : 'border-material-text',
+    // Identity hook for the sibling focus ring in components.css.
+    'colorinput-preview'
+  );
 
-export const StyledColorInput = styled.input`
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  z-index: 1;
-  cursor: pointer;
-  &:disabled {
-    cursor: default;
-  }
-`;
+const chevronClasses = ({
+  disabled,
+  variant
+}: {
+  disabled: boolean;
+  variant: 'default' | 'flat';
+}) =>
+  cn(
+    'w-0 h-0 inline-block ml-[6px] border-x-[6px] border-x-transparent border-t-[6px]',
+    disabled
+      ? 'border-t-material-text-disabled [filter:drop-shadow(1px_1px_0px_var(--t-material-text-disabled-shadow))]'
+      : 'border-t-material-text',
+    "after:content-[''] after:box-border after:absolute after:right-[8px] after:w-[16px] after:h-[19px]",
+    variant === 'flat' ? 'after:top-[6px]' : 'after:top-[8px]'
+  );
 
-// TODO replace with SVG icon
-const ColorPreview = styled.div<{
-  color: string;
-  $disabled: boolean;
-}>`
-  box-sizing: border-box;
-  height: 19px;
-  display: inline-block;
-  width: 35px;
-  margin-right: 5px;
-
-  background: ${({ color }) => color};
-
-  ${({ $disabled }) =>
-    $disabled
-      ? css`
-          border: 2px solid ${({ theme }) => theme.materialTextDisabled};
-          filter: drop-shadow(
-            1px 1px 0px ${({ theme }) => theme.materialTextDisabledShadow}
-          );
-        `
-      : css`
-          border: 2px solid ${({ theme }) => theme.materialText};
-        `}
-  ${StyledColorInput}:focus:not(:active) + &:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    ${focusOutline}
-    outline-offset: -8px;
-  }
-`;
-
-const ChevronIcon = styled.span<
-  Required<Pick<ColorInputProps, 'variant'>> & {
-    $disabled: boolean;
-  }
->`
-  width: 0px;
-  height: 0px;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  display: inline-block;
-  margin-left: 6px;
-
-  ${({ $disabled }) =>
-    $disabled
-      ? css`
-          border-top: 6px solid ${({ theme }) => theme.materialTextDisabled};
-          filter: drop-shadow(
-            1px 1px 0px ${({ theme }) => theme.materialTextDisabledShadow}
-          );
-        `
-      : css`
-          border-top: 6px solid ${({ theme }) => theme.materialText};
-        `}
-  &:after {
-    content: '';
-    box-sizing: border-box;
-    position: absolute;
-    top: ${({ variant }) => (variant === 'flat' ? '6px' : '8px')};
-    right: 8px;
-    width: 16px;
-    height: 19px;
-  }
-`;
-
-// TODO make sure all aria and role attributes are in place
 const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
   (
     {
@@ -140,27 +75,50 @@ const ColorInput = forwardRef<HTMLInputElement, ColorInputProps>(
       onChange(e);
     };
 
+    const color = valueDerived ?? '#008080';
+    const { className, style, ...inputProps } = otherProps;
+    const ariaLabel =
+      otherProps['aria-label'] ??
+      (otherProps['aria-labelledby'] ? undefined : 'Color');
+
     return (
-      //  we only need button styles, so we display
-      // it as a div and reset type attribute
-      <Trigger disabled={disabled} as='div' variant={variant} size='md'>
-        <StyledColorInput
+      // we only need button styles, so we display it as a div
+      <Button
+        disabled={disabled}
+        as='div'
+        variant={variant}
+        size='md'
+        // The reference's Trigger is styled(StyledButton), which never receives
+        // Button's `$disabled`, so its flat box keeps the canvas background even
+        // when disabled instead of taking flatLight.
+        className={cn('pl-[8px]', variant === 'flat' && 'bg-canvas')}
+      >
+        <input
           onChange={handleChange}
           readOnly={disabled}
           disabled={disabled}
-          value={valueDerived ?? '#008080'}
+          value={color}
           type='color'
           ref={ref}
-          {...otherProps}
+          aria-label={ariaLabel}
+          className={cn(colorInputClasses, className)}
+          style={style}
+          {...inputProps}
         />
-        <ColorPreview
-          $disabled={disabled}
-          color={valueDerived ?? '#008080'}
+        <div
+          className={previewClasses({ disabled })}
+          style={{ background: color }}
           role='presentation'
         />
-        {variant === 'default' && <StyledSeparator orientation='vertical' />}
-        <ChevronIcon $disabled={disabled} variant={variant} />
-      </Trigger>
+        {variant === 'default' && (
+          <Separator
+            orientation='vertical'
+            size={21}
+            className='relative top-0'
+          />
+        )}
+        <span className={chevronClasses({ disabled, variant })} />
+      </Button>
     );
   }
 );

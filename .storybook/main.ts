@@ -18,6 +18,8 @@ const config: StorybookConfig = {
     '../src/Slider/Slider.stories.tsx',
     '../src/Tabs/Tabs.stories.tsx',
     '../src/TextInput/TextInput.stories.tsx',
+    '../src/NumberInput/NumberInput.stories.tsx',
+    '../src/ColorInput/ColorInput.stories.tsx',
     '../src/Tooltip/Tooltip.stories.tsx',
     '../src/TreeView/TreeView.stories.tsx',
     '../src/Toolbar/Toolbar.stories.tsx',

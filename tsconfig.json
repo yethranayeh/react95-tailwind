@@ -24,12 +24,9 @@
     "test",
     "src/**/*.stories.*",
     "src/**/*.spec.*",
-    "src/legacy/NumberField.tsx",
     "src/legacy/Progress.tsx",
-    "src/ColorInput",
     "src/Counter",
     "src/DatePicker",
-    "src/NumberInput",
     "src/ProgressBar"
   ]
 }
