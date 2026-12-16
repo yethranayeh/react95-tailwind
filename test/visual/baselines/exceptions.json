@@ -955,6 +955,172 @@
       ],
       "a11y": true,
       "maxDiffRatio": 0
+    },
+    "counter-default": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (5 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 3 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "counter-small": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (5 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 3 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "counter-large": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (5 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 3 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "counter-xl": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (5 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 3 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "counter-padded": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (6 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 4 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden",
+        "root.children[3].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "counter-zero": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (5 paths): the fork exposes one accessible value (`role=\"img\"` and `aria-label`) and marks each of its 3 decorative Digit wrappers `aria-hidden=\"true\"`; react95@4.0.0 exposes no role, no `aria-label` and the raw segments. Nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-label",
+        "root.attrs.role",
+        "root.children[0].attrs.aria-hidden",
+        "root.children[1].attrs.aria-hidden",
+        "root.children[2].attrs.aria-hidden"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-default": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-zero": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-full": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-tile": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-hide-value": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-no-shadow": {
+      "owner": "R95-23",
+      "justification": "DOM only (2 paths): the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits. The accessibility snapshot does not differ and nothing paints differently: 0 differing pixels on all four pixel themes and no differing computed key across all 59 themes.",
+      "computed": [],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin"
+      ],
+      "a11y": false,
+      "maxDiffRatio": 0
+    },
+    "progress-bar-indeterminate": {
+      "owner": "R95-23",
+      "justification": "DOM and accessibility (4 paths) plus the deliberate omitted value text: the fork's role=\"progressbar\" root exposes `aria-valuemin=\"0\"` and `aria-valuemax=\"100\"`, which react95@4.0.0 omits, and the fork deliberately omits the value text in the indeterminate state where react95@4.0.0 paints the literal \"undefined%\" in both bar layers. The probe text is \"\" against \"undefined%undefined%\", the reference paints a 1.2% pixel difference (measured 0.012), and the accessibility snapshot differs because the reference exposes the value text. Adding the aria range is deliberate.",
+      "computed": [
+        "text"
+      ],
+      "dom": [
+        "root.attrs.aria-valuemax",
+        "root.attrs.aria-valuemin",
+        "root.children[0].children[0].text",
+        "root.children[0].children[1].text"
+      ],
+      "a11y": true,
+      "maxDiffRatio": 0.012
     }
   }
 }

@@ -2,7 +2,7 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Sixteen stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Seventeen stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
@@ -11,9 +11,10 @@
 // AppBar (stage `toolbar`), ScrollView or the Table family (stage `table`, whose
 // `head` and `rows` fields are the table data), or NumberInput or ColorInput (stage
 // `inputs`, whose `subject` is the wrapper `div` for NumberInput and the native
-// `input[type=color]` for ColorInput), or DatePicker__UNSTABLE (stage `datepicker`,
+// `input[type=color]` for ColorInput), DatePicker__UNSTABLE (stage `datepicker`,
 // which is a whole Window and is scaled by the case's `scale` to fit the cell; the
-// subject is the Window root, marked through the forwarded ref).
+// subject is the Window root, marked through the forwarded ref), or Counter or
+// ProgressBar (stage `display`, whose subject is the component root).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -41,7 +42,9 @@
 // the forwarded ref instead; for the Primitives stage all six components spread their
 // remaining props onto the measured element, so `data-subject` lands there directly, and
 // for the Table stage it is the ScrollView outer `div`, the
-// `table` element, the first body `tr`, or the `th` at `subjectIndex`.
+// `table` element, the first body `tr`, or the `th` at `subjectIndex`; for the Display
+// stage it is the component root, since both libraries spread their remaining props
+// onto it, so `data-subject` lands there directly.
 // For every earlier stage, never the wrapper: neither library forwards props to it, so
 // nothing could mark it.
 //
@@ -410,6 +413,19 @@ const datepickerCase = (id, { props = {}, callbacks = true, scale = 0.28 } = {})
   props,
   callbacks,
   scale,
+});
+
+// One Display-stage entry. The thirteen Counter and ProgressBar cases share this shape:
+// `component` selects which of the two fixtures render (`'progressbar'` or `'counter'`),
+// `props` go straight to it, and `subject` is the component root -- both libraries spread
+// their remaining props onto it, so `data-subject` lands there directly.
+const displayCase = (id, { component, props = {} }) => ({
+  id,
+  stage: 'display',
+  owner: 'R95-23',
+  component,
+  subject: component === 'counter' ? 'counter' : 'progressbar',
+  props,
 });
 
 export const CASES = [
@@ -994,9 +1010,63 @@ export const CASES = [
   datepickerCase('datepicker-leap', {
     props: { date: '2024-02-29T00:00:00.000Z' },
   }),
+
+  displayCase('progress-bar-default', {
+    component: 'progressbar',
+    props: { value: 40 },
+  }),
+  displayCase('progress-bar-zero', {
+    component: 'progressbar',
+    props: { value: 0 },
+  }),
+  displayCase('progress-bar-full', {
+    component: 'progressbar',
+    props: { value: 100 },
+  }),
+  displayCase('progress-bar-tile', {
+    component: 'progressbar',
+    props: { variant: 'tile', value: 60 },
+  }),
+  displayCase('progress-bar-hide-value', {
+    component: 'progressbar',
+    props: { hideValue: true, value: 40 },
+  }),
+  displayCase('progress-bar-no-shadow', {
+    component: 'progressbar',
+    props: { shadow: false, value: 40 },
+  }),
+  displayCase('progress-bar-indeterminate', {
+    component: 'progressbar',
+    props: {},
+  }),
+
+  displayCase('counter-default', {
+    component: 'counter',
+    props: { value: 13 },
+  }),
+  displayCase('counter-small', {
+    component: 'counter',
+    props: { size: 'sm', value: 7 },
+  }),
+  displayCase('counter-large', {
+    component: 'counter',
+    props: { size: 'lg', value: 42 },
+  }),
+  displayCase('counter-xl', {
+    component: 'counter',
+    props: { size: 'xl', value: 8 },
+  }),
+  displayCase('counter-padded', {
+    component: 'counter',
+    props: { value: 32, minLength: 4 },
+  }),
+  displayCase('counter-zero', {
+    component: 'counter',
+    props: { value: 0 },
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table', 'inputs', 'datepicker'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table', 'inputs', 'datepicker', 'display'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);

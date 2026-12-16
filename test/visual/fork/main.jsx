@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell, NumberInput, ColorInput, DatePicker__UNSTABLE } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell, NumberInput, ColorInput, DatePicker__UNSTABLE, Counter, ProgressBar } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -326,6 +326,14 @@ function DatePickerCase({ entry }) {
   );
 }
 
+// One Display-stage tree, built from the case's own fields so the other fixture renders
+// the same one: both libraries spread their remaining props onto the component root, so
+// `data-subject` lands there directly.
+function DisplayCase({ entry }) {
+  const Component = entry.component === 'counter' ? Counter : ProgressBar;
+  return <Component {...entry.props} data-subject='' />;
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -385,6 +393,8 @@ function Case({ entry, index }) {
       );
   } else if (entry.stage === 'datepicker') {
     subject = <DatePickerCase entry={entry} />;
+  } else if (entry.stage === 'display') {
+    subject = <DisplayCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>
