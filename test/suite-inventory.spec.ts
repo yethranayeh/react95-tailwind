@@ -1,12 +1,12 @@
 import { pendingSuites, portedSuites } from './suites';
 
 /**
- * Spec files this inventory was written against: 38 inherited suites plus
+ * Spec files this inventory was written against: 39 inherited suites plus
  * `src/TailwindTheme/ThemeProvider.spec.tsx`. It is not derived from anything:
  * update it deliberately when a suite is added, so that a suite that never
  * reaches `test/suites.ts` cannot slip through unnoticed.
  */
-const SPEC_COUNT = 39;
+const SPEC_COUNT = 40;
 
 const inventoryPaths = (): string[] => [
   ...portedSuites,
@@ -38,7 +38,7 @@ describe('suite inventory', () => {
     expect(paths).toEqual([...new Set(paths)]);
   });
 
-  it(`holds ${SPEC_COUNT} spec files (38 inherited plus this suite)`, () => {
+  it(`holds ${SPEC_COUNT} spec files (39 inherited plus this suite)`, () => {
     expect(diskPaths()).toHaveLength(SPEC_COUNT);
   });
 });

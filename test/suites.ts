@@ -43,7 +43,8 @@ export const portedSuites: string[] = [
   'src/Table/TableHead.spec.tsx',
   'src/Table/TableHeadCell.spec.tsx',
   'src/Table/TableRow.spec.tsx',
-  'src/Toolbar/Toolbar.spec.tsx'
+  'src/Toolbar/Toolbar.spec.tsx',
+  'src/DatePicker/DatePicker.spec.tsx'
 ];
 
 /**
