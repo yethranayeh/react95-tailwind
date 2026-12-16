@@ -1,19 +1,23 @@
 /* eslint-disable camelcase, react/jsx-pascal-case */
-import { ComponentMeta } from '@storybook/react';
 import React from 'react';
-import { DatePicker__UNSTABLE } from 'react95';
-import styled from 'styled-components';
+import { DatePicker__UNSTABLE } from './DatePicker';
 
-const Wrapper = styled.div`
-  padding: 5rem;
-  background: ${({ theme }) => theme.desktopBackground};
-`;
+const Wrapper = ({ children }: { children: React.ReactNode }) => (
+  <div
+    style={{
+      padding: '5rem',
+      background: 'var(--t-desktop-background)'
+    }}
+  >
+    {children}
+  </div>
+);
 
 export default {
   title: 'DatePicker__UNSTABLE',
   component: DatePicker__UNSTABLE,
-  decorators: [story => <Wrapper>{story()}</Wrapper>]
-} as ComponentMeta<typeof DatePicker__UNSTABLE>;
+  decorators: [(story: () => React.ReactNode) => <Wrapper>{story()}</Wrapper>]
+};
 
 export function Default() {
   return <DatePicker__UNSTABLE onAccept={date => console.log(date)} />;

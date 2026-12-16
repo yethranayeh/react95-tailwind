@@ -20,6 +20,7 @@ const config: StorybookConfig = {
     '../src/TextInput/TextInput.stories.tsx',
     '../src/NumberInput/NumberInput.stories.tsx',
     '../src/ColorInput/ColorInput.stories.tsx',
+    '../src/DatePicker/DatePicker.stories.tsx',
     '../src/Tooltip/Tooltip.stories.tsx',
     '../src/TreeView/TreeView.stories.tsx',
     '../src/Toolbar/Toolbar.stories.tsx',
