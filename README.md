@@ -15,9 +15,8 @@
 
 ## Status
 
-**25 of 28** component families are ported and verified against `react95@4.0.0`. Not ported yet:
-`Counter`, `DatePicker`, `ProgressBar`. Their source is on disk, but they
-are not reachable from the package root — do not import them.
+**28 of 28** component families are ported and verified against `react95@4.0.0`. No family is
+pending; every component is reachable from the package root.
 
 ## Install
 
@@ -34,7 +33,7 @@ npm pack
 npm install /path/to/react95-tailwind-0.0.0-development.tgz
 ```
 
-That tarball ships 106 files, 672.4 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
+That tarball ships 113 files, 699.6 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
@@ -179,7 +178,9 @@ is the composition path. The legacy names below are root-reachable deprecated sh
 | `Fieldset` | `GroupBox` |
 | `List` | `MenuList` |
 | `ListItem` | `MenuListItem` |
+| `NumberField` | `NumberInput` |
 | `Panel` | `Frame` |
+| `Progress` | `ProgressBar` |
 | `TextField` | `TextInput` |
 | `Tree` | `TreeView` |
 

@@ -18,15 +18,15 @@
 
 ## Verified state
 
-> Measured at commit `df4a6ab` on 2026-12-16, on `r95-25-datepicker` (from `master`
-> `2fd0b7d`) after R95-25, with two families still pending. Every figure below comes from
+> Measured at commit `882c83f` on 2026-12-16, on `r95-23-progress-counter` (from `master`
+> `ac3dddf`) after R95-23, with no families pending. Every figure below comes from
 > the commands listed in this file's companion notes, not from the old plan.
 
 ### Conversion
 
 - **28 component families** are directories under `src` (excluding `assets`, `common`,
   `legacy`, `TailwindTheme`).
-- **26 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
+- **28 are converted and verified:** `Frame`, `Button`, the `Window` family (`Window`,
   `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `ColorInput`, `NumberInput`,
   `DatePicker`, `Radio`, `Checkbox`, the
   `MenuList` family (`MenuList`, `MenuListItem`), the `Select` family (`Select`,
@@ -34,29 +34,29 @@
   (`Tooltip`), the `Slider` family (`Slider`), the `TreeView` family (`TreeView`), the
   `Toolbar` family (`Toolbar`), the `AppBar` family (`AppBar`), the `ScrollView` family
   (`ScrollView`), the `Table` family (`Table`, `TableBody`, `TableDataCell`, `TableHead`,
-  `TableHeadCell`, `TableRow`), and the
+  `TableHeadCell`, `TableRow`), the `ProgressBar` family (`ProgressBar`), the `Counter`
+  family (`Counter`), and the
   primitives `Anchor`, `Separator`, `Handle`, `Avatar`, `Monitor` and `Hourglass`. Their
   Tailwind source exists and rendering parity is measured; R95-10, R95-20, R95-15, R95-16,
-  R95-13, R95-17, R95-21, R95-22, R95-18, R95-24, R95-11, R95-12, R95-14, R95-19 and R95-25 own the records.
-- **2 families are pending** (`Counter`, `ProgressBar`). **3** implementation
-  `.ts`/`.tsx` files still import `styled-components` (stories and specs excluded; they are
-  `Counter.tsx`, `Digit.tsx` and `ProgressBar.tsx`).
-- `npm run check:migration` reports `Progress: 26/28 families migrated`,
-  `Stories (reported separately): 29 files, 2 mention styled-components`,
+  R95-13, R95-17, R95-21, R95-22, R95-18, R95-24, R95-11, R95-12, R95-14, R95-19, R95-25 and R95-23 own the records.
+- **0 families are pending.** **0** implementation `.ts`/`.tsx` files import `styled-components`
+  (stories and specs excluded).
+- `npm run check:migration` reports `Progress: 28/28 families migrated`,
+  `Stories (reported separately): 29 files, 0 mention styled-components`,
   `Specs (reported separately): 40 files, 0 mention styled-components`,
-  `Compiler scope: in sync (103 src files covered)`.
+  `Compiler scope: in sync (108 src files covered)` and `Leakage check PASSED.`
 - **The package root exports every ported family and the ported legacy shims.** `src/index.ts`
   exports `styleReset`, `createScrollbars` and `createInsetSurface`, `ThemeProvider` and
-  `useTheme`, `ThemeName`, the shared types, the 26 ported family barrels (`Frame`, `Button`,
+  `useTheme`, `ThemeName`, the shared types, all 28 family barrels (`Frame`, `Button`,
   `GroupBox`, `TextInput`, `ColorInput`, `NumberInput`, `DatePicker`, `Radio`, `Checkbox`, `Window`, `MenuList`, `Select`, `Tabs`,
   `Tooltip`, `Slider`, `TreeView`, `Monitor`, `Hourglass`, `Anchor`, `Separator`, `Handle`,
-  `Avatar`, `Toolbar`, `AppBar`, `ScrollView` and the `Table` family), and `src/legacy/index.ts`,
-  which root-exports the eleven deprecated aliases whose targets are ported (`Bar`, `Cutout`,
-  `Desktop`, `Divider`, `Fieldset`, `List`, `ListItem`, `NumberField`, `Panel`, `TextField`, `Tree`) with their
-  props types. `Progress`/`ProgressProps` stay out of the
-  barrel and the compiler until R95-23 ports its target; `StyledListItem` is absent.
-  The barrel is complete for the 26 ported families; the two pending families have source on
-  disk but are not reachable from the package root. R95-26 owns the barrel.
+  `Avatar`, `Toolbar`, `AppBar`, `ScrollView`, the `Table` family, `Counter` and `ProgressBar`),
+  and `src/legacy/index.ts`, which root-exports the eleven deprecated aliases whose targets are
+  ported (`Bar`, `Cutout`, `Desktop`, `Divider`, `Fieldset`, `List`, `ListItem`, `NumberField`,
+  `Panel`, `TextField`, `Tree`) with their props types. `Progress`/`ProgressProps` are deprecated
+  aliases exported from the `ProgressBar` barrel (`src/ProgressBar/index.ts`), not a legacy file;
+  `StyledListItem` is absent. The barrel is complete: all 28 families plus 11 legacy aliases and
+  `Progress`/`ProgressProps`. R95-26 owns the barrel; R95-23 owns the ProgressBar/Counter addition.
 
 ### Runtime
 
@@ -106,31 +106,32 @@ barrels.
 
 `scripts/api-surface.json` pins the 110 published names of `react95@4.0.0` and classifies every
 one as supported, pending under its owning task, or an absent replacement; all 110 reference
-names remain fully classified. `npm run check:api` reports **`Supported: 55 values, 62 types`**,
+names remain fully classified. `npm run check:api` reports **`Supported: 58 values, 65 types`**,
 **`Additions: 17 names (4 values, 13 types)`**, **`Replacements: 4 absent`** and
-**`Pending: 6 names (3 values, 3 types)`** (R95-23 2/2, R95-26 1/1), and fails when the built ESM, CJS or declaration
-surface drifts from it. The barrel is complete for the 26 ported families, eleven legacy shims are
+**`Pending: 0 names (0 values, 0 types)`**, and fails when the built ESM, CJS or declaration
+surface drifts from it. The barrel is complete for all 28 ported families; `Progress`/`ProgressProps`
+are deprecated aliases exported from the `ProgressBar` barrel, eleven legacy shims are
 root-reachable, the `createScrollbars` and `createInsetSurface` helpers are exported, and
 `StyledListItem` is absent. R95-9 owns the inventory; `tasks/decisions/R95-9-api-inventory.md`
 says what moved and when, and `tasks/decisions/R95-26-api-surface.md` records this task.
 
 ### Legacy aliases
 
-**12 legacy shim files** in `src/legacy` (`index.ts` is the barrel that re-exports them) export
-**12 names** and their 12 props types. Eleven of the twelve — `Bar`, `Cutout`, `Desktop`, `Divider`,
-`Fieldset`, `List`, `ListItem`, `NumberField`, `Panel`, `TextField` and `Tree` — are root-reachable;
-`Progress` waits on R95-23 and blocks only itself. `StyledListItem` is removed and absent by
-contract. See the mapping table below.
+**11 legacy shim files** in `src/legacy` (`index.ts` is the barrel that re-exports them) export
+**11 names** and their 11 props types; `Progress`/`ProgressProps` are not a file — they are
+deprecated aliases exported from the `ProgressBar` barrel (`src/ProgressBar/index.ts`). All
+eleven files — `Bar`, `Cutout`, `Desktop`, `Divider`,
+`Fieldset`, `List`, `ListItem`, `NumberField`, `Panel`, `TextField` and `Tree` — are root-reachable.
+`StyledListItem` is removed and absent by contract. See the mapping table below.
 
 ### Build
 
-`npm run build` emits `dist/index.mjs` (216.94 kB, gzip 55.47), `dist/index.cjs` (176.89 kB,
-gzip 50.56), `dist/index.css` (125.71 kB, gzip 31.66) and `dist/index.d.ts`, plus
-`dist/global.css.d.ts` — **102** `.d.ts` files in total under `dist` (84 before R95-26).
+`npm run build` emits `dist/index.mjs` (221.01 kB, gzip 56.57), `dist/index.cjs` (180.13 kB,
+gzip 51.52), `dist/index.css` (129.74 kB, gzip 32.24) and `dist/index.d.ts`, plus
+`dist/global.css.d.ts` — **107** `.d.ts` files in total under `dist` (84 before R95-26).
 
-`npm run typescript` type-checks **103 `src` files**: production source only. Pending
-families, the one blocked legacy shim (`Progress.tsx`), stories and specs
-are outside the program; `src/legacy` is otherwise inside it.
+`npm run typescript` type-checks **108 `src` files**: production source only. Stories and specs
+are outside the program; `src/legacy` is inside it.
 
 ### CI
 
@@ -146,24 +147,24 @@ browser comes from the container image.
 ### Tests and stories
 
 Specs run through `npm test`; stories still run nothing. `src` holds **28** `*.stories.tsx`
-files plus `Select.stories.data.ts` (**29** story files, **2** mention styled-components) and
-**40** `*.spec.*` files. `npm test` (Vitest) runs **39 files and 627 tests**: the thirty-eight
+files plus `Select.stories.data.ts` (**29** story files, **0** mention styled-components) and
+**40** `*.spec.*` files. `npm test` (Vitest) runs **41 files and 651 tests**: the forty
 ported suites — Frame, Button, `ThemeProvider`, the three Window suites (`Window`,
 `WindowHeader`, `WindowContent`), `TextInput`, `GroupBox`, `ColorInput`, `NumberInput`, `DatePicker`, `Radio`, `Checkbox`, `MenuList`,
 `MenuListItem`, `Select`, `SelectNative`, `Tabs`, `Tab`, `TabBody`, `Tooltip`, `Slider`,
 `TreeView`, `Anchor`, `Separator`, `Handle`, `Avatar`, `Monitor`, `Hourglass`, `AppBar`,
-`Toolbar`, `ScrollView`, `Table`, `TableBody`, `TableDataCell`, `TableHead`, `TableHeadCell`
-and `TableRow` — plus
-`test/suite-inventory.spec.ts`. The other 2 spec files are listed as pending in
-`test/suites.ts`.
+`Toolbar`, `ScrollView`, `Table`, `TableBody`, `TableDataCell`, `TableHead`, `TableHeadCell`,
+`TableRow`, `Counter` and `ProgressBar` — plus
+`test/suite-inventory.spec.ts`. No spec file is pending in `test/suites.ts`.
 Storybook 10.6 runs on `@storybook/react-vite`; `npm run storybook` and `npm run build-storybook`
-are the scripts. All 26 ported story files are discovered, producing **44 story ids**:
+are the scripts. All 28 ported story files are discovered, producing **48 story ids**:
 `controls-button--default`, `controls-button--flat`, `controls-button--raised`,
 `controls-button--thin`, `controls-checkbox--default`, `controls-checkbox--flat`,
 `controls-colorinput--default`, `controls-colorinput--flat`,
 `controls-groupbox--default`, `controls-groupbox--flat`, `controls-groupbox--toggle-example`,
 `controls-handle--default`, `controls-menulist--default`, `controls-numberinput--default`,
-`controls-numberinput--flat`, `controls-radio--default`,
+`controls-numberinput--flat`, `controls-progressbar--default`, `controls-progressbar--hide-value`,
+`controls-progressbar--tile`, `controls-radio--default`,
 `controls-radio--flat`, `controls-select--custom-display-formatting`, `controls-select--default`,
 `controls-select--flat`, `controls-slider--default`, `controls-slider--flat`,
 `controls-table--default`, `controls-tabs--default`, `controls-tabs--multi-row`,
@@ -172,26 +173,26 @@ are the scripts. All 26 ported story files are discovered, producing **44 story 
 `controls-treeview--disabled-tree-items`, `datepicker-unstable--default`, `environment-appbar--default`,
 `environment-window--default`, `layout-frame--default`, `layout-scrollview--default`,
 `layout-separator--default`, `layout-toolbar--default`, `layout-toolbar--no-padding`,
-`other-avatar--default`, `other-hourglass--default`, `other-monitor--default` and
+`other-avatar--default`, `other-counter--default`, `other-hourglass--default`, `other-monitor--default` and
 `typography-anchor--default`. The preview loads the library CSS and the Themes panel drives the
 provider's `data-theme`. `Button`'s Flat and Thin stories are restored in
-`Button.stories.tsx` (the old `Button.unported.stories.tsx` is deleted). The two pending-family
-stories (`Counter`, `ProgressBar`) and the docs MDX
-stay out, and `Select.stories.data.ts` is data, not a discovery entry;
+`Button.stories.tsx` (the old `Button.unported.stories.tsx` is deleted). The docs MDX
+stays out, and `Select.stories.data.ts` is data, not a discovery entry;
 `tasks/decisions/R95-5-storybook.md` is the record and
-`tasks/decisions/R95-26-api-surface.md` covers the discovery change. `test/utils.tsx` uses the
+`tasks/decisions/R95-26-api-surface.md` covers the discovery change; `tasks/decisions/R95-23-progress-counter.md`
+records the Counter and ProgressBar stories. `test/utils.tsx` uses the
 local `ThemeProvider`.
 
 The visual comparison exists separately from `npm test`: `test/visual/` renders the ported
 families against `react95@4.0.0` in two same-origin iframes and compares computed styles, pixels,
-DOM and an accessibility snapshot for each case. It reports **166 cases in 16 stages** (14 Frame,
+DOM and an accessibility snapshot for each case. It reports **179 cases in 17 stages** (14 Frame,
 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider,
-9 TreeView, 11 Primitives, 9 Toolbar and AppBar, 9 Table and ScrollView, 14 Inputs and
-4 DatePicker), 0 unexpected
-differences with **68 recorded**
+9 TreeView, 11 Primitives, 9 Toolbar and AppBar, 9 Table and ScrollView, 14 Inputs,
+4 DatePicker and 13 Display: 7 ProgressBar + 6 Counter), 0 unexpected
+differences with **81 recorded**
 exceptions (R95-11: 3, R95-12: 4, R95-13: 9, R95-14: 3, R95-16: 3, R95-17: 6, R95-18: 2,
-R95-19: 14, R95-21: 6, R95-22: 5, R95-24: 9, R95-25: 4), and commits
-**64** reference stage images; see
+R95-19: 14, R95-21: 6, R95-22: 5, R95-23: 13, R95-24: 9, R95-25: 4), and commits
+**68** reference stage images; see
 `tasks/decisions/R95-8-visual-comparison.md` for the
 method, `tasks/decisions/R95-20-window-family.md` for the Window stage,
 `tasks/decisions/R95-15-textinput-groupbox.md` for the Form stage,
@@ -205,9 +206,10 @@ method, `tasks/decisions/R95-20-window-family.md` for the Window stage,
 `tasks/decisions/R95-11-primitives.md` for the Primitives stage,
 `tasks/decisions/R95-12-toolbar.md` for the Toolbar stage,
 `tasks/decisions/R95-14-table-scrollview.md` for the Table stage,
-`tasks/decisions/R95-19-number-color-input.md` for the Inputs stage and
-`tasks/decisions/R95-25-datepicker.md` for the DatePicker stage. It measures rendering parity
-for the twenty-six ported families — it does not verify behaviour or theme-token correctness.
+`tasks/decisions/R95-19-number-color-input.md` for the Inputs stage,
+`tasks/decisions/R95-25-datepicker.md` for the DatePicker stage and
+`tasks/decisions/R95-23-progress-counter.md` for the Display stage. It measures rendering parity
+for the twenty-eight ported families — it does not verify behaviour or theme-token correctness.
 
 ## Status vocabulary
 
@@ -218,7 +220,8 @@ for the twenty-six ported families — it does not verify behaviour or theme-tok
   family, R95-17 for Select and SelectNative, R95-21 for the Tabs family, R95-22 for Tooltip,
   R95-18 for Slider, R95-24 for TreeView, R95-11 for Anchor, Separator, Handle, Avatar,
   Monitor and Hourglass, R95-12 for Toolbar and AppBar, R95-14 for ScrollView and the Table
-  family, R95-19 for ColorInput and NumberInput, R95-25 for DatePicker).
+  family, R95-19 for ColorInput and NumberInput, R95-25 for DatePicker, R95-23 for
+  Counter and ProgressBar).
 - **Complete** — Done on the Zinn board.
 
 The old "Complete" in the phase docs only ever meant "the source work described in that
@@ -226,10 +229,10 @@ file was done"; it never meant verified parity or test coverage. Tasks 03-05 now
 `Reopened` to retract those claims: when they were retracted 03's helpers were stubs and 04-05
 had source conversions only. R95-4 has since implemented the helpers (table above) and R95-10,
 R95-20, R95-15, R95-16, R95-13, R95-17, R95-21, R95-22, R95-18, R95-24, R95-11, R95-12,
-R95-14, R95-19 and R95-25 have verified Frame, Button, the Window family, TextInput, GroupBox, ColorInput, NumberInput, DatePicker, Radio, Checkbox, the
+R95-14, R95-19, R95-25 and R95-23 have verified Frame, Button, the Window family, TextInput, GroupBox, ColorInput, NumberInput, DatePicker, Radio, Checkbox, the
 MenuList family, the Select family, the Tabs family, the Tooltip family, the Slider family, the
 TreeView family, the primitives Anchor, Separator, Handle, Avatar, Monitor and Hourglass, the
-Toolbar and AppBar families, and ScrollView and the Table family.
+Toolbar and AppBar families, ScrollView and the Table family, and Counter and ProgressBar.
 
 ## Historical specs and replacements
 
@@ -263,13 +266,14 @@ Taken from `src/legacy`, which is authoritative (task 11's table is not):
 | `ListItem.tsx` | `ListItem`, `ListItemProps` | `MenuListItem`, `MenuListItemProps` |
 | `NumberField.tsx` | `NumberField`, `NumberFieldProps` | `NumberInput`, `NumberInputProps` |
 | `Panel.tsx` | `Panel`, `PanelProps` | `Frame`, `FrameProps` |
-| `Progress.tsx` | `Progress`, `ProgressProps` | `ProgressBar`, `ProgressBarProps` |
+| `Progress.tsx` (deleted; aliases exported from `src/ProgressBar/index.ts`) | `Progress`, `ProgressProps` | `ProgressBar`, `ProgressBarProps` |
 | `TextField.tsx` | `TextField`, `TextFieldProps` | `TextInput`, `TextInputProps` |
 | `Tree.tsx` | `Tree`, `TreeProps<T>` | `TreeView`, `TreeViewProps<T>` |
 
-Eleven of the twelve legacy shims are root-reachable (`Bar`, `Cutout`, `Desktop`, `Divider`,
-`Fieldset`, `List`, `ListItem`, `NumberField`, `Panel`, `TextField`, `Tree`); `Progress`
-stays out of the barrel and compiler until R95-23 lands. `StyledListItem` was removed
+All 11 legacy shim files are root-reachable (`Bar`, `Cutout`, `Desktop`, `Divider`,
+`Fieldset`, `List`, `ListItem`, `NumberField`, `Panel`, `TextField`, `Tree`); `Progress` and
+`ProgressProps` are deprecated aliases exported from the `ProgressBar` barrel
+(`src/ProgressBar/index.ts`), not a legacy file. `StyledListItem` was removed
 from `ListItem.tsx` in R95-26: it re-exported a `StyledMenuListItem` that `MenuList` never
 exported, so the file did not compile, and R95-9 section 4 records the name as absent with no
 1.0 replacement. Task 11's mapping (`Bar` → `AppBar`, `Cutout` → `Frame`,
@@ -279,7 +283,8 @@ historical phase body. R95-26 owns the API and aliases.
 ## Structure note
 
 The old "31 components" figure is not reproducible from the tree. The verified structure
-is **28 families + 10 subcomponents + 12 legacy files**.
+is **28 families + 10 subcomponents + 11 legacy shim files**, plus `Progress`/`ProgressProps`
+exported from the `ProgressBar` barrel.
 
 ## Visual preservation rule
 
@@ -289,12 +294,13 @@ identically to the original `react95@4` library. If a diff looks different, it's
 
 ## Board snapshot (2026-12-16)
 
-From `zinn task list R95`, measured at the record commit `df4a6ab` (this docs-only commit
-changes no board state):
+From `zinn task list R95`, measured at the record commit `882c83f` on `r95-23-progress-counter`
+(the record commit follows and changes no board state):
 
-- **Done (28):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
+- **Done (29):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
   R95-11, R95-12, R95-13, R95-14, R95-15, R95-16, R95-17, R95-18, R95-19, R95-20, R95-21, R95-22,
-  R95-24, R95-26, R95-27, R95-28, R95-29 and R95-32.
-- **Doing (1):** R95-25 (this task, claimed by opencode agent).
+  R95-24, R95-25, R95-26, R95-27, R95-28, R95-29 and R95-32.
+- **Doing (1):** R95-23 (this task, claimed by opencode agent).
 - **Review:** none.
-- **Backlog (3):** R95-23, plus R95-30 and R95-31, which are flagged Deferred/optional.
+- **Backlog (3):** R95-30, R95-31 and R95-33, all flagged Deferred (R95-30/R95-31 optional;
+  R95-33 is the DatePicker graduation owner decision).

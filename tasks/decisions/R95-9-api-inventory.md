@@ -184,6 +184,13 @@ pending to supported in `c030f1d`, so `npm run check:api` now reports
 R95-26 1/1). No stable `DatePicker` alias was added; R95-25 keeps the `__UNSTABLE` name and
 leaves graduation as a separate decision. The historical tables keep their counts.
 
+**Update (R95-23, 2026-12-16).** R95-23 moved the last six names — `Counter`, `ProgressBar`,
+`Progress`, `CounterProps`, `ProgressBarProps` and `ProgressProps` — from pending to supported in
+`408def1`, so `npm run check:api` now reports `Supported: 58 values, 65 types` and
+`Pending: 0 names (0 values, 0 types)`. `Progress` and `ProgressProps` are deprecated aliases
+exported from `src/ProgressBar/index.ts`, not a legacy file (`src/legacy/Progress.tsx` was
+deleted); the historical tables keep their counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

@@ -52,26 +52,26 @@ const { theme, setTheme } = useTheme();
 
 ## Renamed components and the legacy aliases
 
-Ten families were renamed. Each old name is exported from the package root with its props type, is the same value as its new name, and carries `@deprecated` JSDoc with no runtime console warning. Old imports keep working, but prefer the new names.
+Twelve families were renamed. Each old name is exported from the package root with its props type, is the same value as its new name, and carries `@deprecated` JSDoc with no runtime console warning. Old imports keep working, but prefer the new names.
 
-| Old name    | New name       |
-| ----------- | -------------- |
-| `Bar`       | `Handle`       |
-| `Cutout`    | `ScrollView`   |
-| `Desktop`   | `Monitor`      |
-| `Divider`   | `Separator`    |
-| `Fieldset`  | `GroupBox`     |
-| `List`      | `MenuList`     |
-| `ListItem`  | `MenuListItem` |
-| `Panel`     | `Frame`        |
-| `TextField` | `TextInput`    |
-| `Tree`      | `TreeView`     |
+| Old name      | New name       |
+| ------------- | -------------- |
+| `Bar`         | `Handle`       |
+| `Cutout`      | `ScrollView`   |
+| `Desktop`     | `Monitor`      |
+| `Divider`     | `Separator`    |
+| `Fieldset`    | `GroupBox`     |
+| `List`        | `MenuList`     |
+| `ListItem`    | `MenuListItem` |
+| `NumberField` | `NumberInput`  |
+| `Panel`       | `Frame`        |
+| `Progress`    | `ProgressBar`  |
+| `TextField`   | `TextInput`    |
+| `Tree`        | `TreeView`     |
 
-Two shims are not exported yet: `NumberField` / `NumberFieldProps` (waiting on `NumberInput`) and `Progress` / `ProgressProps` (waiting on `ProgressBar`).
+## Component coverage
 
-## Components that are not ported yet
-
-23 of 28 component families are ported. These five are not ported and not exported at all: `ColorInput`, `Counter`, `DatePicker` (`DatePicker__UNSTABLE`), `NumberInput`, and `ProgressBar`. If you depend on any of them, stay on `react95@4` for those pieces until the port lands.
+All 28 component families are ported and exported from the package root.
 
 ## The Styled* components
 
