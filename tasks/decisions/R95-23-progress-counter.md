@@ -66,6 +66,22 @@ clip-path transition, disabled under `prefers-reduced-motion`. There is no new p
 keyframe; the indeterminate case is the reference's `value`-less render with its accidental
 `undefined%undefined%` text replaced by omitted text (section 6).
 
+A peer comparison of the current progress APIs supports the same reading.
+`@ui-sdk/core@0.1.0-beta.25` (installed): `min`/`max` optional, defaults 0/100, silently clamped; an
+omitted or `null` value is indeterminate; `aria-valuemin`/`aria-valuemax` always emitted
+(`node_modules/@ui-sdk/core/dist/foundation/gauge/gauge.d.ts:18-50`, `gauge.js:6-24,56-61`,
+`dist/components/progress/progress.js:20-44`). Base UI 1.9.0 (source at tag v1.9.0): `min`/`max` with
+the same 0/100 defaults and silent clamp, `value: number | null` required, `null` = indeterminate,
+always emits the ARIA range (https://raw.githubusercontent.com/mui/base-ui/v1.9.0/packages/react/src/progress/root/ProgressRoot.tsx).
+Radix `@radix-ui/react-progress@1.2.4`: `max` only, `min` hard-coded 0, invalid `value` falls back to
+`null` (indeterminate) with `console.error`, `value={null}` or omitted = indeterminate
+(https://raw.githubusercontent.com/radix-ui/primitives/main/packages/react/progress/src/progress.tsx).
+shadcn/ui registry `progress.tsx` forwards Radix props, but its indicator hard-codes `100` in
+`translateX`, so `max` changes only the ARIA range, not the fill
+(https://raw.githubusercontent.com/shadcn-ui/ui/main/apps/v4/registry/new-york-v4/ui/progress.tsx).
+Conclusion: the fixed 0–100 range with an always-emitted ARIA range stays; a `min`/`max` API is an
+additive enhancement to escalate separately if ever needed, not part of this port.
+
 ## 3. The Counter accessibility contract
 
 - The wrapper is `role="img"`. It carries a default `aria-label={String(value)}` unless the caller
