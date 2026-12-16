@@ -83,6 +83,58 @@ describe('<ProgressBar />', () => {
     });
   });
 
+  describe('prop: value clamping', () => {
+    it('clamps a value above 100 to 100 for aria and text', () => {
+      const { getByRole, queryByTestId } = render(<ProgressBar value={150} />);
+
+      expect(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '100');
+      expect(queryByTestId('defaultProgress1')?.textContent).toBe('100%');
+      expect(queryByTestId('defaultProgress2')?.textContent).toBe('100%');
+    });
+
+    it('clamps a negative value to 0 for aria and text', () => {
+      const { getByRole, queryByTestId } = render(<ProgressBar value={-5} />);
+
+      expect(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
+      expect(queryByTestId('defaultProgress1')?.textContent).toBe('0%');
+      expect(queryByTestId('defaultProgress2')?.textContent).toBe('0%');
+    });
+
+    it('treats NaN as the indeterminate state', () => {
+      const { getByRole, queryByTestId } = render(<ProgressBar value={NaN} />);
+      const progressBar = getByRole('progressbar');
+
+      expect(progressBar).not.toHaveAttribute('aria-valuenow');
+      expect(queryByTestId('defaultProgress1')).toBeEmptyDOMElement();
+      expect(queryByTestId('defaultProgress2')).toBeEmptyDOMElement();
+      expect(queryByTestId('defaultProgress2')).toHaveStyle({
+        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)'
+      });
+    });
+
+    it('treats Infinity as the indeterminate state', () => {
+      const { getByRole, queryByTestId } = render(
+        <ProgressBar value={Infinity} />
+      );
+      const progressBar = getByRole('progressbar');
+
+      expect(progressBar).not.toHaveAttribute('aria-valuenow');
+      expect(queryByTestId('defaultProgress1')).toBeEmptyDOMElement();
+      expect(queryByTestId('defaultProgress2')).toBeEmptyDOMElement();
+      expect(queryByTestId('defaultProgress2')).toHaveStyle({
+        clipPath: 'polygon(0 0, 0% 0, 0% 100%, 0 100%)'
+      });
+    });
+
+    it('keeps a valid in-range value unchanged', () => {
+      const { getByRole, queryByTestId } = render(<ProgressBar value={32} />);
+
+      expect(getByRole('progressbar')).toHaveAttribute('aria-valuenow', '32');
+      expect(queryByTestId('defaultProgress1')?.textContent).toBe('32%');
+      expect(queryByTestId('defaultProgress2')?.textContent).toBe('32%');
+    });
+  });
+
   describe('prop: hideValue', () => {
     it('renders progress bars, but does not show value', () => {
       const value = 32;

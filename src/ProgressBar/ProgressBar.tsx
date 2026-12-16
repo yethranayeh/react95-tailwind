@@ -32,15 +32,21 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
     },
     ref
   ) => {
+    const hasFiniteValue =
+      value !== undefined && Number.isFinite(value);
+    const visibleValue = hasFiniteValue
+      ? Math.min(100, Math.max(0, value))
+      : undefined;
+
     const displayValue =
-      hideValue || value === undefined ? null : `${value}%`;
+      hideValue || visibleValue === undefined ? null : `${visibleValue}%`;
 
     const tilesWrapperRef = useRef<HTMLDivElement | null>(null);
     const [tiles, setTiles] = useState<unknown[]>([]);
 
     // TODO debounce this function
     const updateTilesNumber = useCallback(() => {
-      if (!tilesWrapperRef.current || value === undefined) {
+      if (!tilesWrapperRef.current || !hasFiniteValue) {
         return;
       }
       const progressWidth =
@@ -49,7 +55,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         ((value / 100) * progressWidth) / tileWidth
       );
       setTiles(Array.from({ length: newTilesNumber }));
-    }, [value]);
+    }, [value, hasFiniteValue]);
 
     useEffect(() => {
       updateTilesNumber();
@@ -64,7 +70,11 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
         role='progressbar'
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={value !== undefined ? Math.round(value) : undefined}
+        aria-valuenow={
+          visibleValue !== undefined
+            ? Math.round(visibleValue)
+            : undefined
+        }
         className={cn('h-[36px] w-full inline-block box-content', className)}
         style={style}
         {...otherProps}
@@ -87,7 +97,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
                 data-testid='defaultProgress2'
                 className='absolute top-[2px] left-[2px] flex items-center justify-around w-[calc(100%-4px)] h-[calc(100%-4px)] text-material-text-invert bg-progress [transition:0.4s_linear_clip-path] motion-reduce:transition-none'
                 style={{
-                  clipPath: `polygon(0 0, ${value ?? 0}% 0, ${value ?? 0}% 100%, 0 100%)`
+                  clipPath: `polygon(0 0, ${visibleValue ?? 0}% 0, ${visibleValue ?? 0}% 100%, 0 100%)`
                 }}
               >
                 {displayValue}

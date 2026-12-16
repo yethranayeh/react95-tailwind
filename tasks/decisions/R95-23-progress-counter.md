@@ -47,8 +47,13 @@ the reference's, not a redesign:
 - **The clip-path transition is the only motion.** The filled bar transitions clip-path for
   `0.4s linear`; `motion-reduce:transition-none` disables it under `prefers-reduced-motion`.
 - **Root semantics.** The root is `role="progressbar"` with `aria-valuemin={0}`,
-  `aria-valuemax={100}` and `aria-valuenow={Math.round(value)}` omitted when `value` is omitted.
-  In that indeterminate state there is no value text (`displayValue` is `null`), matching section 2.
+  `aria-valuemax={100}` and `aria-valuenow` set to `Math.round(clampedValue)` only for finite
+  `value` props, where `clampedValue` clamps that number to 0–100; the visible value text shows
+  the same clamped percentage. Non-finite values (`NaN`, `Infinity`, `-Infinity`) are treated like
+  an omitted value — no `aria-valuenow` and no value text (`displayValue` is `null`), the
+  indeterminate state of section 2, with a 0% clip-path and no tiles. The painted fill is unchanged
+  for finite out-of-range values: the clip-path uses the clamped percentage (150 and 100 paint the
+  same, -5 and 0 paint the same).
 - **Why `Progress` comes from the ProgressBar barrel.** `Progress` and `ProgressProps` are
   deprecated aliases of `ProgressBar` and `ProgressBarProps`, declared in
   `src/ProgressBar/index.ts` (not a file under `src/legacy`). `src/legacy/Progress.tsx` was deleted
@@ -194,5 +199,11 @@ source.
   were added. The only motion is the clip-path transition.
 - **No runtime deprecation warning.** `Progress`/`ProgressProps` are marked `@deprecated` in types
   and JSDoc only; there is no `console.warn` at runtime.
+- **Out-of-range and non-finite inputs.** Because the root always declares `aria-valuemin="0"` and
+  `aria-valuemax="100"`, out-of-range and non-finite inputs are now clamped/indeterminate for the
+  exposed value and text while painting is unchanged: finite values clamp to 0–100 for
+  `aria-valuenow` and the visible text, and 150/-5 paint the same as 100/0 via the clamped
+  clip-path; `NaN`/`Infinity` render as the absent (indeterminate) state. No `min`/`max` props were
+  added.
 - **Nothing is pushed.** The branch `r95-23-progress-counter` is local; rebasing onto `master` is
   the lead's decision.
