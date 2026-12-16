@@ -28,6 +28,7 @@ const SUPPORTED_VALUES = [
   'Checkbox',
   'ColorInput',
   'Cutout',
+  'DatePicker__UNSTABLE',
   'Desktop',
   'Divider',
   'Fieldset',
@@ -776,6 +777,37 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered ScrollView and Table');
+
+  const { DatePicker__UNSTABLE: DatePicker } = lib;
+
+  assert(
+    DatePicker && (typeof DatePicker === 'function' || typeof DatePicker === 'object'),
+    entry + ': DatePicker__UNSTABLE export is missing'
+  );
+
+  const datePickerHtml = renderToString(
+    React.createElement(DatePicker, {
+      date: '2026-10-16T00:00:00.000Z',
+      onAccept: () => {},
+      onCancel: () => {}
+    })
+  );
+
+  for (const needle of [
+    'border-window',
+    'role="grid"',
+    'October 2026',
+    'Date',
+    'Cancel',
+    'OK'
+  ]) {
+    assert(
+      datePickerHtml.includes(needle),
+      entry + ': rendered DatePicker HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered DatePicker');
 }
 
 const cjs = require('react95-tailwind');
@@ -1082,6 +1114,7 @@ import type {
   ColorInputProps,
   CommonStyledProps,
   CommonThemeProps,
+  DatePickerProps,
   DimensionValue,
   Direction,
   FrameProps,
@@ -1107,6 +1140,7 @@ export const dataAttributes: HTMLDataAttributes = { 'data-probe': 'theme' };
 export const themeProps: CommonThemeProps = { shadow: true, $disabled: false };
 export const buttonProps: ButtonProps = { children: 'OK', size: 'sm' };
 export const frameProps: FrameProps = { variant: 'window', shadow: true };
+export const datePickerProps: DatePickerProps = { date: '2026-10-16', shadow: true };
 export const appBarProps: AppBarProps = { children: 'x', fixed: false, position: 'absolute' };
 export const toolbarProps: ToolbarProps = { children: 'x', noPadding: true, 'aria-label': 'Tools' };
 

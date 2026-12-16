@@ -5,7 +5,7 @@
 // data-theme attribute on :root -- not the fork's ThemeProvider (R95-6 owns that).
 import { useEffect, useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell, NumberInput, ColorInput } from '../../../src/index';
+import { Frame, Button, Window, WindowHeader, WindowContent, GroupBox, TextInput, Radio, Checkbox, MenuList, MenuListItem, Select, SelectNative, Tabs, Tab, TabBody, Tooltip, Slider, TreeView, Anchor, Separator, Handle, Avatar, Monitor, Hourglass, Toolbar, AppBar, styleReset, ScrollView, Table, TableHead, TableBody, TableRow, TableHeadCell, TableDataCell, NumberInput, ColorInput, DatePicker__UNSTABLE } from '../../../src/index';
 import { COMPARISON_THEMES } from '../themes.mjs';
 import { CASES, STAGES, casesFor } from '../cases.mjs';
 import { cellStyle, stageStyle } from '../layout.mjs';
@@ -302,6 +302,30 @@ function TableCase({ entry }) {
   );
 }
 
+// One DatePicker-stage tree, built from the case's own fields so the reference fixture
+// renders the same one. The DatePicker is a full Window (~278x409 px), so the fixtures
+// scale it by `entry.scale` inside the 200x120 cell; `data-subject` is marked through the
+// forwarded ref on the Window root.
+function DatePickerCase({ entry }) {
+  const markSubject = useCallback((element) => {
+    if (!element) return;
+    element.setAttribute('data-subject', '');
+  }, []);
+
+  return (
+    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
+      <div style={{ transform: `scale(${entry.scale})`, transformOrigin: 'top left' }}>
+        <DatePicker__UNSTABLE
+          ref={markSubject}
+          {...entry.props}
+          onAccept={entry.callbacks ? () => {} : undefined}
+          onCancel={entry.callbacks ? () => {} : undefined}
+        />
+      </div>
+    </div>
+  );
+}
+
 function Case({ entry, index }) {
   let subject;
   if (entry.stage === 'frame') {
@@ -359,6 +383,8 @@ function Case({ entry, index }) {
       ) : (
         <ColorInput {...entry.props} {...markSubject(entry, 'input')} />
       );
+  } else if (entry.stage === 'datepicker') {
+    subject = <DatePickerCase entry={entry} />;
   } else {
     const button = (
       <Button {...entry.props} {...markSubject(entry, 'button')}>

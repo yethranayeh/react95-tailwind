@@ -178,6 +178,12 @@ types `ScrollViewProps`, `TableProps`, `TableBodyProps`, `TableDataCellProps`, `
 `ScrollView` as its 1.0 replacement (section 4), and the tables above keep their historical
 counts.
 
+**Update (R95-25, 2026-12-16).** R95-25 moved `DatePicker__UNSTABLE` and `DatePickerProps` from
+pending to supported in `c030f1d`, so `npm run check:api` now reports
+`Supported: 55 values, 62 types` and `Pending: 6 names (3 values, 3 types)` (R95-23 2/2,
+R95-26 1/1). No stable `DatePicker` alias was added; R95-25 keeps the `__UNSTABLE` name and
+leaves graduation as a separate decision. The historical tables keep their counts.
+
 ## 4. Replacements and the Styled* compatibility contract
 
 None of the four replacements is part of 1.0. Each has a component-level replacement that preserves

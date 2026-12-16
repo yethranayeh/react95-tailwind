@@ -2,7 +2,7 @@
 // import it, and a shared module importing react would pull the wrong React tree into
 // one side.
 //
-// Fifteen stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
+// Sixteen stages. Props are passed verbatim to Frame (stage `frame`), Button (stage
 // `button`), TextInput or GroupBox (stage `form`), Radio or Checkbox (stage `switch`),
 // MenuList or MenuListItem (stage `menu`), Select or SelectNative (stage `select`),
 // Tabs, Tab or TabBody (stage `tabs`), Tooltip (stage `tooltip`), Slider (stage
@@ -11,7 +11,9 @@
 // AppBar (stage `toolbar`), ScrollView or the Table family (stage `table`, whose
 // `head` and `rows` fields are the table data), or NumberInput or ColorInput (stage
 // `inputs`, whose `subject` is the wrapper `div` for NumberInput and the native
-// `input[type=color]` for ColorInput).
+// `input[type=color]` for ColorInput), or DatePicker__UNSTABLE (stage `datepicker`,
+// which is a whole Window and is scaled by the case's `scale` to fit the cell; the
+// subject is the Window root, marked through the forwarded ref).
 // `text` is the cell's label. `focus` means the case is captured with the subject
 // focused. `form` means the button is rendered inside a <form>.
 //
@@ -395,6 +397,19 @@ const inputsCase = (id, { component, subject, props = {}, focus = false }) => ({
   subject,
   props,
   focus,
+});
+
+// One DatePicker-stage entry. The DatePicker is a whole Window (~278x409 px), so the
+// fixtures scale it by `scale` inside the 200x120 cell; `props` go straight to it, and
+// `callbacks` decides whether the no-op onAccept/onCancel handlers are passed (without
+// them both action buttons render disabled, as in the reference).
+const datepickerCase = (id, { props = {}, callbacks = true, scale = 0.28 } = {}) => ({
+  id,
+  stage: 'datepicker',
+  owner: 'R95-25',
+  props,
+  callbacks,
+  scale,
 });
 
 export const CASES = [
@@ -965,9 +980,23 @@ export const CASES = [
     subject: 'input',
     props: { 'aria-label': 'Accent color', defaultValue: '#008080' },
   }),
+
+  datepickerCase('datepicker-default', {
+    props: { date: '2026-10-16T00:00:00.000Z' },
+  }),
+  datepickerCase('datepicker-no-callbacks', {
+    props: { date: '2026-10-16T00:00:00.000Z' },
+    callbacks: false,
+  }),
+  datepickerCase('datepicker-no-shadow', {
+    props: { date: '2026-10-16T00:00:00.000Z', shadow: false },
+  }),
+  datepickerCase('datepicker-leap', {
+    props: { date: '2024-02-29T00:00:00.000Z' },
+  }),
 ];
 
-export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table', 'inputs'];
+export const STAGES = ['frame', 'button', 'window', 'form', 'switch', 'menu', 'select', 'tabs', 'tooltip', 'slider', 'tree', 'primitives', 'toolbar', 'table', 'inputs', 'datepicker'];
 
 export function casesFor(stage) {
   return CASES.filter((entry) => entry.stage === stage);
