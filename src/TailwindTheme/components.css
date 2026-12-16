@@ -739,4 +739,157 @@
       background-size: cover;
     }
   }
+  /*
+   * Counter / Digit geometry (R95-23). Seven absolutely positioned spans per
+   * digit, with ::before/::after bars; every length scales from the inline
+   * --digit-pixel. Active parts take the primary colour, inactive parts the
+   * .bg-hatched texture, which the pseudo-elements inherit from their span.
+   */
+  .digit-wrapper {
+    position: relative;
+    width: calc(11 * var(--digit-pixel));
+    height: calc(21 * var(--digit-pixel));
+    margin: var(--digit-pixel);
+  }
+
+  .digit-wrapper span,
+  .digit-wrapper span::before,
+  .digit-wrapper span::after {
+    box-sizing: border-box;
+    display: inline-block;
+    position: absolute;
+  }
+
+  .digit-wrapper span.active {
+    background: var(--react95-digit-primary-color);
+  }
+
+  .digit-wrapper span::before,
+  .digit-wrapper span::after {
+    background: inherit;
+  }
+
+  .digit-wrapper span.horizontal,
+  .digit-wrapper span.horizontal::before,
+  .digit-wrapper span.horizontal::after {
+    height: var(--digit-pixel);
+    border-left: var(--digit-pixel) solid var(--react95-digit-bg-color);
+    border-right: var(--digit-pixel) solid var(--react95-digit-bg-color);
+  }
+
+  .digit-wrapper span.horizontal.active,
+  .digit-wrapper span.horizontal.active::before,
+  .digit-wrapper span.horizontal.active::after {
+    height: var(--digit-pixel);
+    border-left: var(--digit-pixel) solid var(--react95-digit-primary-color);
+    border-right: var(--digit-pixel) solid var(--react95-digit-primary-color);
+  }
+
+  .digit-wrapper span.horizontal {
+    left: var(--digit-pixel);
+    width: calc(9 * var(--digit-pixel));
+  }
+
+  .digit-wrapper span.horizontal::before {
+    content: '';
+    width: 100%;
+    top: var(--digit-pixel);
+    left: 0;
+  }
+
+  .digit-wrapper span.horizontal::after {
+    content: '';
+    width: calc(100% - var(--digit-pixel) * 2);
+    top: calc(2 * var(--digit-pixel));
+    left: var(--digit-pixel);
+  }
+
+  .digit-wrapper span.horizontal.top {
+    top: 0;
+  }
+
+  .digit-wrapper span.horizontal.bottom {
+    bottom: 0;
+    transform: rotateX(180deg);
+  }
+
+  .digit-wrapper span.center,
+  .digit-wrapper span.center::before,
+  .digit-wrapper span.center::after {
+    height: var(--digit-pixel);
+    border-left: var(--digit-pixel) solid var(--react95-digit-bg-color);
+    border-right: var(--digit-pixel) solid var(--react95-digit-bg-color);
+  }
+
+  .digit-wrapper span.center.active,
+  .digit-wrapper span.center.active::before,
+  .digit-wrapper span.center.active::after {
+    border-left: var(--digit-pixel) solid var(--react95-digit-primary-color);
+    border-right: var(--digit-pixel) solid var(--react95-digit-primary-color);
+  }
+
+  .digit-wrapper span.center {
+    top: 50%;
+    transform: translateY(-50%);
+    left: var(--digit-pixel);
+    width: calc(9 * var(--digit-pixel));
+  }
+
+  .digit-wrapper span.center::before,
+  .digit-wrapper span.center::after {
+    content: '';
+    width: 100%;
+  }
+
+  .digit-wrapper span.center::before {
+    top: var(--digit-pixel);
+  }
+
+  .digit-wrapper span.center::after {
+    bottom: var(--digit-pixel);
+  }
+
+  .digit-wrapper span.vertical,
+  .digit-wrapper span.vertical::before,
+  .digit-wrapper span.vertical::after {
+    width: var(--digit-pixel);
+    border-top: var(--digit-pixel) solid var(--react95-digit-bg-color);
+    border-bottom: var(--digit-pixel) solid var(--react95-digit-bg-color);
+  }
+
+  .digit-wrapper span.vertical {
+    height: calc(11 * var(--digit-pixel));
+  }
+
+  .digit-wrapper span.vertical.left {
+    left: 0;
+  }
+
+  .digit-wrapper span.vertical.right {
+    right: 0;
+    transform: rotateY(180deg);
+  }
+
+  .digit-wrapper span.vertical.top {
+    top: 0;
+  }
+
+  .digit-wrapper span.vertical.bottom {
+    bottom: 0;
+  }
+
+  .digit-wrapper span.vertical::before {
+    content: '';
+    height: 100%;
+    top: 0;
+    left: var(--digit-pixel);
+  }
+
+  .digit-wrapper span.vertical::after {
+    content: '';
+    height: calc(100% - var(--digit-pixel) * 2);
+    top: var(--digit-pixel);
+    left: calc(2 * var(--digit-pixel));
+  }
+
 }
