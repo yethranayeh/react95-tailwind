@@ -130,6 +130,7 @@
       "Checkbox",
       "ColorInput",
       "Cutout",
+      "DatePicker__UNSTABLE",
       "Desktop",
       "Divider",
       "Fieldset",
@@ -190,6 +191,7 @@
       "CommonStyledProps",
       "CommonThemeProps",
       "CutoutProps",
+      "DatePickerProps",
       "DesktopProps",
       "DimensionValue",
       "Direction",
@@ -270,10 +272,6 @@
     "R95-23": {
       "values": ["Counter", "ProgressBar"],
       "types": ["CounterProps", "ProgressBarProps"]
-    },
-    "R95-25": {
-      "values": ["DatePicker__UNSTABLE"],
-      "types": ["DatePickerProps"]
     },
     "R95-26": {
       "values": ["Progress"],
