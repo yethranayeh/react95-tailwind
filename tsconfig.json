@@ -26,7 +26,6 @@
     "src/**/*.spec.*",
     "src/legacy/Progress.tsx",
     "src/Counter",
-    "src/DatePicker",
     "src/ProgressBar"
   ]
 }
