@@ -20,23 +20,26 @@ pending; every component is reachable from the package root.
 
 ## Install
 
-`react95-tailwind` is **not published to npm** yet (version `1.0.0`). Install it from a
-tarball built from this repository:
+`react95-tailwind` 1.0.0 is published on npm. Install it and import both the components and the
+stylesheet:
 
 ```sh
-git clone https://github.com/yethranayeh/react95-tailwind.git
-cd react95-tailwind
-npm install
-npm run build
-npm pack
-# in your app:
-npm install /path/to/react95-tailwind-1.0.0.tgz
+npm install react95-tailwind
 ```
 
-That tarball ships 113 files, 699.8 kB unpacked: `dist/**`, `LICENSE`, `README.md`, `package.json`.
+```jsx
+import { Button, Window } from 'react95-tailwind';
+import 'react95-tailwind/dist/index.css';
+```
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
+
+From source, for working on the library itself (not the install path for apps): clone, run
+`npm install && npm run build && npm pack`, then install the resulting tarball.
+
+The published tarball contains 113 files, 699,785 bytes (699.8 kB) unpacked: `dist/**`,
+`LICENSE`, `README.md`, `package.json`.
 
 ## Stylesheet
 
