@@ -16,6 +16,7 @@
 /fonts
 /dist
 /storybook-static
+*.tgz
 
 # storybook
 /storybook
