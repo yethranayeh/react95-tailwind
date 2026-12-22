@@ -292,15 +292,50 @@ No component visual should change. The entire Win95 look (3D borders, hatched
 backgrounds, focus outlines, scrollbar styling, hover/active/disabled states) must render
 identically to the original `react95@4` library. If a diff looks different, it's a bug.
 
-## Board snapshot (2026-12-16)
+## Board snapshot (2026-12-22)
 
-From `zinn task list R95`, measured at the record commit `882c83f` on `r95-23-progress-counter`
-(the record commit follows and changes no board state):
+`react95-tailwind` **1.0.0** is released: the version bump, release docs and PR #41 are on
+`master` (`b7549a4`), and the npm-install guide updates landed in PR #42 (`082105a`).
 
-- **Done (29):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
-  R95-11, R95-12, R95-13, R95-14, R95-15, R95-16, R95-17, R95-18, R95-19, R95-20, R95-21, R95-22,
-  R95-24, R95-25, R95-26, R95-27, R95-28, R95-29 and R95-32.
-- **Doing (1):** R95-23 (this task, claimed by opencode agent).
-- **Review:** none.
+From `zinn task list R95`:
+
+- **Done (31):** R95-1, R95-2, R95-3, R95-4, R95-5, R95-6, R95-7, R95-8, R95-9, R95-10,
+  R95-11, R95-12, R95-13, R95-14, R95-15, R95-16, R95-17, R95-18, R95-19, R95-20, R95-21, R95-22, R95-23,
+  R95-24, R95-25, R95-26, R95-27, R95-28, R95-29, R95-32 and R95-34 (release 1.0.0).
+- **Doing:** none. **Review:** none.
 - **Backlog (3):** R95-30, R95-31 and R95-33, all flagged Deferred (R95-30/R95-31 optional;
   R95-33 is the DatePicker graduation owner decision).
+
+## Agent conventions
+
+Moved from `tasks/NOTES.md`:
+
+- **Questions for the owner:** when a task is blocked on a decision only the owner can make, file
+  the question as its own task in Review, with the options and a recommendation, and make the
+  blocked task depend on it. The owner answers there and moves it to Done. Decisions the lead can
+  make stay comments on the task.
+- **Authoring conventions:** all new components use `class-variance-authority` (CVA) for
+  variants and the `cn` utility (`src/common/utils/index.ts`) to merge classes; use
+  `React.forwardRef`; implement the `as` polymorphic prop for element/component
+  injection; the incoming `className` prop must always be merged last with `cn`.
+- **Style engine:** `src/common/styleEngine.ts` exports `borderStyleMap` (`window` →
+  `border-window`, etc.) and its inverted counterpart, so `createBorderStyles()` returns a real
+  bevel.
+- **Tailwind v4 tokens:** custom colours and shadows live in `src/global.css`. Changeable
+  tokens are CSS custom properties prefixed `--t-` and are mapped to `--color-*` in the
+  `@theme` block.
+- **Theme switching:** `src/TailwindTheme/ThemeProvider.tsx` renders its own scope element with
+  `display: contents` and `data-theme`; it never writes `document.documentElement`, so a nested
+  provider themes only its subtree, and a document-wide theme (plus first paint) is the
+  consumer's `data-theme` on `<html>`. `useTheme()` returns `{ theme, setTheme }` with the
+  resolved `Theme` object (literal colours), and `setTheme` takes a name or an object. Generated
+  ids come from `React.useId` (`src/common/hooks/useId.ts`), so they look like `_r_0_` /
+  `_R_0_` (React 19), not the old `:r0:` form.
+- **`StyledButton`:** exported from `src/Button/Button.tsx` alongside `Button`; components such
+  as `ColorInput`, `NumberInput` and `Select` still use it, so keep it exported.
+- **Circular references:** do not use Tailwind theme variables (e.g. `--color-canvas`)
+  inside the `@theme` block to define other variables; use the underlying `--t-*`
+  properties instead.
+- **Layering:** `styleReset` now sits in `@layer base` (R95-10), so its declarations no
+  longer cancel the Frame bevel or the Button focus ring; components and utilities stay layered, so
+  consumer utilities still win, and unlayered consumer CSS still wins over the reset.
