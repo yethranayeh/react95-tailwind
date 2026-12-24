@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="travel"] {
+  --t-name: travel;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #695f50;
+  --t-border-darkest: #28251e;
+  --t-border-light: #9d8f80;
+  --t-border-lightest: #baae9f;
+  --t-canvas: #d8d0c8;
+  --t-canvas-text: #28251e;
+  --t-canvas-text-disabled: #695f50;
+  --t-canvas-text-disabled-shadow: #baae9f;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #28251e;
+  --t-checkmark-disabled: #695f50;
+  --t-desktop-background: #7c654c;
+  --t-flat-dark: #695f50;
+  --t-flat-light: #9d8f80;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #404878;
+  --t-header-not-active-background: #605848;
+  --t-header-not-active-text: #908070;
+  --t-header-text: #d8d0c8;
+  --t-hover-background: #48604f;
+  --t-material: #908070;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #28251e;
+  --t-material-text-disabled: #695f50;
+  --t-material-text-disabled-shadow: #baae9f;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #48604f;
+  --t-tooltip: #fefbcc;
+}

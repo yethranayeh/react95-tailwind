@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="brick"] {
+  --t-name: brick;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #6c684b;
+  --t-border-darkest: #020000;
+  --t-border-light: #e2ddc9;
+  --t-border-lightest: #ffffff;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #020000;
+  --t-canvas-text-disabled: #6c684b;
+  --t-canvas-text-disabled-shadow: #ffffff;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #020000;
+  --t-checkmark-disabled: #6c684b;
+  --t-desktop-background: #420000;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #8e0101;
+  --t-header-not-active-background: #90885c;
+  --t-header-not-active-text: #c2bfa3;
+  --t-header-text: #ffffff;
+  --t-hover-background: #8e0101;
+  --t-material: #c2bfa3;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #020000;
+  --t-material-text-disabled: #6c684b;
+  --t-material-text-disabled-shadow: #ffffff;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #8e0101;
+  --t-tooltip: #fefbcc;
+}

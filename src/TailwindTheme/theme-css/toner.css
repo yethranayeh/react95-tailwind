@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="toner"] {
+  --t-name: toner;
+  --t-anchor: rgb(0, 0, 128);
+  --t-anchor-visited: rgb(0, 0, 128);
+  --t-border-dark: rgb(0, 0, 0);
+  --t-border-darkest: rgb(128, 128, 128);
+  --t-border-light: rgb(0, 0, 0);
+  --t-border-lightest: rgb(127, 127, 127);
+  --t-canvas: rgb(128, 128, 128);
+  --t-canvas-text: rgb(255, 255, 255);
+  --t-canvas-text-disabled: rgb(0, 0, 0);
+  --t-canvas-text-disabled-shadow: rgb(127, 127, 127);
+  --t-canvas-text-invert: rgb(0, 0, 0);
+  --t-checkmark: rgb(255, 255, 255);
+  --t-checkmark-disabled: rgb(64, 64, 64);
+  --t-desktop-background: rgb(128, 128, 128);
+  --t-flat-dark: rgb(0, 0, 0);
+  --t-flat-light: rgb(0, 0, 0);
+  --t-focus-secondary: rgb(127, 127, 127);
+  --t-header-background: linear-gradient(to right, rgb(128, 128, 128), rgb(128, 128, 128));
+  --t-header-not-active-background: linear-gradient(to right, rgb(0, 0, 0), rgb(128, 128, 128));
+  --t-header-not-active-text: rgb(128, 128, 128);
+  --t-header-text: rgb(0, 0, 0);
+  --t-hover-background: rgb(255, 255, 255);
+  --t-material: rgb(0, 0, 0);
+  --t-material-dark: rgb(0, 0, 0);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(0, 0, 0);
+  --t-material-text-disabled-shadow: rgb(127, 127, 127);
+  --t-material-text-invert: rgb(0, 0, 0);
+  --t-progress: rgb(255, 255, 255);
+  --t-tooltip: rgb(128, 128, 128);
+}

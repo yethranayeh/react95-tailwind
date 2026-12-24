@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="hotChocolate"] {
+  --t-name: hotChocolate;
+  --t-anchor: rgb(128, 96, 64);
+  --t-anchor-visited: rgb(128, 96, 64);
+  --t-border-dark: rgb(128, 96, 64);
+  --t-border-darkest: rgb(64, 64, 64);
+  --t-border-light: rgb(181, 143, 106);
+  --t-border-lightest: rgb(219, 200, 181);
+  --t-canvas: rgb(219, 200, 181);
+  --t-canvas-text: rgb(57, 43, 28);
+  --t-canvas-text-disabled: rgb(128, 96, 64);
+  --t-canvas-text-disabled-shadow: rgb(219, 200, 181);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(57, 43, 28);
+  --t-checkmark-disabled: rgb(128, 96, 64);
+  --t-desktop-background: rgb(109, 82, 54);
+  --t-flat-dark: rgb(128, 96, 64);
+  --t-flat-light: rgb(181, 143, 106);
+  --t-focus-secondary: rgb(219, 200, 181);
+  --t-header-background: linear-gradient(to right, rgb(128, 96, 64), rgb(208, 183, 157));
+  --t-header-not-active-background: linear-gradient(to right, rgb(128, 96, 64), rgb(128, 96, 64));
+  --t-header-not-active-text: rgb(219, 200, 181);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(128, 96, 64);
+  --t-material: rgb(181, 143, 106);
+  --t-material-dark: rgb(128, 96, 64);
+  --t-material-text: rgb(57, 43, 28);
+  --t-material-text-disabled: rgb(128, 96, 64);
+  --t-material-text-disabled-shadow: rgb(219, 200, 181);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(128, 96, 64);
+  --t-tooltip: rgb(219, 200, 181);
+}

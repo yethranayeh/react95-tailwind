@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="azureOrange"] {
+  --t-name: azureOrange;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #05427f;
+  --t-border-darkest: #000000;
+  --t-border-light: #2b8fff;
+  --t-border-lightest: #7ebfff;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #05427f;
+  --t-canvas-text-disabled-shadow: #7ebfff;
+  --t-canvas-text-invert: #000000;
+  --t-checkmark: #000000;
+  --t-checkmark-disabled: #05427f;
+  --t-desktop-background: #ff7d01;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #171123;
+  --t-header-background: #171123;
+  --t-header-not-active-background: #4E6766;
+  --t-header-not-active-text: #0180ff;
+  --t-header-text: #ffffff;
+  --t-hover-background: #F46036;
+  --t-material: #0180ff;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #05427f;
+  --t-material-text-disabled-shadow: #7ebfff;
+  --t-material-text-invert: #000000;
+  --t-progress: #F46036;
+  --t-tooltip: #fefbcc;
+}

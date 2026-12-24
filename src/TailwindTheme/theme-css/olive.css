@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="olive"] {
+  --t-name: olive;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #4f4c02;
+  --t-border-darkest: #000000;
+  --t-border-light: #9d9d11;
+  --t-border-lightest: #fcfd3e;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #4f4c02;
+  --t-canvas-text-disabled-shadow: #fcfd3e;
+  --t-canvas-text-invert: #000000;
+  --t-checkmark: #000000;
+  --t-checkmark-disabled: #4f4c02;
+  --t-desktop-background: #666633;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #000000;
+  --t-header-background: #F3DE2C;
+  --t-header-not-active-background: #4f4c02;
+  --t-header-not-active-text: #807f00;
+  --t-header-text: #000000;
+  --t-hover-background: #F3DE2C;
+  --t-material: #807f00;
+  --t-material-dark: #4f4c02;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #4f4c02;
+  --t-material-text-disabled-shadow: #fcfd3e;
+  --t-material-text-invert: #000000;
+  --t-progress: #F3DE2C;
+  --t-tooltip: #fefbcc;
+}

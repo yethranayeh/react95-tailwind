@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="molecule"] {
+  --t-name: molecule;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #993845;
+  --t-border-darkest: #4b4d4e;
+  --t-border-light: #dfe0e3;
+  --t-border-lightest: #d79099;
+  --t-canvas: #f1f5f6;
+  --t-canvas-text: #020102;
+  --t-canvas-text-disabled: #993845;
+  --t-canvas-text-disabled-shadow: #d79099;
+  --t-canvas-text-invert: #f1f5f6;
+  --t-checkmark: #020102;
+  --t-checkmark-disabled: #993845;
+  --t-desktop-background: #3a6ea5;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #a03d49;
+  --t-header-not-active-background: #7f7f7f;
+  --t-header-not-active-text: #c2c1c2;
+  --t-header-text: #f1f5f6;
+  --t-hover-background: #70a3ce;
+  --t-material: #c2c1c2;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #020102;
+  --t-material-text-disabled: #993845;
+  --t-material-text-disabled-shadow: #d79099;
+  --t-material-text-invert: #f1f5f6;
+  --t-progress: #a03d49;
+  --t-tooltip: #fefbcc;
+}

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="seawater"] {
+  --t-name: seawater;
+  --t-anchor: rgb(0, 0, 128);
+  --t-anchor-visited: rgb(0, 0, 128);
+  --t-border-dark: rgb(167, 194, 224);
+  --t-border-darkest: rgb(167, 194, 224);
+  --t-border-light: rgb(167, 194, 224);
+  --t-border-lightest: rgb(167, 194, 224);
+  --t-canvas: rgb(255, 255, 255);
+  --t-canvas-text: rgb(0, 0, 0);
+  --t-canvas-text-disabled: rgb(167, 194, 224);
+  --t-canvas-text-disabled-shadow: rgb(167, 194, 224);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(0, 0, 0);
+  --t-checkmark-disabled: rgb(47, 88, 134);
+  --t-desktop-background: rgb(0, 128, 128);
+  --t-flat-dark: rgb(167, 194, 224);
+  --t-flat-light: rgb(167, 194, 224);
+  --t-focus-secondary: rgb(167, 194, 224);
+  --t-header-background: linear-gradient(to right, rgb(0, 0, 128), rgb(0, 0, 128));
+  --t-header-not-active-background: linear-gradient(to right, rgb(0, 85, 170), rgb(0, 85, 170));
+  --t-header-not-active-text: rgb(192, 192, 192);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(0, 128, 128);
+  --t-material: rgb(79, 133, 193);
+  --t-material-dark: rgb(0, 85, 170);
+  --t-material-text: rgb(0, 0, 0);
+  --t-material-text-disabled: rgb(167, 194, 224);
+  --t-material-text-disabled-shadow: rgb(167, 194, 224);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(0, 128, 128);
+  --t-tooltip: rgb(255, 255, 225);
+}

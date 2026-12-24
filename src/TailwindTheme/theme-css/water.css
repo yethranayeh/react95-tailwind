@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="water"] {
+  --t-name: water;
+  --t-anchor: #72b3b4;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #888c8f;
+  --t-border-darkest: #050608;
+  --t-border-light: #dfe0e3;
+  --t-border-lightest: #ffffff;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #050608;
+  --t-canvas-text-disabled: #888c8f;
+  --t-canvas-text-disabled-shadow: #ffffff;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #050608;
+  --t-checkmark-disabled: #888c8f;
+  --t-desktop-background: #3a6ea5;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #72b3b4;
+  --t-header-not-active-background: #9a9e9c;
+  --t-header-not-active-text: #ced0cf;
+  --t-header-text: #ffffff;
+  --t-hover-background: #72b3b4;
+  --t-material: #ced0cf;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #050608;
+  --t-material-text-disabled: #888c8f;
+  --t-material-text-disabled-shadow: #ffffff;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #72b3b4;
+  --t-tooltip: #fefbcc;
+}

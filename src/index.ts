@@ -1,4 +1,3 @@
-import './global.css';
 export { default as styleReset } from './common/styleReset';
 export { createInsetSurface, createScrollbars } from './common';
 export * from './TailwindTheme/ThemeProvider';

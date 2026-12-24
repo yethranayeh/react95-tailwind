@@ -27,10 +27,20 @@ stylesheet:
 npm install react95-tailwind
 ```
 
+The package is tree-shakable: use named imports from `react95-tailwind` and only what you import
+ends up in your bundle.
+
 ```jsx
 import { Button, Window } from 'react95-tailwind';
-import 'react95-tailwind/dist/index.css';
+import 'react95-tailwind/styles.css';
 ```
+
+`styles.css` has the component styles and the default `original` theme. Optionally add any
+other theme with `import 'react95-tailwind/themes/<name>.css';` (for example
+`themes/candy.css`) and the bundled MS Sans Serif font with
+`import 'react95-tailwind/fonts.css';`. The legacy all-in-one stylesheet
+`react95-tailwind/dist/index.css` still works and carries every theme and the fonts embedded.
+See [Stylesheet](#stylesheet) below.
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
@@ -38,16 +48,33 @@ are not supported.
 From source, for working on the library itself (not the install path for apps): clone, run
 `npm install && npm run build && npm pack`, then install the resulting tarball.
 
-The published tarball contains 113 files, 699,785 bytes (699.8 kB) unpacked: `dist/**`,
+The published tarball contains 672 files, 1,126,634 bytes (1126.6 kB) unpacked: `dist/**`,
 `LICENSE`, `README.md`, `package.json`.
 
 ## Stylesheet
 
-The JavaScript bundles do not import any CSS. Import the stylesheet once, explicitly:
+The JavaScript entry does not import any CSS. Import the stylesheet once, explicitly:
 
 ```js
-import 'react95-tailwind/dist/index.css';
+import 'react95-tailwind/styles.css';
 ```
+
+It contains the structural component CSS, Tailwind's preflight and utilities, and only the
+default `original` theme; no fonts.
+
+Three optional sheets sit beside it:
+
+- **Another theme:** `import 'react95-tailwind/themes/<name>.css';` for any of the 60 themes
+  (for example `themes/candy.css`). `original` is already in `styles.css`. These are CSS files,
+  not JavaScript modules.
+- **The bundled font:** `import 'react95-tailwind/fonts.css';` loads MS Sans Serif as real
+  `.woff2` files (400 and bold) with `font-display: swap`; browsers fetch them only when the
+  family is used. Skip it to use your own font.
+- **Legacy all-in-one sheet:** `react95-tailwind/dist/index.css` (also
+  `react95-tailwind/index.css`) still contains all 60 themes and the base64-embedded fonts. It
+  keeps existing imports working, but it is no longer the smallest choice.
+
+The JavaScript bundles never imported any CSS, and the entry imports none now.
 
 ## Quick start
 
@@ -63,7 +90,7 @@ import {
   WindowHeader,
 } from 'react95-tailwind';
 
-import 'react95-tailwind/dist/index.css';
+import 'react95-tailwind/styles.css';
 
 const App = () => (
   <ThemeProvider theme='original'>
@@ -131,7 +158,9 @@ export default () => (
 );
 ```
 
-There are **no per-theme import paths**. `ThemeName` is the union of all 60 names, and `Theme` carries `name` plus 30 colour fields
+Each theme is also shipped as a CSS file, `react95-tailwind/themes/<name>.css`; the default
+`original` is already in `react95-tailwind/styles.css`. Theme CSS is optional and per file, not
+a JavaScript module: `ThemeName` is the union of all 60 names, and `Theme` carries `name` plus 30 colour fields
 (`material`, `canvas`, `anchor`, `canvasText`, `headerBackground`, ... — see `src/types.ts`).
 
 ## Server rendering
@@ -143,7 +172,7 @@ for a document-wide first paint.
 ## Styling and reset behaviour
 
 The styling model is Tailwind CSS v4 utilities and CSS custom properties, compiled into
-`dist/index.css`. Consumers do **not** install Tailwind, PostCSS or any config.
+the shipped CSS. Consumers do **not** install Tailwind, PostCSS or any config.
 
 The shipped stylesheet contains Tailwind's preflight in the `base` layer plus a
 `box-sizing: border-box` restatement in `base`; component rules come after it, utilities last.
@@ -154,9 +183,13 @@ exported as a plain string (the reference library's element reset, already wrapp
 
 ## Fonts and licences
 
-`dist/index.css` embeds MS Sans Serif as two base64 WOFF2 `@font-face` blocks, family
-`ms_sans_serif`, weights 400 and 700, and sets `body { font-family: 'ms_sans_serif', sans-serif }`.
-No separate font files are published.
+`styles.css` sets `body { font-family: 'ms_sans_serif', sans-serif }` and contains no font
+data. Import the optional `react95-tailwind/fonts.css` to publish MS Sans Serif as real
+`.woff2` files under `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`);
+browsers fetch them lazily only when the family is used. Skip it to supply your own font.
+
+The legacy all-in-one sheet `dist/index.css` still embeds the same two WOFF2 faces as base64
+`@font-face` blocks.
 
 - **Font:** the FontStruct fontstruction "MS Sans Serif" by "lou"
   (https://fontstruct.com/fontstructions/show/1384746), licensed CC BY-SA 3.0
@@ -168,9 +201,11 @@ No separate font files are published.
 ## Migrating from react95@4
 
 The components carry over, renamed or not. Import from the package root, import
-`react95-tailwind/dist/index.css` once, and drop the old styled component runtime: `StyledButton`
-is a plain alias of `Button`, so there is no `.extend`, `.attrs` or `.withComponent` — `className`
-is the composition path. The legacy names below are root-reachable deprecated shims:
+`react95-tailwind/styles.css` once (plus `themes/<name>.css` for non-default themes and
+`fonts.css` if you want the bundled font; the older `dist/index.css` still works), and drop the
+old styled component runtime: `StyledButton` is a plain alias of `Button`, so there is no
+`.extend`, `.attrs` or `.withComponent` — `className` is the composition path. The legacy names
+below are root-reachable deprecated shims:
 
 | Deprecated | Use |
 | --- | --- |

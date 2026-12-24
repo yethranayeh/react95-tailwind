@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="eggplant"] {
+  --t-name: eggplant;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #526d67;
+  --t-border-darkest: #050608;
+  --t-border-light: #a2c7c0;
+  --t-border-lightest: #cee8e3;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #050608;
+  --t-canvas-text-disabled: #526d67;
+  --t-canvas-text-disabled-shadow: #cee8e3;
+  --t-canvas-text-invert: #cee8e3;
+  --t-checkmark: #050608;
+  --t-checkmark-disabled: #526d67;
+  --t-desktop-background: #400040;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #4b8178;
+  --t-header-not-active-background: #89b0a8;
+  --t-header-not-active-text: #4b8178;
+  --t-header-text: #ffffff;
+  --t-hover-background: #4b8178;
+  --t-material: #89b0a8;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #050608;
+  --t-material-text-disabled: #526d67;
+  --t-material-text-disabled-shadow: #cee8e3;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #4b8178;
+  --t-tooltip: #fefbcc;
+}

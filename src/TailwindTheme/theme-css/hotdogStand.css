@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="hotdogStand"] {
+  --t-name: hotdogStand;
+  --t-anchor: rgb(255, 255, 0);
+  --t-anchor-visited: rgb(255, 255, 0);
+  --t-border-dark: rgb(0, 0, 0);
+  --t-border-darkest: rgb(0, 0, 0);
+  --t-border-light: rgb(0, 0, 0);
+  --t-border-lightest: rgb(0, 0, 0);
+  --t-canvas: rgb(255, 0, 0);
+  --t-canvas-text: rgb(255, 255, 255);
+  --t-canvas-text-disabled: rgb(0, 0, 0);
+  --t-canvas-text-disabled-shadow: rgb(0, 0, 0);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(255, 255, 255);
+  --t-checkmark-disabled: rgb(128, 128, 128);
+  --t-desktop-background: rgb(255, 255, 0);
+  --t-flat-dark: rgb(0, 0, 0);
+  --t-flat-light: rgb(0, 0, 0);
+  --t-focus-secondary: rgb(0, 0, 0);
+  --t-header-background: linear-gradient(to right, rgb(0, 0, 0), rgb(0, 0, 0));
+  --t-header-not-active-background: linear-gradient(to right, rgb(255, 0, 0), rgb(255, 0, 0));
+  --t-header-not-active-text: rgb(255, 255, 255);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(0, 0, 0);
+  --t-material: rgb(255, 0, 0);
+  --t-material-dark: rgb(255, 0, 0);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(0, 0, 0);
+  --t-material-text-disabled-shadow: rgb(0, 0, 0);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(0, 0, 0);
+  --t-tooltip: rgb(255, 255, 225);
+}

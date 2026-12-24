@@ -897,6 +897,34 @@ console.log(
   'PASS stylesheet react95-tailwind/dist/index.css resolves from the installed package (esm, cjs)'
 );
 
+const SUBPATH_EXPORTS = [
+  ['react95-tailwind/styles.css', ['dist', 'styles.css']],
+  ['react95-tailwind/index.css', ['dist', 'index.css']],
+  ['react95-tailwind/fonts.css', ['dist', 'fonts.css']],
+  ['react95-tailwind/themes/blue.css', ['dist', 'themes', 'blue.css']],
+  ['react95-tailwind/fonts/ms_sans_serif.woff2', ['dist', 'fonts', 'ms_sans_serif.woff2']]
+];
+for (const [specifier, segments] of SUBPATH_EXPORTS) {
+  const expected = path.join('react95-tailwind', ...segments);
+  const resolved = {
+    cjs: require.resolve(specifier),
+    esm: fileURLToPath(import.meta.resolve(specifier))
+  };
+  for (const entry of ['cjs', 'esm']) {
+    assert(
+      typeof resolved[entry] === 'string' && resolved[entry].endsWith(expected),
+      entry + ': ' + specifier + ' resolved to ' + resolved[entry]
+    );
+    assert(
+      fs.statSync(resolved[entry]).isFile(),
+      entry + ': resolved file does not exist: ' + resolved[entry]
+    );
+  }
+}
+console.log(
+  'PASS stylesheets, themes and fonts subpaths resolve from the installed package (esm, cjs)'
+);
+
 const SUPPORTED_VALUES = ${JSON.stringify(SUPPORTED_VALUES)};
 
 for (const [entry, lib] of entries) {
@@ -1256,6 +1284,16 @@ function readRepoFile(relativePath) {
   return fs.readFileSync(path.join(ROOT, relativePath), 'utf8');
 }
 
+function readDistScripts(directory, extension) {
+  return fs
+    .readdirSync(directory, { recursive: true })
+    .map((entry) => String(entry))
+    .filter((entry) => entry.endsWith(extension))
+    .sort()
+    .map((entry) => fs.readFileSync(path.join(directory, entry), 'utf8'))
+    .join('\n');
+}
+
 function isFile(absolutePath) {
   try {
     return fs.statSync(absolutePath).isFile();
@@ -1317,16 +1355,16 @@ function main() {
   }
 
   // 2. Static runtime assertions on the built files.
-  const esm = readRepoFile('dist/index.mjs');
-  const cjs = readRepoFile('dist/index.cjs');
+  const esm = readDistScripts(path.join(ROOT, 'dist'), '.mjs');
+  const cjs = readDistScripts(path.join(ROOT, 'dist'), '.cjs');
 
-  assertEsmImports(esm, 'react', 'dist/index.mjs');
-  assertEsmImports(esm, 'react/jsx-runtime', 'dist/index.mjs');
-  assertNoEmbeddedRuntime(esm, 'dist/index.mjs');
+  assertEsmImports(esm, 'react', 'dist/**/*.mjs');
+  assertEsmImports(esm, 'react/jsx-runtime', 'dist/**/*.mjs');
+  assertNoEmbeddedRuntime(esm, 'dist/**/*.mjs');
 
-  assertCjsRequires(cjs, 'react', 'dist/index.cjs');
-  assertCjsRequires(cjs, 'react/jsx-runtime', 'dist/index.cjs');
-  assertNoEmbeddedRuntime(cjs, 'dist/index.cjs');
+  assertCjsRequires(cjs, 'react', 'dist/**/*.cjs');
+  assertCjsRequires(cjs, 'react/jsx-runtime', 'dist/**/*.cjs');
+  assertNoEmbeddedRuntime(cjs, 'dist/**/*.cjs');
 
   console.log('PASS bundle uses the consumer React runtime (esm, cjs)');
 
@@ -1421,12 +1459,12 @@ function main() {
     console.log(`PASS installed react95-tailwind into a React ${reactVersion} fixture`);
 
     // 6. The installed tarball must use the consumer React runtime too.
-    const installedEsm = fs.readFileSync(
-      path.join(fixtureDir, 'node_modules', 'react95-tailwind', 'dist', 'index.mjs'),
-      'utf8'
+    const installedEsm = readDistScripts(
+      path.join(fixtureDir, 'node_modules', 'react95-tailwind', 'dist'),
+      '.mjs'
     );
-    assertEsmImports(installedEsm, 'react/jsx-runtime', 'installed dist/index.mjs');
-    assertNoEmbeddedRuntime(installedEsm, 'installed dist/index.mjs');
+    assertEsmImports(installedEsm, 'react/jsx-runtime', 'installed dist/**/*.mjs');
+    assertNoEmbeddedRuntime(installedEsm, 'installed dist/**/*.mjs');
     console.log('PASS installed tarball imports the consumer React runtime');
 
     // The packed CSS must ship the theme tokens and borders consumers style with.
@@ -1451,6 +1489,78 @@ function main() {
       );
     }
     console.log('PASS installed CSS exposes the theme tokens');
+
+    const installedDist = path.join(
+      fixtureDir,
+      'node_modules',
+      'react95-tailwind',
+      'dist'
+    );
+    const readInstalled = (relativePath, label) => {
+      const absolute = path.join(installedDist, relativePath);
+      let content;
+      try {
+        content = fs.readFileSync(absolute, 'utf8');
+      } catch (error) {
+        fail(`installed ${label} cannot be read: ${error.message}`);
+      }
+      if (content.length === 0) {
+        fail(`installed ${label} is empty`);
+      }
+      return content;
+    };
+
+    const stylesCss = readInstalled('styles.css', 'dist/styles.css');
+    for (const forbidden of ['@font-face', 'data:font', 'base64']) {
+      if (stylesCss.includes(forbidden)) {
+        fail(`installed dist/styles.css must not contain ${forbidden}`);
+      }
+    }
+    const stylesThemeCount = (stylesCss.match(/\[data-theme=/g) || []).length;
+    if (stylesThemeCount !== 1) {
+      fail(
+        `installed dist/styles.css has ${stylesThemeCount} [data-theme=] blocks, expected 1`
+      );
+    }
+    for (const needle of [
+      '[data-theme=original]',
+      '--t-canvas:',
+      '--color-canvas:',
+      'border-window'
+    ]) {
+      if (!stylesCss.includes(needle)) {
+        fail(`installed dist/styles.css is missing ${needle}`);
+      }
+    }
+    console.log('PASS installed styles.css carries only the original theme and no fonts');
+
+    const blueCss = readInstalled(
+      path.join('themes', 'blue.css'),
+      'dist/themes/blue.css'
+    );
+    for (const needle of ['[data-theme="blue"]', '--t-canvas:']) {
+      if (!blueCss.includes(needle)) {
+        fail(`installed dist/themes/blue.css is missing ${needle}`);
+      }
+    }
+    console.log('PASS installed themes/blue.css carries the blue theme tokens');
+
+    const fontsCss = readInstalled('fonts.css', 'dist/fonts.css');
+    for (const needle of ['@font-face', './fonts/ms_sans_serif.woff2', './fonts/ms_sans_serif_bold.woff2']) {
+      if (!fontsCss.includes(needle)) {
+        fail(`installed dist/fonts.css is missing ${needle}`);
+      }
+    }
+    if (!/font-display:\s*swap/.test(fontsCss)) {
+      fail('installed dist/fonts.css is missing font-display: swap');
+    }
+    for (const font of ['ms_sans_serif.woff2', 'ms_sans_serif_bold.woff2']) {
+      const fontPath = path.join(installedDist, 'fonts', font);
+      if (!fs.existsSync(fontPath) || fs.statSync(fontPath).size === 0) {
+        fail(`installed dist/fonts/${font} is missing or empty`);
+      }
+    }
+    console.log('PASS installed fonts.css references the bundled woff2 fonts');
 
     // 7. Render Frame and Button through both entry points.
     let renderOutput;

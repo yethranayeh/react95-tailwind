@@ -37,6 +37,18 @@ jobs:
       - name: Build library
         run: npm run build
 
+      - name: Check theme stylesheets
+        run: npm run check:themes
+
+      - name: Bundle size budget
+        run: npm run size
+
+      - name: Check package exports (publint)
+        run: npm run check:publint
+
+      - name: Check type declarations (attw)
+        run: npm run check:attw
+
       - name: Build Storybook
         run: npm run build-storybook
 

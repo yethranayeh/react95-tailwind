@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="peggysPastels"] {
+  --t-name: peggysPastels;
+  --t-anchor: rgb(0, 128, 128);
+  --t-anchor-visited: rgb(0, 128, 128);
+  --t-border-dark: rgb(222, 69, 96);
+  --t-border-darkest: rgb(64, 64, 64);
+  --t-border-light: rgb(247, 219, 215);
+  --t-border-lightest: rgb(250, 224, 228);
+  --t-canvas: rgb(244, 255, 255);
+  --t-canvas-text: rgb(0, 0, 0);
+  --t-canvas-text-disabled: rgb(222, 69, 96);
+  --t-canvas-text-disabled-shadow: rgb(250, 224, 228);
+  --t-canvas-text-invert: rgb(0, 0, 0);
+  --t-checkmark: rgb(0, 0, 0);
+  --t-checkmark-disabled: rgb(222, 69, 96);
+  --t-desktop-background: rgb(162, 219, 210);
+  --t-flat-dark: rgb(222, 69, 96);
+  --t-flat-light: rgb(247, 219, 215);
+  --t-focus-secondary: rgb(250, 224, 228);
+  --t-header-background: linear-gradient(to right, rgb(0, 191, 188), rgb(202, 156, 185));
+  --t-header-not-active-background: linear-gradient(to right, rgb(0, 187, 169), rgb(236, 145, 162));
+  --t-header-not-active-text: rgb(0, 85, 77);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(162, 219, 210);
+  --t-material: rgb(244, 193, 202);
+  --t-material-dark: rgb(0, 187, 169);
+  --t-material-text: rgb(0, 0, 0);
+  --t-material-text-disabled: rgb(222, 69, 96);
+  --t-material-text-disabled-shadow: rgb(250, 224, 228);
+  --t-material-text-invert: rgb(0, 0, 0);
+  --t-progress: rgb(162, 219, 210);
+  --t-tooltip: rgb(204, 255, 255);
+}

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="tooSexy"] {
+  --t-name: tooSexy;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #5a0302;
+  --t-border-darkest: #000000;
+  --t-border-light: #c81d19;
+  --t-border-lightest: #fe5757;
+  --t-canvas: #FFF1D0;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #5a0302;
+  --t-canvas-text-disabled-shadow: #FFF1D0;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #000000;
+  --t-checkmark-disabled: #5a0302;
+  --t-desktop-background: #000000;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #161B33;
+  --t-header-not-active-background: #5a0302;
+  --t-header-not-active-text: #B80100;
+  --t-header-text: #FFF1D0;
+  --t-hover-background: #474973;
+  --t-material: #B80100;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #5a0302;
+  --t-material-text-disabled-shadow: #fe5757;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #474973;
+  --t-tooltip: #fefbcc;
+}

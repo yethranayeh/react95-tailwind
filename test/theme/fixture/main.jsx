@@ -2,6 +2,7 @@
 // colours and bevels, for named themes and for a custom Theme object.
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import '../../../src/global.css';
 import { Button, Frame, ThemeProvider, useTheme } from '../../../src/index';
 import { themes } from '../../../src/TailwindTheme/themes';
 

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="powerShell"] {
+  --t-name: powerShell;
+  --t-anchor: rgb(0, 192, 0);
+  --t-anchor-visited: rgb(0, 192, 0);
+  --t-border-dark: rgb(128, 128, 128);
+  --t-border-darkest: rgb(128, 128, 128);
+  --t-border-light: rgb(128, 128, 128);
+  --t-border-lightest: rgb(128, 128, 128);
+  --t-canvas: rgb(1, 36, 86);
+  --t-canvas-text: rgb(238, 237, 240);
+  --t-canvas-text-disabled: rgb(128, 128, 128);
+  --t-canvas-text-disabled-shadow: rgb(128, 128, 128);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(238, 237, 240);
+  --t-checkmark-disabled: rgb(180, 180, 180);
+  --t-desktop-background: rgb(1, 36, 86);
+  --t-flat-dark: rgb(128, 128, 128);
+  --t-flat-light: rgb(128, 128, 128);
+  --t-focus-secondary: rgb(128, 128, 128);
+  --t-header-background: linear-gradient(to right, rgb(1, 36, 86), rgb(1, 36, 86));
+  --t-header-not-active-background: linear-gradient(to right, rgb(1, 36, 86), rgb(1, 36, 86));
+  --t-header-not-active-text: rgb(192, 192, 192);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(0, 128, 128);
+  --t-material: rgb(1, 36, 86);
+  --t-material-dark: rgb(1, 36, 86);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(128, 128, 128);
+  --t-material-text-disabled-shadow: rgb(128, 128, 128);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(0, 128, 128);
+  --t-tooltip: rgb(255, 255, 225);
+}

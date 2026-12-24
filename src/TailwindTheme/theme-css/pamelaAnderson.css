@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="pamelaAnderson"] {
+  --t-name: pamelaAnderson;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #7e0541;
+  --t-border-darkest: #000000;
+  --t-border-light: #ff308f;
+  --t-border-lightest: #ff7ebf;
+  --t-canvas: #F5CCE8;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #7e0541;
+  --t-canvas-text-disabled-shadow: #ff7ebf;
+  --t-canvas-text-invert: #F1E4E8;
+  --t-checkmark: #000000;
+  --t-checkmark-disabled: #7e0541;
+  --t-desktop-background: #000000;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #FF8CC6;
+  --t-header-not-active-background: #95818D;
+  --t-header-not-active-text: #ff0080;
+  --t-header-text: #000000;
+  --t-hover-background: #004FFF;
+  --t-material: #ff0080;
+  --t-material-dark: #95818D;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #7e0541;
+  --t-material-text-disabled-shadow: #ff7ebf;
+  --t-material-text-invert: #F1E4E8;
+  --t-progress: #004FFF;
+  --t-tooltip: #fefbcc;
+}

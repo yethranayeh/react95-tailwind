@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+:root:not([data-theme]), [data-theme="original"] {
+  --t-name: original;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #848584;
+  --t-border-darkest: #0a0a0a;
+  --t-border-light: #dfdfdf;
+  --t-border-lightest: #fefefe;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #0a0a0a;
+  --t-canvas-text-disabled: #848584;
+  --t-canvas-text-disabled-shadow: #fefefe;
+  --t-canvas-text-invert: #fefefe;
+  --t-checkmark: #0a0a0a;
+  --t-checkmark-disabled: #848584;
+  --t-desktop-background: #008080;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #060084;
+  --t-header-not-active-background: #7f787f;
+  --t-header-not-active-text: #c6c6c6;
+  --t-header-text: #fefefe;
+  --t-hover-background: #060084;
+  --t-material: #c6c6c6;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #0a0a0a;
+  --t-material-text-disabled: #848584;
+  --t-material-text-disabled-shadow: #fefefe;
+  --t-material-text-invert: #fefefe;
+  --t-progress: #060084;
+  --t-tooltip: #fefbcc;
+}

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="windows1"] {
+  --t-name: windows1;
+  --t-anchor: rgb(0, 0, 85);
+  --t-anchor-visited: rgb(0, 0, 85);
+  --t-border-dark: rgb(0, 0, 0);
+  --t-border-darkest: rgb(255, 255, 255);
+  --t-border-light: rgb(0, 0, 0);
+  --t-border-lightest: rgb(255, 255, 255);
+  --t-canvas: rgb(255, 255, 255);
+  --t-canvas-text: rgb(0, 0, 0);
+  --t-canvas-text-disabled: rgb(0, 0, 0);
+  --t-canvas-text-disabled-shadow: rgb(255, 255, 255);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(0, 0, 0);
+  --t-checkmark-disabled: rgb(85, 85, 85);
+  --t-desktop-background: rgb(85, 254, 120);
+  --t-flat-dark: rgb(0, 0, 0);
+  --t-flat-light: rgb(0, 0, 0);
+  --t-focus-secondary: rgb(255, 255, 255);
+  --t-header-background: linear-gradient(to right, rgb(0, 0, 0), rgb(85, 85, 255));
+  --t-header-not-active-background: linear-gradient(to right, rgb(0, 0, 0), rgb(109, 109, 199));
+  --t-header-not-active-text: rgb(255, 255, 255);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(0, 0, 0);
+  --t-material: rgb(255, 255, 255);
+  --t-material-dark: rgb(0, 0, 0);
+  --t-material-text: rgb(0, 0, 0);
+  --t-material-text-disabled: rgb(0, 0, 0);
+  --t-material-text-disabled-shadow: rgb(255, 255, 255);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(0, 0, 0);
+  --t-tooltip: rgb(255, 255, 85);
+}

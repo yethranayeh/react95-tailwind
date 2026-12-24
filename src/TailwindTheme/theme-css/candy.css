@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="candy"] {
+  --t-name: candy;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #d1579e;
+  --t-border-darkest: #44132f;
+  --t-border-light: #f1acd5;
+  --t-border-lightest: #EFF1F3;
+  --t-canvas: #EFF1F3;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #d1579e;
+  --t-canvas-text-disabled-shadow: #EFF1F3;
+  --t-canvas-text-invert: #EFF1F3;
+  --t-checkmark: #000000;
+  --t-checkmark-disabled: #d1579e;
+  --t-desktop-background: #b477bd;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #87255B;
+  --t-header-not-active-background: #a08796;
+  --t-header-not-active-text: #EBD2BE;
+  --t-header-text: #EFF1F3;
+  --t-hover-background: #256EFF;
+  --t-material: #E5A4CB;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #d1579e;
+  --t-material-text-disabled-shadow: #EFF1F3;
+  --t-material-text-invert: #EFF1F3;
+  --t-progress: #256EFF;
+  --t-tooltip: #fefbcc;
+}

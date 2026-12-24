@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="darkTeal"] {
+  --t-name: darkTeal;
+  --t-anchor: rgb(0, 132, 132);
+  --t-anchor-visited: rgb(0, 132, 132);
+  --t-border-dark: rgb(21, 43, 43);
+  --t-border-darkest: rgb(0, 0, 0);
+  --t-border-light: rgb(32, 64, 64);
+  --t-border-lightest: rgb(88, 139, 139);
+  --t-canvas: rgb(0, 48, 48);
+  --t-canvas-text: rgb(255, 255, 255);
+  --t-canvas-text-disabled: rgb(21, 43, 43);
+  --t-canvas-text-disabled-shadow: rgb(88, 139, 139);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(255, 255, 255);
+  --t-checkmark-disabled: rgb(64, 128, 128);
+  --t-desktop-background: rgb(0, 64, 64);
+  --t-flat-dark: rgb(21, 43, 43);
+  --t-flat-light: rgb(32, 64, 64);
+  --t-focus-secondary: rgb(88, 139, 139);
+  --t-header-background: linear-gradient(to right, rgb(0, 96, 96), rgb(0, 132, 132));
+  --t-header-not-active-background: linear-gradient(to right, rgb(24, 50, 50), rgb(92, 112, 112));
+  --t-header-not-active-text: rgb(192, 204, 204);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(0, 128, 128);
+  --t-material: rgb(32, 64, 64);
+  --t-material-dark: rgb(24, 50, 50);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(21, 43, 43);
+  --t-material-text-disabled-shadow: rgb(88, 139, 139);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(0, 128, 128);
+  --t-tooltip: rgb(0, 32, 32);
+}

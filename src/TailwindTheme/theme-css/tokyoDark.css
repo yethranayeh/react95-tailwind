@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="tokyoDark"] {
+  --t-name: tokyoDark;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #1f2223;
+  --t-border-darkest: #070809;
+  --t-border-light: #5e696a;
+  --t-border-lightest: #93a0a1;
+  --t-canvas: #2f3435;
+  --t-canvas-text: #F4F4ED;
+  --t-canvas-text-disabled: #1f2223;
+  --t-canvas-text-disabled-shadow: #93a0a1;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #F4F4ED;
+  --t-checkmark-disabled: #1f2223;
+  --t-desktop-background: #181a1b;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #20FC8F;
+  --t-header-background: #1f2223;
+  --t-header-not-active-background: #5e696a;
+  --t-header-not-active-text: #F4F4ED;
+  --t-header-text: #F4F4ED;
+  --t-hover-background: #F61067;
+  --t-material: #465051;
+  --t-material-dark: #1f2223;
+  --t-material-text: #F4F4ED;
+  --t-material-text-disabled: #1f2223;
+  --t-material-text-disabled-shadow: #93a0a1;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #F61067;
+  --t-tooltip: #fefbcc;
+}

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="rose"] {
+  --t-name: rose;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #8a5b68;
+  --t-border-darkest: #26030b;
+  --t-border-light: #e5bec8;
+  --t-border-lightest: #f1d4dc;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #050608;
+  --t-canvas-text-disabled: #8a5b68;
+  --t-canvas-text-disabled-shadow: #f1d4dc;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #050608;
+  --t-checkmark-disabled: #8a5b68;
+  --t-desktop-background: #808080;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #ab5a71;
+  --t-header-not-active-background: #a19fa5;
+  --t-header-not-active-text: #615f68;
+  --t-header-text: #ffffff;
+  --t-hover-background: #ab5a71;
+  --t-material: #d6adb8;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #050608;
+  --t-material-text-disabled: #8a5b68;
+  --t-material-text-disabled-shadow: #f1d4dc;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #ab5a71;
+  --t-tooltip: #fefbcc;
+}

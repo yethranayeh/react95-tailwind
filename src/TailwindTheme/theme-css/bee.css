@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="bee"] {
+  --t-name: bee;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #846d06;
+  --t-border-darkest: #0C1618;
+  --t-border-light: #e7c221;
+  --t-border-lightest: #f8df6e;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #0C1618;
+  --t-canvas-text-disabled: #846d06;
+  --t-canvas-text-disabled-shadow: #f8df6e;
+  --t-canvas-text-invert: #ffffff;
+  --t-checkmark: #0C1618;
+  --t-checkmark-disabled: #846d06;
+  --t-desktop-background: #977800;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #0C1618;
+  --t-header-not-active-background: #7F7B82;
+  --t-header-not-active-text: #e5bd03;
+  --t-header-text: #f8df6e;
+  --t-hover-background: #0C1618;
+  --t-material: #e5bd03;
+  --t-material-dark: #7F7B82;
+  --t-material-text: #0C1618;
+  --t-material-text-disabled: #846d06;
+  --t-material-text-disabled-shadow: #f8df6e;
+  --t-material-text-invert: #ffffff;
+  --t-progress: #0C1618;
+  --t-tooltip: #fefbcc;
+}

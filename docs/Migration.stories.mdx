@@ -20,12 +20,20 @@ The package is `react95-tailwind` at version `1.0.0`, published on npm. Install 
 npm install react95-tailwind
 ```
 
-The JS entry imports no CSS, so the stylesheet import is required:
+The JS entry imports no CSS, so the stylesheet import is required. If you started on
+`react95-tailwind` 1.0.0 with the all-in-one sheet, the recommended imports are now:
 
 ```tsx
-import 'react95-tailwind/dist/index.css';
+import 'react95-tailwind/styles.css';                 // component CSS + default theme
+import 'react95-tailwind/themes/candy.css';           // optional: any of the 60 themes
+import 'react95-tailwind/fonts.css';                  // optional: MS Sans Serif .woff2 files
 import { Button, ThemeProvider, useTheme } from 'react95-tailwind';
 ```
+
+The older `react95-tailwind/dist/index.css` (also `react95-tailwind/index.css`) remains
+available: it still contains all 60 themes and the base64-embedded fonts exactly as in 1.0.0,
+so existing imports keep working; it is simply no longer the smallest choice. Named JS imports
+are tree-shakable, so only the components you import are bundled.
 
 The MS Sans Serif font import you used to add is no longer needed; delete it and the custom `@font-face` declarations that went with it.
 
@@ -37,7 +45,7 @@ Nothing in the package depends on styled-components or needs it. Drop styled-com
 
 ## Theming
 
-`ThemeProvider` accepts either a theme name or a `Theme` object. A theme is a name among the 60 shipped ones (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...) or a custom `Theme` object (`name` plus 30 colour fields). Per-theme module paths no longer exist; a theme is not imported by path.
+`ThemeProvider` accepts either a theme name or a `Theme` object. A theme is a name among the 60 shipped ones (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...) or a custom `Theme` object (`name` plus 30 colour fields). Each shipped theme is also available as an optional CSS file, `react95-tailwind/themes/<name>.css` (the default `original` is in `styles.css`); these are stylesheets, not JS modules, and `ThemeProvider`/`useTheme` still accept all 60 names and custom objects.
 
 The provider renders one `display: contents` element carrying `data-theme`, themes only its own subtree, and never writes to `<html>`. For a document-wide theme, set `data-theme` on `<html>` yourself. `useTheme()` returns `{ theme, setTheme }` with literal colour values, so code that read colours from a styled-components theme should read them from `theme` instead:
 
@@ -74,9 +82,9 @@ All 28 component families are ported and exported from the package root.
 
 ## Reset and fonts
 
-`dist/index.css` carries Tailwind v4.3.5's preflight in the `base` layer, a `box-sizing: border-box` rule in `base`, the theme token blocks, component styles and utilities. Consumers do not install or configure Tailwind. Because `base` is a real CSS layer, unlayered consumer CSS wins over preflight and reset rules.
+The recommended `styles.css` carries Tailwind v4.3.5's preflight in the `base` layer, a `box-sizing: border-box` rule in `base`, the theme token blocks, component styles and utilities; the legacy `dist/index.css` carries the same plus all 60 themes and the embedded fonts. Consumers do not install or configure Tailwind. Because `base` is a real CSS layer, unlayered consumer CSS wins over preflight and reset rules.
 
-The two WOFF2 MS Sans Serif faces are embedded as base64 in `dist/index.css`, family `ms_sans_serif`, weights 400 and 700, with `body { font-family: 'ms_sans_serif', sans-serif }`. Licence: FontStruct fontstruction "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746), CC BY-SA 3.0. Originals and licences stay in the repo at `src/assets/fonts/src/`.
+`styles.css` sets `body { font-family: 'ms_sans_serif', sans-serif }` with no font data; `import 'react95-tailwind/fonts.css'` supplies the two MS Sans Serif faces as real `.woff2` files under `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`), which browsers fetch lazily when the family is used. The legacy `dist/index.css` still embeds the same two WOFF2 faces as base64, family `ms_sans_serif`. Licence: FontStruct fontstruction "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746), CC BY-SA 3.0. Originals and licences stay in the repo at `src/assets/fonts/src/`.
 
 ## Server rendering and DOM snapshots
 

@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="redWine"] {
+  --t-name: redWine;
+  --t-anchor: rgb(255, 0, 0);
+  --t-anchor-visited: rgb(255, 0, 0);
+  --t-border-dark: rgb(67, 9, 5);
+  --t-border-darkest: rgb(64, 32, 32);
+  --t-border-light: rgb(102, 12, 8);
+  --t-border-lightest: rgb(192, 64, 56);
+  --t-canvas: rgb(64, 0, 0);
+  --t-canvas-text: rgb(255, 255, 255);
+  --t-canvas-text-disabled: rgb(67, 9, 5);
+  --t-canvas-text-disabled-shadow: rgb(192, 64, 56);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(255, 255, 255);
+  --t-checkmark-disabled: rgb(192, 64, 64);
+  --t-desktop-background: rgb(147, 9, 0);
+  --t-flat-dark: rgb(67, 9, 5);
+  --t-flat-light: rgb(102, 12, 8);
+  --t-focus-secondary: rgb(192, 64, 56);
+  --t-header-background: linear-gradient(to right, rgb(64, 0, 12), rgb(217, 11, 0));
+  --t-header-not-active-background: linear-gradient(to right, rgb(0, 0, 0), rgb(134, 4, 2));
+  --t-header-not-active-text: rgb(239, 44, 33);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(192, 0, 0);
+  --t-material: rgb(102, 12, 8);
+  --t-material-dark: rgb(0, 0, 0);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(67, 9, 5);
+  --t-material-text-disabled-shadow: rgb(192, 64, 56);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(192, 0, 0);
+  --t-tooltip: rgb(64, 0, 0);
+}

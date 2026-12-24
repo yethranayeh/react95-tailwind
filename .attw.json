@@ -1,0 +1,10 @@
+{
+  "excludeEntrypoints": [
+    "./index.css",
+    "./styles.css",
+    "./fonts.css",
+    "./dist/index.css",
+    "./dist/index.mjs",
+    "./dist/index.cjs"
+  ]
+}

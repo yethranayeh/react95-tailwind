@@ -9,7 +9,25 @@ const ARTIFACTS = [
   'dist/index.mjs',
   'dist/index.cjs',
   'dist/index.css',
-  'dist/index.d.ts'
+  'dist/index.d.ts',
+  'dist/styles.css',
+  'dist/fonts.css',
+  'dist/themes/original.css',
+  'dist/themes/blue.css',
+  'dist/fonts/ms_sans_serif.woff2',
+  'dist/fonts/ms_sans_serif_bold.woff2'
+];
+const EXPORT_KEYS = [
+  '.',
+  './package.json',
+  './index.css',
+  './styles.css',
+  './fonts.css',
+  './fonts/*',
+  './themes/*.css',
+  './dist/index.css',
+  './dist/index.mjs',
+  './dist/index.cjs'
 ];
 
 let failed = false;
@@ -49,6 +67,26 @@ if (packageJson) {
     } else {
       console.log(`PASS package.json "${field}" -> ${entry}`);
     }
+  }
+
+  const exportsField = packageJson.exports;
+  if (!exportsField || typeof exportsField !== 'object') {
+    fail('package.json "exports" is missing');
+  } else {
+    for (const key of EXPORT_KEYS) {
+      if (key in exportsField) {
+        console.log(`PASS package.json exports "${key}"`);
+      } else {
+        fail(`package.json exports is missing "${key}"`);
+      }
+    }
+  }
+
+  const sideEffects = packageJson.sideEffects;
+  if (Array.isArray(sideEffects) && sideEffects.includes('**/*.css')) {
+    console.log('PASS package.json sideEffects keeps CSS imports');
+  } else {
+    fail('package.json "sideEffects" must list "**/*.css"');
   }
 }
 

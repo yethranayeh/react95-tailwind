@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="slate"] {
+  --t-name: slate;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #446b7c;
+  --t-border-darkest: #000814;
+  --t-border-light: #adc8da;
+  --t-border-lightest: #c3d9e9;
+  --t-canvas: #f2ffff;
+  --t-canvas-text: #00010f;
+  --t-canvas-text-disabled: #446b7c;
+  --t-canvas-text-disabled-shadow: #c3d9e9;
+  --t-canvas-text-invert: #f2ffff;
+  --t-checkmark: #00010f;
+  --t-checkmark-disabled: #446b7c;
+  --t-desktop-background: #414141;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #448199;
+  --t-header-not-active-background: #807f80;
+  --t-header-not-active-text: #c2c1c2;
+  --t-header-text: #f2ffff;
+  --t-hover-background: #448199;
+  --t-material: #97b9cb;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #00010f;
+  --t-material-text-disabled: #446b7c;
+  --t-material-text-disabled-shadow: #c3d9e9;
+  --t-material-text-invert: #f2ffff;
+  --t-progress: #448199;
+  --t-tooltip: #fefbcc;
+}

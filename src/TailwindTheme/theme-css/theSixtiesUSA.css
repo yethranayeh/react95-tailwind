@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="theSixtiesUSA"] {
+  --t-name: theSixtiesUSA;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #6c1f71;
+  --t-border-darkest: #010001;
+  --t-border-light: #d982de;
+  --t-border-lightest: #df9be7;
+  --t-canvas: #ffffff;
+  --t-canvas-text: #010001;
+  --t-canvas-text-disabled: #6c1f71;
+  --t-canvas-text-disabled-shadow: #df9be7;
+  --t-canvas-text-invert: #010001;
+  --t-checkmark: #010001;
+  --t-checkmark-disabled: #6c1f71;
+  --t-desktop-background: #92458a;
+  --t-flat-dark: #d067d7;
+  --t-flat-light: #df9be7;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #050080;
+  --t-header-not-active-background: #a130a9;
+  --t-header-not-active-text: #df9be7;
+  --t-header-text: #ffffff;
+  --t-hover-background: #0f0;
+  --t-material: #d067d7;
+  --t-material-dark: #9a9e9c;
+  --t-material-text: #010001;
+  --t-material-text-disabled: #6c1f71;
+  --t-material-text-disabled-shadow: #df9be7;
+  --t-material-text-invert: #010001;
+  --t-progress: #0f0;
+  --t-tooltip: #fefbcc;
+}

@@ -1,0 +1,36 @@
+/* Generated file - do not edit manually */
+
+[data-theme="lilacRoseDark"] {
+  --t-name: lilacRoseDark;
+  --t-anchor: #a65387;
+  --t-anchor-visited: #440381;
+  --t-background: #3B3B58;
+  --t-border-dark: #7F3163;
+  --t-border-darkest: #190000;
+  --t-border-light: #E597C9;
+  --t-border-lightest: #FFCAFC;
+  --t-canvas: #dab1c7;
+  --t-canvas-text: #000000;
+  --t-canvas-text-disabled: #000000;
+  --t-canvas-text-disabled-shadow: #000000;
+  --t-canvas-text-invert: #ecbfe3;
+  --t-checkmark: #010601;
+  --t-checkmark-disabled: #7F3163;
+  --t-desktop-background: #663956;
+  --t-flat-dark: #7F3163;
+  --t-flat-light: #E597C9;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #4C0030;
+  --t-header-not-active-background: #763a60;
+  --t-header-not-active-text: #b26496;
+  --t-header-text: #010601;
+  --t-hover-background: #713259;
+  --t-material: #b26496;
+  --t-material-dark: #763a60;
+  --t-material-text: #000000;
+  --t-material-text-disabled: #82416d;
+  --t-material-text-disabled-shadow: #ecbfe3;
+  --t-material-text-invert: #ecbfe3;
+  --t-progress: #713259;
+  --t-tooltip: #fefbcc;
+}

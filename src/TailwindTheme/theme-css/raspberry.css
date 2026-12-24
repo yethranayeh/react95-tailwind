@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="raspberry"] {
+  --t-name: raspberry;
+  --t-anchor: rgb(10, 36, 106);
+  --t-anchor-visited: rgb(10, 36, 106);
+  --t-border-dark: rgb(92, 101, 107);
+  --t-border-darkest: rgb(64, 64, 64);
+  --t-border-light: rgb(142, 151, 157);
+  --t-border-lightest: rgb(200, 204, 206);
+  --t-canvas: rgb(255, 255, 255);
+  --t-canvas-text: rgb(0, 0, 0);
+  --t-canvas-text-disabled: rgb(92, 101, 107);
+  --t-canvas-text-disabled-shadow: rgb(200, 204, 206);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(0, 0, 0);
+  --t-checkmark-disabled: rgb(92, 101, 107);
+  --t-desktop-background: rgb(0, 64, 128);
+  --t-flat-dark: rgb(92, 101, 107);
+  --t-flat-light: rgb(142, 151, 157);
+  --t-focus-secondary: rgb(200, 204, 206);
+  --t-header-background: linear-gradient(to right, rgb(10, 36, 106), rgb(153, 0, 51));
+  --t-header-not-active-background: linear-gradient(to right, rgb(92, 101, 107), rgb(92, 101, 107));
+  --t-header-not-active-text: rgb(212, 208, 200);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(10, 36, 106);
+  --t-material: rgb(142, 151, 157);
+  --t-material-dark: rgb(92, 101, 107);
+  --t-material-text: rgb(0, 0, 0);
+  --t-material-text-disabled: rgb(92, 101, 107);
+  --t-material-text-disabled-shadow: rgb(200, 204, 206);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(10, 36, 106);
+  --t-tooltip: rgb(255, 255, 225);
+}

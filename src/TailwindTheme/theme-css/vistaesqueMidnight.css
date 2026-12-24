@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="vistaesqueMidnight"] {
+  --t-name: vistaesqueMidnight;
+  --t-anchor: rgb(64, 64, 192);
+  --t-anchor-visited: rgb(64, 64, 192);
+  --t-border-dark: rgb(21, 21, 21);
+  --t-border-darkest: rgb(0, 0, 0);
+  --t-border-light: rgb(32, 32, 32);
+  --t-border-lightest: rgb(128, 128, 128);
+  --t-canvas: rgb(0, 0, 0);
+  --t-canvas-text: rgb(255, 255, 255);
+  --t-canvas-text-disabled: rgb(21, 21, 21);
+  --t-canvas-text-disabled-shadow: rgb(128, 128, 128);
+  --t-canvas-text-invert: rgb(255, 255, 255);
+  --t-checkmark: rgb(255, 255, 255);
+  --t-checkmark-disabled: rgb(32, 32, 32);
+  --t-desktop-background: rgb(31, 60, 89);
+  --t-flat-dark: rgb(21, 21, 21);
+  --t-flat-light: rgb(32, 32, 32);
+  --t-focus-secondary: rgb(128, 128, 128);
+  --t-header-background: linear-gradient(to right, rgb(81, 132, 188), rgb(100, 168, 60));
+  --t-header-not-active-background: linear-gradient(to right, rgb(22, 46, 101), rgb(18, 91, 30));
+  --t-header-not-active-text: rgb(192, 192, 192);
+  --t-header-text: rgb(255, 255, 255);
+  --t-hover-background: rgb(49, 106, 197);
+  --t-material: rgb(32, 32, 32);
+  --t-material-dark: rgb(22, 46, 101);
+  --t-material-text: rgb(255, 255, 255);
+  --t-material-text-disabled: rgb(21, 21, 21);
+  --t-material-text-disabled-shadow: rgb(128, 128, 128);
+  --t-material-text-invert: rgb(255, 255, 255);
+  --t-progress: rgb(49, 106, 197);
+  --t-tooltip: rgb(0, 0, 30);
+}

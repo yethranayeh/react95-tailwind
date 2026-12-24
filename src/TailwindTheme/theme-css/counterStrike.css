@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="counterStrike"] {
+  --t-name: counterStrike;
+  --t-anchor: #1034a6;
+  --t-anchor-visited: #440381;
+  --t-border-dark: #2c3125;
+  --t-border-darkest: #0a0a0a;
+  --t-border-light: #5d6d54;
+  --t-border-lightest: #788475;
+  --t-canvas: #3e4639;
+  --t-canvas-text: #f6fbf5;
+  --t-canvas-text-disabled: #2c3125;
+  --t-canvas-text-disabled-shadow: #788475;
+  --t-canvas-text-invert: #f6fbf5;
+  --t-checkmark: #f6fbf5;
+  --t-checkmark-disabled: #2c3125;
+  --t-desktop-background: #bcbd52;
+  --t-flat-dark: #9e9e9e;
+  --t-flat-light: #d8d8d8;
+  --t-focus-secondary: #fefe03;
+  --t-header-background: #4b5844;
+  --t-header-not-active-background: #4b5844;
+  --t-header-not-active-text: #74806e;
+  --t-header-text: #fefefe;
+  --t-hover-background: #978830;
+  --t-material: #4b5844;
+  --t-material-dark: #2f3428;
+  --t-material-text: #f6fbf5;
+  --t-material-text-disabled: #2c3125;
+  --t-material-text-disabled-shadow: #788475;
+  --t-material-text-invert: #fefefe;
+  --t-progress: #978830;
+  --t-tooltip: #fefbcc;
+}

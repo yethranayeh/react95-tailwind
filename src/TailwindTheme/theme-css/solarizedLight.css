@@ -1,0 +1,35 @@
+/* Generated file - do not edit manually */
+
+[data-theme="solarizedLight"] {
+  --t-name: solarizedLight;
+  --t-anchor: rgb(38, 139, 210);
+  --t-anchor-visited: rgb(38, 139, 210);
+  --t-border-dark: rgb(253, 246, 227);
+  --t-border-darkest: rgb(253, 246, 227);
+  --t-border-light: rgb(253, 246, 227);
+  --t-border-lightest: rgb(253, 246, 227);
+  --t-canvas: rgb(253, 246, 227);
+  --t-canvas-text: rgb(101, 123, 131);
+  --t-canvas-text-disabled: rgb(253, 246, 227);
+  --t-canvas-text-disabled-shadow: rgb(253, 246, 227);
+  --t-canvas-text-invert: rgb(238, 232, 213);
+  --t-checkmark: rgb(101, 123, 131);
+  --t-checkmark-disabled: rgb(88, 110, 117);
+  --t-desktop-background: rgb(253, 246, 227);
+  --t-flat-dark: rgb(253, 246, 227);
+  --t-flat-light: rgb(253, 246, 227);
+  --t-focus-secondary: rgb(253, 246, 227);
+  --t-header-background: linear-gradient(to right, rgb(253, 246, 227), rgb(253, 246, 227));
+  --t-header-not-active-background: linear-gradient(to right, rgb(238, 232, 213), rgb(238, 232, 213));
+  --t-header-not-active-text: rgb(101, 123, 131);
+  --t-header-text: rgb(108, 113, 196);
+  --t-hover-background: rgb(211, 54, 130);
+  --t-material: rgb(238, 232, 213);
+  --t-material-dark: rgb(238, 232, 213);
+  --t-material-text: rgb(101, 123, 131);
+  --t-material-text-disabled: rgb(253, 246, 227);
+  --t-material-text-disabled-shadow: rgb(253, 246, 227);
+  --t-material-text-invert: rgb(238, 232, 213);
+  --t-progress: rgb(211, 54, 130);
+  --t-tooltip: rgb(253, 246, 227);
+}
