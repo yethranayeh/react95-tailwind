@@ -15,8 +15,9 @@
 
 ## Status
 
-**28 of 28** component families are ported and verified against `react95@4.0.0`. No family is
-pending; every component is reachable from the package root.
+**28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`
+is included as an additive component. No family is pending; every component is reachable from the
+package root.
 
 ## Install
 
@@ -117,6 +118,52 @@ const App = () => (
 export default App;
 ```
 
+## MessageBox
+
+`MessageBox` is an additive component (not part of `react95@4.0.0`) for a modal-style message
+dialog. The application supplies the icon; the library ships no Windows icons.
+
+```jsx
+import { useState } from 'react';
+import { Button, MessageBox } from 'react95-tailwind';
+
+const ConfirmDelete = ({ onDelete }) => {
+  const [open, setOpen] = useState(true);
+  if (!open) return <Button onClick={() => setOpen(true)}>Delete</Button>;
+  return (
+    <MessageBox
+      title='Confirm'
+      icon={<span aria-hidden='true'>⚠️</span>}
+      buttons={[
+        { label: 'Yes', default: true, onClick: () => { setOpen(false); onDelete(); } },
+        { label: 'No', onClick: () => setOpen(false) }
+      ]}
+      onCancel={() => setOpen(false)}
+    >
+      <p>Delete this file?</p>
+      <p>This cannot be undone.</p>
+    </MessageBox>
+  );
+};
+```
+
+Public API:
+
+- `title: string` — the window header and the accessible name (`aria-labelledby`).
+- `children?: React.ReactNode` — the body, linked with `aria-describedby`.
+- `icon?: React.ReactNode` — optional, supplied by the application.
+- `buttons: { label; onClick?; default?; disabled? }[]` — the button marked `default` receives
+  initial focus and the primary dark frame; with no explicit `default`, the first button is used.
+- `onCancel?: () => void` — called on Escape.
+- `placement?: 'page' | 'window'` — default `'page'`: a fixed `inset-0` overlay over the viewport
+  with `aria-modal` and a focus trap. `'window'` covers the nearest positioned ancestor with an
+  absolute overlay, leaves the rest of the page usable, and expects the consumer to make the rest
+  of that window inert.
+- Focus is trapped with Tab/Shift+Tab, and focus returns to the previously focused element on
+  unmount.
+
+It works in all themes and wraps at 320px.
+
 ## Theming
 
 The library ships **60 named themes** (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...).
@@ -170,8 +217,8 @@ a JavaScript module: `ThemeName` is the union of all 60 names, and `Theme` carri
 
 Theme names resolve synchronously with no flash, so `ThemeProvider` carries the complete 60-theme
 table in its JavaScript (measured at about 8.8 kB gzipped in an esbuild bundle with React
-external). A Button-only import contains no theme data and none of `DatePicker`, `TreeView` or
-`@ui-sdk/core`; CI checks that.
+external). A Button-only import contains no theme data and none of `DatePicker`, `TreeView`,
+`MessageBox` or `@ui-sdk/core`; CI checks that.
 
 ## Server rendering
 

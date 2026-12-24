@@ -28,6 +28,7 @@ const config: StorybookConfig = {
     '../src/ScrollView/ScrollView.stories.tsx',
     '../src/Table/Table.stories.tsx',
     '../src/Window/Window.stories.tsx',
+    '../src/MessageBox/MessageBox.stories.tsx',
     '../src/Counter/Counter.stories.tsx',
     '../src/ProgressBar/ProgressBar.stories.tsx'
   ],
