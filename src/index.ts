@@ -32,4 +32,5 @@ export * from './Counter';
 export * from './ProgressBar';
 export * from './DatePicker';
 export * from './NumberInput';
+export * from './MessageBox';
 export * from './legacy';
