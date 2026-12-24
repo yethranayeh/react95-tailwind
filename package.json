@@ -1,6 +1,6 @@
 {
   "name": "react95-tailwind",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Refreshed Windows95 UI components for modern web apps - React95 with Tailwind",
   "type": "module",
   "keywords": [
@@ -94,6 +94,7 @@
     "check:migration": "node scripts/check-migration.mjs",
     "check:package": "node scripts/check-package.mjs",
     "check:consumer": "node scripts/check-consumer.mjs",
+    "check:tree-shaking": "node scripts/check-tree-shaking.mjs",
     "check:publint": "publint",
     "check:attw": "attw --pack .",
     "size": "size-limit",
@@ -124,6 +125,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "0.28.2",
     "jsdom": "^31.2.0",
     "oxfmt": "^0.53.0",
     "oxlint": "^1.68.0",

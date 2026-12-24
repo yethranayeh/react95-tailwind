@@ -43,6 +43,9 @@ jobs:
       - name: Bundle size budget
         run: npm run size
 
+      - name: Check Button-only bundle excludes DatePicker, TreeView and @ui-sdk/core
+        run: npm run check:tree-shaking
+
       - name: Check package exports (publint)
         run: npm run check:publint
 

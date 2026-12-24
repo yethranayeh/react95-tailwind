@@ -20,7 +20,8 @@ pending; every component is reachable from the package root.
 
 ## Install
 
-`react95-tailwind` 1.0.0 is published on npm. Install it and import both the components and the
+`react95-tailwind` is on npm. Version 1.1.0 adds tree-shakable JavaScript and the opt-in smaller
+stylesheets; it is additive over 1.0.0. Install it and import both the components and a
 stylesheet:
 
 ```sh
@@ -35,12 +36,14 @@ import { Button, Window } from 'react95-tailwind';
 import 'react95-tailwind/styles.css';
 ```
 
-`styles.css` has the component styles and the default `original` theme. Optionally add any
-other theme with `import 'react95-tailwind/themes/<name>.css';` (for example
-`themes/candy.css`) and the bundled MS Sans Serif font with
-`import 'react95-tailwind/fonts.css';`. The legacy all-in-one stylesheet
-`react95-tailwind/dist/index.css` still works and carries every theme and the fonts embedded.
-See [Stylesheet](#stylesheet) below.
+`react95-tailwind/styles.css`, `react95-tailwind/themes/<name>.css` (for example
+`themes/candy.css`) and `react95-tailwind/fonts.css` are new opt-in paths in 1.1. `styles.css` has
+the component styles and the default `original` theme. Optionally add any other theme with
+`import 'react95-tailwind/themes/<name>.css';` and the bundled MS Sans Serif font with
+`import 'react95-tailwind/fonts.css';`. The all-in-one stylesheet from 1.0.0,
+`react95-tailwind/dist/index.css` (also `react95-tailwind/index.css`), keeps working unchanged: it
+carries every theme and the fonts embedded, exactly as in 1.0.0. Both paths are valid; prefer
+`styles.css` when you want the smaller sheet. See [Stylesheet](#stylesheet) below.
 
 React `>= 19.0.0` is required (peer dependencies `react` and `react-dom`). React 16.8 through 18
 are not supported.
@@ -48,12 +51,13 @@ are not supported.
 From source, for working on the library itself (not the install path for apps): clone, run
 `npm install && npm run build && npm pack`, then install the resulting tarball.
 
-The published tarball contains 672 files, 1,126,634 bytes (1126.6 kB) unpacked: `dist/**`,
+The published tarball contains 672 files, 1,127,548 bytes (1127.5 kB) unpacked: `dist/**`,
 `LICENSE`, `README.md`, `package.json`.
 
 ## Stylesheet
 
-The JavaScript entry does not import any CSS. Import the stylesheet once, explicitly:
+The JavaScript entry does not import any CSS; import the stylesheet explicitly. (1.0.0 behaved
+the same way.)
 
 ```js
 import 'react95-tailwind/styles.css';
@@ -62,7 +66,7 @@ import 'react95-tailwind/styles.css';
 It contains the structural component CSS, Tailwind's preflight and utilities, and only the
 default `original` theme; no fonts.
 
-Three optional sheets sit beside it:
+Two optional sheets sit beside it:
 
 - **Another theme:** `import 'react95-tailwind/themes/<name>.css';` for any of the 60 themes
   (for example `themes/candy.css`). `original` is already in `styles.css`. These are CSS files,
@@ -70,11 +74,12 @@ Three optional sheets sit beside it:
 - **The bundled font:** `import 'react95-tailwind/fonts.css';` loads MS Sans Serif as real
   `.woff2` files (400 and bold) with `font-display: swap`; browsers fetch them only when the
   family is used. Skip it to use your own font.
-- **Legacy all-in-one sheet:** `react95-tailwind/dist/index.css` (also
-  `react95-tailwind/index.css`) still contains all 60 themes and the base64-embedded fonts. It
-  keeps existing imports working, but it is no longer the smallest choice.
 
-The JavaScript bundles never imported any CSS, and the entry imports none now.
+The all-in-one stylesheet from 1.0.0, `react95-tailwind/dist/index.css` (also
+`react95-tailwind/index.css`), keeps working unchanged: it still contains all 60 themes and the
+base64-embedded fonts exactly as in 1.0.0. It is the right choice if you already import it or want
+everything in one file; `styles.css` with only the theme and font files you use is the smaller
+option.
 
 ## Quick start
 
@@ -163,6 +168,11 @@ Each theme is also shipped as a CSS file, `react95-tailwind/themes/<name>.css`; 
 a JavaScript module: `ThemeName` is the union of all 60 names, and `Theme` carries `name` plus 30 colour fields
 (`material`, `canvas`, `anchor`, `canvasText`, `headerBackground`, ... — see `src/types.ts`).
 
+Theme names resolve synchronously with no flash, so `ThemeProvider` carries the complete 60-theme
+table in its JavaScript (measured at about 8.8 kB gzipped in an esbuild bundle with React
+external). A Button-only import contains no theme data and none of `DatePicker`, `TreeView` or
+`@ui-sdk/core`; CI checks that.
+
 ## Server rendering
 
 The provider's scope element and its `data-theme` are part of the server markup, so hydration does
@@ -188,7 +198,7 @@ data. Import the optional `react95-tailwind/fonts.css` to publish MS Sans Serif 
 `.woff2` files under `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`);
 browsers fetch them lazily only when the family is used. Skip it to supply your own font.
 
-The legacy all-in-one sheet `dist/index.css` still embeds the same two WOFF2 faces as base64
+The all-in-one sheet `dist/index.css` from 1.0.0 still embeds the same two WOFF2 faces as base64
 `@font-face` blocks.
 
 - **Font:** the FontStruct fontstruction "MS Sans Serif" by "lou"
@@ -202,7 +212,8 @@ The legacy all-in-one sheet `dist/index.css` still embeds the same two WOFF2 fac
 
 The components carry over, renamed or not. Import from the package root, import
 `react95-tailwind/styles.css` once (plus `themes/<name>.css` for non-default themes and
-`fonts.css` if you want the bundled font; the older `dist/index.css` still works), and drop the
+`fonts.css` if you want the bundled font; the 1.0.0 import path `dist/index.css` still works
+unchanged), and drop the
 old styled component runtime: `StyledButton` is a plain alias of `Button`, so there is no
 `.extend`, `.attrs` or `.withComponent` — `className` is the composition path. The legacy names
 below are root-reachable deprecated shims:
@@ -227,10 +238,11 @@ See `docs/Migration.stories.mdx` for the full guide.
 ## Development
 
 Local scripts: `npm run build`, `npm test`, `npm run lint`, `npm run typescript`,
-`npm run storybook`, `npm run build-storybook`, and the checks `npm run check:api`,
+`npm run storybook`, `npm run build-storybook`, `npm run size`, and the checks `npm run check:api`,
 `npm run check:package`, `npm run check:consumer`, `npm run check:migration`,
 `npm run check:themes`, `npm run check:theme`, `npm run check:visual`,
-`npm run check:visual:self-test`, plus `npm run themes`.
+`npm run check:visual:self-test`, `npm run check:publint`, `npm run check:attw`,
+`npm run check:tree-shaking`, plus `npm run themes`.
 
 Task breakdown and plans: [`tasks/overview.md`](tasks/overview.md).
 

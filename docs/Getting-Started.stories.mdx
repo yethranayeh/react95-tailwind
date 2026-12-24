@@ -6,17 +6,20 @@ import { Meta } from '@storybook/addon-docs';
 
 ## Installation
 
-Install `react95-tailwind` (`1.0.0`) from npm:
+Install `react95-tailwind` from npm:
 
 ```sh
 npm install react95-tailwind
 ```
 
+Version 1.1.0 adds tree-shakable JavaScript and the opt-in smaller stylesheets; it is additive
+over 1.0.0.
+
 `react` and `react-dom` are peers at `>= 19.0.0`; React 16.8–18 is unsupported.
 
 ## Stylesheet
 
-The JavaScript entry does not import CSS. Import the recommended stylesheet once:
+The JavaScript entry does not import CSS; import a stylesheet explicitly. For the smaller sheet:
 
 ```js
 import 'react95-tailwind/styles.css';
@@ -32,8 +35,9 @@ import 'react95-tailwind/themes/candy.css'; // any of the 60 themes, as a CSS fi
 import 'react95-tailwind/fonts.css';        // MS Sans Serif as .woff2 files
 ```
 
-The legacy all-in-one `react95-tailwind/dist/index.css` still works and contains all 60 themes
-and base64-embedded fonts.
+The 1.0.0 import path `react95-tailwind/dist/index.css` (also `react95-tailwind/index.css`) keeps
+working unchanged and contains all 60 themes and base64-embedded fonts. Both it and
+`styles.css` are valid; prefer `styles.css` when you want the smaller sheet.
 
 ## Usage
 
@@ -90,6 +94,11 @@ literal colours. Each theme is also a CSS file at
 `styles.css`. Select themes by name, and import the theme files for the non-default themes you
 use.
 
+Theme names resolve synchronously with no flash, so `ThemeProvider` carries the complete 60-theme
+table in its JavaScript (about 8.8 kB gzipped in an esbuild bundle with React external). A
+Button-only import contains no theme data and none of `DatePicker`, `TreeView` or `@ui-sdk/core`;
+CI checks that.
+
 ## Server rendering
 
 The provider's scope element and `data-theme` are in the server markup, so there
@@ -100,8 +109,8 @@ is no hydration flash; the provider does not write the DOM on mount.
 `styles.css` sets `body { font-family: 'ms_sans_serif', sans-serif }` but ships no font data.
 `import 'react95-tailwind/fonts.css'` provides MS Sans Serif as real `.woff2` files under
 `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`), fetched lazily when the
-family is used. Skip it to use your own font. The legacy `dist/index.css` still embeds the faces
-as base64 WOFF2, family `ms_sans_serif`. It is the FontStruct fontstruction
+family is used. Skip it to use your own font. The all-in-one `dist/index.css` from 1.0.0 still
+embeds the faces as base64 WOFF2, family `ms_sans_serif`. It is the FontStruct fontstruction
 "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746),
 licensed CC BY-SA 3.0 (http://creativecommons.org/licenses/by-sa/3.0/). The
 originals and their licences are in `src/assets/fonts/src/` in the repository

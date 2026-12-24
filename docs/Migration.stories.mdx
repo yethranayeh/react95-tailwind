@@ -14,14 +14,18 @@ styled-components**, requires one **CSS import**, and takes themes **by name** o
 
 ## Install and imports
 
-The package is `react95-tailwind` at version `1.0.0`, published on npm. Install it:
+The package is `react95-tailwind`, installable from npm. Version 1.1.0 adds tree-shakable
+JavaScript and the opt-in smaller stylesheets; it is additive over 1.0.0. Install it:
 
 ```sh
 npm install react95-tailwind
 ```
 
-The JS entry imports no CSS, so the stylesheet import is required. If you started on
-`react95-tailwind` 1.0.0 with the all-in-one sheet, the recommended imports are now:
+The JS entry imports no CSS, so import a stylesheet explicitly. The 1.0.0 import path
+`react95-tailwind/dist/index.css` (also `react95-tailwind/index.css`) keeps working unchanged: it
+still contains all 60 themes and the base64-embedded fonts exactly as in 1.0.0. Upgrading from
+1.0.0 is optional and existing imports need no change. If you want the smaller sheet, 1.1 offers
+these opt-in paths:
 
 ```tsx
 import 'react95-tailwind/styles.css';                 // component CSS + default theme
@@ -30,12 +34,13 @@ import 'react95-tailwind/fonts.css';                  // optional: MS Sans Serif
 import { Button, ThemeProvider, useTheme } from 'react95-tailwind';
 ```
 
-The older `react95-tailwind/dist/index.css` (also `react95-tailwind/index.css`) remains
-available: it still contains all 60 themes and the base64-embedded fonts exactly as in 1.0.0,
-so existing imports keep working; it is simply no longer the smallest choice. Named JS imports
-are tree-shakable, so only the components you import are bundled.
+Both are valid: `styles.css` with the theme and font files you use is smaller, and the 1.0.0
+import keeps working as-is. Named JS imports are tree-shakable, so only the components you import
+are bundled.
 
-The MS Sans Serif font import you used to add is no longer needed; delete it and the custom `@font-face` declarations that went with it.
+The bundled MS Sans Serif is available through `react95-tailwind/fonts.css` as real `.woff2`
+files, or embedded as base64 in the all-in-one `dist/index.css`, so you can drop your own
+`@font-face` declarations.
 
 ## Remove styled-components
 
@@ -46,6 +51,8 @@ Nothing in the package depends on styled-components or needs it. Drop styled-com
 ## Theming
 
 `ThemeProvider` accepts either a theme name or a `Theme` object. A theme is a name among the 60 shipped ones (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...) or a custom `Theme` object (`name` plus 30 colour fields). Each shipped theme is also available as an optional CSS file, `react95-tailwind/themes/<name>.css` (the default `original` is in `styles.css`); these are stylesheets, not JS modules, and `ThemeProvider`/`useTheme` still accept all 60 names and custom objects.
+
+Theme names resolve synchronously with no flash, so `ThemeProvider` carries the complete 60-theme table in its JavaScript (about 8.8 kB gzipped in an esbuild bundle with React external). A Button-only import contains no theme data and none of `DatePicker`, `TreeView` or `@ui-sdk/core`; CI checks that.
 
 The provider renders one `display: contents` element carrying `data-theme`, themes only its own subtree, and never writes to `<html>`. For a document-wide theme, set `data-theme` on `<html>` yourself. `useTheme()` returns `{ theme, setTheme }` with literal colour values, so code that read colours from a styled-components theme should read them from `theme` instead:
 
@@ -82,9 +89,9 @@ All 28 component families are ported and exported from the package root.
 
 ## Reset and fonts
 
-The recommended `styles.css` carries Tailwind v4.3.5's preflight in the `base` layer, a `box-sizing: border-box` rule in `base`, the theme token blocks, component styles and utilities; the legacy `dist/index.css` carries the same plus all 60 themes and the embedded fonts. Consumers do not install or configure Tailwind. Because `base` is a real CSS layer, unlayered consumer CSS wins over preflight and reset rules.
+The smaller `styles.css` carries Tailwind v4.3.5's preflight in the `base` layer, a `box-sizing: border-box` rule in `base`, the theme token blocks, component styles and utilities; the 1.0.0 all-in-one `dist/index.css` carries the same plus all 60 themes and the embedded fonts, unchanged. Consumers do not install or configure Tailwind. Because `base` is a real CSS layer, unlayered consumer CSS wins over preflight and reset rules.
 
-`styles.css` sets `body { font-family: 'ms_sans_serif', sans-serif }` with no font data; `import 'react95-tailwind/fonts.css'` supplies the two MS Sans Serif faces as real `.woff2` files under `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`), which browsers fetch lazily when the family is used. The legacy `dist/index.css` still embeds the same two WOFF2 faces as base64, family `ms_sans_serif`. Licence: FontStruct fontstruction "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746), CC BY-SA 3.0. Originals and licences stay in the repo at `src/assets/fonts/src/`.
+`styles.css` sets `body { font-family: 'ms_sans_serif', sans-serif }` with no font data; `import 'react95-tailwind/fonts.css'` supplies the two MS Sans Serif faces as real `.woff2` files under `react95-tailwind/fonts/` (weights 400 and bold, `font-display: swap`), which browsers fetch lazily when the family is used. The 1.0.0 all-in-one `dist/index.css` still embeds the same two WOFF2 faces as base64, family `ms_sans_serif`. Licence: FontStruct fontstruction "MS Sans Serif" by "lou" (https://fontstruct.com/fontstructions/show/1384746), CC BY-SA 3.0. Originals and licences stay in the repo at `src/assets/fonts/src/`.
 
 ## Server rendering and DOM snapshots
 

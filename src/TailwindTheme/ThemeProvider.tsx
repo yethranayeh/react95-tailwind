@@ -1,7 +1,6 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
 import type { Theme } from '../types';
 import { themes } from './themes';
-import { original } from './themes/original';
 import type { ThemeName } from './themes';
 
 type ThemeInput = ThemeName | Theme;
@@ -12,7 +11,7 @@ type ThemeScope = {
 };
 
 const ThemeContext = createContext<ThemeScope>({
-  theme: original,
+  theme: themes.original,
   setTheme: () => {}
 });
 
@@ -23,7 +22,7 @@ const toCustomProperty = (key: string) =>
   `--t-${key.replace(/[A-Z]/g, (match) => `-${match.toLowerCase()}`)}`;
 
 const resolveTheme = (input: ThemeInput): Theme =>
-  typeof input === 'string' ? (themes[input] ?? original) : input;
+  typeof input === 'string' ? (themes[input] ?? themes.original) : input;
 
 const toCssVariables = (theme: Theme): React.CSSProperties => {
   const variables: Record<string, string> = {};
