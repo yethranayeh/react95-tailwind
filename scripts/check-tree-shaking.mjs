@@ -20,6 +20,7 @@ const EXTERNALS = [
 const FORBIDDEN = [
   { label: 'DatePicker', pattern: /(^|\/)dist\/DatePicker(\/|$)/ },
   { label: 'TreeView', pattern: /(^|\/)dist\/TreeView(\/|$)/ },
+  { label: 'MessageBox', pattern: /(^|\/)dist\/MessageBox(\/|$)/ },
   { label: '@ui-sdk/core', pattern: /(^|\/)node_modules\/@ui-sdk\/core(\/|$)/ }
 ];
 
@@ -158,7 +159,7 @@ async function main() {
   const gzipSize = gzipSync(output.contents).length;
 
   console.log(
-    `PASS Button-only bundle excludes DatePicker, TreeView and @ui-sdk/core: ${usedIds.length} resolved modules, ${rawSize} B raw / ${gzipSize} B gzip; key modules: ${keyModules}`
+    `PASS Button-only bundle excludes DatePicker, TreeView, MessageBox and @ui-sdk/core: ${usedIds.length} resolved modules, ${rawSize} B raw / ${gzipSize} B gzip; key modules: ${keyModules}`
   );
 }
 

@@ -63,11 +63,25 @@
       "limit": "10 kB"
     },
     {
+      "name": "MessageBox import (ESM)",
+      "path": "dist/index.mjs",
+      "import": "{ MessageBox }",
+      "ignore": [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "react-dom/client"
+      ],
+      "gzip": true,
+      "limit": "14 kB"
+    },
+    {
       "name": "styles.css",
       "path": "dist/styles.css",
       "disablePlugins": ["@size-limit/esbuild"],
       "gzip": true,
-      "limit": "11 kB"
+      "limit": "12 kB"
     },
     {
       "name": "themes/blue.css",

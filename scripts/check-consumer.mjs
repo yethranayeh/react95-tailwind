@@ -41,6 +41,7 @@ const SUPPORTED_VALUES = [
   'ListItem',
   'MenuList',
   'MenuListItem',
+  'MessageBox',
   'Monitor',
   'NumberInput',
   'Panel',
@@ -864,6 +865,44 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Counter');
+
+  const { MessageBox } = lib;
+
+  assert(
+    MessageBox && (typeof MessageBox === 'function' || typeof MessageBox === 'object'),
+    entry + ': MessageBox export is missing'
+  );
+
+  const messageBoxHtml = renderToString(
+    React.createElement(
+      MessageBox,
+      {
+        title: 'Confirm',
+        buttons: [{ label: 'OK', default: true }, { label: 'Cancel' }]
+      },
+      'Are you sure?'
+    )
+  );
+
+  for (const needle of [
+    'role="alertdialog"',
+    'aria-labelledby="',
+    'aria-describedby="',
+    'aria-modal="true"',
+    'fixed',
+    'Confirm',
+    'Are you sure?',
+    'OK',
+    'Cancel',
+    'button-primary'
+  ]) {
+    assert(
+      messageBoxHtml.includes(needle),
+      entry + ': rendered MessageBox HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered MessageBox');
 }
 
 const cjs = require('react95-tailwind');

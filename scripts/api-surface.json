@@ -143,6 +143,7 @@
       "ListItem",
       "MenuList",
       "MenuListItem",
+      "MessageBox",
       "Monitor",
       "NumberField",
       "NumberInput",
@@ -210,6 +211,8 @@
       "ListProps",
       "MenuListItemProps",
       "MenuListProps",
+      "MessageBoxButton",
+      "MessageBoxProps",
       "MonitorProps",
       "NumberFieldProps",
       "NumberInputProps",
@@ -250,7 +253,7 @@
     ]
   },
   "additions": {
-    "values": ["ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
+    "values": ["MessageBox", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
@@ -259,6 +262,8 @@
       "DimensionValue",
       "Direction",
       "HTMLDataAttributes",
+      "MessageBoxButton",
+      "MessageBoxProps",
       "Orientation",
       "Sizes",
       "Theme",
