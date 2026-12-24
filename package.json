@@ -1,6 +1,6 @@
 {
   "name": "react95-tailwind",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Refreshed Windows95 UI components for modern web apps - React95 with Tailwind",
   "type": "module",
   "keywords": [
@@ -79,21 +79,27 @@
     {
       "name": "styles.css",
       "path": "dist/styles.css",
-      "disablePlugins": ["@size-limit/esbuild"],
+      "disablePlugins": [
+        "@size-limit/esbuild"
+      ],
       "gzip": true,
       "limit": "12 kB"
     },
     {
       "name": "themes/blue.css",
       "path": "dist/themes/blue.css",
-      "disablePlugins": ["@size-limit/esbuild"],
+      "disablePlugins": [
+        "@size-limit/esbuild"
+      ],
       "gzip": true,
       "limit": "600 B"
     },
     {
       "name": "fonts.css",
       "path": "dist/fonts.css",
-      "disablePlugins": ["@size-limit/esbuild"],
+      "disablePlugins": [
+        "@size-limit/esbuild"
+      ],
       "gzip": true,
       "limit": "300 B"
     }
