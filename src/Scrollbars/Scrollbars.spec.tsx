@@ -968,6 +968,179 @@ describe('<Scrollbars />', () => {
     });
   });
 
+  describe('scroll preservation', () => {
+    const paddingKeys = [
+      'paddingTop',
+      'paddingRight',
+      'paddingBottom',
+      'paddingLeft'
+    ] as const;
+
+    const readPaddings = (el: HTMLElement) => {
+      const values = {} as Record<(typeof paddingKeys)[number], number>;
+      for (const key of paddingKeys) {
+        values[key] = parseFloat(el.style[key]) || 0;
+      }
+      return values;
+    };
+
+    /*
+     * Simulates the browser clamping the scroll offset when a layout read
+     * (getComputedStyle here) forces layout after reserved padding is removed.
+     */
+    const installTransientClamp = (el: HTMLElement, geometry: Geometry) => {
+      let seen = readPaddings(el);
+      const original = window.getComputedStyle.bind(window);
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((node, pseudo) => {
+        if (node === el) {
+          const current = readPaddings(el);
+          const lostRight = Math.max(0, seen.paddingRight - current.paddingRight);
+          const lostLeft = Math.max(0, seen.paddingLeft - current.paddingLeft);
+          const lostBottom = Math.max(0, seen.paddingBottom - current.paddingBottom);
+          if (lostBottom > 0) {
+            geometry.scrollTop = Math.max(0, geometry.scrollTop - lostBottom);
+          }
+          if (lostRight > 0) {
+            geometry.scrollLeft = Math.max(0, geometry.scrollLeft - lostRight);
+          }
+          if (lostLeft > 0) {
+            geometry.scrollLeft = Math.min(0, geometry.scrollLeft + lostLeft);
+          }
+          seen = current;
+        }
+        return original(node, pseudo);
+      });
+    };
+
+    it('keeps scroll and reserved padding across a parent re-render with a fresh target ref', () => {
+      setMode('drawn');
+      const target = makeTarget({
+        clientWidth: 200,
+        scrollWidth: 300,
+        clientHeight: 100,
+        scrollHeight: 300
+      });
+      target.el.style.paddingRight = '4px';
+      target.el.style.paddingBottom = '8px';
+
+      const { rerender } = render(
+        <Scrollbars target={targetRef(target.el)} />
+      );
+      installTransientClamp(target.el, target.geometry);
+      target.geometry.scrollTop = 50;
+      target.geometry.scrollLeft = 40;
+
+      const records: MutationRecord[] = [];
+      const observer = new MutationObserver(list => {
+        records.push(...list);
+      });
+      observer.observe(target.el, {
+        attributes: true,
+        attributeFilter: ['style']
+      });
+
+      rerender(<Scrollbars target={targetRef(target.el)} />);
+      records.push(...observer.takeRecords());
+      observer.disconnect();
+
+      expect(records).toHaveLength(0);
+      expect(target.geometry.scrollTop).toBe(50);
+      expect(target.geometry.scrollLeft).toBe(40);
+      expect(target.el.style.paddingRight).toBe(`${4 + BAR_SIZE}px`);
+      expect(target.el.style.paddingBottom).toBe(`${8 + BAR_SIZE}px`);
+    });
+
+    it('preserves scroll when a bar appears while scrolled and disappears again', () => {
+      setMode('drawn');
+      const target = makeTarget({
+        clientWidth: 200,
+        scrollWidth: 200,
+        clientHeight: 200,
+        scrollHeight: 400
+      });
+      target.el.style.paddingRight = '4px';
+      target.el.style.paddingBottom = '8px';
+
+      const { container } = render(
+        <Scrollbars target={targetRef(target.el)} />
+      );
+      installTransientClamp(target.el, target.geometry);
+      target.geometry.scrollTop = 120;
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-h-start')
+      ).toBeNull();
+      expect(target.el.style.paddingRight).toBe(`${4 + BAR_SIZE}px`);
+
+      target.geometry.scrollWidth = 300;
+      fireEvent.input(target.el);
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-h-start')
+      ).not.toBeNull();
+      expect(target.el.style.paddingRight).toBe(`${4 + BAR_SIZE}px`);
+      expect(target.el.style.paddingBottom).toBe(`${8 + BAR_SIZE}px`);
+      expect(target.geometry.scrollTop).toBe(120);
+
+      target.geometry.scrollWidth = 200;
+      fireEvent.input(target.el);
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-h-start')
+      ).toBeNull();
+      expect(target.el.style.paddingBottom).toBe('8px');
+      expect(target.el.style.paddingRight).toBe(`${4 + BAR_SIZE}px`);
+      expect(target.geometry.scrollTop).toBe(120);
+    });
+
+    it('restores physical negative scrollLeft in RTL after a bar disappears', () => {
+      setMode('drawn');
+      const target = makeTarget({
+        clientWidth: 200,
+        scrollWidth: 300,
+        clientHeight: 200,
+        scrollHeight: 150
+      });
+      target.el.style.direction = 'rtl';
+      target.el.style.paddingLeft = '12px';
+      target.el.style.paddingRight = '4px';
+      target.el.style.paddingBottom = '8px';
+
+      const { container } = render(
+        <Scrollbars target={targetRef(target.el)} />
+      );
+      installTransientClamp(target.el, target.geometry);
+      target.geometry.scrollLeft = -80;
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-v-start')
+      ).toBeNull();
+
+      target.geometry.scrollHeight = 400;
+      fireEvent.input(target.el);
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-v-start')
+      ).not.toBeNull();
+      expect(target.el.style.paddingLeft).toBe(`${12 + BAR_SIZE}px`);
+      expect(target.geometry.scrollLeft).toBe(-80);
+
+      target.geometry.scrollHeight = 150;
+      fireEvent.input(target.el);
+
+      expect(
+        container.querySelector('.w95-scrollbar-button-v-start')
+      ).toBeNull();
+      expect(target.el.style.paddingLeft).toBe('12px');
+      expect(target.geometry.scrollLeft).toBe(-80);
+      expect(target.scrollTo).toHaveBeenLastCalledWith({
+        top: 0,
+        left: -80,
+        behavior: 'instant'
+      });
+    });
+  });
+
   describe('observer and listener cleanup', () => {
     it('removes listeners and observers on unmount without errors or warnings', () => {
       vi.useFakeTimers();

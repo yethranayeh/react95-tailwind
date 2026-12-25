@@ -122,17 +122,32 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
     const [vertical, setVertical] = useState(false);
     const [horizontal, setHorizontal] = useState(false);
     const [rtl, setRtl] = useState(false);
+    const [targetEl, setTargetEl] = useState<HTMLElement | null>(null);
 
     const metricsRef = useRef<Metrics>(emptyMetrics());
     const stopRepeatRef = useRef<(() => void) | null>(null);
     const stopDragRef = useRef<(() => void) | null>(null);
+    const scrollSnapshotRef = useRef<{
+      el: HTMLElement;
+      top: number;
+      left: number;
+    } | null>(null);
+
+    /*
+     * Follow the element behind the ref, so dependency lists react to a real
+     * target change rather than to a fresh ref object on every parent render.
+     */
+    useIsomorphicLayoutEffect(() => {
+      const el = target.current;
+      setTargetEl(previous => (previous === el ? previous : el));
+    });
 
     /*
      * Direct DOM writes for the thumb only. Called from scroll/resize handlers
      * so a scroll never re-renders React; only structural facts live in state.
      */
     const updateThumbs = useCallback(() => {
-      const el = target.current;
+      const el = targetEl;
       if (el === null) return;
       const m = metricsRef.current;
 
@@ -167,10 +182,10 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
           m.rtl ? trackLen - len - offset : offset
         }px`;
       }
-    }, [target]);
+    }, [targetEl]);
 
     const measure = useCallback(() => {
-      const el = target.current;
+      const el = targetEl;
       if (el === null) return;
       const isRtl =
         typeof getComputedStyle === 'function' &&
@@ -190,7 +205,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
       setHorizontal(prev => (prev === nextHorizontal ? prev : nextHorizontal));
       setRtl(prev => (prev === isRtl ? prev : isRtl));
       updateThumbs();
-    }, [target, updateThumbs]);
+    }, [targetEl, updateThumbs]);
 
     /*
      * Scroll programmatically with `behavior: 'instant'` so a CSS
@@ -260,7 +275,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
 
     /* Snapshot the target's scrollbar classes and restore them on cleanup. */
     useEffect(() => {
-      const el = target.current;
+      const el = targetEl;
       if (el === null || mode === 'pending') return;
       const hadCustom = el.classList.contains('custom-scrollbar');
       const hadFlat = el.classList.contains('custom-scrollbar-flat');
@@ -281,7 +296,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
         el.classList.toggle('custom-scrollbar-flat', hadFlat);
         el.classList.toggle('w95-scrollbar-hidden', hadHidden);
       };
-    }, [mode, variant, target]);
+    }, [mode, variant, targetEl]);
 
     /*
      * Reserve a 26px strip inside the target only for the axes that overflow,
@@ -289,9 +304,27 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
      * the target's outer size stays the same and content is never covered.
      */
     useIsomorphicLayoutEffect(() => {
-      if (mode !== 'drawn') return;
-      const el = target.current;
-      if (el === null) return;
+      if (mode !== 'drawn') {
+        scrollSnapshotRef.current = null;
+        return;
+      }
+      const el = targetEl;
+      if (el === null) {
+        scrollSnapshotRef.current = null;
+        return;
+      }
+
+      /*
+       * Restoring the caller's padding before reading layout can clamp the
+       * scroll position, so reuse the position captured before cleanup (or read
+       * it now on a first mount) and put it back once the padding is applied.
+       */
+      const pending = scrollSnapshotRef.current;
+      scrollSnapshotRef.current = null;
+      const snapshot =
+        pending !== null && pending.el === el
+          ? pending
+          : { el, top: el.scrollTop, left: el.scrollLeft };
 
       const previousRight = el.style.paddingRight;
       const previousLeft = el.style.paddingLeft;
@@ -341,23 +374,42 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
         el.style.height = `${baseOuterHeight}px`;
       }
 
+      if (el.scrollTop !== snapshot.top || el.scrollLeft !== snapshot.left) {
+        if (typeof el.scrollTo === 'function') {
+          el.scrollTo({
+            top: snapshot.top,
+            left: snapshot.left,
+            behavior: 'instant'
+          });
+        } else {
+          el.scrollTop = snapshot.top;
+          el.scrollLeft = snapshot.left;
+        }
+      }
+
       // Re-evaluate overflow synchronously after the padding write; jsdom has
       // no ResizeObserver and real observers may lag behind the layout change.
       measure();
 
       return () => {
+        // Capture before restoring styles, which can trigger a layout clamp.
+        scrollSnapshotRef.current = {
+          el,
+          top: el.scrollTop,
+          left: el.scrollLeft
+        };
         el.style.paddingRight = previousRight;
         el.style.paddingLeft = previousLeft;
         el.style.paddingBottom = previousBottom;
         el.style.width = previousWidth;
         el.style.height = previousHeight;
       };
-    });
+    }, [mode, vertical, horizontal, rtl, targetEl, measure]);
 
     /* Observers and listeners only while drawn bars are active. */
     useEffect(() => {
       if (mode !== 'drawn') return;
-      const el = target.current;
+      const el = targetEl;
       if (el === null) return;
 
       measure();
@@ -403,7 +455,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
         resizeObserver?.disconnect();
         mutationObserver?.disconnect();
       };
-    }, [mode, target, measure, updateThumbs]);
+    }, [mode, targetEl, measure, updateThumbs]);
 
     /*
      * The bar overlay is pointer-events-none; bars are pointer-events-auto, so
@@ -416,7 +468,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
       if (root === null) return;
 
       const onWheel = (event: WheelEvent) => {
-        const el = target.current;
+        const el = targetEl;
         if (el === null) return;
         event.preventDefault();
         const unit = event.deltaMode === 1 ? WHEEL_LINE_DELTA : 1;
@@ -434,7 +486,7 @@ const Scrollbars = forwardRef<HTMLDivElement, ScrollbarsProps>(
 
       root.addEventListener('wheel', onWheel, { passive: false });
       return () => root.removeEventListener('wheel', onWheel);
-    }, [mode, target, setScroll]);
+    }, [mode, targetEl, setScroll]);
 
     /* Attach the freshly rendered thumb nodes after a structural change. */
     useIsomorphicLayoutEffect(() => {
