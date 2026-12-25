@@ -26,6 +26,7 @@ const config: StorybookConfig = {
     '../src/Toolbar/Toolbar.stories.tsx',
     '../src/AppBar/AppBar.stories.tsx',
     '../src/ScrollView/ScrollView.stories.tsx',
+    '../src/Scrollbars/Scrollbars.stories.tsx',
     '../src/Table/Table.stories.tsx',
     '../src/Window/Window.stories.tsx',
     '../src/MessageBox/MessageBox.stories.tsx',

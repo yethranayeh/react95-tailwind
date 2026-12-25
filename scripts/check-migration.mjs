@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const SRC_DIR = 'src';
 const CONFIG_FILE = 'scripts/component-status.json';
-const FAMILY_TOTAL = 29;
+const FAMILY_TOTAL = 30;
 const LIST_NAMES = ['migrated', 'pending', 'shared', 'legacy'];
 const DIST_FILES = ['dist/index.mjs', 'dist/index.cjs', 'dist/index.css'];
 

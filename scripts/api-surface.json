@@ -152,6 +152,7 @@
       "ProgressBar",
       "Radio",
       "ScrollView",
+      "Scrollbars",
       "Select",
       "SelectNative",
       "Separator",
@@ -222,6 +223,8 @@
       "ProgressProps",
       "RadioProps",
       "ScrollViewProps",
+      "ScrollbarsProps",
+      "ScrollbarsVariant",
       "SelectNativeProps",
       "SelectProps",
       "SeparatorProps",
@@ -253,7 +256,7 @@
     ]
   },
   "additions": {
-    "values": ["MessageBox", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
+    "values": ["MessageBox", "Scrollbars", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
@@ -265,6 +268,8 @@
       "MessageBoxButton",
       "MessageBoxProps",
       "Orientation",
+      "ScrollbarsProps",
+      "ScrollbarsVariant",
       "Sizes",
       "Theme",
       "ThemeName",

@@ -1,0 +1,3774 @@
+{
+  "original": {
+    "css": {
+      "theme": "original",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": false
+      },
+      "palette": {
+        "material": "rgb(198, 198, 198)",
+        "materialText": "rgb(10, 10, 10)",
+        "borderLightest": "rgb(254, 254, 254)",
+        "borderDark": "rgb(132, 133, 132)",
+        "borderLight": "rgb(223, 223, 223)",
+        "canvas": "rgb(255, 255, 255)",
+        "flatLight": "rgb(216, 216, 216)",
+        "flatDark": "rgb(158, 158, 158)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 286,
+          "clientHeight": 146,
+          "scrollWidth": 771,
+          "scrollHeight": 476,
+          "paddingRight": "4px",
+          "paddingBottom": "4px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 326,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 330,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 294,
+          "clientHeight": 154,
+          "scrollWidth": 775,
+          "scrollHeight": 484,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        }
+      },
+      "barStrips": {
+        "scrollview": {
+          "vertical": {
+            "rect": {
+              "x0": 306,
+              "y0": 86,
+              "x1": 332,
+              "y1": 232,
+              "width": 26,
+              "height": 146
+            },
+            "total": 3796,
+            "distinct": 20,
+            "palette": {
+              "material": 1726,
+              "materialText": 379,
+              "borderLightest": 1025,
+              "borderDark": 232,
+              "borderLight": 233,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:1726",
+              "254,254,254:1025",
+              "10,10,10:379",
+              "223,223,223:233",
+              "132,133,132:232",
+              "197,197,197:50"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 232,
+              "x1": 306,
+              "y1": 258,
+              "width": 286,
+              "height": 26
+            },
+            "total": 7436,
+            "distinct": 20,
+            "palette": {
+              "material": 3789,
+              "materialText": 501,
+              "borderLightest": 2166,
+              "borderDark": 348,
+              "borderLight": 349,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:3789",
+              "254,254,254:2166",
+              "10,10,10:501",
+              "223,223,223:349",
+              "132,133,132:348",
+              "197,197,197:91"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 306,
+              "y0": 232,
+              "x1": 332,
+              "y1": 258,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:625",
+              "197,197,197:50",
+              "196,196,196:1"
+            ]
+          }
+        },
+        "textinput-default": {
+          "vertical": {
+            "rect": {
+              "x0": 346,
+              "y0": 309,
+              "x1": 372,
+              "y1": 407,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 20,
+            "palette": {
+              "material": 1110,
+              "materialText": 373,
+              "borderLightest": 456,
+              "borderDark": 226,
+              "borderLight": 227,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:1110",
+              "254,254,254:456",
+              "10,10,10:373",
+              "223,223,223:227",
+              "132,133,132:226",
+              "197,197,197:28"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 407,
+              "x1": 346,
+              "y1": 433,
+              "width": 326,
+              "height": 26
+            },
+            "total": 8476,
+            "distinct": 20,
+            "palette": {
+              "material": 4245,
+              "materialText": 485,
+              "borderLightest": 2750,
+              "borderDark": 332,
+              "borderLight": 333,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:4245",
+              "254,254,254:2750",
+              "10,10,10:485",
+              "223,223,223:333",
+              "132,133,132:332",
+              "197,197,197:115"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 346,
+              "y0": 407,
+              "x1": 372,
+              "y1": 433,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:625",
+              "197,197,197:50",
+              "196,196,196:1"
+            ]
+          }
+        },
+        "textinput-flat": {
+          "vertical": {
+            "rect": {
+              "x0": 364,
+              "y0": 499,
+              "x1": 390,
+              "y1": 597,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 4,
+            "palette": {
+              "material": 0,
+              "materialText": 94,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 1598,
+              "flatLight": 240,
+              "flatDark": 616
+            },
+            "top": [
+              "255,255,255:1598",
+              "158,158,158:616",
+              "216,216,216:240",
+              "10,10,10:94"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 34,
+              "y0": 597,
+              "x1": 364,
+              "y1": 623,
+              "width": 330,
+              "height": 26
+            },
+            "total": 8580,
+            "distinct": 4,
+            "palette": {
+              "material": 0,
+              "materialText": 100,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 4926,
+              "flatLight": 2364,
+              "flatDark": 1190
+            },
+            "top": [
+              "255,255,255:4926",
+              "216,216,216:2364",
+              "158,158,158:1190",
+              "10,10,10:100"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 364,
+              "y0": 597,
+              "x1": 390,
+              "y1": 623,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 2,
+            "palette": {
+              "material": 576,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 100
+            },
+            "top": [
+              "198,198,198:576",
+              "158,158,158:100"
+            ]
+          }
+        },
+        "bare": {
+          "vertical": {
+            "rect": {
+              "x0": 310,
+              "y0": 684,
+              "x1": 336,
+              "y1": 838,
+              "width": 26,
+              "height": 154
+            },
+            "total": 4004,
+            "distinct": 7,
+            "palette": {
+              "material": 1901,
+              "materialText": 381,
+              "borderLightest": 1176,
+              "borderDark": 240,
+              "borderLight": 294,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:1901",
+              "254,254,254:1176",
+              "10,10,10:381",
+              "223,223,223:294",
+              "132,133,132:240",
+              "116,116,116:6"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 16,
+              "y0": 838,
+              "x1": 310,
+              "y1": 864,
+              "width": 294,
+              "height": 26
+            },
+            "total": 7644,
+            "distinct": 7,
+            "palette": {
+              "material": 4008,
+              "materialText": 514,
+              "borderLightest": 2336,
+              "borderDark": 360,
+              "borderLight": 414,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:4008",
+              "254,254,254:2336",
+              "10,10,10:514",
+              "223,223,223:414",
+              "132,133,132:360",
+              "116,116,116:6"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 310,
+              "y0": 838,
+              "x1": 336,
+              "y1": 864,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 1,
+            "palette": {
+              "material": 676,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "198,198,198:676"
+            ]
+          }
+        }
+      }
+    },
+    "drawn": {
+      "theme": "original",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": true
+      },
+      "palette": {
+        "material": "rgb(198, 198, 198)",
+        "materialText": "rgb(10, 10, 10)",
+        "borderLightest": "rgb(254, 254, 254)",
+        "borderDark": "rgb(132, 133, 132)",
+        "borderLight": "rgb(223, 223, 223)",
+        "canvas": "rgb(255, 255, 255)",
+        "flatLight": "rgb(216, 216, 216)",
+        "flatDark": "rgb(158, 158, 158)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 312,
+          "clientHeight": 172,
+          "scrollWidth": 771,
+          "scrollHeight": 502,
+          "paddingRight": "30px",
+          "paddingBottom": "30px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 146,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 286,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 306,
+              "y": 111.5,
+              "width": 26,
+              "height": 94,
+              "right": 332,
+              "bottom": 205.5
+            },
+            {
+              "x": 46,
+              "y": 231.5,
+              "width": 234,
+              "height": 26,
+              "right": 280,
+              "bottom": 257.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 306,
+                "y": 111.5,
+                "width": 26,
+                "height": 32,
+                "right": 332,
+                "bottom": 143.5
+              },
+              "inlineHeight": "32px",
+              "inlineWidth": null,
+              "outline": "rgb(10, 10, 10)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 231.5,
+                "width": 95,
+                "height": 26,
+                "right": 141,
+                "bottom": 257.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "95px",
+              "outline": "rgb(10, 10, 10)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 111.5
+            },
+            {
+              "x": 306,
+              "y": 205.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 257.5
+            },
+            {
+              "x": 280,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "corner": {
+            "x": 306,
+            "y": 231.5,
+            "width": 26,
+            "height": 26,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "cornerBg": "rgb(198, 198, 198)"
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 352,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 98,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 326,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "tracks": [
+            {
+              "x": 346,
+              "y": 335,
+              "width": 26,
+              "height": 46,
+              "right": 372,
+              "bottom": 381
+            },
+            {
+              "x": 46,
+              "y": 407,
+              "width": 274,
+              "height": 26,
+              "right": 320,
+              "bottom": 433
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 346,
+                "y": 335,
+                "width": 26,
+                "height": 26,
+                "right": 372,
+                "bottom": 361
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(10, 10, 10)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 407,
+                "width": 85,
+                "height": 26,
+                "right": 131,
+                "bottom": 433
+              },
+              "inlineHeight": null,
+              "inlineWidth": "85px",
+              "outline": "rgb(10, 10, 10)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 335
+            },
+            {
+              "x": 346,
+              "y": 381,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 433
+            },
+            {
+              "x": 320,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "corner": {
+            "x": 346,
+            "y": 407,
+            "width": 26,
+            "height": 26,
+            "right": 372,
+            "bottom": 433
+          },
+          "cornerBg": "rgb(198, 198, 198)"
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 356,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 98,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 330,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 364,
+              "y": 524.5,
+              "width": 26,
+              "height": 46,
+              "right": 390,
+              "bottom": 570.5
+            },
+            {
+              "x": 60,
+              "y": 596.5,
+              "width": 278,
+              "height": 26,
+              "right": 338,
+              "bottom": 622.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 364,
+                "y": 524.5,
+                "width": 26,
+                "height": 26,
+                "right": 390,
+                "bottom": 550.5
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(158, 158, 158)"
+            },
+            {
+              "rect": {
+                "x": 60,
+                "y": 596.5,
+                "width": 87,
+                "height": 26,
+                "right": 147,
+                "bottom": 622.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "87px",
+              "outline": "rgb(158, 158, 158)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 524.5
+            },
+            {
+              "x": 364,
+              "y": 570.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 60,
+              "bottom": 622.5
+            },
+            {
+              "x": 338,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "corner": {
+            "x": 364,
+            "y": 596.5,
+            "width": 26,
+            "height": 26,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "cornerBg": "rgb(198, 198, 198)"
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 320,
+          "clientHeight": 180,
+          "scrollWidth": 775,
+          "scrollHeight": 510,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 154,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 294,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "tracks": [
+            {
+              "x": 310,
+              "y": 710,
+              "width": 26,
+              "height": 102,
+              "right": 336,
+              "bottom": 812
+            },
+            {
+              "x": 42,
+              "y": 838,
+              "width": 242,
+              "height": 26,
+              "right": 284,
+              "bottom": 864
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 310,
+                "y": 710,
+                "width": 26,
+                "height": 36,
+                "right": 336,
+                "bottom": 746
+              },
+              "inlineHeight": "36px",
+              "inlineWidth": null,
+              "outline": "rgb(10, 10, 10)"
+            },
+            {
+              "rect": {
+                "x": 42,
+                "y": 838,
+                "width": 100,
+                "height": 26,
+                "right": 142,
+                "bottom": 864
+              },
+              "inlineHeight": null,
+              "inlineWidth": "100px",
+              "outline": "rgb(10, 10, 10)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 710
+            },
+            {
+              "x": 310,
+              "y": 812,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 42,
+              "bottom": 864
+            },
+            {
+              "x": 284,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "corner": {
+            "x": 310,
+            "y": 838,
+            "width": 26,
+            "height": 26,
+            "right": 336,
+            "bottom": 864
+          },
+          "cornerBg": "rgb(198, 198, 198)"
+        }
+      }
+    }
+  },
+  "candy": {
+    "css": {
+      "theme": "candy",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": false
+      },
+      "palette": {
+        "material": "rgb(229, 164, 203)",
+        "materialText": "rgb(0, 0, 0)",
+        "borderLightest": "rgb(239, 241, 243)",
+        "borderDark": "rgb(209, 87, 158)",
+        "borderLight": "rgb(241, 172, 213)",
+        "canvas": "rgb(239, 241, 243)",
+        "flatLight": "rgb(216, 216, 216)",
+        "flatDark": "rgb(158, 158, 158)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 286,
+          "clientHeight": 146,
+          "scrollWidth": 771,
+          "scrollHeight": 476,
+          "paddingRight": "4px",
+          "paddingBottom": "4px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 326,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 330,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 294,
+          "clientHeight": 154,
+          "scrollWidth": 775,
+          "scrollHeight": 484,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        }
+      },
+      "barStrips": {
+        "scrollview": {
+          "vertical": {
+            "rect": {
+              "x0": 306,
+              "y0": 86,
+              "x1": 332,
+              "y1": 232,
+              "width": 26,
+              "height": 146
+            },
+            "total": 3796,
+            "distinct": 26,
+            "palette": {
+              "material": 1726,
+              "materialText": 94,
+              "borderLightest": 1025,
+              "borderDark": 232,
+              "borderLight": 233,
+              "canvas": 1025,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:1726",
+              "239,241,243:1025",
+              "68,19,47:282",
+              "241,172,213:233",
+              "209,87,158:232",
+              "0,0,0:94"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 232,
+              "x1": 306,
+              "y1": 258,
+              "width": 286,
+              "height": 26
+            },
+            "total": 7436,
+            "distinct": 25,
+            "palette": {
+              "material": 3789,
+              "materialText": 100,
+              "borderLightest": 2166,
+              "borderDark": 348,
+              "borderLight": 349,
+              "canvas": 2166,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:3789",
+              "239,241,243:2166",
+              "68,19,47:398",
+              "241,172,213:349",
+              "209,87,158:348",
+              "0,0,0:100"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 306,
+              "y0": 232,
+              "x1": 332,
+              "y1": 258,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:625",
+              "228,163,202:50",
+              "226,162,201:1"
+            ]
+          }
+        },
+        "textinput-default": {
+          "vertical": {
+            "rect": {
+              "x0": 346,
+              "y0": 309,
+              "x1": 372,
+              "y1": 407,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 26,
+            "palette": {
+              "material": 1110,
+              "materialText": 94,
+              "borderLightest": 456,
+              "borderDark": 226,
+              "borderLight": 227,
+              "canvas": 456,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:1110",
+              "239,241,243:456",
+              "68,19,47:276",
+              "241,172,213:227",
+              "209,87,158:226",
+              "0,0,0:94"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 407,
+              "x1": 346,
+              "y1": 433,
+              "width": 326,
+              "height": 26
+            },
+            "total": 8476,
+            "distinct": 25,
+            "palette": {
+              "material": 4245,
+              "materialText": 100,
+              "borderLightest": 2750,
+              "borderDark": 332,
+              "borderLight": 333,
+              "canvas": 2750,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:4245",
+              "239,241,243:2750",
+              "68,19,47:382",
+              "241,172,213:333",
+              "209,87,158:332",
+              "228,163,202:115"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 346,
+              "y0": 407,
+              "x1": 372,
+              "y1": 433,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:625",
+              "228,163,202:50",
+              "226,162,201:1"
+            ]
+          }
+        },
+        "textinput-flat": {
+          "vertical": {
+            "rect": {
+              "x0": 364,
+              "y0": 499,
+              "x1": 390,
+              "y1": 597,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 4,
+            "palette": {
+              "material": 0,
+              "materialText": 94,
+              "borderLightest": 1598,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 1598,
+              "flatLight": 240,
+              "flatDark": 616
+            },
+            "top": [
+              "239,241,243:1598",
+              "158,158,158:616",
+              "216,216,216:240",
+              "0,0,0:94"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 34,
+              "y0": 597,
+              "x1": 364,
+              "y1": 623,
+              "width": 330,
+              "height": 26
+            },
+            "total": 8580,
+            "distinct": 4,
+            "palette": {
+              "material": 0,
+              "materialText": 100,
+              "borderLightest": 4926,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 4926,
+              "flatLight": 2364,
+              "flatDark": 1190
+            },
+            "top": [
+              "239,241,243:4926",
+              "216,216,216:2364",
+              "158,158,158:1190",
+              "0,0,0:100"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 364,
+              "y0": 597,
+              "x1": 390,
+              "y1": 623,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 2,
+            "palette": {
+              "material": 576,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 100
+            },
+            "top": [
+              "229,164,203:576",
+              "158,158,158:100"
+            ]
+          }
+        },
+        "bare": {
+          "vertical": {
+            "rect": {
+              "x0": 310,
+              "y0": 684,
+              "x1": 336,
+              "y1": 838,
+              "width": 26,
+              "height": 154
+            },
+            "total": 4004,
+            "distinct": 8,
+            "palette": {
+              "material": 1901,
+              "materialText": 87,
+              "borderLightest": 1176,
+              "borderDark": 240,
+              "borderLight": 294,
+              "canvas": 1176,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:1901",
+              "239,241,243:1176",
+              "241,172,213:294",
+              "68,19,47:294",
+              "209,87,158:240",
+              "0,0,0:87"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 16,
+              "y0": 838,
+              "x1": 310,
+              "y1": 864,
+              "width": 294,
+              "height": 26
+            },
+            "total": 7644,
+            "distinct": 8,
+            "palette": {
+              "material": 4008,
+              "materialText": 100,
+              "borderLightest": 2336,
+              "borderDark": 360,
+              "borderLight": 414,
+              "canvas": 2336,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:4008",
+              "239,241,243:2336",
+              "241,172,213:414",
+              "68,19,47:414",
+              "209,87,158:360",
+              "0,0,0:100"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 310,
+              "y0": 838,
+              "x1": 336,
+              "y1": 864,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 1,
+            "palette": {
+              "material": 676,
+              "materialText": 0,
+              "borderLightest": 0,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 0,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "229,164,203:676"
+            ]
+          }
+        }
+      }
+    },
+    "drawn": {
+      "theme": "candy",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": true
+      },
+      "palette": {
+        "material": "rgb(229, 164, 203)",
+        "materialText": "rgb(0, 0, 0)",
+        "borderLightest": "rgb(239, 241, 243)",
+        "borderDark": "rgb(209, 87, 158)",
+        "borderLight": "rgb(241, 172, 213)",
+        "canvas": "rgb(239, 241, 243)",
+        "flatLight": "rgb(216, 216, 216)",
+        "flatDark": "rgb(158, 158, 158)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 312,
+          "clientHeight": 172,
+          "scrollWidth": 771,
+          "scrollHeight": 502,
+          "paddingRight": "30px",
+          "paddingBottom": "30px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 146,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 286,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 306,
+              "y": 111.5,
+              "width": 26,
+              "height": 94,
+              "right": 332,
+              "bottom": 205.5
+            },
+            {
+              "x": 46,
+              "y": 231.5,
+              "width": 234,
+              "height": 26,
+              "right": 280,
+              "bottom": 257.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 306,
+                "y": 111.5,
+                "width": 26,
+                "height": 32,
+                "right": 332,
+                "bottom": 143.5
+              },
+              "inlineHeight": "32px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 231.5,
+                "width": 95,
+                "height": 26,
+                "right": 141,
+                "bottom": 257.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "95px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 111.5
+            },
+            {
+              "x": 306,
+              "y": 205.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 257.5
+            },
+            {
+              "x": 280,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "corner": {
+            "x": 306,
+            "y": 231.5,
+            "width": 26,
+            "height": 26,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "cornerBg": "rgb(229, 164, 203)"
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 352,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 98,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 326,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "tracks": [
+            {
+              "x": 346,
+              "y": 335,
+              "width": 26,
+              "height": 46,
+              "right": 372,
+              "bottom": 381
+            },
+            {
+              "x": 46,
+              "y": 407,
+              "width": 274,
+              "height": 26,
+              "right": 320,
+              "bottom": 433
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 346,
+                "y": 335,
+                "width": 26,
+                "height": 26,
+                "right": 372,
+                "bottom": 361
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 407,
+                "width": 85,
+                "height": 26,
+                "right": 131,
+                "bottom": 433
+              },
+              "inlineHeight": null,
+              "inlineWidth": "85px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 335
+            },
+            {
+              "x": 346,
+              "y": 381,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 433
+            },
+            {
+              "x": 320,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "corner": {
+            "x": 346,
+            "y": 407,
+            "width": 26,
+            "height": 26,
+            "right": 372,
+            "bottom": 433
+          },
+          "cornerBg": "rgb(229, 164, 203)"
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 356,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 98,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 330,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 364,
+              "y": 524.5,
+              "width": 26,
+              "height": 46,
+              "right": 390,
+              "bottom": 570.5
+            },
+            {
+              "x": 60,
+              "y": 596.5,
+              "width": 278,
+              "height": 26,
+              "right": 338,
+              "bottom": 622.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 364,
+                "y": 524.5,
+                "width": 26,
+                "height": 26,
+                "right": 390,
+                "bottom": 550.5
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(158, 158, 158)"
+            },
+            {
+              "rect": {
+                "x": 60,
+                "y": 596.5,
+                "width": 87,
+                "height": 26,
+                "right": 147,
+                "bottom": 622.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "87px",
+              "outline": "rgb(158, 158, 158)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 524.5
+            },
+            {
+              "x": 364,
+              "y": 570.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 60,
+              "bottom": 622.5
+            },
+            {
+              "x": 338,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "corner": {
+            "x": 364,
+            "y": 596.5,
+            "width": 26,
+            "height": 26,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "cornerBg": "rgb(229, 164, 203)"
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 320,
+          "clientHeight": 180,
+          "scrollWidth": 775,
+          "scrollHeight": 510,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 154,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 294,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "tracks": [
+            {
+              "x": 310,
+              "y": 710,
+              "width": 26,
+              "height": 102,
+              "right": 336,
+              "bottom": 812
+            },
+            {
+              "x": 42,
+              "y": 838,
+              "width": 242,
+              "height": 26,
+              "right": 284,
+              "bottom": 864
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 310,
+                "y": 710,
+                "width": 26,
+                "height": 36,
+                "right": 336,
+                "bottom": 746
+              },
+              "inlineHeight": "36px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 42,
+                "y": 838,
+                "width": 100,
+                "height": 26,
+                "right": 142,
+                "bottom": 864
+              },
+              "inlineHeight": null,
+              "inlineWidth": "100px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 710
+            },
+            {
+              "x": 310,
+              "y": 812,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 42,
+              "bottom": 864
+            },
+            {
+              "x": 284,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "corner": {
+            "x": 310,
+            "y": 838,
+            "width": 26,
+            "height": 26,
+            "right": 336,
+            "bottom": 864
+          },
+          "cornerBg": "rgb(229, 164, 203)"
+        }
+      }
+    }
+  },
+  "windows1": {
+    "css": {
+      "theme": "windows1",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": false
+      },
+      "palette": {
+        "material": "rgb(255, 255, 255)",
+        "materialText": "rgb(0, 0, 0)",
+        "borderLightest": "rgb(255, 255, 255)",
+        "borderDark": "rgb(0, 0, 0)",
+        "borderLight": "rgb(0, 0, 0)",
+        "canvas": "rgb(255, 255, 255)",
+        "flatLight": "rgb(0, 0, 0)",
+        "flatDark": "rgb(0, 0, 0)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 286,
+          "clientHeight": 146,
+          "scrollWidth": 771,
+          "scrollHeight": 476,
+          "paddingRight": "4px",
+          "paddingBottom": "4px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 326,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 330,
+          "clientHeight": 98,
+          "scrollWidth": 1137,
+          "scrollHeight": 340,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "custom-scrollbar"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 294,
+          "clientHeight": 154,
+          "scrollWidth": 775,
+          "scrollHeight": 484,
+          "paddingRight": "8px",
+          "paddingBottom": "8px",
+          "scrollbarWidth": "auto",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": null,
+          "overlayPresent": false,
+          "overlayAriaHidden": null,
+          "bars": [],
+          "tracks": [],
+          "thumbs": [],
+          "buttons": [],
+          "corner": null,
+          "cornerBg": null
+        }
+      },
+      "barStrips": {
+        "scrollview": {
+          "vertical": {
+            "rect": {
+              "x0": 306,
+              "y0": 86,
+              "x1": 332,
+              "y1": 232,
+              "width": 26,
+              "height": 146
+            },
+            "total": 3796,
+            "distinct": 13,
+            "palette": {
+              "material": 2958,
+              "materialText": 616,
+              "borderLightest": 2958,
+              "borderDark": 616,
+              "borderLight": 616,
+              "canvas": 2958,
+              "flatLight": 616,
+              "flatDark": 616
+            },
+            "top": [
+              "255,255,255:2958",
+              "0,0,0:616",
+              "254,254,254:160",
+              "237,237,237:23",
+              "248,248,248:23",
+              "127,127,127:8"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 232,
+              "x1": 306,
+              "y1": 258,
+              "width": 286,
+              "height": 26
+            },
+            "total": 7436,
+            "distinct": 13,
+            "palette": {
+              "material": 6220,
+              "materialText": 854,
+              "borderLightest": 6220,
+              "borderDark": 854,
+              "borderLight": 854,
+              "canvas": 6220,
+              "flatLight": 854,
+              "flatDark": 854
+            },
+            "top": [
+              "255,255,255:6220",
+              "0,0,0:854",
+              "254,254,254:300",
+              "237,237,237:23",
+              "248,248,248:23",
+              "128,128,128:6"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 306,
+              "y0": 232,
+              "x1": 332,
+              "y1": 258,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 625,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 625,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "255,255,255:625",
+              "254,254,254:50",
+              "252,252,252:1"
+            ]
+          }
+        },
+        "textinput-default": {
+          "vertical": {
+            "rect": {
+              "x0": 346,
+              "y0": 309,
+              "x1": 372,
+              "y1": 407,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 13,
+            "palette": {
+              "material": 1770,
+              "materialText": 604,
+              "borderLightest": 1770,
+              "borderDark": 604,
+              "borderLight": 604,
+              "canvas": 1770,
+              "flatLight": 604,
+              "flatDark": 604
+            },
+            "top": [
+              "255,255,255:1770",
+              "0,0,0:604",
+              "254,254,254:112",
+              "237,237,237:23",
+              "248,248,248:23",
+              "127,127,127:8"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 20,
+              "y0": 407,
+              "x1": 346,
+              "y1": 433,
+              "width": 326,
+              "height": 26
+            },
+            "total": 8476,
+            "distinct": 13,
+            "palette": {
+              "material": 7252,
+              "materialText": 822,
+              "borderLightest": 7252,
+              "borderDark": 822,
+              "borderLight": 822,
+              "canvas": 7252,
+              "flatLight": 822,
+              "flatDark": 822
+            },
+            "top": [
+              "255,255,255:7252",
+              "0,0,0:822",
+              "254,254,254:340",
+              "237,237,237:23",
+              "248,248,248:23",
+              "128,128,128:6"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 346,
+              "y0": 407,
+              "x1": 372,
+              "y1": 433,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 3,
+            "palette": {
+              "material": 625,
+              "materialText": 0,
+              "borderLightest": 625,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 625,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "255,255,255:625",
+              "254,254,254:50",
+              "252,252,252:1"
+            ]
+          }
+        },
+        "textinput-flat": {
+          "vertical": {
+            "rect": {
+              "x0": 364,
+              "y0": 499,
+              "x1": 390,
+              "y1": 597,
+              "width": 26,
+              "height": 98
+            },
+            "total": 2548,
+            "distinct": 2,
+            "palette": {
+              "material": 1598,
+              "materialText": 950,
+              "borderLightest": 1598,
+              "borderDark": 950,
+              "borderLight": 950,
+              "canvas": 1598,
+              "flatLight": 950,
+              "flatDark": 950
+            },
+            "top": [
+              "255,255,255:1598",
+              "0,0,0:950"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 34,
+              "y0": 597,
+              "x1": 364,
+              "y1": 623,
+              "width": 330,
+              "height": 26
+            },
+            "total": 8580,
+            "distinct": 2,
+            "palette": {
+              "material": 4926,
+              "materialText": 3654,
+              "borderLightest": 4926,
+              "borderDark": 3654,
+              "borderLight": 3654,
+              "canvas": 4926,
+              "flatLight": 3654,
+              "flatDark": 3654
+            },
+            "top": [
+              "255,255,255:4926",
+              "0,0,0:3654"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 364,
+              "y0": 597,
+              "x1": 390,
+              "y1": 623,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 2,
+            "palette": {
+              "material": 576,
+              "materialText": 100,
+              "borderLightest": 576,
+              "borderDark": 100,
+              "borderLight": 100,
+              "canvas": 576,
+              "flatLight": 100,
+              "flatDark": 100
+            },
+            "top": [
+              "255,255,255:576",
+              "0,0,0:100"
+            ]
+          }
+        },
+        "bare": {
+          "vertical": {
+            "rect": {
+              "x0": 310,
+              "y0": 684,
+              "x1": 336,
+              "y1": 838,
+              "width": 26,
+              "height": 154
+            },
+            "total": 4004,
+            "distinct": 4,
+            "palette": {
+              "material": 3371,
+              "materialText": 621,
+              "borderLightest": 3371,
+              "borderDark": 621,
+              "borderLight": 621,
+              "canvas": 3371,
+              "flatLight": 621,
+              "flatDark": 621
+            },
+            "top": [
+              "255,255,255:3371",
+              "0,0,0:621",
+              "128,128,128:6",
+              "127,127,127:6"
+            ]
+          },
+          "horizontal": {
+            "rect": {
+              "x0": 16,
+              "y0": 838,
+              "x1": 310,
+              "y1": 864,
+              "width": 294,
+              "height": 26
+            },
+            "total": 7644,
+            "distinct": 4,
+            "palette": {
+              "material": 6758,
+              "materialText": 874,
+              "borderLightest": 6758,
+              "borderDark": 874,
+              "borderLight": 874,
+              "canvas": 6758,
+              "flatLight": 874,
+              "flatDark": 874
+            },
+            "top": [
+              "255,255,255:6758",
+              "0,0,0:874",
+              "128,128,128:6",
+              "127,127,127:6"
+            ]
+          },
+          "corner": {
+            "rect": {
+              "x0": 310,
+              "y0": 838,
+              "x1": 336,
+              "y1": 864,
+              "width": 26,
+              "height": 26
+            },
+            "total": 676,
+            "distinct": 1,
+            "palette": {
+              "material": 676,
+              "materialText": 0,
+              "borderLightest": 676,
+              "borderDark": 0,
+              "borderLight": 0,
+              "canvas": 676,
+              "flatLight": 0,
+              "flatDark": 0
+            },
+            "top": [
+              "255,255,255:676"
+            ]
+          }
+        }
+      }
+    },
+    "drawn": {
+      "theme": "windows1",
+      "pointerFine": true,
+      "docHeight": 1000,
+      "innerHeight": 1000,
+      "guard": {
+        "webkitScrollbar": true,
+        "mozSelection": false,
+        "guardRule": false,
+        "mozAppearance": true
+      },
+      "palette": {
+        "material": "rgb(255, 255, 255)",
+        "materialText": "rgb(0, 0, 0)",
+        "borderLightest": "rgb(255, 255, 255)",
+        "borderDark": "rgb(0, 0, 0)",
+        "borderLight": "rgb(0, 0, 0)",
+        "canvas": "rgb(255, 255, 255)",
+        "flatLight": "rgb(0, 0, 0)",
+        "flatDark": "rgb(0, 0, 0)"
+      },
+      "probes": {
+        "scrollview": {
+          "wrapper": {
+            "x": 16,
+            "y": 81.5,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 261.5
+          },
+          "target": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "targetClasses": [
+            "box-border",
+            "h-full",
+            "w-full",
+            "p-[4px]",
+            "overflow-auto",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 312,
+          "offsetHeight": 172,
+          "clientWidth": 312,
+          "clientHeight": 172,
+          "scrollWidth": 771,
+          "scrollHeight": 502,
+          "paddingRight": "30px",
+          "paddingBottom": "30px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 85.5,
+            "width": 312,
+            "height": 172,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 146,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 286,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 306,
+              "y": 111.5,
+              "width": 26,
+              "height": 94,
+              "right": 332,
+              "bottom": 205.5
+            },
+            {
+              "x": 46,
+              "y": 231.5,
+              "width": 234,
+              "height": 26,
+              "right": 280,
+              "bottom": 257.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 306,
+                "y": 111.5,
+                "width": 26,
+                "height": 32,
+                "right": 332,
+                "bottom": 143.5
+              },
+              "inlineHeight": "32px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 231.5,
+                "width": 95,
+                "height": 26,
+                "right": 141,
+                "bottom": 257.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "95px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 306,
+              "y": 85.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 111.5
+            },
+            {
+              "x": 306,
+              "y": 205.5,
+              "width": 26,
+              "height": 26,
+              "right": 332,
+              "bottom": 231.5
+            },
+            {
+              "x": 20,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 257.5
+            },
+            {
+              "x": 280,
+              "y": 231.5,
+              "width": 26,
+              "height": 26,
+              "right": 306,
+              "bottom": 257.5
+            }
+          ],
+          "corner": {
+            "x": 306,
+            "y": 231.5,
+            "width": 26,
+            "height": 26,
+            "right": 332,
+            "bottom": 257.5
+          },
+          "cornerBg": "rgb(255, 255, 255)"
+        },
+        "textinput-default": {
+          "wrapper": {
+            "x": 16,
+            "y": 305,
+            "width": 360,
+            "height": 132,
+            "right": 376,
+            "bottom": 437
+          },
+          "target": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 352,
+          "offsetHeight": 124,
+          "clientWidth": 352,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 20,
+            "y": 309,
+            "width": 352,
+            "height": 124,
+            "right": 372,
+            "bottom": 433
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 98,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 326,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "tracks": [
+            {
+              "x": 346,
+              "y": 335,
+              "width": 26,
+              "height": 46,
+              "right": 372,
+              "bottom": 381
+            },
+            {
+              "x": 46,
+              "y": 407,
+              "width": 274,
+              "height": 26,
+              "right": 320,
+              "bottom": 433
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 346,
+                "y": 335,
+                "width": 26,
+                "height": 26,
+                "right": 372,
+                "bottom": 361
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 46,
+                "y": 407,
+                "width": 85,
+                "height": 26,
+                "right": 131,
+                "bottom": 433
+              },
+              "inlineHeight": null,
+              "inlineWidth": "85px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 346,
+              "y": 309,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 335
+            },
+            {
+              "x": 346,
+              "y": 381,
+              "width": 26,
+              "height": 26,
+              "right": 372,
+              "bottom": 407
+            },
+            {
+              "x": 20,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 46,
+              "bottom": 433
+            },
+            {
+              "x": 320,
+              "y": 407,
+              "width": 26,
+              "height": 26,
+              "right": 346,
+              "bottom": 433
+            }
+          ],
+          "corner": {
+            "x": 346,
+            "y": 407,
+            "width": 26,
+            "height": 26,
+            "right": 372,
+            "bottom": 433
+          },
+          "cornerBg": "rgb(255, 255, 255)"
+        },
+        "textinput-flat": {
+          "wrapper": {
+            "x": 32,
+            "y": 496.5,
+            "width": 360,
+            "height": 128,
+            "right": 392,
+            "bottom": 624.5
+          },
+          "target": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "targetClasses": [
+            "block",
+            "box-border",
+            "w-full",
+            "h-full",
+            "outline-none",
+            "border-none",
+            "bg-transparent",
+            "text-[1rem]",
+            "leading-[normal]",
+            "min-h-[27px]",
+            "[font-family:inherit]",
+            "text-canvas-text",
+            "textinput-field",
+            "p-[8px]",
+            "resize-none",
+            "custom-scrollbar",
+            "custom-scrollbar-flat",
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 356,
+          "offsetHeight": 124,
+          "clientWidth": 356,
+          "clientHeight": 124,
+          "scrollWidth": 1137,
+          "scrollHeight": 366,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 34,
+            "y": 498.5,
+            "width": 356,
+            "height": 124,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 98,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 330,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "tracks": [
+            {
+              "x": 364,
+              "y": 524.5,
+              "width": 26,
+              "height": 46,
+              "right": 390,
+              "bottom": 570.5
+            },
+            {
+              "x": 60,
+              "y": 596.5,
+              "width": 278,
+              "height": 26,
+              "right": 338,
+              "bottom": 622.5
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 364,
+                "y": 524.5,
+                "width": 26,
+                "height": 26,
+                "right": 390,
+                "bottom": 550.5
+              },
+              "inlineHeight": "26px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 60,
+                "y": 596.5,
+                "width": 87,
+                "height": 26,
+                "right": 147,
+                "bottom": 622.5
+              },
+              "inlineHeight": null,
+              "inlineWidth": "87px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 364,
+              "y": 498.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 524.5
+            },
+            {
+              "x": 364,
+              "y": 570.5,
+              "width": 26,
+              "height": 26,
+              "right": 390,
+              "bottom": 596.5
+            },
+            {
+              "x": 34,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 60,
+              "bottom": 622.5
+            },
+            {
+              "x": 338,
+              "y": 596.5,
+              "width": 26,
+              "height": 26,
+              "right": 364,
+              "bottom": 622.5
+            }
+          ],
+          "corner": {
+            "x": 364,
+            "y": 596.5,
+            "width": 26,
+            "height": 26,
+            "right": 390,
+            "bottom": 622.5
+          },
+          "cornerBg": "rgb(255, 255, 255)"
+        },
+        "bare": {
+          "wrapper": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "target": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "targetClasses": [
+            "w95-scrollbar-hidden"
+          ],
+          "offsetWidth": 320,
+          "offsetHeight": 180,
+          "clientWidth": 320,
+          "clientHeight": 180,
+          "scrollWidth": 775,
+          "scrollHeight": 510,
+          "paddingRight": "34px",
+          "paddingBottom": "34px",
+          "scrollbarWidth": "none",
+          "scrollbarColor": "auto",
+          "borderRight": "0px",
+          "borderBottom": "0px",
+          "borderTop": "0px",
+          "borderLeft": "0px",
+          "overlay": {
+            "x": 16,
+            "y": 684,
+            "width": 320,
+            "height": 180,
+            "right": 336,
+            "bottom": 864
+          },
+          "overlayPresent": true,
+          "overlayAriaHidden": "true",
+          "bars": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 154,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 294,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "tracks": [
+            {
+              "x": 310,
+              "y": 710,
+              "width": 26,
+              "height": 102,
+              "right": 336,
+              "bottom": 812
+            },
+            {
+              "x": 42,
+              "y": 838,
+              "width": 242,
+              "height": 26,
+              "right": 284,
+              "bottom": 864
+            }
+          ],
+          "thumbs": [
+            {
+              "rect": {
+                "x": 310,
+                "y": 710,
+                "width": 26,
+                "height": 36,
+                "right": 336,
+                "bottom": 746
+              },
+              "inlineHeight": "36px",
+              "inlineWidth": null,
+              "outline": "rgb(0, 0, 0)"
+            },
+            {
+              "rect": {
+                "x": 42,
+                "y": 838,
+                "width": 100,
+                "height": 26,
+                "right": 142,
+                "bottom": 864
+              },
+              "inlineHeight": null,
+              "inlineWidth": "100px",
+              "outline": "rgb(0, 0, 0)"
+            }
+          ],
+          "buttons": [
+            {
+              "x": 310,
+              "y": 684,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 710
+            },
+            {
+              "x": 310,
+              "y": 812,
+              "width": 26,
+              "height": 26,
+              "right": 336,
+              "bottom": 838
+            },
+            {
+              "x": 16,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 42,
+              "bottom": 864
+            },
+            {
+              "x": 284,
+              "y": 838,
+              "width": 26,
+              "height": 26,
+              "right": 310,
+              "bottom": 864
+            }
+          ],
+          "corner": {
+            "x": 310,
+            "y": 838,
+            "width": 26,
+            "height": 26,
+            "right": 336,
+            "bottom": 864
+          },
+          "cornerBg": "rgb(255, 255, 255)"
+        }
+      }
+    }
+  }
+}

@@ -77,6 +77,20 @@
       "limit": "14 kB"
     },
     {
+      "name": "Scrollbars import (ESM)",
+      "path": "dist/index.mjs",
+      "import": "{ Scrollbars }",
+      "ignore": [
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        "react/jsx-dev-runtime",
+        "react-dom/client"
+      ],
+      "gzip": true,
+      "limit": "14 kB"
+    },
+    {
       "name": "styles.css",
       "path": "dist/styles.css",
       "disablePlugins": [

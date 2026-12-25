@@ -149,7 +149,8 @@
     height: 26px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
+  .custom-scrollbar::-webkit-scrollbar-track,
+  .w95-scrollbar-track {
     background-color: var(--t-border-lightest);
     background-image:
       linear-gradient(
@@ -171,7 +172,9 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb,
-  .custom-scrollbar::-webkit-scrollbar-button {
+  .custom-scrollbar::-webkit-scrollbar-button,
+  .w95-scrollbar-thumb,
+  .w95-scrollbar-button {
     box-sizing: border-box;
     background-color: var(--t-material);
     border: 2px solid;
@@ -181,7 +184,8 @@
       inset -1px -1px 0 1px var(--t-border-dark);
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button {
+  .custom-scrollbar::-webkit-scrollbar-button,
+  .w95-scrollbar-button {
     display: block;
     height: 26px;
     width: 26px;
@@ -190,11 +194,13 @@
     background-position: center;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-corner {
+  .custom-scrollbar::-webkit-scrollbar-corner,
+  .w95-scrollbar-corner {
     background-color: var(--t-material);
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button:active {
+  .custom-scrollbar::-webkit-scrollbar-button:active,
+  .w95-scrollbar-button:active {
     background-position: center calc(50% + 1px);
     border-color: var(--t-border-darkest) var(--t-border-light)
       var(--t-border-light) var(--t-border-darkest);
@@ -210,7 +216,8 @@
   }
 
   /* Arrow heads: a conic wedge reproduces react95's 14x7 triangle in theme colour. */
-  .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement {
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:decrement,
+  .w95-scrollbar-button-v-start {
     background-image: conic-gradient(
       from 135deg,
       var(--t-material-text) 0 90deg,
@@ -218,7 +225,8 @@
     );
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button:vertical:increment {
+  .custom-scrollbar::-webkit-scrollbar-button:vertical:increment,
+  .w95-scrollbar-button-v-end {
     background-image: conic-gradient(
       from 315deg,
       var(--t-material-text) 0 90deg,
@@ -226,7 +234,8 @@
     );
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement {
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:decrement,
+  .w95-scrollbar-button-h-start {
     background-image: conic-gradient(
       from 45deg,
       var(--t-material-text) 0 90deg,
@@ -234,7 +243,8 @@
     );
   }
 
-  .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment {
+  .custom-scrollbar::-webkit-scrollbar-button:horizontal:increment,
+  .w95-scrollbar-button-h-end {
     background-image: conic-gradient(
       from 225deg,
       var(--t-material-text) 0 90deg,
@@ -243,7 +253,8 @@
   }
 
   /* createScrollbars('flat') */
-  .custom-scrollbar-flat::-webkit-scrollbar-track {
+  .custom-scrollbar-flat::-webkit-scrollbar-track,
+  .w95-scrollbar-flat .w95-scrollbar-track {
     background-color: var(--t-canvas);
     background-image:
       linear-gradient(
@@ -263,7 +274,9 @@
   }
 
   .custom-scrollbar-flat::-webkit-scrollbar-thumb,
-  .custom-scrollbar-flat::-webkit-scrollbar-button {
+  .custom-scrollbar-flat::-webkit-scrollbar-button,
+  .w95-scrollbar-flat .w95-scrollbar-thumb,
+  .w95-scrollbar-flat .w95-scrollbar-button {
     background-color: var(--t-canvas);
     border-color: var(--t-canvas);
     box-shadow: none;
@@ -271,8 +284,26 @@
     outline-offset: -2px;
   }
 
-  .custom-scrollbar-flat::-webkit-scrollbar-button:active {
+  .custom-scrollbar-flat::-webkit-scrollbar-button:active,
+  .w95-scrollbar-flat .w95-scrollbar-button:active {
     background-position: center calc(50% + 1px);
+  }
+
+  /* RTL: the inline-start button sits on the right, so swap the horizontal arrows. */
+  .w95-scrollbars-rtl .w95-scrollbar-button-h-start {
+    background-image: conic-gradient(
+      from 225deg,
+      var(--t-material-text) 0 90deg,
+      transparent 90deg
+    );
+  }
+
+  .w95-scrollbars-rtl .w95-scrollbar-button-h-end {
+    background-image: conic-gradient(
+      from 45deg,
+      var(--t-material-text) 0 90deg,
+      transparent 90deg
+    );
   }
 
   /*
@@ -300,12 +331,23 @@
 /*
  * Firefox has no ::-webkit-scrollbar. The guard keeps the standard properties
  * away from Chrome and Safari, where they would turn the custom scrollbars off.
+ * The Gecko half uses `::-moz-selection`, not `-moz-appearance: none`: Lightning
+ * CSS rewrites vendor-prefixed `appearance` inside @supports to `appearance`,
+ * which is true in Chromium and would turn the webkit bars off everywhere.
+ * `::-moz-selection` compiles unchanged, is false in Chromium and true in all
+ * Firefox versions (including those claiming to support ::-webkit-scrollbar).
+ * JS mode detection still uses CSS.supports('-moz-appearance','none').
  */
-@supports not selector(::-webkit-scrollbar) {
+@supports (not selector(::-webkit-scrollbar)) or selector(::-moz-selection) {
   .custom-scrollbar {
     scrollbar-width: thin;
     scrollbar-color: var(--t-material) var(--t-border-lightest);
   }
+}
+
+/* Drawn scrollbars hide the native bar; unlayered so it beats .custom-scrollbar. */
+.w95-scrollbar-hidden {
+  scrollbar-width: none;
 }
 
 @layer components {

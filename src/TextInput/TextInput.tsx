@@ -1,11 +1,13 @@
-import React, { forwardRef, useMemo } from 'react';
+import React, { forwardRef, useMemo, useRef } from 'react';
 import {
   createDisabledTextStyles,
   createFlatBoxStyles,
   createInsetSurface,
   createScrollbars
 } from '../common';
+import useForkRef from '../common/hooks/useForkRef';
 import { cn, noOp } from '../common/utils';
+import { Scrollbars } from '../Scrollbars';
 import { CommonStyledProps } from '../types';
 
 type TextInputInputProps = {
@@ -34,6 +36,11 @@ type TextInputProps = {
   shadow?: boolean;
   style?: React.CSSProperties;
   variant?: 'default' | 'flat';
+  /**
+   * 'native' keeps the browser's scrollbar (styled by CSS where supported).
+   * Multiline fields can opt into 'drawn' for the JS Win95 scrollbars overlay.
+   */
+  scrollbars?: 'native' | 'drawn';
 } & (TextInputInputProps | TextInputTextAreaProps) &
   CommonStyledProps;
 
@@ -129,11 +136,18 @@ const TextInput = forwardRef<
       shadow = true,
       style,
       variant = 'default',
+      scrollbars = 'native',
       as,
       ...otherProps
     },
     ref
   ) => {
+    const fieldRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(
+      null
+    );
+    const handleFieldRef = useForkRef(ref, fieldRef);
+    const drawnMultiline = Boolean(otherProps.multiline) && scrollbars === 'drawn';
+
     const field = useMemo(() => {
       const inputClasses = fieldClasses({
         disabled,
@@ -149,7 +163,7 @@ const TextInput = forwardRef<
             disabled={disabled}
             onChange={disabled ? undefined : onChange}
             readOnly={disabled}
-            ref={ref}
+            ref={handleFieldRef}
             className={inputClasses}
             {...otherProps}
           />
@@ -163,14 +177,16 @@ const TextInput = forwardRef<
           disabled={disabled}
           onChange={disabled ? undefined : onChange}
           readOnly={disabled}
-          ref={ref}
+          ref={handleFieldRef}
           type={otherProps.type ?? 'text'}
           className={inputClasses}
           {...otherProps}
         />
       );
-    }, [as, disabled, onChange, otherProps, ref, variant]);
+    }, [as, disabled, handleFieldRef, onChange, otherProps, variant]);
 
+    // The wrapper is already positioned by the library's own classes
+    // (.inset-surface / createFlatBoxStyles); no app positioning or extra class.
     return (
       <div
         data-testid={variant === 'flat' ? 'variant-flat' : 'variant-default'}
@@ -183,6 +199,15 @@ const TextInput = forwardRef<
         style={style}
       >
         {field}
+        {drawnMultiline && (
+          // Default wrapper: border 2 + padding 2 (inset-surface); flat: border
+          // 2 and no padding. inset is relative to the wrapper's padding box.
+          <Scrollbars
+            target={fieldRef}
+            variant={variant}
+            style={{ inset: variant === 'flat' ? 0 : 2 }}
+          />
+        )}
       </div>
     );
   }

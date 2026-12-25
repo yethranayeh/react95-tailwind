@@ -16,8 +16,8 @@
 ## Status
 
 **28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`
-is included as an additive component. No family is pending; every component is reachable from the
-package root.
+and `Scrollbars` are included as additive components. No family is pending; every component is
+reachable from the package root.
 
 ## Install
 
@@ -164,6 +164,53 @@ Public API:
 
 It works in all themes and wraps at 320px.
 
+## Scrollbars
+
+`Scrollbars` is an additive component (not part of `react95@4.0.0`) that draws Windows 95
+scrollbars where the browser cannot: `::-webkit-scrollbar` is Chrome/Safari only, and Firefox gets
+the drawn bars. It is off by default — `ScrollView` and multiline `TextInput` stay visually and
+behaviourally identical unless they opt in with `scrollbars='drawn'` (`'native'` is the default).
+Touch-only pointers keep the browser's own bars unstyled; WebKit/Chrome uses the existing CSS bars;
+Firefox gets the drawn overlay. The mode is chosen after mount, so SSR markup is unchanged.
+
+```jsx
+import { useRef } from 'react';
+import { Scrollbars, ScrollView, TextInput } from 'react95-tailwind';
+
+<ScrollView scrollbars='drawn' style={{ width: 300, height: 200 }}>
+  …
+</ScrollView>
+
+<TextInput multiline scrollbars='drawn' rows={4} defaultValue='…' />
+```
+
+Used directly, a bare `<Scrollbars target={ref} />` must sit in a positioned parent whose padding
+box matches the target's border box (the wrapper must not add padding or border that offsets it).
+`ScrollView` and `TextInput` already provide this through the library's own `.inset-surface` / flat
+wrapper classes, so the app does not position them.
+
+```jsx
+const ref = useRef(null);
+<div style={{ position: 'relative', width: 300, height: 200 }}>
+  <div ref={ref} style={{ width: '100%', height: '100%', overflow: 'auto' }}>…</div>
+  <Scrollbars target={ref} />
+</div>
+```
+
+Public API:
+
+- `target: React.RefObject<HTMLElement | null>` — the element whose overflow is measured and
+  scrolled.
+- `variant?: 'default' | 'flat'` — default `'default'`; `'flat'` matches TextInput
+  `variant='flat'`.
+- Reserves a 26px gutter on each axis when bars are visible; bars appear only
+  on overflow (vertical, horizontal, or both with a corner), and the thumb drags while the arrows and
+  pages hold to repeat.
+- Honours RTL, never steals focus, is hidden from assistive technology and never smooth-scrolls.
+- Accepts `className`, `style`, `as` and a ref, following the library's conventions.
+- `ScrollbarsProps` and `ScrollbarsVariant` are exported from the package root; the `scrollbars`
+  prop exists on `ScrollView` and multiline `TextInput`.
+
 ## Theming
 
 The library ships **60 named themes** (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...).
@@ -218,13 +265,14 @@ a JavaScript module: `ThemeName` is the union of all 60 names, and `Theme` carri
 Theme names resolve synchronously with no flash, so `ThemeProvider` carries the complete 60-theme
 table in its JavaScript (measured at about 8.8 kB gzipped in an esbuild bundle with React
 external). A Button-only import contains no theme data and none of `DatePicker`, `TreeView`,
-`MessageBox` or `@ui-sdk/core`; CI checks that.
+`MessageBox`, `Scrollbars` or `@ui-sdk/core`; CI checks that.
 
 ## Server rendering
 
 The provider's scope element and its `data-theme` are part of the server markup, so hydration does
-not flash or mismatch; the provider writes no DOM on mount. Set `data-theme` on `<html>` yourself
-for a document-wide first paint.
+not flash or mismatch; the provider writes no DOM on mount. `Scrollbars` renders nothing on the
+server and first client render and chooses its mode in an effect after mount, so hydration matches.
+Set `data-theme` on `<html>` yourself for a document-wide first paint.
 
 ## Styling and reset behaviour
 

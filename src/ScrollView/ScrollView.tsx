@@ -1,11 +1,17 @@
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import { createInsetSurface, createScrollbars } from '../common';
 import { cn } from '../common/utils';
+import { Scrollbars } from '../Scrollbars';
 import { CommonStyledProps } from '../types';
 
 type ScrollViewProps = {
   children?: React.ReactNode;
   shadow?: boolean;
+  /**
+   * 'native' keeps the browser's scrollbar (styled by CSS where supported).
+   * 'drawn' renders the JS Win95 scrollbars overlay where Firefox needs them.
+   */
+  scrollbars?: 'native' | 'drawn';
 } & React.HTMLAttributes<HTMLDivElement> &
   CommonStyledProps;
 
@@ -14,6 +20,7 @@ const ScrollView = forwardRef<HTMLDivElement, ScrollViewProps>(
     {
       children,
       shadow = true,
+      scrollbars = 'native',
       className,
       style,
       tabIndex,
@@ -47,6 +54,8 @@ const ScrollView = forwardRef<HTMLDivElement, ScrollViewProps>(
       return () => observer.disconnect();
     }, [children]);
 
+    // The wrapper is already positioned by the library's own classes
+    // (.inset-surface); no app positioning or extra class needed.
     return (
       <div
         ref={ref}
@@ -68,6 +77,11 @@ const ScrollView = forwardRef<HTMLDivElement, ScrollViewProps>(
         >
           {children}
         </div>
+        {scrollbars === 'drawn' && (
+          // inset-surface adds border 2 + padding 2; the overlay sits relative
+          // to the root's padding box, the region in the content box.
+          <Scrollbars target={contentRef} variant='default' style={{ inset: 2 }} />
+        )}
       </div>
     );
   }

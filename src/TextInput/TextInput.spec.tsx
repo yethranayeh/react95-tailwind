@@ -1,7 +1,7 @@
 // Ported from the Material-UI derived suite (https://github.com/mui-org/material-ui)
 // in the Tailwind era: plain `render`, no ThemeProvider, no style rules.
 
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React, { createRef, useState } from 'react';
 
@@ -278,6 +278,219 @@ describe('<TextInput />', () => {
 
       expect(handleSubmit).toHaveBeenCalledTimes(1);
       expect(formData?.get('notes')).toBe('win95');
+    });
+  });
+
+  describe('scrollbars prop', () => {
+    const originalMatchMedia = window.matchMedia;
+    const originalSupports = CSS.supports;
+
+    type Mode = 'native' | 'css' | 'drawn';
+
+    const setMode = (mode: Mode) => {
+      const fine = mode !== 'native';
+      const gecko = mode === 'drawn';
+      window.matchMedia = vi.fn(
+        (query: string) =>
+          ({
+            matches: fine && query === '(pointer: fine)',
+            media: query,
+            onchange: null,
+            addListener: () => {},
+            removeListener: () => {},
+            addEventListener: () => {},
+            removeEventListener: () => {},
+            dispatchEvent: () => false
+          }) as unknown as MediaQueryList
+      ) as unknown as typeof window.matchMedia;
+      CSS.supports = vi.fn(() => gecko) as unknown as typeof CSS.supports;
+    };
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      window.matchMedia = originalMatchMedia;
+      CSS.supports = originalSupports;
+    });
+
+    it('should not render an overlay for a single-line input with scrollbars="drawn"', async () => {
+      setMode('drawn');
+      const { container } = render(<TextInput scrollbars='drawn' />);
+      const wrapper = container.firstElementChild as HTMLElement;
+      const input = container.querySelector('input') as HTMLInputElement;
+
+      await waitFor(() => {
+        expect(wrapper.children).toHaveLength(1);
+      });
+
+      expect(input).toBeInTheDocument();
+      expect(container.querySelector('textarea')).toBeNull();
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(container.querySelector('.w95-scrollbar-track')).toBeNull();
+      expect(input).not.toHaveAttribute('scrollbars');
+      expect(wrapper).not.toHaveAttribute('scrollbars');
+      expect(input).not.toHaveClass('w95-scrollbar-hidden');
+      expect(wrapper).not.toHaveClass('w95-scrollbar-hidden');
+      expect(wrapper.children[0]).toBe(input);
+
+      const plainContainer = render(<TextInput />).container;
+      const plainWrapper = plainContainer.firstElementChild as HTMLElement;
+      expect(plainWrapper.children).toHaveLength(wrapper.children.length);
+    });
+
+    it('should keep multiline native output unchanged under a native/touch mock', () => {
+      setMode('native');
+      const { container } = render(<TextInput multiline />);
+      const wrapper = container.firstElementChild as HTMLElement;
+      const textarea = container.querySelector(
+        'textarea'
+      ) as HTMLTextAreaElement;
+
+      expect(wrapper.children).toHaveLength(1);
+      expect(textarea).toHaveClass('custom-scrollbar');
+      expect(textarea).not.toHaveClass('w95-scrollbar-hidden');
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(container.querySelector('.w95-scrollbar-track')).toBeNull();
+      expect(textarea).not.toHaveAttribute('scrollbars');
+      expect(wrapper).not.toHaveAttribute('scrollbars');
+
+      const explicitNative = render(
+        <TextInput multiline scrollbars='native' />
+      );
+      expect(
+        explicitNative.container.querySelector('textarea')
+      ).toHaveClass('custom-scrollbar');
+      expect(
+        explicitNative.container.querySelector('[aria-hidden="true"]')
+      ).toBeNull();
+      expect(explicitNative.container.querySelector('textarea')).not.toHaveAttribute(
+        'scrollbars'
+      );
+    });
+
+    it('should render the drawn overlay after the textarea and reserve padding on input', async () => {
+      setMode('drawn');
+      const textareaRef = createRef<HTMLTextAreaElement>();
+      const { container } = render(
+        <TextInput multiline scrollbars='drawn' ref={textareaRef} />
+      );
+      const wrapper = container.firstElementChild as HTMLElement;
+      const textarea = container.querySelector(
+        'textarea'
+      ) as HTMLTextAreaElement;
+
+      await waitFor(() => {
+        expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      });
+
+      const overlay = container.querySelector(
+        '[aria-hidden="true"]'
+      ) as HTMLElement;
+
+      expect(wrapper).toHaveClass('inset-surface');
+      expect(wrapper.children).toHaveLength(2);
+      expect(wrapper.children[0]).toBe(textarea);
+      expect(wrapper.children[1]).toBe(overlay);
+      expect(overlay.previousElementSibling).toBe(textarea);
+      expect(overlay).toHaveClass('pointer-events-none', 'absolute');
+      expect(overlay).not.toHaveClass('w95-scrollbar-flat');
+      expect(overlay).toHaveStyle({ inset: '2px' });
+      expect(textarea).toHaveClass('w95-scrollbar-hidden');
+      expect(textarea).not.toHaveAttribute('scrollbars');
+      expect(textareaRef.current).toBe(textarea);
+      expect(textarea.style.paddingRight).toBe('');
+      expect(overlay.querySelector('.w95-scrollbar-track')).toBeNull();
+
+      Object.defineProperty(textarea, 'scrollHeight', {
+        configurable: true,
+        value: 400
+      });
+      Object.defineProperty(textarea, 'clientHeight', {
+        configurable: true,
+        value: 100
+      });
+
+      fireEvent.input(textarea);
+
+      await waitFor(() => {
+        expect(overlay.querySelector('.w95-scrollbar-track')).not.toBeNull();
+      });
+      expect(textarea.style.paddingRight).toBe('26px');
+      expect(overlay.querySelector('.w95-scrollbar-thumb')).not.toBeNull();
+    });
+
+    it('should render a flat drawn overlay with inset 0 inside the relative flat wrapper', async () => {
+      setMode('drawn');
+      const textareaRef = createRef<HTMLTextAreaElement>();
+      const { container } = render(
+        <TextInput
+          multiline
+          variant='flat'
+          scrollbars='drawn'
+          ref={textareaRef}
+        />
+      );
+      const wrapper = container.firstElementChild as HTMLElement;
+      const textarea = container.querySelector(
+        'textarea'
+      ) as HTMLTextAreaElement;
+
+      await waitFor(() => {
+        expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      });
+
+      const overlay = container.querySelector(
+        '[aria-hidden="true"]'
+      ) as HTMLElement;
+
+      expect(wrapper).toHaveClass('relative');
+      expect(wrapper).not.toHaveClass('inset-surface');
+      expect(wrapper.children).toHaveLength(2);
+      expect(wrapper.children[1]).toBe(overlay);
+      expect(overlay).toHaveClass('w95-scrollbar-flat');
+      expect(overlay).toHaveStyle({ inset: '0px' });
+      expect(textarea).toHaveClass('w95-scrollbar-hidden');
+      expect(textareaRef.current).toBe(textarea);
+    });
+
+    it('should render no overlay in the css mode path', async () => {
+      setMode('css');
+      const { container } = render(
+        <TextInput multiline scrollbars='drawn' />
+      );
+      const textarea = container.querySelector(
+        'textarea'
+      ) as HTMLTextAreaElement;
+
+      await waitFor(() => {
+        expect(window.matchMedia).toHaveBeenCalledWith('(pointer: fine)');
+        expect(CSS.supports).toHaveBeenCalledWith('-moz-appearance', 'none');
+      });
+
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(container.querySelector('.w95-scrollbar-track')).toBeNull();
+      expect(textarea).not.toHaveClass('w95-scrollbar-hidden');
+      expect(textarea).toHaveClass('custom-scrollbar');
+    });
+
+    it('should render no overlay and drop custom-scrollbar in touch mode', async () => {
+      setMode('native');
+      const { container, unmount } = render(
+        <TextInput multiline scrollbars='drawn' />
+      );
+      const textarea = container.querySelector(
+        'textarea'
+      ) as HTMLTextAreaElement;
+
+      await waitFor(() => {
+        expect(textarea).not.toHaveClass('custom-scrollbar');
+      });
+
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(container.querySelector('.w95-scrollbar-track')).toBeNull();
+      expect(textarea).not.toHaveClass('w95-scrollbar-hidden');
+
+      unmount();
+      expect(textarea).toHaveClass('custom-scrollbar');
     });
   });
 });

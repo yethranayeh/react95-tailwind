@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react';
+import { fireEvent, render, waitFor } from '@testing-library/react';
 import React, { createRef } from 'react';
 
 import { ScrollView } from './ScrollView';
@@ -176,6 +176,169 @@ describe('<ScrollView />', () => {
       );
 
       expect(getRegion(container)).toHaveAttribute('tabindex', '-1');
+    });
+  });
+
+  describe('scrollbars prop', () => {
+    const originalMatchMedia = window.matchMedia;
+    const originalSupports = CSS.supports;
+
+    type Mode = 'native' | 'css' | 'drawn';
+
+    const setMode = (mode: Mode) => {
+      const fine = mode !== 'native';
+      const gecko = mode === 'drawn';
+      window.matchMedia = vi.fn(
+        (query: string) =>
+          ({
+            matches: fine && query === '(pointer: fine)',
+            media: query,
+            onchange: null,
+            addListener: () => {},
+            removeListener: () => {},
+            addEventListener: () => {},
+            removeEventListener: () => {},
+            dispatchEvent: () => false
+          }) as unknown as MediaQueryList
+      ) as unknown as typeof window.matchMedia;
+      CSS.supports = vi.fn(() => gecko) as unknown as typeof CSS.supports;
+    };
+
+    afterEach(() => {
+      vi.restoreAllMocks();
+      window.matchMedia = originalMatchMedia;
+      CSS.supports = originalSupports;
+    });
+
+    const assertNativeDom = (container: HTMLElement) => {
+      const root = container.firstElementChild as HTMLElement;
+      const region = getRegion(container);
+
+      expect(root.children).toHaveLength(1);
+      expect(root.children[0]).toBe(region);
+      expect(region).toHaveClass('custom-scrollbar');
+      expect(root).not.toHaveAttribute('scrollbars');
+      expect(region).not.toHaveAttribute('scrollbars');
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(
+        container.querySelector(
+          '.w95-scrollbar-track, .w95-scrollbar-thumb, .w95-scrollbar-button, .w95-scrollbar-corner, .w95-scrollbars-rtl, .w95-scrollbar-flat, .w95-scrollbar-hidden'
+        )
+      ).toBeNull();
+    };
+
+    it('should render the unchanged DOM by default', () => {
+      const { container } = render(
+        <ScrollView>
+          <span>content</span>
+        </ScrollView>
+      );
+
+      assertNativeDom(container);
+    });
+
+    it('should render the unchanged DOM for scrollbars="native"', () => {
+      const { container } = render(
+        <ScrollView scrollbars='native'>
+          <span>content</span>
+        </ScrollView>
+      );
+
+      assertNativeDom(container);
+    });
+
+    it('should render a hidden drawn overlay after the region when scrollbars="drawn"', async () => {
+      setMode('drawn');
+      const { container } = render(
+        <ScrollView
+          scrollbars='drawn'
+          role='region'
+          aria-label='scroll area'
+          aria-labelledby='heading'
+          aria-describedby='description'
+          tabIndex={-1}
+        />
+      );
+      const root = container.firstElementChild as HTMLElement;
+      const region = getRegion(container);
+
+      await waitFor(() => {
+        expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
+      });
+
+      const overlay = container.querySelector(
+        '[aria-hidden="true"]'
+      ) as HTMLElement;
+
+      expect(root.children).toHaveLength(2);
+      expect(root.children[0]).toBe(region);
+      expect(root.children[1]).toBe(overlay);
+      expect(overlay).toHaveClass(
+        'pointer-events-none',
+        'absolute',
+        'inset-0',
+        'z-10',
+        'select-none'
+      );
+      expect(overlay).toHaveStyle({ inset: '2px' });
+      expect(overlay).not.toHaveClass('w95-scrollbar-flat');
+
+      expect(region).toHaveClass('w95-scrollbar-hidden');
+      expect(region).toHaveClass('custom-scrollbar');
+      expect(region).toHaveAttribute('role', 'region');
+      expect(region).toHaveAttribute('aria-label', 'scroll area');
+      expect(region).toHaveAttribute('aria-labelledby', 'heading');
+      expect(region).toHaveAttribute('aria-describedby', 'description');
+      expect(region).toHaveAttribute('tabindex', '-1');
+
+      expect(root).not.toHaveAttribute('scrollbars');
+      expect(region).not.toHaveAttribute('scrollbars');
+      expect(root).not.toHaveAttribute('role');
+      expect(root).not.toHaveAttribute('tabindex');
+
+      expect(overlay.querySelector('.w95-scrollbar-track')).toBeNull();
+    });
+
+    it('should draw bars and reserve 26px padding on overflow, restoring on unmount', async () => {
+      setMode('drawn');
+      const { container, unmount } = render(
+        <ScrollView scrollbars='drawn'>
+          <span>short</span>
+        </ScrollView>
+      );
+      const root = container.firstElementChild as HTMLElement;
+      const region = getRegion(container);
+
+      await waitFor(() => {
+        expect(root.children).toHaveLength(2);
+      });
+      expect(region.style.paddingRight).toBe('');
+
+      Object.defineProperty(region, 'scrollHeight', {
+        configurable: true,
+        value: 400
+      });
+      Object.defineProperty(region, 'clientHeight', {
+        configurable: true,
+        value: 100
+      });
+
+      fireEvent.input(region);
+
+      await waitFor(() => {
+        expect(container.querySelector('.w95-scrollbar-track')).not.toBeNull();
+      });
+
+      expect(region.style.paddingRight).toBe('26px');
+      expect(container.querySelector('.w95-scrollbar-thumb')).not.toBeNull();
+
+      unmount();
+
+      expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
+      expect(container.querySelector('.w95-scrollbar-track')).toBeNull();
+      expect(region).not.toHaveClass('w95-scrollbar-hidden');
+      expect(region).toHaveClass('custom-scrollbar');
+      expect(region.style.paddingRight).toBe('');
     });
   });
 });
