@@ -192,7 +192,7 @@ const tickClasses = ({
 
 const markClasses = (orientation: 'horizontal' | 'vertical') =>
   cn(
-    'absolute bottom-0 left-0 text-[0.875rem] leading-none',
+    'absolute bottom-0 left-0 text-[0.875rem] leading-none select-none',
     orientation === 'vertical'
       ? '[transform:translate(8px,7px)]'
       : '[transform:translate(-0.5ch,calc(100%_+_2px))]'

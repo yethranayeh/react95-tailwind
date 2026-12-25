@@ -1,6 +1,10 @@
 import React, { forwardRef } from 'react';
 
-import { createBorderStyles, createBoxStyles } from '../common';
+import {
+  createBorderStyles,
+  createBoxStyles,
+  selectableFieldClasses
+} from '../common';
 import { cn } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
@@ -19,7 +23,8 @@ type AppBarProps = {
 const appBarClasses = cn(
   createBorderStyles(),
   createBoxStyles(),
-  'top-0 right-0 left-auto flex w-full flex-col'
+  'top-0 right-0 left-auto flex w-full flex-col select-none',
+  selectableFieldClasses
 );
 
 const AppBar = forwardRef<HTMLElement, AppBarProps>(

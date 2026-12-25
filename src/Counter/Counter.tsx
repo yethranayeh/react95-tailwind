@@ -45,7 +45,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
         aria-labelledby={ariaLabelledBy}
         className={cn(
           createBorderStyles({ style: 'status' }),
-          'inline-flex bg-black box-content',
+          'inline-flex bg-black box-content select-none',
           className
         )}
         {...otherProps}

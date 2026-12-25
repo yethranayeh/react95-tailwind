@@ -39,7 +39,7 @@ const fieldsetClasses = ({
 
 const legendClasses = ({ variant }: { variant: 'default' | 'flat' }) =>
   cn(
-    'flex absolute top-0 left-[8px] px-[8px] text-[1rem]',
+    'flex absolute top-0 left-[8px] px-[8px] text-[1rem] select-none',
     '[transform:translateY(calc(-50%_-_2px))]',
     variant === 'flat' ? 'bg-canvas' : 'bg-material'
   );

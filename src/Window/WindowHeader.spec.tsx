@@ -78,4 +78,18 @@ describe('<WindowHeader />', () => {
 
     expect(header?.tagName).toBe('SECTION');
   });
+
+  it('should disable text selection so dragging over the title never highlights it', () => {
+    const { container } = render(<WindowHeader />);
+
+    expect(container.firstElementChild).toHaveClass('select-none');
+  });
+
+  it('should let a consumer re-enable selection with className', () => {
+    const { container } = render(<WindowHeader className='select-text' />);
+    const header = container.firstElementChild;
+
+    expect(header).not.toHaveClass('select-none');
+    expect(header).toHaveClass('select-text');
+  });
 });

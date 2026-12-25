@@ -85,6 +85,20 @@ describe('<MessageBox />', () => {
     expect(getByText('Second paragraph')).toBeInTheDocument();
   });
 
+  it('should make the title unselectable but keep the message selectable', () => {
+    const { container, getByText } = render(
+      <MessageBox {...baseProps}>Body</MessageBox>
+    );
+    const root = container.firstElementChild as HTMLElement;
+    const titleSpan = getByText('Confirm');
+    const bodyEl = document.getElementById(
+      root.getAttribute('aria-describedby') as string
+    ) as HTMLElement;
+
+    expect(titleSpan).toHaveClass('select-none');
+    expect(bodyEl).not.toHaveClass('select-none');
+  });
+
   it('should render the icon when present and omit it otherwise', () => {
     const { queryByTestId, rerender } = render(
       <MessageBox {...baseProps} icon={<span data-testid='icon'>!</span>}>

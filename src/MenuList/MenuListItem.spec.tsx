@@ -200,4 +200,24 @@ describe('<MenuListItem />', () => {
       expect(getByRole('menuitem')).toHaveAttribute('tabindex', '-1');
     });
   });
+
+  describe('selection', () => {
+    it('disables text selection on both enabled and disabled items', () => {
+      const { getByRole, rerender } = render(<MenuListItem />);
+
+      expect(getByRole('menuitem')).toHaveClass('select-none');
+
+      rerender(<MenuListItem disabled />);
+
+      expect(getByRole('menuitem')).toHaveClass('select-none');
+    });
+
+    it('lets a consumer re-enable selection with className', () => {
+      const { getByRole } = render(<MenuListItem className='select-text' />);
+      const item = getByRole('menuitem');
+
+      expect(item).not.toHaveClass('select-none');
+      expect(item).toHaveClass('select-text');
+    });
+  });
 });

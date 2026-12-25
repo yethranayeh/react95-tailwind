@@ -46,6 +46,12 @@ describe('<WindowContent />', () => {
     expect(content?.tagName).toBe('SECTION');
   });
 
+  it('should leave its text selectable, unlike the header and controls', () => {
+    const { container } = render(<WindowContent />);
+
+    expect(container.firstElementChild).not.toHaveClass('select-none');
+  });
+
   it('should hand the ref the element on mount and null after unmount', () => {
     const contentRef = createRef<HTMLDivElement>();
     const { container, unmount } = render(<WindowContent ref={contentRef} />);

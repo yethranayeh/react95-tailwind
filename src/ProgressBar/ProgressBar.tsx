@@ -75,7 +75,7 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
             ? Math.round(visibleValue)
             : undefined
         }
-        className={cn('h-[36px] w-full inline-block box-content', className)}
+        className={cn('h-[36px] w-full inline-block box-content select-none', className)}
         style={style}
         {...otherProps}
       >

@@ -56,6 +56,35 @@ describe('<AppBar />', () => {
     expect(headerEl).toHaveAttribute('title', 'cool-header');
   });
 
+  describe('selection', () => {
+    it('disables selection on the bar and restores it inside fields via the root rule', () => {
+      const { container } = render(
+        <AppBar>
+          <input aria-label='Search' />
+        </AppBar>
+      );
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).toHaveClass(
+        'select-none',
+        '[&_input]:select-text',
+        '[&_textarea]:select-text',
+        '[&_[contenteditable]]:select-text'
+      );
+      expect(container.querySelector('input')).toBeInTheDocument();
+    });
+
+    it('lets a consumer re-enable selection with className', () => {
+      const { container } = render(
+        <AppBar className='select-text'>{''}</AppBar>
+      );
+      const headerEl = container.firstElementChild;
+
+      expect(headerEl).not.toHaveClass('select-none');
+      expect(headerEl).toHaveClass('select-text');
+    });
+  });
+
   describe('position', () => {
     it('should be fixed by default', () => {
       const { container } = render(<AppBar>{''}</AppBar>);

@@ -25,6 +25,22 @@ describe('<ProgressBar />', () => {
     expect(queryByTestId('defaultProgress2')).toBeEmptyDOMElement();
   });
 
+  it('makes its text unselectable by default', () => {
+    const { getByRole } = render(<ProgressBar value={32} />);
+
+    expect(getByRole('progressbar')).toHaveClass('select-none');
+  });
+
+  it('lets select-text replace select-none through className', () => {
+    const { getByRole } = render(
+      <ProgressBar value={32} className='select-text' />
+    );
+    const progressBar = getByRole('progressbar');
+
+    expect(progressBar).not.toHaveClass('select-none');
+    expect(progressBar).toHaveClass('select-text');
+  });
+
   describe('prop: variant', () => {
     describe('variant: "default"', () => {
       it('displays current percentage value', () => {

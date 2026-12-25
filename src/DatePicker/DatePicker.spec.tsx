@@ -339,6 +339,13 @@ describe('<DatePicker />', () => {
       ).toEqual(['S', 'M', 'T', 'W', 'T', 'F', 'S']);
     });
 
+    it('makes weekday headers and day cells unselectable', () => {
+      render(<DatePicker__UNSTABLE date={OCTOBER_16} />);
+
+      expect(screen.getAllByRole('columnheader')[0]).toHaveClass('select-none');
+      expect(gridcells()[0]).toHaveClass('select-none');
+    });
+
     it('renders 42 gridcells in a six-week grid', () => {
       render(<DatePicker__UNSTABLE date={OCTOBER_16} />);
 

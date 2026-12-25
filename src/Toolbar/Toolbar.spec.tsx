@@ -7,7 +7,7 @@
 // are skipped, and a nested toolbar keeps its own items. Most of this file
 // tests that model, so each test says which item starts with the tab stop.
 
-import { act, fireEvent, render } from '@testing-library/react';
+import { act, fireEvent, render, within } from '@testing-library/react';
 import React, { createRef } from 'react';
 
 import { Button } from '../Button';
@@ -69,6 +69,39 @@ describe('<Toolbar />', () => {
 
       expect(toolbar).toHaveStyle({ width: '120px' });
       expect(toolbar).toHaveAttribute('title', 'Formatting bar');
+    });
+  });
+
+  describe('selection', () => {
+    it('disables selection on the toolbar and restores it inside fields', () => {
+      const { container } = render(
+        <Toolbar>
+          <TextInput aria-label='Search' />
+          <textarea aria-label='Notes' />
+          <div contentEditable aria-label='Rich text' />
+        </Toolbar>
+      );
+      const toolbar = container.firstElementChild as HTMLElement;
+      const scope = within(toolbar);
+
+      expect(toolbar).toHaveClass(
+        'select-none',
+        '[&_input]:select-text',
+        '[&_textarea]:select-text',
+        '[&_[contenteditable]]:select-text'
+      );
+      expect(scope.getByLabelText('Search')).toBeInTheDocument();
+      expect(scope.getByLabelText('Notes')).toBeInTheDocument();
+      expect(scope.getByLabelText('Rich text')).toBeInTheDocument();
+    });
+
+    it('lets a consumer re-enable selection with className, keeping it last', () => {
+      const { container } = render(<Toolbar className='select-text' />);
+      const toolbar = container.firstElementChild as HTMLElement;
+
+      expect(toolbar).not.toHaveClass('select-none');
+      expect(toolbar).toHaveClass('select-text');
+      expect(toolbar.className.endsWith('select-text')).toBe(true);
     });
   });
 

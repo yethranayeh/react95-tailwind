@@ -483,6 +483,7 @@ describe('<Slider />', () => {
       );
       const marks = queryAllByTestId('mark');
 
+      expect(marks[0]).toHaveClass('select-none');
       expect(marks[0].textContent).toBe('zero');
       expect(marks[1].textContent).toBe('twenty');
       expect(marks[2].textContent).toBe('thirty');

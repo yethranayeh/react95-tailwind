@@ -1,5 +1,6 @@
 import React, { forwardRef, useLayoutEffect, useRef } from 'react';
 
+import { selectableFieldClasses } from '../common';
 import useForkRef from '../common/hooks/useForkRef';
 import { cn, KEYBOARD_KEY_CODES } from '../common/utils';
 
@@ -184,7 +185,8 @@ const Toolbar = forwardRef<HTMLDivElement, ToolbarProps>(
       <div
         ref={handleRef}
         className={cn(
-          'relative flex items-center box-content',
+          'relative flex items-center box-content select-none',
+          selectableFieldClasses,
           noPadding ? 'p-0' : 'p-[4px]',
           className
         )}

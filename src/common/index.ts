@@ -56,6 +56,15 @@ export const createScrollbars = (variant: string = 'default') =>
   cn('custom-scrollbar', variant === 'flat' && 'custom-scrollbar-flat');
 
 /**
+ * Restores text selection inside a container that carries `select-none`.
+ * Fields must stay selectable and typable, including in Safari: Tailwind v4's
+ * `select-text` emits both `-webkit-user-select: text` and `user-select: text`
+ * (verified with Tailwind's own compiler).
+ */
+export const selectableFieldClasses =
+  '[&_input]:select-text [&_textarea]:select-text [&_[contenteditable]]:select-text';
+
+/**
  * The shared inset surface: the `StyledScrollView` frame without its scroll
  * region, for Monitor, TextInput, Table and ScrollView wrappers. It adds no
  * `overflow`, so scrolling stays with the element that needs it.

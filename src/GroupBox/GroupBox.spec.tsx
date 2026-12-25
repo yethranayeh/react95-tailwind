@@ -35,6 +35,15 @@ describe('<GroupBox />', () => {
       expect(getByText(labelText)).toBe(legend);
     });
 
+    it('keeps the legend label unselectable but the fieldset selectable', () => {
+      const { container } = render(<GroupBox label='Name:'>Body</GroupBox>);
+      const groupBox = container.firstElementChild as HTMLFieldSetElement;
+      const legend = groupBox.querySelector('legend');
+
+      expect(legend).toHaveClass('select-none');
+      expect(groupBox).not.toHaveClass('select-none');
+    });
+
     it('when not provided, <legend /> element is not rendered', () => {
       const { container } = render(<GroupBox />);
       const groupBox = container.firstElementChild as HTMLFieldSetElement;

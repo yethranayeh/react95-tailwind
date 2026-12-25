@@ -44,7 +44,7 @@ const itemClasses = ({
   square: boolean;
 }) =>
   cn(
-    'menu-list-item box-border flex items-center relative',
+    'menu-list-item box-border flex items-center relative select-none',
     'px-2 text-[1rem] text-center whitespace-nowrap',
     sizeClasses[size].box,
     square

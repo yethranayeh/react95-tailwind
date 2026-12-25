@@ -50,7 +50,7 @@ const MONTH_LENGTHS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const ISO_DATE_PREFIX = /^(\d{4})-(\d{2})-(\d{2})(?=$|[T ])/;
 
 const dateItemClasses =
-  'text-center h-[1.5em] leading-[1.5em] w-[14.28%]';
+  'text-center h-[1.5em] leading-[1.5em] w-[14.28%] select-none';
 
 function isLeapYear(year: number) {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;

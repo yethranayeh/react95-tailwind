@@ -210,7 +210,7 @@ const MessageBox = forwardRef<HTMLDivElement, MessageBoxProps>(
           <WindowHeader id={titleId}>
             <span
               title={title}
-              className='block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap'
+              className='block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap select-none'
             >
               {title}
             </span>

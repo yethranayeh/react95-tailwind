@@ -36,6 +36,20 @@ describe('<Counter />', () => {
     expect(getByRole('img')).toHaveAttribute('aria-labelledby', 'counter-label');
   });
 
+  it('makes its text unselectable by default', () => {
+    const { getByRole } = render(<Counter />);
+
+    expect(getByRole('img')).toHaveClass('select-none');
+  });
+
+  it('lets select-text replace select-none through className', () => {
+    const { getByRole } = render(<Counter className='select-text' />);
+    const counter = getByRole('img');
+
+    expect(counter).not.toHaveClass('select-none');
+    expect(counter).toHaveClass('select-text');
+  });
+
   it('should handle custom style', () => {
     const { getByRole } = render(
       <Counter style={{ backgroundColor: 'papayawhip' }} />

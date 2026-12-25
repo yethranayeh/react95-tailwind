@@ -18,7 +18,7 @@ type WindowHeaderProps = {
  * makes the header 37px tall.
  */
 const windowHeaderClasses = cn(
-  'box-content h-[33px] leading-[33px] pl-[0.25rem] pr-[3px] font-bold border-2 border-solid border-material window-header'
+  'box-content h-[33px] leading-[33px] pl-[0.25rem] pr-[3px] font-bold border-2 border-solid border-material window-header select-none'
 );
 
 /*
