@@ -160,6 +160,7 @@
       "StyledButton",
       "Tab",
       "TabBody",
+      "TabFrame",
       "Table",
       "TableBody",
       "TableDataCell",
@@ -232,6 +233,7 @@
       "SliderOnChangeHandler",
       "SliderProps",
       "TabBodyProps",
+      "TabFrameProps",
       "TabProps",
       "TableBodyProps",
       "TableDataCellProps",
@@ -256,7 +258,7 @@
     ]
   },
   "additions": {
-    "values": ["MessageBox", "Scrollbars", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
+    "values": ["MessageBox", "Scrollbars", "TabFrame", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
@@ -271,6 +273,7 @@
       "ScrollbarsProps",
       "ScrollbarsVariant",
       "Sizes",
+      "TabFrameProps",
       "Theme",
       "ThemeName",
       "ToolbarProps",

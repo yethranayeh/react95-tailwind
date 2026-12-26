@@ -3,12 +3,13 @@ import { pendingSuites, portedSuites } from './suites';
 /**
  * Spec files this inventory was written against: 39 inherited suites plus
  * `src/TailwindTheme/ThemeProvider.spec.tsx`,
- * `src/MessageBox/MessageBox.spec.tsx` and
- * `src/Scrollbars/Scrollbars.spec.tsx`. It is not derived from anything:
+ * `src/MessageBox/MessageBox.spec.tsx`,
+ * `src/Scrollbars/Scrollbars.spec.tsx` and
+ * `src/Tabs/TabFrame.spec.tsx`. It is not derived from anything:
  * update it deliberately when a suite is added, so that a suite that never
  * reaches `test/suites.ts` cannot slip through unnoticed.
  */
-const SPEC_COUNT = 42;
+const SPEC_COUNT = 43;
 
 const inventoryPaths = (): string[] => [
   ...portedSuites,
@@ -40,7 +41,7 @@ describe('suite inventory', () => {
     expect(paths).toEqual([...new Set(paths)]);
   });
 
-  it(`holds ${SPEC_COUNT} spec files (39 inherited plus ThemeProvider, MessageBox and Scrollbars)`, () => {
+  it(`holds ${SPEC_COUNT} spec files (39 inherited plus ThemeProvider, MessageBox, Scrollbars and TabFrame)`, () => {
     expect(diskPaths()).toHaveLength(SPEC_COUNT);
   });
 });

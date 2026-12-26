@@ -15,8 +15,8 @@
 
 ## Status
 
-**28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`
-and `Scrollbars` are included as additive components. No family is pending; every component is
+**28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`,
+`Scrollbars` and `TabFrame` are included as additive components. No family is pending; every component is
 reachable from the package root.
 
 ## Install
@@ -211,6 +211,42 @@ Public API:
 - `ScrollbarsProps` and `ScrollbarsVariant` are exported from the package root; the `scrollbars`
   prop exists on `ScrollView` and multiline `TextInput`.
 
+## TabFrame
+
+`TabFrame` is an additive wrapper (not part of `react95@4.0.0`) around `Tabs` and `TabBody`.
+Inside a fixed-height parent it makes the tab list and the body fill that parent exactly: the
+outer parent does not scroll, the tabs and the frame's bevel stay put, and only the body content
+scrolls inside the frame. Inside an auto-height parent the body keeps its content height and the
+parent grows with it.
+
+```jsx
+import { Tab, TabBody, TabFrame, Tabs } from 'react95-tailwind';
+
+<div style={{ width: 420, height: 300 }}>
+  <TabFrame scrollbars='drawn'>
+    <Tabs value={tab} onChange={setTab}>
+      <Tab value='one'>One</Tab>
+      <Tab value='two'>Two</Tab>
+    </Tabs>
+    <TabBody>
+      <p>Short content.</p>
+    </TabBody>
+  </TabFrame>
+</div>
+```
+
+It also fits a `Window` whose content area is a flex column, resizing with the window. The frame
+can be given `className`, `style`, `as` and a ref, and passes other HTML attributes to its root
+element.
+
+- `scrollbars?: 'native' | 'drawn'` — default `'native'`, like `ScrollView`. `'native'` keeps the
+  browser scrollbar on the inner scroll region (styled with the Win95 scrollbar CSS where
+  supported); `'drawn'` renders the library's `Scrollbars` overlay where the browser has no
+  styled native bars (Firefox).
+- `TabFrame` and `TabFrameProps` are exported from the package root.
+- Standalone `Tabs` and `TabBody` are unchanged: outside a `TabFrame` they render exactly as
+  before, without the frame-plus-inner-scroll structure.
+
 ## Theming
 
 The library ships **60 named themes** (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...).
@@ -335,7 +371,7 @@ See `docs/Migration.stories.mdx` for the full guide.
 Local scripts: `npm run build`, `npm test`, `npm run lint`, `npm run typescript`,
 `npm run storybook`, `npm run build-storybook`, `npm run size`, and the checks `npm run check:api`,
 `npm run check:package`, `npm run check:consumer`, `npm run check:migration`,
-`npm run check:themes`, `npm run check:theme`, `npm run check:visual`,
+`npm run check:themes`, `npm run check:theme`, `npm run check:tabs`, `npm run check:visual`,
 `npm run check:visual:self-test`, `npm run check:publint`, `npm run check:attw`,
 `npm run check:tree-shaking`, plus `npm run themes`.
 

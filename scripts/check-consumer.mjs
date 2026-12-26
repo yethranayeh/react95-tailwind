@@ -56,6 +56,7 @@ const SUPPORTED_VALUES = [
   'StyledButton',
   'Tab',
   'TabBody',
+  'TabFrame',
   'Table',
   'TableBody',
   'TableDataCell',
@@ -375,11 +376,12 @@ function renderEntry(entry, lib) {
 
   console.log('PASS ' + entry + ' rendered Select and SelectNative');
 
-  const { Tab, TabBody, Tabs } = lib;
+  const { Tab, TabBody, TabFrame, Tabs } = lib;
 
   for (const [name, component] of [
     ['Tab', Tab],
     ['TabBody', TabBody],
+    ['TabFrame', TabFrame],
     ['Tabs', Tabs]
   ]) {
     assert(
@@ -436,6 +438,38 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered Tabs, Tab and TabBody');
+
+  const tabFrameHtml = renderToString(
+    React.createElement(
+      TabFrame,
+      { scrollbars: 'drawn', 'data-testid': 'tabs-frame' },
+      React.createElement(
+        Tabs,
+        { id: 'store', value: 'one' },
+        React.createElement(Tab, { value: 'one' }, 'One'),
+        React.createElement(Tab, { value: 'two' }, 'Two')
+      ),
+      React.createElement(
+        TabBody,
+        { 'aria-labelledby': 'store-tab-0', id: 'store-panel-0' },
+        'Order details'
+      )
+    )
+  );
+
+  for (const needle of [
+    'data-testid="tabs-frame"',
+    'role="tabpanel"',
+    'custom-scrollbar',
+    'Order details'
+  ]) {
+    assert(
+      tabFrameHtml.includes(needle),
+      entry + ': rendered TabFrame HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered TabFrame');
 
   const { Tooltip } = lib;
 

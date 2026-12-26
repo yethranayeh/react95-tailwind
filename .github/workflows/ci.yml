@@ -98,3 +98,8 @@ jobs:
 
       - name: Check theme scopes in a browser
         run: npm run check:theme
+
+      - name: Check TabFrame layout in a browser
+        run: |
+          npx playwright install firefox
+          npm run check:tabs

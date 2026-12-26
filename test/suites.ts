@@ -27,6 +27,7 @@ export const portedSuites: string[] = [
   'src/Tabs/Tabs.spec.tsx',
   'src/Tabs/Tab.spec.tsx',
   'src/Tabs/TabBody.spec.tsx',
+  'src/Tabs/TabFrame.spec.tsx',
   'src/Tooltip/Tooltip.spec.tsx',
   'src/TreeView/TreeView.spec.tsx',
   'src/Anchor/Anchor.spec.tsx',

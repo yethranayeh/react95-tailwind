@@ -1,5 +1,6 @@
 import React, {
   forwardRef,
+  useContext,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -12,6 +13,7 @@ import { cn, KEYBOARD_KEY_CODES, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
 
 import { TabProps } from './Tab';
+import TabFrameContext from './TabFrameContext';
 import TabsContext from './TabsContext';
 
 type TabsProps = {
@@ -90,6 +92,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     ref
   ) => {
     const baseId = useId(id);
+    const inFrame = useContext(TabFrameContext) !== null;
     const rootRef = useRef<HTMLDivElement>(null);
     const handleRef = useForkRef(ref, rootRef);
     const restoreFocusRef = useRef<HTMLElement | null>(null);
@@ -293,7 +296,11 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     return (
       <TabsContext.Provider value={contextValue}>
         <div
-          className={cn('relative box-content', className)}
+          className={cn(
+            'relative box-content',
+            inFrame && 'shrink-0',
+            className
+          )}
           id={id}
           onKeyDown={handleKeyDown}
           ref={handleRef}
