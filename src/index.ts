@@ -35,3 +35,5 @@ export * from './NumberInput';
 export * from './MessageBox';
 export * from './legacy';
 export * from './Scrollbars';
+export * from './Flex';
+export * from './VisuallyHidden';

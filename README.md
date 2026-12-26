@@ -16,8 +16,8 @@
 ## Status
 
 **28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`,
-`Scrollbars` and `TabFrame` are included as additive components. No family is pending; every component is
-reachable from the package root.
+`Scrollbars`, `TabFrame`, `Flex` and `VisuallyHidden` are included as additive components. No family is
+pending; every component is reachable from the package root.
 
 ## Install
 
@@ -247,6 +247,94 @@ element.
 - Standalone `Tabs` and `TabBody` are unchanged: outside a `TabFrame` they render exactly as
   before, without the frame-plus-inner-scroll structure.
 
+## Flex
+
+`Flex` is an additive layout component (not part of `react95@4.0.0`) ported from the portfolio's
+`Flex`. It renders a flex container with the portfolio's defaults, which differ from CSS: `align`
+and `alignContent` default to `flex-start` rather than `stretch` / `normal`.
+
+```jsx
+import { Flex } from 'react95-tailwind';
+
+<Flex direction='column' gap={8} padding='4px 8px' grow>
+  <span>Sidebar</span>
+  <span>Content</span>
+</Flex>
+```
+
+Public API:
+
+- `as?: ElementType` — default `'div'`.
+- `direction?: 'row' | 'column'` — default `'row'`.
+- `wrap?: 'wrap' | 'nowrap'` — default `'nowrap'`.
+- `justify?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around'` — default
+  `'flex-start'`.
+- `align?: 'flex-start' | 'flex-end' | 'center' | 'baseline' | 'stretch'` — default `'flex-start'`.
+- `alignContent?: 'flex-start' | 'flex-end' | 'center' | 'space-between' | 'space-around' | 'stretch'`
+  — default `'flex-start'`.
+- `gap?: string | number` — default `0`. A number is px; a string is passed through unchanged.
+- `grow?: boolean` — default `false`. `true` applies `flex: 1 1 0%` plus `min-width: 0;
+  min-height: 0`, so the item takes free space and may shrink below its content on either axis.
+- `padding?: string | number` — default `0`. A number is px; a string is passed through unchanged.
+
+A number for `gap` or `padding` is px, and strings like `'0 var(--space-8) 0'` pass through as
+written, so the [Spacing](#spacing) custom properties work there. `gap` and `padding` are applied as
+inline style only when passed, so `className` spacing utilities are not clobbered.
+
+Deliberately outside the props — use `className` or `style`: `inline-flex`, `flex: 1 1 auto`
+basis, `flex: none` / `shrink: 0`, `order`, `align-self`, margin, sizing, position, overflow and
+responsive overrides. `Flex` and `FlexProps` are exported from the package root.
+
+## VisuallyHidden
+
+`VisuallyHidden` is an additive component (not part of `react95@4.0.0`) that renders text for
+assistive technology while hiding it visually. It uses Tailwind's `sr-only` utility and removes
+nothing from the accessibility tree.
+
+```jsx
+import { VisuallyHidden } from 'react95-tailwind';
+
+<VisuallyHidden>Settings</VisuallyHidden>
+
+<table>
+  <VisuallyHidden as='caption'>Files</VisuallyHidden>
+  {/* rows */}
+</table>
+```
+
+`as` defaults to `'span'`; use `as='caption'` inside a table because `sr-only` is absolutely
+positioned 1x1 and stays out of table layout flow. It is also the way to give an icon-only control
+an accessible name:
+
+```jsx
+<button type='button'>
+  <CloseIcon aria-hidden='true' />
+  <VisuallyHidden>Close window</VisuallyHidden>
+</button>
+```
+
+- `as?: ElementType` — default `'span'`.
+- Accepts `className`, `style`, other HTML attributes and a ref.
+- `VisuallyHidden` and `VisuallyHiddenProps` are exported from the package root.
+
+## Spacing
+
+Six theme-independent custom properties are shipped on `:root` in both `styles.css` and the
+all-in-one `index.css` (they are not part of the generated theme files):
+
+| Property | Value |
+| --- | --- |
+| `--space-4` | `4px` |
+| `--space-8` | `8px` |
+| `--space-12` | `12px` |
+| `--space-16` | `16px` |
+| `--space-20` | `20px` |
+| `--space-24` | `24px` |
+
+Use them in your own CSS, like `gap: var(--space-8)`, or pass them as `Flex` `gap` / `padding`
+strings, like `padding='0 var(--space-8) 0'`. Because they are theme-independent, they keep their
+values in every theme and inside any `data-theme` scope.
+
 ## Theming
 
 The library ships **60 named themes** (`original`, `candy`, `blue`, `windows1`, `monochrome`, ...).
@@ -371,7 +459,7 @@ See `docs/Migration.stories.mdx` for the full guide.
 Local scripts: `npm run build`, `npm test`, `npm run lint`, `npm run typescript`,
 `npm run storybook`, `npm run build-storybook`, `npm run size`, and the checks `npm run check:api`,
 `npm run check:package`, `npm run check:consumer`, `npm run check:migration`,
-`npm run check:themes`, `npm run check:theme`, `npm run check:tabs`, `npm run check:visual`,
+`npm run check:themes`, `npm run check:theme`, `npm run check:tabs`, `npm run check:layout`, `npm run check:visual`,
 `npm run check:visual:self-test`, `npm run check:publint`, `npm run check:attw`,
 `npm run check:tree-shaking`, plus `npm run themes`.
 

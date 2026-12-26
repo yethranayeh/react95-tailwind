@@ -135,6 +135,7 @@
       "Desktop",
       "Divider",
       "Fieldset",
+      "Flex",
       "Frame",
       "GroupBox",
       "Handle",
@@ -175,6 +176,7 @@
       "Tooltip",
       "Tree",
       "TreeView",
+      "VisuallyHidden",
       "Window",
       "WindowContent",
       "WindowHeader",
@@ -204,6 +206,7 @@
       "Direction",
       "DividerProps",
       "FieldsetProps",
+      "FlexProps",
       "FrameProps",
       "GroupBoxProps",
       "HTMLDataAttributes",
@@ -251,6 +254,7 @@
       "TreeLeaf",
       "TreeProps",
       "TreeViewProps",
+      "VisuallyHiddenProps",
       "WindowContentProps",
       "WindowHeaderProps",
       "WindowProps",
@@ -258,7 +262,7 @@
     ]
   },
   "additions": {
-    "values": ["MessageBox", "Scrollbars", "TabFrame", "ThemeProvider", "createInsetSurface", "frameVariants", "useTheme"],
+    "values": ["Flex", "MessageBox", "Scrollbars", "TabFrame", "ThemeProvider", "VisuallyHidden", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
@@ -266,6 +270,7 @@
       "CommonThemeProps",
       "DimensionValue",
       "Direction",
+      "FlexProps",
       "HTMLDataAttributes",
       "MessageBoxButton",
       "MessageBoxProps",
@@ -277,6 +282,7 @@
       "Theme",
       "ThemeName",
       "ToolbarProps",
+      "VisuallyHiddenProps",
       "WindowsTheme"
     ]
   },

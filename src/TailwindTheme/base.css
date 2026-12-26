@@ -51,3 +51,16 @@
 body {
   font-family: 'ms_sans_serif', sans-serif;
 }
+
+/*
+ * Spacing steps, matching the portfolio's tokens.scss. Theme-independent, so
+ * they live outside `@theme inline` and are not emitted into tokens*.css.
+ */
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+}

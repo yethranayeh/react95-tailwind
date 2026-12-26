@@ -33,6 +33,7 @@ const SUPPORTED_VALUES = [
   'Desktop',
   'Divider',
   'Fieldset',
+  'Flex',
   'Frame',
   'GroupBox',
   'Handle',
@@ -71,6 +72,7 @@ const SUPPORTED_VALUES = [
   'Tooltip',
   'Tree',
   'TreeView',
+  'VisuallyHidden',
   'Window',
   'WindowContent',
   'WindowHeader',
@@ -87,7 +89,8 @@ const CSS_NEEDLES = [
   '--t-canvas:',
   '--color-canvas:',
   '@font-face',
-  'border-window'
+  'border-window',
+  '--space-4:'
 ];
 
 const CSS_MIN_LENGTH = 10000;
@@ -470,6 +473,76 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered TabFrame');
+
+  const { Flex } = lib;
+
+  assert(
+    Flex && (typeof Flex === 'function' || typeof Flex === 'object'),
+    entry + ': Flex export is missing'
+  );
+
+  const flexHtml = renderToString(
+    React.createElement(
+      Flex,
+      {
+        direction: 'column',
+        gap: 8,
+        padding: '4px 8px',
+        grow: true,
+        'data-testid': 'flex'
+      },
+      React.createElement('span', null, 'child')
+    )
+  );
+
+  for (const needle of [
+    'data-testid="flex"',
+    'flex-col',
+    'flex-1',
+    'min-w-0',
+    'min-h-0',
+    'items-start',
+    'content-start',
+    'gap:8px',
+    'padding:4px 8px',
+    'child'
+  ]) {
+    assert(
+      flexHtml.includes(needle),
+      entry + ': rendered Flex HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered Flex');
+
+  const { VisuallyHidden } = lib;
+
+  assert(
+    VisuallyHidden && (typeof VisuallyHidden === 'function' || typeof VisuallyHidden === 'object'),
+    entry + ': VisuallyHidden export is missing'
+  );
+
+  const visuallyHiddenHtml = renderToString(
+    React.createElement(
+      VisuallyHidden,
+      { as: 'caption', 'data-testid': 'vh' },
+      'Visually hidden text'
+    )
+  );
+
+  for (const needle of [
+    'sr-only',
+    'data-testid="vh"',
+    '<caption',
+    'Visually hidden text'
+  ]) {
+    assert(
+      visuallyHiddenHtml.includes(needle),
+      entry + ': rendered VisuallyHidden HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered VisuallyHidden');
 
   const { Tooltip } = lib;
 
@@ -1275,6 +1348,7 @@ import type {
   DatePickerProps,
   DimensionValue,
   Direction,
+  FlexProps,
   FrameProps,
   HTMLDataAttributes,
   NumberInputProps,
@@ -1283,6 +1357,7 @@ import type {
   Theme,
   ThemeName,
   ToolbarProps,
+  VisuallyHiddenProps,
   WindowsTheme
 } from 'react95-tailwind';
 
@@ -1301,6 +1376,8 @@ export const frameProps: FrameProps = { variant: 'window', shadow: true };
 export const datePickerProps: DatePickerProps = { date: '2026-10-16', shadow: true };
 export const appBarProps: AppBarProps = { children: 'x', fixed: false, position: 'absolute' };
 export const toolbarProps: ToolbarProps = { children: 'x', noPadding: true, 'aria-label': 'Tools' };
+export const flexProps: FlexProps = { direction: 'column', wrap: 'wrap', justify: 'space-between', align: 'center', alignContent: 'stretch', gap: 8, grow: true, padding: '4px 8px' };
+export const visuallyHiddenProps: VisuallyHiddenProps = { as: 'caption', children: 'x' };
 
 declare const theme: Theme;
 export const themeNameFromTheme: string = theme.name;
@@ -1599,7 +1676,11 @@ function main() {
       '[data-theme=original]',
       '--t-canvas:',
       '--color-canvas:',
-      'border-window'
+      'border-window',
+      '--space-4:',
+      '--space-24:',
+      'flex-1',
+      'sr-only'
     ]) {
       if (!stylesCss.includes(needle)) {
         fail(`installed dist/styles.css is missing ${needle}`);

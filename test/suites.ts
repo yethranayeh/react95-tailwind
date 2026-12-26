@@ -49,7 +49,9 @@ export const portedSuites: string[] = [
   'src/Counter/Counter.spec.tsx',
   'src/ProgressBar/ProgressBar.spec.tsx',
   'src/MessageBox/MessageBox.spec.tsx',
-  'src/Scrollbars/Scrollbars.spec.tsx'
+  'src/Scrollbars/Scrollbars.spec.tsx',
+  'src/Flex/Flex.spec.tsx',
+  'src/VisuallyHidden/VisuallyHidden.spec.tsx'
 ];
 
 /**

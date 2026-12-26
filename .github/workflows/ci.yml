@@ -103,3 +103,6 @@ jobs:
         run: |
           npx playwright install firefox
           npm run check:tabs
+
+      - name: Check Flex, VisuallyHidden and spacing layout in a browser
+        run: npm run check:layout

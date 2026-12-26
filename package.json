@@ -138,6 +138,7 @@
     "check:visual:self-test": "node test/visual/harness/self-test.mjs",
     "check:theme": "node test/theme/run.mjs",
     "check:tabs": "node test/tabs/run.mjs",
+    "check:layout": "node test/layout/run.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
