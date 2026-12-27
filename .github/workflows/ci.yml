@@ -100,12 +100,18 @@ jobs:
         run: npm run check:theme
 
       - name: Check TabFrame layout in a browser
+        env:
+          HOME: /root
         run: |
           npx playwright install firefox
           npm run check:tabs
 
       - name: Check Flex, VisuallyHidden and spacing layout in a browser
+        env:
+          HOME: /root
         run: npm run check:layout
 
       - name: Check Table layout in a browser
+        env:
+          HOME: /root
         run: npm run check:table
