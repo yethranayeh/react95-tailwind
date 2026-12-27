@@ -55,6 +55,7 @@ const SUPPORTED_VALUES = [
   'Separator',
   'Slider',
   'StyledButton',
+  'TABLE_DENSE_ROW_HEIGHT',
   'Tab',
   'TabBody',
   'TabFrame',
@@ -888,6 +889,59 @@ function renderEntry(entry, lib) {
   }
 
   console.log('PASS ' + entry + ' rendered ScrollView and Table');
+
+  assert(
+    lib.TABLE_DENSE_ROW_HEIGHT === 24,
+    entry + ': TABLE_DENSE_ROW_HEIGHT is ' + lib.TABLE_DENSE_ROW_HEIGHT
+  );
+
+  const denseTableHtml = renderToString(
+    React.createElement(
+      Table,
+      { dense: true, stickyHeader: true, scrollbars: 'native' },
+      React.createElement(
+        TableHead,
+        null,
+        React.createElement(
+          TableRow,
+          null,
+          React.createElement(
+            TableHeadCell,
+            { sort: 'asc', numeric: true },
+            'Size'
+          ),
+          React.createElement(TableHeadCell, null, 'Name')
+        )
+      ),
+      React.createElement(
+        TableBody,
+        null,
+        React.createElement(
+          TableRow,
+          { selectable: true, selected: true },
+          React.createElement(TableDataCell, { numeric: true }, '10'),
+          React.createElement(TableDataCell, null, 'README.TXT')
+        )
+      )
+    )
+  );
+
+  for (const needle of [
+    'table-fixed',
+    'sticky',
+    'overflow-auto',
+    'custom-scrollbar',
+    'aria-sort="ascending"',
+    'tabular-nums',
+    '▲'
+  ]) {
+    assert(
+      denseTableHtml.includes(needle),
+      entry + ': rendered dense Table HTML is missing ' + needle
+    );
+  }
+
+  console.log('PASS ' + entry + ' rendered dense Table');
 
   const { DatePicker__UNSTABLE: DatePicker } = lib;
 

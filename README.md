@@ -17,7 +17,9 @@
 
 **28 of 28** component families are ported and verified against `react95@4.0.0`, and `MessageBox`,
 `Scrollbars`, `TabFrame`, `Flex` and `VisuallyHidden` are included as additive components. No family is
-pending; every component is reachable from the package root.
+pending; every component is reachable from the package root. The `Table` family additionally supports
+opt-in dense, sticky-header, selectable/numeric and scroll-region options without changing its default
+output.
 
 ## Install
 
@@ -210,6 +212,72 @@ Public API:
 - Accepts `className`, `style`, `as` and a ref, following the library's conventions.
 - `ScrollbarsProps` and `ScrollbarsVariant` are exported from the package root; the `scrollbars`
   prop exists on `ScrollView` and multiline `TextInput`.
+
+## Table
+
+`Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeadCell` and `TableDataCell` are the
+react95@4.0.0 table family. `TableHeadCell` takes `sort: 'asc' | 'desc' | null` (exposed as
+`aria-sort`), `disabled`, and keyboard activation (Enter/Space) when given `onClick`. The default
+table is unchanged; the options below are additive and opt-in.
+
+```jsx
+import {
+  TABLE_DENSE_ROW_HEIGHT,
+  Table,
+  TableBody,
+  TableDataCell,
+  TableHead,
+  TableHeadCell,
+  TableRow
+} from 'react95-tailwind';
+
+<div style={{ height: 240 }}>
+  <Table dense stickyHeader scrollbars='drawn'>
+    <TableHead>
+      <TableRow>
+        <TableHeadCell sort='asc'>Name</TableHeadCell>
+        <TableHeadCell sort={null} numeric>Size</TableHeadCell>
+      </TableRow>
+    </TableHead>
+    <TableBody>
+      <TableRow selectable onClick={() => {}}>
+        <TableDataCell>README.TXT</TableDataCell>
+        <TableDataCell numeric>10</TableDataCell>
+      </TableRow>
+    </TableBody>
+  </Table>
+</div>
+```
+
+With `scrollbars='native'` or `'drawn'`, the scroll region fills a fixed-height or flex parent,
+so size that parent (as the `<div style={{ height: 240 }}>` above does); a `style` on `Table`
+goes to the `<table>` itself.
+
+Public API:
+
+- `Table`:
+  - `dense?: boolean` — default `false`. Gives 24px rows (`TABLE_DENSE_ROW_HEIGHT`), 12px text, a
+    fixed table layout, header cells with the button/focus treatment, truncated `whitespace-nowrap`
+    cells, and no row hover unless the row is `selectable`. The default look is unchanged.
+  - `stickyHeader?: boolean` — default `false`. Header cells become `sticky top-0` so they stay at
+    the top of the table's scroll container.
+  - `scrollbars?: 'none' | 'native' | 'drawn'` — default `'none'` (the existing single-wrapper
+    render). `'native'` and `'drawn'` render a scroll region inside the table frame that fills its
+    flex or fixed-height parent like `TabFrame`. `scrollRef` refs that scroll region, the existing
+    `onScroll` moves to the scroll region in these modes (with `'none'` it stays on the `<table>`),
+    and the region gets `tabIndex={0}` only when it overflows. `'drawn'` overlays `<Scrollbars />`.
+- `TableRow`: `selectable?: boolean` — default `false`; adds the hover highlight and, together with
+  an `onClick`, `tabIndex={0}` and Enter/Space activation. `selected?: boolean` — default `false`;
+  adds the selected highlight. Both apply in a dense table; default rows keep their existing hover.
+- `TableHeadCell` and `TableDataCell`: `numeric?: boolean` — default `false`; right-aligns the
+  cell and applies `tabular-nums`.
+- Dense sorted headers draw `▲` (asc) or `▼` (desc) in an `aria-hidden="true"` span after the
+  label, so the visible label stays the accessible name and `aria-sort` holds the state; the
+  default variant draws no arrow.
+- `TABLE_DENSE_ROW_HEIGHT = 24` is exported from the package root (px): the dense row height, useful
+  for virtual list maths.
+- `Table` forwards its ref to the `<table>` element in every mode. The existing `TableProps`,
+  `TableRowProps`, `TableHeadCellProps` and `TableDataCellProps` names are unchanged.
 
 ## TabFrame
 
@@ -459,7 +527,7 @@ See `docs/Migration.stories.mdx` for the full guide.
 Local scripts: `npm run build`, `npm test`, `npm run lint`, `npm run typescript`,
 `npm run storybook`, `npm run build-storybook`, `npm run size`, and the checks `npm run check:api`,
 `npm run check:package`, `npm run check:consumer`, `npm run check:migration`,
-`npm run check:themes`, `npm run check:theme`, `npm run check:tabs`, `npm run check:layout`, `npm run check:visual`,
+`npm run check:themes`, `npm run check:theme`, `npm run check:tabs`, `npm run check:layout`, `npm run check:table`, `npm run check:visual`,
 `npm run check:visual:self-test`, `npm run check:publint`, `npm run check:attw`,
 `npm run check:tree-shaking`, plus `npm run themes`.
 

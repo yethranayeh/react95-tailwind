@@ -1,11 +1,13 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useContext } from 'react';
 import { cn, noOp } from '../common/utils';
 import { CommonStyledProps } from '../types';
+import TableContext from './TableContext';
 
 type TableHeadCellProps = {
   children?: React.ReactNode;
   disabled?: boolean;
   sort?: 'asc' | 'desc' | null;
+  numeric?: boolean;
 } & React.TdHTMLAttributes<HTMLTableCellElement> &
   CommonStyledProps;
 
@@ -20,10 +22,12 @@ const TableHeadCell = forwardRef<HTMLTableCellElement, TableHeadCellProps>(
       onTouchStart = noOp,
       sort,
       tabIndex,
+      numeric = false,
       ...otherProps
     },
     ref
   ) {
+    const { dense, stickyHeader } = useContext(TableContext);
     const ariaSort =
       sort === 'asc' ? 'ascending' : sort === 'desc' ? 'descending' : undefined;
     const interactive = !disabled && onClick !== undefined;
@@ -49,11 +53,29 @@ const TableHeadCell = forwardRef<HTMLTableCellElement, TableHeadCellProps>(
         className={cn(
           'relative box-content table-cell px-[8px] [vertical-align:inherit] bg-material cursor-default select-none text-material-text table-head-cell',
           disabled && 'text-disabled table-head-cell-disabled',
+          dense &&
+            'px-[6px] text-left whitespace-nowrap focus-visible:outline-1 focus-visible:outline-dotted focus-visible:outline-border-darkest focus-visible:[outline-offset:-5px]',
+          stickyHeader && 'sticky top-0 z-[1]',
+          numeric && 'text-right tabular-nums',
           className
         )}
         {...otherProps}
       >
-        <div>{children}</div>
+        {dense ? (
+          <div
+            className={cn(
+              'flex min-w-0 items-center gap-[4px]',
+              numeric && 'justify-end'
+            )}
+          >
+            <span className='min-w-0 truncate'>{children}</span>
+            {(sort === 'asc' || sort === 'desc') && (
+              <span aria-hidden='true'>{sort === 'asc' ? '▲' : '▼'}</span>
+            )}
+          </div>
+        ) : (
+          <div>{children}</div>
+        )}
       </th>
     );
   }

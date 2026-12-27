@@ -159,6 +159,7 @@
       "Separator",
       "Slider",
       "StyledButton",
+      "TABLE_DENSE_ROW_HEIGHT",
       "Tab",
       "TabBody",
       "TabFrame",
@@ -262,7 +263,7 @@
     ]
   },
   "additions": {
-    "values": ["Flex", "MessageBox", "Scrollbars", "TabFrame", "ThemeProvider", "VisuallyHidden", "createInsetSurface", "frameVariants", "useTheme"],
+    "values": ["Flex", "MessageBox", "Scrollbars", "TABLE_DENSE_ROW_HEIGHT", "TabFrame", "ThemeProvider", "VisuallyHidden", "createInsetSurface", "frameVariants", "useTheme"],
     "types": [
       "BorderStyles",
       "Color",
