@@ -56,6 +56,17 @@ describe('<Frame />', () => {
     expect(frame).toHaveClass('frame-shadow');
   });
 
+  it('should render the raised variant as a non-interactive div', () => {
+    const { container } = render(<Frame variant='raised' />);
+    const frame = container.firstElementChild;
+
+    expect(frame?.tagName).toBe('DIV');
+    expect(frame).toHaveClass('border-raised');
+    expect(frame).toHaveClass('bg-material');
+    expect(frame).not.toHaveAttribute('role');
+    expect(frame).not.toHaveAttribute('type');
+  });
+
   it('should render the base box styles as classes', () => {
     const { container } = render(<Frame />);
     const frame = container.firstElementChild;
@@ -71,6 +82,7 @@ describe('<Frame />', () => {
   it('should map every variant to the reference bevel classes', () => {
     const expected: Record<string, string[]> = {
       window: ['border-window'],
+      raised: ['border-raised'],
       button: ['border-raised'],
       field: ['border-field', 'bg-canvas', 'text-canvas-text'],
       status: ['border-status'],

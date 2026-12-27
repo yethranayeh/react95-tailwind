@@ -9,6 +9,7 @@ const frameVariants = cva(
     variants: {
       variant: {
         window: 'border-window',
+        raised: 'border-raised',
         button: 'border-raised',
         field: 'border-field bg-canvas text-canvas-text',
         status: 'border-status',

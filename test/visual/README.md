@@ -13,8 +13,8 @@ The design record — what is compared, which probe, which normalisations, which
 is `tasks/decisions/R95-8-visual-comparison.md`.
 
 **Status.** Implemented and passing, with eighty-one recorded differences. `npm run check:visual`
-passes over 179 cases in seventeen stages: 1 recorded computed key (`text`) across 1 case, 394 DOM paths
-across 77 cases, 42 recorded accessibility cases and 6 of 179 pixel cases, and
+passes over 181 cases in seventeen stages: 1 recorded computed key (`text`) across 1 case, 394 DOM paths
+across 77 cases, 42 recorded accessibility cases and 6 of 181 pixel cases, and
 `known differences: 81 cases recorded (R95-11: 3, R95-12: 4, R95-13: 9, R95-14: 3, R95-16: 3, R95-17: 6, R95-18: 2, R95-19: 14, R95-21: 6, R95-22: 5, R95-23: 13, R95-24: 9, R95-25: 4)`.
 R95-10 closed the Frame and Button port; R95-6 closed the theme-selector gap that owned
 the last 211 colour keys, in `tasks/decisions/R95-6-theme-repair.md`. R95-20 extended the harness
@@ -35,7 +35,7 @@ design record and its addenda say what the comparison found.
 
 | Path         | Contents                                                                                                              |
 | ------------ | --------------------------------------------------------------------------------------------------------------------- |
-| `cases.mjs`  | The shared case list both entries consume: 179 cases — 14 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider, 9 TreeView, 11 Primitives, 9 Toolbar and AppBar, 9 Table and ScrollView, 14 Inputs, 4 DatePicker, 7 ProgressBar and 6 Counter; none exists on one side |
+| `cases.mjs`  | The shared case list both entries consume: 181 cases — 16 Frame, 18 Button, 7 Window, 13 Form, 15 Switch, 11 Menu, 9 Select, 9 Tabs, 5 Tooltip, 9 Slider, 9 TreeView, 11 Primitives, 9 Toolbar and AppBar, 9 Table and ScrollView, 14 Inputs, 4 DatePicker, 7 ProgressBar and 6 Counter; none exists on one side |
 | `themes.mjs` | The 59 comparison themes and the 4 pixel themes                                                                       |
 | `layout.mjs` | Seventeen stages of a 4x5 grid of 200x120 cells; one stage is rendered at a time in an 800x600 document               |
 | `reference/` | The isolated fixture package: `react95@4.0.0`, `styled-components@5.3.11`, React `18.3.1`                             |

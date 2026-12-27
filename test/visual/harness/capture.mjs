@@ -325,11 +325,11 @@ async function runSmoke() {
         expectEqual('background-color', (await readStyles(reference, 'frame-field')).backgroundColor, 'rgb(255, 255, 255)')
       );
 
-      await check('frame stage: reference shows the 14 frame case ids in order', async () => {
+      await check('frame stage: reference shows the 16 frame case ids in order', async () => {
         const ids = await assertCaseIds(reference, casesFor('frame').map((entry) => entry.id));
         return `${ids.length} cells`;
       });
-      await check('frame stage: fork shows the 14 frame case ids in order', async () => {
+      await check('frame stage: fork shows the 16 frame case ids in order', async () => {
         const ids = await assertCaseIds(fork, casesFor('frame').map((entry) => entry.id));
         return `${ids.length} cells`;
       });

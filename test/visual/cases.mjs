@@ -443,6 +443,8 @@ export const CASES = [
   { id: 'frame-inside-shadow', stage: 'frame', subject: 'frame', props: { variant: 'inside', shadow: true }, text: 'Aa 123' },
   { id: 'frame-well', stage: 'frame', subject: 'frame', props: { variant: 'well', shadow: false }, text: 'Aa 123' },
   { id: 'frame-well-shadow', stage: 'frame', subject: 'frame', props: { variant: 'well', shadow: true }, text: 'Aa 123' },
+  { id: 'frame-raised', stage: 'frame', subject: 'frame', props: { variant: 'raised', shadow: false }, text: 'Aa 123' },
+  { id: 'frame-raised-shadow', stage: 'frame', subject: 'frame', props: { variant: 'raised', shadow: true }, text: 'Aa 123' },
 
   { id: 'button-default', stage: 'button', subject: 'button', props: { variant: 'default' }, text: 'OK' },
   { id: 'button-default-active', stage: 'button', subject: 'button', props: { variant: 'default', active: true }, text: 'OK' },

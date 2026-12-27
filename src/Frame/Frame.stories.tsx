@@ -65,3 +65,22 @@ export function Default() {
 Default.story = {
   name: 'default'
 };
+
+export function Raised() {
+  return (
+    <Frame
+      variant='raised'
+      shadow
+      style={{ padding: '1rem', lineHeight: '1.5', width: 400 }}
+    >
+      <p style={{ margin: 0 }}>
+        The &apos;raised&apos; variant shows the raised Windows 95 bevel with the
+        material background and no button semantics.
+      </p>
+    </Frame>
+  );
+}
+
+Raised.story = {
+  name: 'raised'
+};
